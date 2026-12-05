@@ -114,6 +114,11 @@ The M1a rice and trellis took 7 to 13 rounds each. Most rounds were not spent on
   the concept's camera, use two ground edges at right angles: the product of their screen
   slopes is sin²(el), and you can check the method on your own render (it gives 0.25 at 30°).
   Nhà lv1 r17 tested this one factor at a time and disproved the "el compensation" guess.
+- **Count repeated parts before the first build**: tiles per row, rows per slope, floor tiles,
+  brick courses, steps. Nhà lv1 ran 22 rounds with every repeated part about 1.85× too small
+  (36 tiles a row against the concept's 19), and the roof read busy the whole time. The count
+  is a shape measurement: fix it before any texture work. It does not explain texture numbers
+  on its own (r23: bigger tiles lowered roof fine), so test that separately.
 - Measure the concept with `concept_probe.py` (§6) and convert pixels to fractions of the
   object's width. Measure:
   - the height of each band;
