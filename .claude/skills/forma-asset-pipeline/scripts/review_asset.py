@@ -451,6 +451,11 @@ def run(cfg, out):
         if "model" not in m or "concept" not in m:
             rep.add("proportion", m.get("name", "measurement"), "-", "-", NA, "needs concept and model values")
             continue
+        if not m.get("model_source"):
+            # a typed model value with no record of how it was measured is a claim, not a measurement
+            rep.add("proportion", m["name"], f"concept {m['concept']} model {m['model']}", "-", NA,
+                    "no model_source: measure the render with concept_probe.py and record the command")
+            continue
         d = pct(m["concept"], m["model"])
         t = m.get("tol_pct", 10)
         v = PASS if abs(d) <= t else FAIL
