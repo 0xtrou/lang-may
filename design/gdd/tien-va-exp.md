@@ -25,7 +25,7 @@
 
 1. Ví lưu `tien` (số nguyên ≥ 0) và `exp_total` (số nguyên ≥ 0, chỉ tăng). Cấp hiện tại suy ra từ `exp_total` bằng bảng `cum_exp(L)` để không lệch.
 2. **Nguồn vào duy nhất:** (a) chạm thu hoạch một công trình (#9); (b) nhận gói vắng mặt (#13). Chu kỳ xong mà chưa chạm thì chưa vào ví.
-3. **Hố tiêu `tien` (M1):** dựng công trình (`cost_tien[1]`), nâng cấp (`cost_tien[2..3]`), mở ô (giá do #10 giữ; mặc định đề xuất ở Formulas). `exp` không có hố tiêu; chỉ là ngưỡng.
+3. **Hố tiêu `tien` (M1):** dựng công trình (`cost_tien[1]`), nâng cấp (`cost_tien[2..3]`), nâng nhà (`nang-cap-nha.md`), mở ô (giá do #10 giữ; mặc định đề xuất ở Formulas). `exp` không có hố tiêu; chỉ là ngưỡng.
 4. Chi tiêu nguyên tử: đủ `tien` thì trừ và áp dụng cùng một lần ghi; không đủ thì nút xám, hiện còn thiếu bao nhiêu, không chặn, không phạt.
 5. Lên cấp: khi `exp_total >= cum_exp(L+1)` thì cấp tăng; một lần nhận có thể lên nhiều cấp, #8 phát **một** sự kiện `LevelUp(L_cu, L_moi)` cho #10. #10 tách sự kiện này thành `L_moi - L_cu` lần `level_up` riêng (mỗi cấp một bộ thẻ và một lần mở ô nếu có; `cap-va-mo-o.md` quy tắc 2) và đưa cho #12.
 6. Cấp tối đa `L_max` do `cap-va-mo-o.md` giữ. Ở `L_max`, `exp_total` vẫn tăng nhưng không đổi cấp (thanh đầy, hiện "Đủ cấp").
@@ -83,7 +83,7 @@ Hoàn vốn nâng cấp: `payback_min[lv] = cost_tien[lv] / (60 * (rate[lv] - ra
 **F4 — ~~Giá mở ô đề xuất~~ (đã thay hoàn toàn bằng `cap-va-mo-o.md` F2: `60 × 1,45^(k-2)`, tổng 5.345 tien; đề xuất cũ `U0=150`, `g_unl=1,6` bỏ, không dùng).**
 
 **Cân đối nguồn–hố (tính lại 2026-12-05 từ các bảng hiện hành, không phải mô phỏng; mô phỏng ở `design/balance/balance-check-m1-economy-2026-12-05.md`):**
-- Hố hữu hạn M1, mỗi loại một bản: mở ô 5.345 + nâng lv2, lv3 của 8 công trình 7.724 = **13.069 tien** nếu thẻ BUILD/UPGRADE miễn `tien`; cộng thêm 1.710 (`cost_tien[1]` của 7 công trình ngoài ruộng lúa) nếu dựng phải trả `tien` (câu hỏi mở thứ ba). Bản sao theo `max_copies` (D-008) làm hố lớn hơn.
+- Hố hữu hạn M1, mỗi loại một bản: mở ô 5.345 + nâng lv2, lv3 của 8 công trình 7.724 + nâng nhà lv2, lv3 4.200 (`nang-cap-nha.md` F1) = **17.269 tien**, vì thẻ BUILD/UPGRADE miễn `tien` (D-013). Dựng trực tiếp bằng `cost_tien[1]` (thêm 1.710 cho 7 công trình ngoài ruộng lúa) là đường tuỳ chọn song song. Bản sao theo `max_copies` (D-008) làm hố lớn hơn.
 - Nguồn: ruộng lv1 0,30 tien/s; mô phỏng cho thu nhập 15,9 tien/s khi 12 ô đủ cấp 3, nhưng chỉ khi người chơi chạm thu liên tục; thực tế thấp hơn do kho đầy sau 10 phút và gói vắng mặt (xem #9, #13).
 - Đích: lên đủ cấp (10.060 exp) và hết hố tiền cùng thời điểm ±30% *(guessed — tuning)*. Mô phỏng: cấp 15 ở phút 56, mọi công trình cấp 3 ở khoảng phút 60 (đạt).
 - **Hố sau khi mua hết: chưa có** (chủ dự án chấp nhận cho M1, D-011). `tien` tích luỹ vô hạn sau ~60–70 phút; chờ #22 (M2), #27 (mua lô).
@@ -119,4 +119,4 @@ Hoàn vốn nâng cấp: `payback_min[lv] = cost_tien[lv] / (60 * (rate[lv] - ra
 
 - `E0`, `g_exp`, `g_cost`, `g_out`, giá mở ô đều là số giả định; cần bảng tính mô phỏng trước M1 playtest (owner: economy-designer).
 - Hố tiêu sau khi mua hết 12 ô: chờ chủ dự án quyết hướng (cửa hàng trang trí M2, mua lô M5, hay tiêu cho hàng xóm).
-- Mỗi lượt lên cấp có luôn cho 1 thẻ miễn phí tien không, hay thẻ vẫn tốn `tien`? (thuộc #12; ảnh hưởng nặng đến tổng hố).
+- ~~Thẻ có miễn `tien` không~~: đã chốt D-013, thẻ miễn phí; vẫn có đường mua trực tiếp.

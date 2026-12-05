@@ -26,3 +26,17 @@ Mẫu 2 giờ (378 tien, 120 exp), 8 giờ (1.026 tien) và trần 20 giờ đú
 ## Verdict: NEEDS REVISION
 Chỉ vì quyết định cân bằng chưa có (mục 1); không có lỗi cấu trúc nào còn lại. Sau khi chủ dự án chốt `eff_off` (hoặc chấp nhận 65% và sửa mục tiêu), chuyển Approved. Không chặn M1a (không có tài sản nào phụ thuộc); chặn M1b entry (#13 phải Approved).
 Scope signal: M (producer kiểm lại).
+
+---
+
+## Re-review 2026-12-05 (sau D-013: `eff_off` 0,04)
+Chế độ: solo, workflow `minimal` · Specialists: không · Tài liệu đã đổi: `eff_off` 0,10 → 0,04 (chủ dự án chọn ~50%)
+
+**Prior verdict resolved: Có.** Mục "Required 1" (tỉ trọng vượt mục tiêu) đã được chủ dự án quyết.
+- Tính lại bằng tay (ruộng lúa lv1, kho 600 s): vắng 2 giờ = 180 + floor(0,04 × 0,30 × 6.600) = 180 + 79 → **259 `tien`**, 120 exp; vắng 8 giờ = 180 + floor(0,04 × 0,30 × 28.200) = 180 + 338 → **518 `tien`**; vắng 20 giờ bị trần 8 giờ → 518. Tỉ trọng 518 / (540 + 518) = **49%**, trong mục tiêu 40–60%. Mẫu, AC 1, AC 2 và mục "Tỉ trọng ước tính" đã sửa theo số mới (trước đó còn 378, 1.026, 65%).
+- Hàm vẫn thuần, không chia cho 0; `store_s_i = stack_max_i × cycle_s_i` giữ nguyên.
+
+Còn lại (recommended, không chặn): (1) công bằng khi rời lúc kho đang đầy dở (gói bù đếm như kho rỗng): đổi cân bằng, để economy-designer; (2) AC "câu trung tính, không từ trách móc" cần danh sách từ cấm do ux-designer chốt; (3) chưa có AC cho "không hiện màn lúc onboarding phút đầu".
+
+### Verdict (re-review): APPROVED (kèm concerns)
+Systems index: #13 `In Review` → `Approved`. Scope signal: M.

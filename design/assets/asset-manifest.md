@@ -10,7 +10,7 @@
 
 (Quy ước đặt tên theo art bible §8 (chữ thường không dấu), không theo mục Naming Conventions của `technical-preferences.md` (dành cho code).)
 
-(Nhà lv2, lv3 và icon "Quà lên cấp" là *Conditional*: chờ chủ dự án. Đã tính vào Needed.)
+(Nhà lv2, lv3 và icon "Quà lên cấp" là **bắt buộc** theo D-013.)
 
 ## Assets by Context
 
@@ -18,8 +18,8 @@
 | Asset ID | Name | Category | Status | Naming | Spec File |
 |----------|------|----------|--------|--------|-----------|
 | ASSET-001 | Nhà ba gian lv1 | env | Needed | `env_nhabagian_vang_lv1` | design/assets/specs/m1a-lo-nha-assets.md |
-| ASSET-002 | Nhà ba gian lv2 | env | Needed (Conditional) | `env_nhabagian_vang_lv2` | design/assets/specs/m1a-lo-nha-assets.md |
-| ASSET-003 | Nhà ba gian lv3 | env | Needed (Conditional) | `env_nhabagian_vang_lv3` | design/assets/specs/m1a-lo-nha-assets.md |
+| ASSET-002 | Nhà ba gian lv2 | env | Needed | `env_nhabagian_vang_lv2` | design/assets/specs/m1a-lo-nha-assets.md |
+| ASSET-003 | Nhà ba gian lv3 | env | Needed | `env_nhabagian_vang_lv3` | design/assets/specs/m1a-lo-nha-assets.md |
 | ASSET-004 | Nền lô, sân gạch, lối vào, cổng | env | Needed | `env_lo_san_01` | design/assets/specs/m1a-lo-nha-assets.md |
 | ASSET-005 | Lũy tre (3 đoạn mô-đun) | env | Needed | `env_lo_luytre_a/b/c` | design/assets/specs/m1a-lo-nha-assets.md |
 | ASSET-006 | Ô đất khoá | env | Needed | `env_odat_khoa_01` | design/assets/specs/m1a-lo-nha-assets.md |
@@ -81,7 +81,7 @@
 | ASSET-050 | Tranh thẻ: Cối xay thóc | ui | Needed | `ui_the_coixaythoc` | design/assets/specs/m1a-ui-icon-assets.md |
 | ASSET-051 | Tranh thẻ: Chuồng gà | ui | Needed | `ui_the_chuongga` | design/assets/specs/m1a-ui-icon-assets.md |
 | ASSET-052 | Tranh thẻ: Ao cá | ui | Needed | `ui_the_aoca` | design/assets/specs/m1a-ui-icon-assets.md |
-| ASSET-053 | Icon "Quà lên cấp" | ui | Needed (Conditional) | `ui_icon_quatien` | design/assets/specs/m1a-ui-icon-assets.md |
+| ASSET-053 | Icon "Quà lên cấp" | ui | Needed | `ui_icon_quatien` | design/assets/specs/m1a-ui-icon-assets.md |
 | ASSET-054 | Khung HUD mỏng (9-slice) | ui | Needed | `ui_khung_hud` | design/assets/specs/m1a-ui-icon-assets.md |
 | ASSET-055 | Khung menu dày (9-slice) | ui | Needed | `ui_khung_menu` | design/assets/specs/m1a-ui-icon-assets.md |
 | ASSET-056 | Khung thẻ (tờ lịch bloc) | ui | Needed | `ui_khung_the` | design/assets/specs/m1a-ui-icon-assets.md |

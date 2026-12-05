@@ -20,13 +20,13 @@ Người chơi sở hữu một lô. Lô dùng chung khuôn cho mọi người c
 ### Core Rules
 
 1. **12 ô, cùng kích thước:** `L1–L4` (trái), `R1–R4` (phải), `F1–F4` (hàng trước). Id ô là hằng số, không đổi qua mọi bản cập nhật. *(provisional: số ô và vị trí, theo layout-plan)*
-2. **Phần cố định, không phải ô:** nhà ba gian (nâng cấp tại chỗ, giữ nền), sân gạch, lối vào, lũy tre. Không thể đặt công trình lên các phần này.
+2. **Phần cố định, không phải ô:** nhà ba gian (nâng 3 cấp tại chỗ, giữ nền, giữ 15 điểm đặt; luật nâng ở `nang-cap-nha.md`, D-013), sân gạch, lối vào, lũy tre. Không thể đặt công trình lên các phần này.
 3. **Một ô chứa tối đa một công trình; một công trình chiếm đúng một ô.** Không công trình hai ô.
 4. **Mỗi ô lưu:** `plot_id`, `state`, `structure_id` (rỗng nếu chưa có), `level` (0 nếu chưa có, 1–3 khi có).
 5. **Khởi tạo lô mới:** `F1 = built(ruong_lua, 1)`; `F2–F4, L1–L4, R1–R4 = locked`.
 6. **Cùng một `structure_id` được dựng trên nhiều ô** (mỗi bản là một công trình riêng, mỗi bản đúng một ô) *(đối chiếu 2026-12-05: cho phép nhiều ô cùng loại công trình; luật layout là "một công trình chiếm đúng một ô", không phải "mỗi loại một ô"; brief muốn mở rộng ruộng. Chủ dự án xác nhận 2026-12-05, D-008)*. Mỗi loại có thể có trần số bản `max_copies` trong danh mục.
 7. **Nâng cấp tại chỗ:** `level` 1→2→3 trong cùng ô; hình dựng lớn hơn nhưng nằm trong chân ô. Không có cấp 4 ở M1.
-8. **Đặt công trình lên ô trống** qua thẻ BUILD của chọn 1 trong 3 (#12), thẻ miễn `tien` *(giả định của balance-check 2026-12-05; chờ chủ dự án xác nhận, Open Questions 5)*; mỗi thẻ được chọn tạo đúng **một** công trình trên đúng **một** ô (sửa lỗi demo). Mở ô và chọn công trình là hai bước riêng. Đường dựng trực tiếp trả `cost_tien[1]` (`cap-va-mo-o.md` quy tắc 7) có tồn tại hay không cũng chờ Open Questions 5.
+8. **Đặt công trình lên ô trống** qua thẻ BUILD của chọn 1 trong 3 (#12), thẻ miễn `tien` *(D-013: chủ dự án xác nhận)*; mỗi thẻ được chọn tạo đúng **một** công trình trên đúng **một** ô (sửa lỗi demo). Mở ô và chọn công trình là hai bước riêng. Đường dựng trực tiếp trả `cost_tien[1]` (`cap-va-mo-o.md` quy tắc 7) tồn tại song song với thẻ (D-013).
 9. **Điểm đặt trang trí (cố định, 15 điểm *(guessed — tuning)*):**
 
 | Nhóm | Id | Số điểm | Vị trí |
@@ -52,7 +52,7 @@ Người chơi sở hữu một lô. Lô dùng chung khuôn cho mọi người c
 |---|---|---|
 | `locked` | `unlockable` | `cap` ≥ yêu cầu của ô **và ô đứng trước trong thứ tự mở đã mở** (thứ tự và số do #10 quyết) |
 | `unlockable` | `empty` | trả `tien` mở ô (số do #10 quyết); riêng L1 mở tự động ở `cap` 2, không tốn `tien` |
-| `empty` | `built(1)` | chọn thẻ BUILD (#12, miễn `tien`); hoặc, nếu chủ dự án duyệt đường dựng trực tiếp (Open Questions 5), trả `cost_tien[1]` (#3) |
+| `empty` | `built(1)` | chọn thẻ BUILD (#12, miễn `tien`), hoặc dựng trực tiếp trả `cost_tien[1]` (#3) (D-013) |
 | `built(n)` | `built(n+1)` | n < 3, đủ `cap` và `cost_tien[n+1]` |
 | `built(n)` | `empty` | **đề xuất, chờ duyệt:** dỡ công trình (xem Open Questions 1) |
 
@@ -67,6 +67,7 @@ Tên trạng thái ở `cap-va-mo-o.md` khác tên ở đây; bảng ánh xạ (
 - **#9 Sản xuất idle:** đọc ô `built` để tính sản lượng; ô khác trạng thái không sản xuất.
 - **#12 Thẻ:** thẻ build chỉ ra khi có ô `empty`; thẻ chọn xong ghi `built(1)` cho một ô.
 - **#14 NPC:** con giáp đứng ở ô `built` thuộc nhóm mình phụ trách.
+- **#2b Nâng cấp nhà (`nang-cap-nha.md`):** đổi mô hình nhà trên cùng nền; không đổi `state` của ô hay vị trí điểm đặt.
 - **#22 Cửa hàng (M2):** lắp vật vào điểm đặt. **#6 Camera:** khung ngắm cố định theo khuôn lô.
 - **#1/#4 Lưu trữ:** M1 lưu cục bộ 12 bản ghi ô và 15 bản ghi điểm đặt.
 
@@ -87,6 +88,7 @@ Tên trạng thái ở `cap-va-mo-o.md` khác tên ở đây; bảng ánh xạ (
 | #3 Danh mục | lô nhà dùng | id, cấp, giá |
 | #10 Cấp và mở ô (`cap-va-mo-o.md`) | hai chiều | #10 ghi `state`; lô nhà cung cấp danh sách ô |
 | #9 Sản xuất idle (`san-xuat-idle.md`) | #9 phụ thuộc | đọc `built` |
+| #2b Nâng cấp nhà (`nang-cap-nha.md`) | hai chiều | nhà nâng tại chỗ trên nền cố định |
 | #12 Thẻ; #14 NPC; #22 Cửa hàng; #6 Camera | họ phụ thuộc | xem trên |
 
 ## Acceptance Criteria
@@ -107,4 +109,4 @@ Tên trạng thái ở `cap-va-mo-o.md` khác tên ở đây; bảng ánh xạ (
 2. ~~Thứ tự mở ô~~: đã chốt cố định L1, R1, F2, L2, R2, F3, L3, R3, F4, L4, R4 (`cap-va-mo-o.md` quy tắc 4; D-009 ghi "thứ tự mở ô cố định").
 3. ~~8 công trình cho 12 ô~~: đã giải bằng quy tắc 6 mới (cho nhiều bản). Chủ dự án xác nhận (D-008).
 4. Số điểm đặt trang trí 3/4/4/4 có đủ cho cửa hàng M2 không?
-5. Thẻ BUILD miễn `tien` và có (hay không) đường dựng trực tiếp trả `cost_tien[1]`? Các GDD đang cùng giả định thẻ miễn (balance-check mô phỏng như vậy); nếu thẻ không miễn thì phải chạy lại `/balance-check`. Cùng câu hỏi ở `cap-va-mo-o.md` Q2, `the-chon-1-trong-3.md` Q1, `tien-va-exp.md`.
+5. ~~Thẻ BUILD miễn `tien` và đường dựng trực tiếp~~: đã chốt D-013 (2026-12-05): thẻ miễn, **và** có đường dựng trực tiếp trả `cost_tien[1]` song song; khớp mô phỏng balance-check.

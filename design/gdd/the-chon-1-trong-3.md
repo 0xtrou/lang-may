@@ -116,8 +116,8 @@ Ví dụ: nhóm `may_moc` có BUILD máy mới (3) và UPGRADE máy đã có (2)
 14. **Given** bản ghi analytics của ≥5 người chơi thử, **Then** mỗi `level_up` có `card_offered` tương ứng (trừ bộ chưa mở), mỗi `card_picked` khớp một `card_offered`, thời gian giữa hai sự kiện có trung vị ≤20 s, và không nhóm nào chiếm >60% số thẻ được chọn *(guessed — tuning)*.
 
 ## Open Questions
-1. Xác nhận thẻ miễn `tien` và nâng cấp trực tiếp bằng `tien` song song (cùng câu hỏi ở #10 Q2 và `lo-nha-va-o-dat.md` Q5). Balance-check mô phỏng thẻ miễn; trả lời "không miễn" thì phải chạy lại.
-2. Thẻ "Quà lên cấp" (loại thứ ba, ngoài hợp đồng "build hoặc upgrade") có chấp nhận không? Phương án khác: không hiện gì.
+1. ~~Thẻ miễn `tien` và mua trực tiếp song song~~: đã chốt D-013.
+2. ~~Thẻ "Quà lên cấp"~~: chủ dự án giữ (D-013).
 3. ~~Giới hạn số bản~~: đã có, `max_copies` (D-008; `danh-muc-cong-trinh.md` quy tắc 6).
 4. Có cần cổng `cap` cho từng cấp nâng cấp (lv2, lv3) hay chỉ `unlock_cap` của công trình?
 5. Reroll miễn phí 1 lần mỗi bộ có đưa vào sau M1 không?

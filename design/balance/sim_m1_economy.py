@@ -1,11 +1,14 @@
-"""M1 economy greedy-player simulation for Làng Mây (balance-check 2026-12-05). Values mirror design/gdd/danh-muc-cong-trinh.md and cap-va-mo-o.md F1/F2. Run: python3 -I design/balance/sim_m1_economy.py"""
-import math
+"""M1 economy greedy-player simulation for Làng Mây (balance-check 2026-12-05). Values mirror design/gdd/danh-muc-cong-trinh.md, cap-va-mo-o.md F1/F2 and nang-cap-nha.md F1. Args: house policy `none|last|first`. Run: python3 -I design/balance/sim_m1_economy.py"""
+import math, sys
+HOUSE_POLICY=sys.argv[1] if len(sys.argv)>1 else 'last'
+H0,GH=1200,2.5; HGATE={2:7,3:12}
+def hcost(lv): return round(H0*GH**(lv-2))
 S={ # id: cat, unlock_cap, cost, out_t, out_e, cycle, max_copies
 'ruong_lua':('ruong',1,[0,240,384],[6,11,19],[4,7,13],20,4),
 'ruong_mau':('ruong',3,[180,290,460],[20,34,60],[8,13,22],60,4),
 'gian_muop':('cay_coi',2,[140,220,360],[12,20,34],[5,8,14],45,2),
 'vuon_chuoi':('cay_coi',4,[240,380,610],[40,66,110],[14,22,36],90,2),
-'may_tuot_dap_chan':('may_moc',3,[270,430,690],[30,50,84],[10,16,27],60,2),
+'may_tuot_dap_chan':('may_moc',2,[270,430,690],[30,50,84],[10,16,27],60,2),
 'coi_xay_thoc':('may_moc',5,[290,460,740],[64,104,170],[20,32,52],120,2),
 'chuong_ga':('chuong_trai',4,[260,420,670],[36,60,100],[12,19,32],75,2),
 'ao_ca':('chuong_trai',6,[330,530,840],[110,180,290],[30,48,78],180,2)}
@@ -17,7 +20,7 @@ for k,v in S.items():
 def sim(cards_free=True, T=7200, log=True):
     plots=[['ruong_lua',1]]+[None]*0; opened=1; cap=1; exp=0; tien=0; t=0; acc={}
     plots=[['ruong_lua',1]]; empty=0
-    marks={}; inc_t=0
+    marks={}; inc_t=0; house=1
     def count(i): return sum(1 for p in plots if p and p[0]==i)
     def best_build():
         c=[k for k,v in S.items() if v[1]<=cap and count(k)<v[6]]
@@ -50,9 +53,14 @@ def sim(cards_free=True, T=7200, log=True):
         if ups:
             p=min(ups,key=lambda p:S[p[0]][2][p[1]]/max(1e-9,(S[p[0]][3][p[1]]-S[p[0]][3][p[1]-1])/S[p[0]][5]))
             if tien>=S[p[0]][2][p[1]]*1.0 and (opened>=12 or cap<opened+1 or tien-S[p[0]][2][p[1]]>=pc(opened+1)): tien-=S[p[0]][2][p[1]]; p[1]+=1
+        if HOUSE_POLICY!='none' and house<3 and cap>=HGATE[house+1] and tien>=hcost(house+1):
+            lastok = HOUSE_POLICY=='first' or (opened>=12 or cap<opened+1 or tien-hcost(house+1)>=pc(opened+1))
+            nothing_else = not [p for p in plots if p[1]<3 and tien>=S[p[0]][2][p[1]]]
+            if HOUSE_POLICY=='first' or nothing_else:
+                tien-=hcost(house+1); house+=1; marks['house%d'%house]=t
         if t in (60,300,600,1800,3600,7200):
             r=sum(S[p[0]][3][p[1]-1]/S[p[0]][5] for p in plots)
-            print(f"t={t//60:4d}m cap={cap:2d} plots_open={opened:2d} built={len(plots):2d} tien={tien:7.0f} income={r:5.2f}/s lvls={[p[1] for p in plots]}")
+            print(f"t={t//60:4d}m house={house} cap={cap:2d} plots_open={opened:2d} built={len(plots):2d} tien={tien:7.0f} income={r:5.2f}/s lvls={[p[1] for p in plots]}")
     return marks
 m=sim()
 print({k:round(v/60,1) for k,v in m.items() if isinstance(k,int)})

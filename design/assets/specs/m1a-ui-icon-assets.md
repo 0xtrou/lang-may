@@ -100,7 +100,7 @@ Biểu tượng nhóm dùng trên thẻ (#12 quy tắc 3) và trên huy hiệu: 
 - §3 Ngữ pháp UI
 
 **Generation Prompt:**
-`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a simple hand-drawn icon of a golden rice ear with a curved drooping head. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text.`
+`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a simple hand-drawn icon of a golden rice ear with a curved drooping head. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text. Setting: Red River Delta village, northern Vietnam, 1993-1997. NEGATIVE watchlist: no rabbit, no ox, no sheep, no Chinese or Japanese roofs, no koi, no torii, no Japanese or Chinese garden, no scooters, no cars, no satellite dishes, no corrugated metal roofs, no concrete tube houses, no printed vinyl signs.`
 
 **Status:** Needed
 
@@ -128,7 +128,7 @@ Biểu tượng nhóm dùng trên thẻ (#12 quy tắc 3) và trên huy hiệu: 
 - §3 Ngữ pháp UI
 
 **Generation Prompt:**
-`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a simple hand-drawn icon of a round leafy tree with a bamboo trellis frame. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text.`
+`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a simple hand-drawn icon of a round leafy tree with a bamboo trellis frame. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text. Setting: Red River Delta village, northern Vietnam, 1993-1997. NEGATIVE watchlist: no rabbit, no ox, no sheep, no Chinese or Japanese roofs, no koi, no torii, no Japanese or Chinese garden, no scooters, no cars, no satellite dishes, no corrugated metal roofs, no concrete tube houses, no printed vinyl signs.`
 
 **Status:** Needed
 
@@ -146,7 +146,7 @@ Biểu tượng nhóm dùng trên thẻ (#12 quy tắc 3) và trên huy hiệu: 
 | Nền | trong suốt (prompt dùng nền kem để tách, rồi xoá nền) |
 
 **Visual Description:**
-Biểu tượng nhóm dùng trên thẻ (#12 quy tắc 3) và trên huy hiệu: a wooden gear wheel with a crank handle. Một hình đơn giản, bóng dáng đọc được ở 48 px; phân biệt nhóm bằng hình dạng, không chỉ màu (art bible §4 mù màu).
+Biểu tượng nhóm dùng trên thẻ (#12 quy tắc 3) và trên huy hiệu: a wooden foot pedal beside a rice threshing drum. Một hình đơn giản, bóng dáng đọc được ở 48 px; phân biệt nhóm bằng hình dạng, không chỉ màu (art bible §4 mù màu).
 
 **Art Bible Anchors:**
 - §3 Ngữ pháp UI: icon vẽ tay, viền nâu dày, tô phẳng, không emoji
@@ -156,7 +156,7 @@ Biểu tượng nhóm dùng trên thẻ (#12 quy tắc 3) và trên huy hiệu: 
 - §3 Ngữ pháp UI
 
 **Generation Prompt:**
-`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a simple hand-drawn icon of a wooden gear wheel with a crank handle. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text.`
+`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a simple hand-drawn icon of a wooden foot pedal beside a rice threshing drum. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text. Setting: Red River Delta village, northern Vietnam, 1993-1997. NEGATIVE watchlist: no rabbit, no ox, no sheep, no Chinese or Japanese roofs, no koi, no torii, no Japanese or Chinese garden, no scooters, no cars, no satellite dishes, no corrugated metal roofs, no concrete tube houses, no printed vinyl signs.`
 
 **Status:** Needed
 
@@ -184,7 +184,7 @@ Biểu tượng nhóm dùng trên thẻ (#12 quy tắc 3) và trên huy hiệu: 
 - §3 Ngữ pháp UI
 
 **Generation Prompt:**
-`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a simple hand-drawn icon of a small thatched-roof coop with a fence. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text.`
+`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a simple hand-drawn icon of a small thatched-roof coop with a fence. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text. Setting: Red River Delta village, northern Vietnam, 1993-1997. NEGATIVE watchlist: no rabbit, no ox, no sheep, no Chinese or Japanese roofs, no koi, no torii, no Japanese or Chinese garden, no scooters, no cars, no satellite dishes, no corrugated metal roofs, no concrete tube houses, no printed vinyl signs.`
 
 **Status:** Needed
 
@@ -215,7 +215,7 @@ Tranh minh hoạ trên thẻ BUILD/UPGRADE cho `ruong_lua`: một vật thể �
 - `icons.png` trong `design/concept/scenes-v2/` đã có 3 tranh thẻ mẫu (máy tuốt, cây bưởi, chuồng gà); chỉ là tham chiếu bố cục, không dùng lại ảnh gốc (art bible §9).
 
 **Generation Prompt:**
-`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a warm illustrated card picture: a small square rice paddy with green rice rows and a bamboo stake, on a small square of earth, one object, soft stylized 3D look but flat-lit. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text.`
+`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a warm illustrated card picture: a small square rice paddy with green rice rows and a bamboo stake, on a small square of earth, one object, soft stylized 3D look but flat-lit. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text. Setting: Red River Delta village, northern Vietnam, 1993-1997. NEGATIVE watchlist: no rabbit, no ox, no sheep, no Chinese or Japanese roofs, no koi, no torii, no Japanese or Chinese garden, no scooters, no cars, no satellite dishes, no corrugated metal roofs, no concrete tube houses, no printed vinyl signs.`
 
 **Status:** Needed
 
@@ -246,7 +246,7 @@ Tranh minh hoạ trên thẻ BUILD/UPGRADE cho `ruong_mau`: một vật thể �
 - `icons.png` trong `design/concept/scenes-v2/` đã có 3 tranh thẻ mẫu (máy tuốt, cây bưởi, chuồng gà); chỉ là tham chiếu bố cục, không dùng lại ảnh gốc (art bible §9).
 
 **Generation Prompt:**
-`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a warm illustrated card picture: two earth rows with maize and sweet-potato vines, on a small square of earth, one object, soft stylized 3D look but flat-lit. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text.`
+`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a warm illustrated card picture: two earth rows with maize and sweet-potato vines, on a small square of earth, one object, soft stylized 3D look but flat-lit. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text. Setting: Red River Delta village, northern Vietnam, 1993-1997. NEGATIVE watchlist: no rabbit, no ox, no sheep, no Chinese or Japanese roofs, no koi, no torii, no Japanese or Chinese garden, no scooters, no cars, no satellite dishes, no corrugated metal roofs, no concrete tube houses, no printed vinyl signs.`
 
 **Status:** Needed
 
@@ -277,7 +277,7 @@ Tranh minh hoạ trên thẻ BUILD/UPGRADE cho `gian_muop`: một vật thể �
 - `icons.png` trong `design/concept/scenes-v2/` đã có 3 tranh thẻ mẫu (máy tuốt, cây bưởi, chuồng gà); chỉ là tham chiếu bố cục, không dùng lại ảnh gốc (art bible §9).
 
 **Generation Prompt:**
-`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a warm illustrated card picture: a bamboo trellis with loofah gourds hanging, on a small square of earth, one object, soft stylized 3D look but flat-lit. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text.`
+`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a warm illustrated card picture: a bamboo trellis with loofah gourds hanging, on a small square of earth, one object, soft stylized 3D look but flat-lit. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text. Setting: Red River Delta village, northern Vietnam, 1993-1997. NEGATIVE watchlist: no rabbit, no ox, no sheep, no Chinese or Japanese roofs, no koi, no torii, no Japanese or Chinese garden, no scooters, no cars, no satellite dishes, no corrugated metal roofs, no concrete tube houses, no printed vinyl signs.`
 
 **Status:** Needed
 
@@ -308,7 +308,7 @@ Tranh minh hoạ trên thẻ BUILD/UPGRADE cho `vuon_chuoi`: một vật thể �
 - `icons.png` trong `design/concept/scenes-v2/` đã có 3 tranh thẻ mẫu (máy tuốt, cây bưởi, chuồng gà); chỉ là tham chiếu bố cục, không dùng lại ảnh gốc (art bible §9).
 
 **Generation Prompt:**
-`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a warm illustrated card picture: a banana plant with a yellow bunch, on a small square of earth, one object, soft stylized 3D look but flat-lit. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text.`
+`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a warm illustrated card picture: a banana plant with a yellow bunch, on a small square of earth, one object, soft stylized 3D look but flat-lit. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text. Setting: Red River Delta village, northern Vietnam, 1993-1997. NEGATIVE watchlist: no rabbit, no ox, no sheep, no Chinese or Japanese roofs, no koi, no torii, no Japanese or Chinese garden, no scooters, no cars, no satellite dishes, no corrugated metal roofs, no concrete tube houses, no printed vinyl signs.`
 
 **Status:** Needed
 
@@ -339,7 +339,7 @@ Tranh minh hoạ trên thẻ BUILD/UPGRADE cho `may_tuot_dap_chan`: một vật 
 - `icons.png` trong `design/concept/scenes-v2/` đã có 3 tranh thẻ mẫu (máy tuốt, cây bưởi, chuồng gà); chỉ là tham chiếu bố cục, không dùng lại ảnh gốc (art bible §9).
 
 **Generation Prompt:**
-`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a warm illustrated card picture: a wooden foot-pedal rice thresher with a bundle of rice, on a small square of earth, one object, soft stylized 3D look but flat-lit. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text.`
+`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a warm illustrated card picture: a wooden foot-pedal rice thresher with a bundle of rice, on a small square of earth, one object, soft stylized 3D look but flat-lit. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text. Setting: Red River Delta village, northern Vietnam, 1993-1997. NEGATIVE watchlist: no rabbit, no ox, no sheep, no Chinese or Japanese roofs, no koi, no torii, no Japanese or Chinese garden, no scooters, no cars, no satellite dishes, no corrugated metal roofs, no concrete tube houses, no printed vinyl signs.`
 
 **Status:** Needed
 
@@ -370,7 +370,7 @@ Tranh minh hoạ trên thẻ BUILD/UPGRADE cho `coi_xay_thoc`: một vật thể
 - `icons.png` trong `design/concept/scenes-v2/` đã có 3 tranh thẻ mẫu (máy tuốt, cây bưởi, chuồng gà); chỉ là tham chiếu bố cục, không dùng lại ảnh gốc (art bible §9).
 
 **Generation Prompt:**
-`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a warm illustrated card picture: a hand-turned rice mill with a crank, on a small square of earth, one object, soft stylized 3D look but flat-lit. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text.`
+`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a warm illustrated card picture: a hand-turned rice mill with a crank, on a small square of earth, one object, soft stylized 3D look but flat-lit. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text. Setting: Red River Delta village, northern Vietnam, 1993-1997. NEGATIVE watchlist: no rabbit, no ox, no sheep, no Chinese or Japanese roofs, no koi, no torii, no Japanese or Chinese garden, no scooters, no cars, no satellite dishes, no corrugated metal roofs, no concrete tube houses, no printed vinyl signs.`
 
 **Status:** Needed
 
@@ -401,7 +401,7 @@ Tranh minh hoạ trên thẻ BUILD/UPGRADE cho `chuong_ga`: một vật thể �
 - `icons.png` trong `design/concept/scenes-v2/` đã có 3 tranh thẻ mẫu (máy tuốt, cây bưởi, chuồng gà); chỉ là tham chiếu bố cục, không dùng lại ảnh gốc (art bible §9).
 
 **Generation Prompt:**
-`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a warm illustrated card picture: a bamboo-and-thatch chicken coop with a brown hen and two yellow chicks, on a small square of earth, one object, soft stylized 3D look but flat-lit. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text.`
+`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a warm illustrated card picture: a bamboo-and-thatch chicken coop with a brown hen and two yellow chicks, on a small square of earth, one object, soft stylized 3D look but flat-lit. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text. Setting: Red River Delta village, northern Vietnam, 1993-1997. NEGATIVE watchlist: no rabbit, no ox, no sheep, no Chinese or Japanese roofs, no koi, no torii, no Japanese or Chinese garden, no scooters, no cars, no satellite dishes, no corrugated metal roofs, no concrete tube houses, no printed vinyl signs.`
 
 **Status:** Needed
 
@@ -432,7 +432,7 @@ Tranh minh hoạ trên thẻ BUILD/UPGRADE cho `ao_ca`: một vật thể ấm �
 - `icons.png` trong `design/concept/scenes-v2/` đã có 3 tranh thẻ mẫu (máy tuốt, cây bưởi, chuồng gà); chỉ là tham chiếu bố cục, không dùng lại ảnh gốc (art bible §9).
 
 **Generation Prompt:**
-`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a warm illustrated card picture: a small lotus pond with a brick edge and one pink lotus, on a small square of earth, one object, soft stylized 3D look but flat-lit. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text.`
+`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a warm illustrated card picture: a small lotus pond with a brick edge and one pink lotus, on a small square of earth, one object, soft stylized 3D look but flat-lit. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text. Setting: Red River Delta village, northern Vietnam, 1993-1997. NEGATIVE watchlist: no rabbit, no ox, no sheep, no Chinese or Japanese roofs, no koi, no torii, no Japanese or Chinese garden, no scooters, no cars, no satellite dishes, no corrugated metal roofs, no concrete tube houses, no printed vinyl signs.`
 
 **Status:** Needed
 
@@ -450,7 +450,7 @@ Tranh minh hoạ trên thẻ BUILD/UPGRADE cho `ao_ca`: một vật thể ấm �
 | Nền | trong suốt (prompt dùng nền kem để tách, rồi xoá nền) |
 
 **Visual Description:**
-Biểu tượng thẻ thưởng `tien` khi hết ứng viên (#12 Edge Cases): một xấp tiền giấy tự vẽ buộc dây rơm. Chỉ cần nếu chủ dự án giữ thẻ "Quà lên cấp" (câu hỏi mở 2 của #12); nếu bỏ thì bỏ asset này.
+Biểu tượng thẻ thưởng `tien` khi hết ứng viên (#12 Edge Cases): một xấp tiền giấy tự vẽ buộc dây rơm. Thẻ "Quà lên cấp" được chủ dự án giữ (D-013).
 
 **Art Bible Anchors:**
 - §3 Ngữ pháp UI: icon vẽ tay, viền nâu dày, tô phẳng, không emoji
@@ -459,12 +459,12 @@ Biểu tượng thẻ thưởng `tien` khi hết ứng viên (#12 Edge Cases): m
 - §4: tiền tự vẽ
 
 **Flags (cần xử lý trước khi chốt):**
-- Conditional: thẻ "Quà lên cấp" chưa được chủ dự án duyệt.
+- Thẻ "Quà lên cấp" đã được giữ (D-013): spec bắt buộc.
 
 **Generation Prompt:**
 `Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a small bundle of hand-drawn fictional banknotes tied with a straw string, no numbers. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text.`
 
-**Status:** Needed (Conditional)
+**Status:** Needed
 
 ---
 

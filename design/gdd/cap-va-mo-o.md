@@ -36,7 +36,7 @@ Hệ thống trả lời câu hỏi của brief: "mở khoá có vui không". N�
 6. Mở ô k ≥ 2: người chơi chạm cọc dây ở ô "Sẵn sàng", thấy giá, bấm "Mở"; trừ `tien` và đổi trạng thái là một giao dịch nguyên tử. Không đủ `tien`: nút xám, hiện giá, không âm thanh lỗi.
 7. **Luật quyết định (brief, Challenge):** `tien` có hai chỗ tiêu, người chơi tự chọn, không có thứ tự bắt buộc:
    - *Mở rộng:* mở ô kế (rồi chọn công trình qua thẻ) để tăng số ô sản xuất.
-   - *Xây dựng:* nâng cấp công trình đã có bằng `tien` trực tiếp với giá `cost_tien[lv]` của danh mục (đường dựng trực tiếp lên ô trống bằng `cost_tien[1]` chờ chủ dự án duyệt, Open Questions 2).
+   - *Xây dựng:* nâng cấp công trình đã có bằng `tien` trực tiếp với giá `cost_tien[lv]` của danh mục và dựng trực tiếp lên ô trống bằng `cost_tien[1]` (D-013); nâng nhà bằng `tien` ở `nang-cap-nha.md`.
    Ràng buộc để không có đáp án thống trị *(guessed — tuning)*: sau balance-check 2026-12-05, mọi công trình ngoài ruộng lúa có hoàn vốn cấp 1 khoảng 9 phút (`payback_min[1]` = 9, `tien-va-exp.md` F3) và hoàn vốn nâng cấp 16–23 phút; công trình khác nhau ở tỉ lệ `exp`/`tien` và chu kỳ, không nhóm nào vừa hoàn vốn nhanh nhất vừa nhiều exp nhất. (Ràng buộc cũ "ruộng hoàn vốn 3–6 phút, nhóm khác không hoàn vốn" mâu thuẫn bảng danh mục, đã bỏ.)
 8. Thẻ lên cấp (#12) miễn `tien`; đường trả `tien` (nâng cấp trực tiếp) luôn mở song song, để `tien` còn chỗ tiêu khi đã mở hết ô.
 
@@ -118,7 +118,7 @@ Exp/s cần của người chơi hoạt động: `r_exp(n) = exp_to_next(n) / (6
 
 ## Open Questions
 1. Mở ô theo thứ tự cố định hay cho tự chọn ô (cùng giá theo thứ tự mở)? Mặc định: cố định, vì ô cùng kích thước và đối xứng.
-2. Xác nhận: thẻ BUILD/UPGRADE miễn `tien`, nâng cấp trực tiếp bằng `tien` song song, và có (hay không) đường dựng trực tiếp lên ô trống bằng `cost_tien[1]`? Balance-check mô phỏng thẻ miễn; đổi thì chạy lại. Đây là chỗ tiêu `tien` chính sau khi mở hết ô. (Cùng câu hỏi ở `lo-nha-va-o-dat.md` Q5.)
+2. ~~Thẻ miễn `tien`, nâng cấp trực tiếp, dựng trực tiếp~~: đã chốt D-013 (thẻ miễn; mua trực tiếp bằng `tien` cũng có, cả dựng lẫn nâng). Hố `tien` còn có nâng nhà (`nang-cap-nha.md`).
 3. `max_cap = 15` và nhịp ~1 giờ đủ cho M1 chưa? (chờ playtest)
 4. ~~`chuong_trai` chưa có NPC~~: đã giải, Tuất (D-009).
 5. `economy-designer`: thu nhập `tien` có đạt `r_tien` cộng cả chi nâng cấp không?

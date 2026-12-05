@@ -1,6 +1,6 @@
 # Thu nhập khi vắng mặt
 
-> **Status**: Needs Revision (design-review 2026-12-05; xem design/reviews/thu-nhap-vang-mat-review.md)
+> **Status**: Approved (re-review 2026-12-05 sau D-013 `eff_off` 0,04; xem design/reviews/thu-nhap-vang-mat-review.md)
 > **Author**: economy-designer (agent) — chờ chủ dự án duyệt
 > **Last Updated**: 2026-12-05
 > **Implements**: brief core loop ("kể cả khi vắng mặt"; build order 3 "màn trong lúc bạn đi vắng")
@@ -69,11 +69,11 @@
 
 Mẫu (chỉ F1 ruộng lv1, kho rỗng lúc đi):
 - Vắng 10 phút (600 s): kho vừa đầy = 180 tien + 120 exp; gói = 0.
-- Vắng 2 giờ (7.200 s): kho 180 tien + 120 exp; gói = floor(0,10 × 0,30 × 6.600) = 198 → **378 tien, 120 exp**.
-- Vắng 8 giờ (28.800 s): kho 180 + 120 exp; gói = floor(0,10 × 0,30 × 28.200) = 846 → **1.026 tien, 120 exp**.
-- Vắng 20 giờ: `away_s` bị trần 8 giờ → như 8 giờ (1.026 tien).
+- Vắng 2 giờ (7.200 s): kho 180 tien + 120 exp; gói = floor(0,04 × 0,30 × 6.600) = 79 → **259 tien, 120 exp**.
+- Vắng 8 giờ (28.800 s): kho 180 + 120 exp; gói = floor(0,04 × 0,30 × 28.200) = 338 → **518 tien, 120 exp**.
+- Vắng 20 giờ: `away_s` bị trần 8 giờ → như 8 giờ (518 tien).
 
-Tỉ trọng ước tính (ruộng lv1, người chơi 3 lần ghé/ngày + 1 đêm): ghé chủ động ≈ 3 × 180 = 540; qua đêm ≈ 1.026 → vắng mặt ≈ 65% thu nhập ngày đầu *(guessed — tuning)*. Mục tiêu 40–60%; nếu cao hơn thì hạ `eff_off`.
+Tỉ trọng ước tính (ruộng lv1, người chơi 3 lần ghé/ngày + 1 đêm): ghé chủ động ≈ 3 × 180 = 540; qua đêm ≈ 518 → vắng mặt ≈ 49% thu nhập ngày đầu (518 / 1.058) *(guessed — tuning; `eff_off` 0,10 cũ cho 65%, vượt mục tiêu)*. Mục tiêu 40–60%; nếu ra ngoài khoảng này thì chỉnh `eff_off`.
 
 ## Edge Cases
 
@@ -97,8 +97,8 @@ Tỉ trọng ước tính (ruộng lv1, người chơi 3 lần ghé/ngày + 1 đ
 
 ## Acceptance Criteria
 
-- **Given** F1 lv1 kho rỗng lúc rời, **when** quay lại sau 2 giờ, **then** màn #31 hiện 378 tien và 120 exp; bấm Nhận thì ví tăng đúng số đó.
-- **Given** vắng 20 giờ, **then** `away_s` = 28.800 và tổng = 1.026 tien (ruộng lv1 một mình).
+- **Given** F1 lv1 kho rỗng lúc rời, **when** quay lại sau 2 giờ, **then** màn #31 hiện 259 tien và 120 exp; bấm Nhận thì ví tăng đúng số đó.
+- **Given** vắng 20 giờ, **then** `away_s` = 28.800 và tổng = 518 tien (ruộng lv1 một mình).
 - **Given** vắng 30 s, **then** không có màn và ví không đổi.
 - **Given** `now < last_seen_ts`, **then** không có gói, không crash, có sự kiện `clock_back`.
 - **Given** màn #31 đang hiện, **when** tắt app rồi mở lại, **then** màn hiện lại đúng gói, nhận chỉ một lần (ví không cộng đôi).
@@ -109,10 +109,10 @@ Tỉ trọng ước tính (ruộng lv1, người chơi 3 lần ghé/ngày + 1 đ
 
 ## Open Questions
 
-- Mẫu trên tính `away_s - store_s_i` như thể kho rỗng lúc rời. Nếu người chơi rời khi kho đang đầy dở, kho chỉ cần ít thời gian hơn để đầy nên gói bù bị tính thấp hơn lẽ công bằng (đúng hơn: trừ thời gian còn thiếu để đầy kho). Đổi cách tính là đổi cân bằng, chờ economy-designer và chủ dự án.
+- Mẫu trên (đã tính lại với `eff_off` 0,04, D-013) tính `away_s - store_s_i` như thể kho rỗng lúc rời. Nếu người chơi rời khi kho đang đầy dở, kho chỉ cần ít thời gian hơn để đầy nên gói bù bị tính thấp hơn lẽ công bằng (đúng hơn: trừ thời gian còn thiếu để đầy kho). Đổi cách tính là đổi cân bằng, chờ economy-designer và chủ dự án.
 - Mục tiêu tỉ trọng vắng mặt 40–60% (Formulas) nhưng mẫu đang cho ~65% với `eff_off` 0,10; chính doc ghi "nếu cao hơn thì hạ `eff_off`" mà chưa hạ. ~~Giữ hay hạ?~~ Chủ dự án chọn ~50% → `eff_off` 0,04 (D-013). Balance-check ghi NOT ASSESSED.
 - Chống chỉnh giờ trong M1: chấp nhận (đề xuất), hay thêm giới hạn "một gói mỗi 15 phút thực"? Quyết trước khi ADR-0004 khoá M2 (server giờ là nguồn duy nhất).
-- `T_cap` 8 giờ, `eff_off` 0,10: có hợp với thói quen người chơi cozy (ngủ, đi làm)? Đo bằng `away_claimed`.
+- `T_cap` 8 giờ, `eff_off` 0,04: có hợp với thói quen người chơi cozy (ngủ, đi làm)? Đo bằng `away_claimed`.
 - Gói bù không có `exp`: có làm người chơi mới thấy "về mà không lên cấp" thiếu thưởng không? Phương án: `eff_off_exp` nhỏ (0,03).
 - Nhân đôi bằng quảng cáo thưởng ở M5: chờ creative-director.
 - Màn có nên cho phép Sửu "đọc" tóm tắt bằng thoại (#25)? Thuộc writer.

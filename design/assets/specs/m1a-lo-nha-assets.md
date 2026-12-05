@@ -40,11 +40,12 @@ Nhà ba gian (hai chái), mái ngói ta đỏ thấp, tường vôi vàng loang,
 - §8: nhà chính 1024, LOD 3 mức; ADR-0003 bảng tài sản
 
 **Flags (cần xử lý trước khi chốt):**
-- MB §2 Kiến trúc: sân, cổng, giếng, ao, lũy tre là `[unsourced]`; ảnh kiến trúc chưa có ở MB §6. Chạy `/cultural-historian` tìm ảnh/nguồn nhà ba gian trước khi sinh ảnh.
+- MB §2 Kiến trúc: sân, cổng, giếng, ao, lũy tre là `[unsourced]`; ảnh kiến trúc chưa có ở MB §6: CH-ERA-ACCURACY ghi NOT ASSESSED cho phần này; cần ảnh/nguồn nhà ba gian (Bảo tàng Dân tộc học) trước khi sinh ảnh trả phí.
+- Tường vôi vàng `#E9C77E`: MB §5 vôi ve và art bible §6 đều `[unsourced]`; nhà truyền thống hay tường gạch hoặc đất thô. Giữ vàng vôi như lựa chọn thẩm mỹ của art bible; có thể thêm biến thể tường gạch trần sau.
 - Màu tường: M1a chỉ làm biến thể **vàng vôi ve `#E9C77E`**; ngà và xanh lơ (art bible §6) làm sau như biến thể texture 1024 riêng (chưa có GDD đổi màu tường).
 
 **Generation Prompt:**
-`Stylized 3D game asset concept, hand-painted albedo look with baked ambient occlusion, soft rounded toy-like bevelled shapes, chunky readable silhouette, oversized countable details (roof tiles, bricks), 'old but warm': lived-in, mossy tile edges, uneven lime-wash, never dirty or shabby. Warm late-morning sun about 5000K, cool blue-violet shadows, camera at a high three-quarter 45 degree view, ONE object centred on a plain warm cream background (#F3E7C9), soft contact shadow only. An ordinary Red River Delta village in northern Vietnam, mid-1990s (1993-1997). Subject: a traditional three-bay (ba gian) Red River Delta farmhouse, low red clay-tile roof (#C65A3A), lime-washed yellow walls (#E9C77E) with soft uneven staining, brick-terrace porch, wooden pillars on stone bases. Level 1 variation: Nhà ba gian (hai chái), mái ngói ta đỏ thấp, tường vôi vàng loang, cửa gỗ xoan, hiên nhỏ, nền thềm gạch bát bậc thấp. Cột gỗ trên chân tảng. Bóng dáng: hình chữ nhật thấp, mái hai nước, gian giữa cao hơn chút. NEGATIVE: no rabbit, no ox, no sheep, no Chinese or Japanese roofs, no koi, no torii, no ao ba ba, no ao dai at work, no scooters, no Honda Wave, no cars, no smartphones, no satellite dishes, no solar panels, no LED lights, no polymer banknotes, no corrugated metal roofs, no concrete tube houses, no printed vinyl signs, no photoreal PBR, no tilt-shift, no text, no UI, no watermark, no logo.`
+`Stylized 3D game asset concept, hand-painted albedo look with baked ambient occlusion, soft rounded toy-like bevelled shapes, chunky readable silhouette, oversized countable details (roof tiles, bricks), 'old but warm': lived-in, mossy tile edges, uneven lime-wash, never dirty or shabby. Warm late-morning sun about 5000K, cool blue-violet shadows, camera at a high three-quarter 45 degree view, ONE object centred on a plain warm cream background (#F3E7C9), soft contact shadow only. An ordinary Red River Delta village in northern Vietnam, mid-1990s (1993-1997). Subject: a traditional Red River Delta farmhouse with three bays in a row and a small room at each end, low red clay-tile roof (#C65A3A) with a plain straight ridge and no upturned corners, lime-washed yellow walls (#E9C77E) with soft uneven staining, brick-terrace porch, wooden pillars on stone bases, plain carved wooden panel doors. Level 1 variation: a modest porch with low brick steps and a plain tiled roof, nothing added. NEGATIVE: no rabbit, no ox, no sheep, no Chinese or Japanese roofs, no koi, no torii, no ao ba ba, no ao dai at work, no scooters, no Honda Wave, no cars, no smartphones, no satellite dishes, no solar panels, no LED lights, no polymer banknotes, no corrugated metal roofs, no concrete tube houses, no printed vinyl signs, no photoreal PBR, no tilt-shift, no text, no UI, no watermark, no logo.`
 
 **Status:** Needed
 
@@ -62,10 +63,10 @@ Nhà ba gian (hai chái), mái ngói ta đỏ thấp, tường vôi vàng loang,
 | Vật liệu | ≤ 2 (shader chung của dự án) |
 | LOD | 3 mức: 100% / 40% / 12% (ADR-0003) |
 | Chân ô | Nền nhà (footprint) giống hệt ở cả ba cấp: nâng cấp tại chỗ, giữ nền (`lo-nha-va-o-dat.md` quy tắc 2; layout-plan) |
-| Status gate | Needed (Conditional) |
+| Status gate | Needed |
 
 **Visual Description:**
-Cùng nền và cùng trục: hiên rộng thêm, mái có thêm một lớp diềm ngói và bờ nóc đắp vữa, cửa bức bàn gỗ, hai chái xây thêm bậc thềm, một cây cau hay giàn hoa giấy nhỏ ở mép hiên (nằm trong chân nhà). Bóng dáng khác lv1 rõ ở mái và hiên.
+Cùng nền và cùng trục: hiên rộng thêm, mái có thêm một lớp diềm ngói và bờ nóc đắp vữa, cửa bức bàn gỗ, hai chái xây thêm bậc thềm, một cây cau nhỏ ở mép hiên (nằm trong chân nhà). Bóng dáng khác lv1 rõ ở mái và hiên.
 
 **Art Bible Anchors:**
 - §1 nguyên tắc 1 (đúng thời trước, dễ thương sau): Nâng cấp phải đổi bóng dáng mái, không chỉ thêm chi tiết (art bible §3 Chính và phụ).
@@ -74,13 +75,14 @@ Cùng nền và cùng trục: hiên rộng thêm, mái có thêm một lớp di�
 - §8: nhà chính 1024, LOD 3 mức; ADR-0003 bảng tài sản
 
 **Flags (cần xử lý trước khi chốt):**
-- MB §2 Kiến trúc: sân, cổng, giếng, ao, lũy tre là `[unsourced]`; ảnh kiến trúc chưa có ở MB §6. Chạy `/cultural-historian` tìm ảnh/nguồn nhà ba gian trước khi sinh ảnh.
-- **Cấp nâng nhà chưa có GDD**: roadmap ghi "3 cấp nếu có"; `lo-nha-va-o-dat.md` chỉ nói "nâng cấp tại chỗ" và M1 không có cấp 4. ADR-0003 đã dành ngân sách lv2/lv3. Giữ spec này ở trạng thái *Conditional* cho tới khi chủ dự án chốt (câu hỏi 3 ở báo cáo). Làm lv1 trước.
+- MB §2 Kiến trúc: sân, cổng, giếng, ao, lũy tre là `[unsourced]`; ảnh kiến trúc chưa có ở MB §6: CH-ERA-ACCURACY ghi NOT ASSESSED cho phần này; cần ảnh/nguồn nhà ba gian (Bảo tàng Dân tộc học) trước khi sinh ảnh trả phí.
+- **Bắt buộc ở M1 (D-013).** Luật nâng nhà ở `design/gdd/nang-cap-nha.md`: cùng nền, cùng 15 điểm đặt; mô hình lv2/lv3 phải khớp toạ độ điểm đặt của lv1.
+- Tường vôi vàng `#E9C77E`: MB §5 vôi ve và art bible §6 đều `[unsourced]`; nhà truyền thống hay tường gạch hoặc đất thô. Giữ vàng vôi như lựa chọn thẩm mỹ của art bible; có thể thêm biến thể tường gạch trần sau.
 
 **Generation Prompt:**
-`Stylized 3D game asset concept, hand-painted albedo look with baked ambient occlusion, soft rounded toy-like bevelled shapes, chunky readable silhouette, oversized countable details (roof tiles, bricks), 'old but warm': lived-in, mossy tile edges, uneven lime-wash, never dirty or shabby. Warm late-morning sun about 5000K, cool blue-violet shadows, camera at a high three-quarter 45 degree view, ONE object centred on a plain warm cream background (#F3E7C9), soft contact shadow only. An ordinary Red River Delta village in northern Vietnam, mid-1990s (1993-1997). Subject: a traditional three-bay (ba gian) Red River Delta farmhouse, low red clay-tile roof (#C65A3A), lime-washed yellow walls (#E9C77E) with soft uneven staining, brick-terrace porch, wooden pillars on stone bases. Level 2 variation: Cùng nền và cùng trục: hiên rộng thêm, mái có thêm một lớp diềm ngói và bờ nóc đắp vữa, cửa bức bàn gỗ, hai chái xây thêm bậc thềm, một cây cau hay giàn hoa giấy nhỏ ở mép hiên (nằm trong chân nhà). Bóng dáng khác lv1 rõ ở mái và hiên. NEGATIVE: no rabbit, no ox, no sheep, no Chinese or Japanese roofs, no koi, no torii, no ao ba ba, no ao dai at work, no scooters, no Honda Wave, no cars, no smartphones, no satellite dishes, no solar panels, no LED lights, no polymer banknotes, no corrugated metal roofs, no concrete tube houses, no printed vinyl signs, no photoreal PBR, no tilt-shift, no text, no UI, no watermark, no logo.`
+`Stylized 3D game asset concept, hand-painted albedo look with baked ambient occlusion, soft rounded toy-like bevelled shapes, chunky readable silhouette, oversized countable details (roof tiles, bricks), 'old but warm': lived-in, mossy tile edges, uneven lime-wash, never dirty or shabby. Warm late-morning sun about 5000K, cool blue-violet shadows, camera at a high three-quarter 45 degree view, ONE object centred on a plain warm cream background (#F3E7C9), soft contact shadow only. An ordinary Red River Delta village in northern Vietnam, mid-1990s (1993-1997). Subject: a traditional Red River Delta farmhouse with three bays in a row and a small room at each end, low red clay-tile roof (#C65A3A) with a plain straight ridge and no upturned corners, lime-washed yellow walls (#E9C77E) with soft uneven staining, brick-terrace porch, wooden pillars on stone bases, plain carved wooden panel doors. Level 2 variation: a wider porch, an extra layer of tiles along the eaves, a plaster-moulded straight ridge, plain carved panel doors, a small areca palm at the edge of the porch. NEGATIVE: no rabbit, no ox, no sheep, no Chinese or Japanese roofs, no koi, no torii, no ao ba ba, no ao dai at work, no scooters, no Honda Wave, no cars, no smartphones, no satellite dishes, no solar panels, no LED lights, no polymer banknotes, no corrugated metal roofs, no concrete tube houses, no printed vinyl signs, no photoreal PBR, no tilt-shift, no text, no UI, no watermark, no logo.`
 
-**Status:** Needed (Conditional)
+**Status:** Needed
 
 ---
 
@@ -96,25 +98,27 @@ Cùng nền và cùng trục: hiên rộng thêm, mái có thêm một lớp di�
 | Vật liệu | ≤ 2 (shader chung của dự án) |
 | LOD | 3 mức: 100% / 40% / 12% (ADR-0003) |
 | Chân ô | Nền nhà (footprint) giống hệt ở cả ba cấp: nâng cấp tại chỗ, giữ nền (`lo-nha-va-o-dat.md` quy tắc 2; layout-plan) |
-| Status gate | Needed (Conditional) |
+| Status gate | Needed |
 
 **Visual Description:**
-Cùng nền và trục: gian giữa có mái nâng, bờ nóc có đầu đao cong vừa (không cong vút), hiên có hàng cột và lan can gỗ, ngói đều màu hơn, cửa sổ chớp gỗ, bàn thờ thấy được qua cửa gian giữa, ăng-ten râu trên cột tre cạnh nhà (nhà có TV đen trắng, MB §2). Giàu chi tiết nhưng vẫn là nhà nông thôn, không biệt thự.
+Cùng nền và trục: gian giữa có mái nâng, bờ nóc **thẳng** đắp vữa đơn giản (nhà dân không có đầu đao; đầu đao chỉ của đình, MB §2), hiên mở có hàng cột gỗ, ngói đều màu hơn, cửa bức bàn gỗ, bàn thờ thấy được qua cửa gian giữa, ăng-ten râu trên cột tre cạnh nhà (nhà có TV đen trắng, MB §2). Giàu chi tiết nhưng vẫn là nhà nông thôn, không biệt thự.
 
 **Art Bible Anchors:**
-- §1 nguyên tắc 1 (đúng thời trước, dễ thương sau): Đầu đao cong vừa phải (MB §2 Kiến trúc: đình/nhà), không mái cong vút (MB §3). Mái vẫn lùn và ngói đỏ cam là hue mạnh nhất (art bible §4).
+- §1 nguyên tắc 1 (đúng thời trước, dễ thương sau): Bờ nóc thẳng, không đầu đao (đầu đao chỉ là của đình, MB §2; cổng CH-ERA-ACCURACY 2026-12-05), không mái cong vút (MB §3). Mái vẫn lùn và ngói đỏ cam là hue mạnh nhất (art bible §4).
 - §3 Môi trường: nhà ba gian mái thấp, bo cạnh, không góc sắc
 - §4 Color System: đỏ ngói `#C65A3A`, vàng vôi ve `#E9C77E`, nâu gỗ `#5A3A28`
 - §8: nhà chính 1024, LOD 3 mức; ADR-0003 bảng tài sản
 
 **Flags (cần xử lý trước khi chốt):**
-- MB §2 Kiến trúc: sân, cổng, giếng, ao, lũy tre là `[unsourced]`; ảnh kiến trúc chưa có ở MB §6. Chạy `/cultural-historian` tìm ảnh/nguồn nhà ba gian trước khi sinh ảnh.
-- **Cấp nâng nhà chưa có GDD**: roadmap ghi "3 cấp nếu có"; `lo-nha-va-o-dat.md` chỉ nói "nâng cấp tại chỗ" và M1 không có cấp 4. ADR-0003 đã dành ngân sách lv2/lv3. Giữ spec này ở trạng thái *Conditional* cho tới khi chủ dự án chốt (câu hỏi 3 ở báo cáo). Làm lv1 trước.
+- MB §2 Kiến trúc: sân, cổng, giếng, ao, lũy tre là `[unsourced]`; ảnh kiến trúc chưa có ở MB §6: CH-ERA-ACCURACY ghi NOT ASSESSED cho phần này; cần ảnh/nguồn nhà ba gian (Bảo tàng Dân tộc học) trước khi sinh ảnh trả phí.
+- **Bắt buộc ở M1 (D-013).** Luật nâng nhà ở `design/gdd/nang-cap-nha.md`: cùng nền, cùng 15 điểm đặt; mô hình lv2/lv3 phải khớp toạ độ điểm đặt của lv1.
+- Đã **bỏ đầu đao, lan can, cửa chớp** khỏi nhà lv3 theo CH-ERA-ACCURACY (đầu đao chỉ của đình; lan can và cửa chớp không có nguồn, chớp gợi nhà Pháp). Muốn mái có đầu đao cách điệu thì chủ dự án phải ghi rõ.
+- Tường vôi vàng `#E9C77E`: MB §5 vôi ve và art bible §6 đều `[unsourced]`; nhà truyền thống hay tường gạch hoặc đất thô. Giữ vàng vôi như lựa chọn thẩm mỹ của art bible; có thể thêm biến thể tường gạch trần sau.
 
 **Generation Prompt:**
-`Stylized 3D game asset concept, hand-painted albedo look with baked ambient occlusion, soft rounded toy-like bevelled shapes, chunky readable silhouette, oversized countable details (roof tiles, bricks), 'old but warm': lived-in, mossy tile edges, uneven lime-wash, never dirty or shabby. Warm late-morning sun about 5000K, cool blue-violet shadows, camera at a high three-quarter 45 degree view, ONE object centred on a plain warm cream background (#F3E7C9), soft contact shadow only. An ordinary Red River Delta village in northern Vietnam, mid-1990s (1993-1997). Subject: a traditional three-bay (ba gian) Red River Delta farmhouse, low red clay-tile roof (#C65A3A), lime-washed yellow walls (#E9C77E) with soft uneven staining, brick-terrace porch, wooden pillars on stone bases. Level 3 variation: Cùng nền và trục: gian giữa có mái nâng, bờ nóc có đầu đao cong vừa (không cong vút), hiên có hàng cột và lan can gỗ, ngói đều màu hơn, cửa sổ chớp gỗ, bàn thờ thấy được qua cửa gian giữa, ăng-ten râu trên cột tre cạnh nhà (nhà có TV đen trắng, MB §2). Giàu chi tiết nhưng vẫn là nhà nông thôn, không biệt thự. NEGATIVE: no rabbit, no ox, no sheep, no Chinese or Japanese roofs, no koi, no torii, no ao ba ba, no ao dai at work, no scooters, no Honda Wave, no cars, no smartphones, no satellite dishes, no solar panels, no LED lights, no polymer banknotes, no corrugated metal roofs, no concrete tube houses, no printed vinyl signs, no photoreal PBR, no tilt-shift, no text, no UI, no watermark, no logo.`
+`Stylized 3D game asset concept, hand-painted albedo look with baked ambient occlusion, soft rounded toy-like bevelled shapes, chunky readable silhouette, oversized countable details (roof tiles, bricks), 'old but warm': lived-in, mossy tile edges, uneven lime-wash, never dirty or shabby. Warm late-morning sun about 5000K, cool blue-violet shadows, camera at a high three-quarter 45 degree view, ONE object centred on a plain warm cream background (#F3E7C9), soft contact shadow only. An ordinary Red River Delta village in northern Vietnam, mid-1990s (1993-1997). Subject: a traditional Red River Delta farmhouse with three bays in a row and a small room at each end, low red clay-tile roof (#C65A3A) with a plain straight ridge and no upturned corners, lime-washed yellow walls (#E9C77E) with soft uneven staining, brick-terrace porch, wooden pillars on stone bases, plain carved wooden panel doors. Level 3 variation: a raised roof over the middle bay with a plain straight plaster ridge, a row of wooden porch pillars, even tile colour, an open doorway showing a small family altar inside, a tall bamboo pole beside the house carrying a V-shaped TV aerial of thin metal rods. NEGATIVE: no rabbit, no ox, no sheep, no Chinese or Japanese roofs, no koi, no torii, no ao ba ba, no ao dai at work, no scooters, no Honda Wave, no cars, no smartphones, no satellite dishes, no solar panels, no LED lights, no polymer banknotes, no corrugated metal roofs, no concrete tube houses, no printed vinyl signs, no photoreal PBR, no tilt-shift, no text, no UI, no watermark, no logo.`
 
-**Status:** Needed (Conditional)
+**Status:** Needed
 
 ---
 
@@ -141,10 +145,11 @@ Nền lô, sân gạch phơi thóc, lối vào lát gạch từ cổng tới hi�
 
 **Flags (cần xử lý trước khi chốt):**
 - MB §2: sân, cổng là `[unsourced]`; gạch bát/gạch chỉ `[unsourced]` ở MB §5. Cần ảnh tham khảo (MB §6 còn thiếu).
+- CH-ERA-ACCURACY: cổng là `[unsourced]`; prompt đã tả hình cổng (hai trụ gạch vuông, nắp ngói phẳng, không mái cong) để mô hình không ra cổng Trung/Nhật.
 - Cổng ngõ nằm trong spec này vì layout-plan gọi "lối vào" là phần cố định; nếu muốn cổng là vật trang trí riêng thì tách ASSET sau.
 
 **Generation Prompt:**
-`Stylized 3D game asset concept, hand-painted albedo look with baked ambient occlusion, soft rounded toy-like bevelled shapes, chunky readable silhouette, oversized countable details (roof tiles, bricks), 'old but warm': lived-in, mossy tile edges, uneven lime-wash, never dirty or shabby. Warm late-morning sun about 5000K, cool blue-violet shadows, camera at a high three-quarter 45 degree view, ONE object centred on a plain warm cream background (#F3E7C9), soft contact shadow only. An ordinary Red River Delta village in northern Vietnam, mid-1990s (1993-1997). Subject: top-down three-quarter view of a flat brick courtyard (sân gạch, #A9563F square bricks with grey mortar) with a paved path to a small brick gateway with a tiny red-tile roof, packed brown earth around (#8A5B3C), a few rice grains drying on the bricks. NEGATIVE: no rabbit, no ox, no sheep, no Chinese or Japanese roofs, no koi, no torii, no ao ba ba, no ao dai at work, no scooters, no Honda Wave, no cars, no smartphones, no satellite dishes, no solar panels, no LED lights, no polymer banknotes, no corrugated metal roofs, no concrete tube houses, no printed vinyl signs, no photoreal PBR, no tilt-shift, no text, no UI, no watermark, no logo.`
+`Stylized 3D game asset concept, hand-painted albedo look with baked ambient occlusion, soft rounded toy-like bevelled shapes, chunky readable silhouette, oversized countable details (roof tiles, bricks), 'old but warm': lived-in, mossy tile edges, uneven lime-wash, never dirty or shabby. Warm late-morning sun about 5000K, cool blue-violet shadows, camera at a high three-quarter 45 degree view, ONE object centred on a plain warm cream background (#F3E7C9), soft contact shadow only. An ordinary Red River Delta village in northern Vietnam, mid-1990s (1993-1997). Subject: high three-quarter view of a flat brick courtyard (#A9563F square bricks with grey mortar) with a paved path to a plain village gate made of two square brick pillars with a small flat tiled cap, no curved eaves and no upturned corners, packed brown earth around (#8A5B3C), a few rice grains drying on the bricks. NEGATIVE: no rabbit, no ox, no sheep, no Chinese or Japanese roofs, no koi, no torii, no ao ba ba, no ao dai at work, no scooters, no Honda Wave, no cars, no smartphones, no satellite dishes, no solar panels, no LED lights, no polymer banknotes, no corrugated metal roofs, no concrete tube houses, no printed vinyl signs, no photoreal PBR, no tilt-shift, no text, no UI, no watermark, no logo.`
 
 **Status:** Needed
 

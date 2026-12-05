@@ -30,6 +30,7 @@ Tên hệ thống ở đây là tên làm việc. Tên khẩu hiệu thời 90 (
 |---|-------------|----------|----------|--------|------------|------------|
 | 1 | Tài khoản (đăng nhập) và lưu trữ server (inferred) | Persistence | MVP (M2; M1 lưu cục bộ) | Not Started | — | — |
 | 2 | Lô nhà và ô đất (12 ô, điểm đặt trang trí) | Core | MVP (M1) | Approved | design/gdd/lo-nha-va-o-dat.md | — |
+| 2b | Nâng cấp nhà ba gian (3 cấp, D-013) | Progression | MVP (M1) | In Design | design/gdd/nang-cap-nha.md | Lô nhà, Tiền và exp, Cấp và mở ô |
 | 3 | Danh mục công trình và vật phẩm (nhóm, cấp nâng cấp) | Economy | MVP (M1) | Approved | design/gdd/danh-muc-cong-trinh.md | — |
 | 4 | Đồng hồ, thời tiết, âm lịch của xóm (inferred) | Core | MVP (M1 ngày–đêm cục bộ; M2 server) | Not Started | — | — |
 | 5 | Bản địa hoá VI/EN (inferred) | Meta | MVP (M1: bảng chuỗi) | Not Started | — | — |
@@ -40,7 +41,7 @@ Tên hệ thống ở đây là tên làm việc. Tên khẩu hiệu thời 90 (
 | 10 | Cấp và mở ô | Progression | MVP (M1) | Approved | design/gdd/cap-va-mo-o.md | Tiền và exp, Lô nhà |
 | 11 | Mạng realtime trong xóm | Core | MVP (M2) | Not Started (chặn: ADR backend) | — | Tài khoản, Nhân vật |
 | 12 | Thẻ chọn 1 trong 3 | Progression | MVP (M1) | Approved | design/gdd/the-chon-1-trong-3.md | Cấp và mở ô, Danh mục |
-| 13 | Thu nhập khi vắng mặt | Economy | MVP (M1) | Needs Revision | design/gdd/thu-nhap-vang-mat.md | Sản xuất idle, Đồng hồ |
+| 13 | Thu nhập khi vắng mặt | Economy | MVP (M1) | Approved | design/gdd/thu-nhap-vang-mat.md | Sản xuất idle, Đồng hồ |
 | 14 | NPC con giáp (4 con: Sửu, Thân, Hợi, Tuất; D-009) | Gameplay | MVP (M1) | Not Started | — | Danh mục, Lô nhà |
 | 15 | Thăm nhà, emote, nhà vắng chủ | Gameplay | MVP (M2) | Not Started | — | Mạng realtime, Lô nhà |
 | 16 | Tình làng nghĩa xóm (thân thiết) | Progression | Vertical Slice | Not Started | — | Tài khoản, NPC, Thăm nhà |
@@ -149,11 +150,11 @@ Analytics.
 
 | Metric | Count |
 |--------|-------|
-| Total systems identified | 33 |
-| Design docs started | 7 |
-| Design docs reviewed | 0 |
-| Design docs approved | 0 |
-| MVP systems designed | 0/19 (7 In Design) |
+| Total systems identified | 34 |
+| Design docs started | 8 |
+| Design docs reviewed | 7 |
+| Design docs approved | 7 (#2b In Design, chưa review) |
+| MVP systems designed | 8/20 (7 Approved, #2b In Design) |
 | Vertical Slice systems designed | 0/7 |
 
 ---
