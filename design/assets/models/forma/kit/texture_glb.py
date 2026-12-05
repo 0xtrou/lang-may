@@ -20,7 +20,7 @@ GLOBAL_AMP = float(sys.argv[sys.argv.index('--amp') + 1]) if '--amp' in sys.argv
 PITCH = float(sys.argv[sys.argv.index('--pitch') + 1]) if '--pitch' in sys.argv else 24.0     # roof pitch in degrees (tile UV runs along the slope)
 AMP = GLOBAL_AMP
 # per-family amplitude, tuned so the window std of L (8x8 px) per review class lands within +-25% of the concept (see the r6 report)
-AMPS = {'plaster': 4.0, 'ngoi': 2.05, 'ngoim': 2.05, 'ridge': 0.4, 'brickm': 1.0, 'lip': 1.3, 'brick': 0.30, 'floor': 0.30, 'door': 2.2, 'doorrail': 2.2, 'doorpanel': 2.2, 'doorframe': 2.2, 'woodbeam': 0.9, 'wood': 0.9}
+AMPS = {'plaster': 4.0, 'ngoi': 2.45, 'ngoim': 2.45, 'ridge': 0.4, 'brickm': 1.0, 'lip': 1.3, 'brick': 0.30, 'floor': 0.30, 'door': 2.7, 'doorrail': 2.7, 'doorpanel': 2.7, 'doorframe': 2.7, 'woodbeam': 0.9, 'wood': 0.9}
 
 
 def fbm(n, octaves, seed, aniso=(1, 1)):
@@ -58,7 +58,7 @@ def tex_plaster(n=512):
     stain = np.clip(fbm(n, 3, 13), 0, None)
     fine = fbm(n, 8, 15)
     patch = np.clip((fbm(n, 3, 16) + 0.35 * fbm(n, 6, 17) - 0.62) * 7.0, 0, 1)        # irregular pale-lime patches with soft edges (concept: lighter than the wall, #F4E4C4 core)
-    m = 1.0 + AMP * (0.045 * mott + 0.035 * streak - 0.025 * stain + 0.075 * fine)
+    m = 1.0 + AMP * (0.045 * mott + 0.035 * streak - 0.025 * stain + 0.050 * fine)
     # warm / cool drift (lime vs damp ochre): a small per-channel tilt
     tint = fbm(n, 3, 14)
     rgb = np.stack([m * (1 + AMP * 0.012 * tint), m, m * (1 - AMP * 0.030 * tint)], -1)
@@ -87,7 +87,7 @@ def tex_tile(n=256, seed=21):
     edge = np.exp(-v / 0.08)                                # darker lower edge / lip shadow
     top = np.clip((v - 0.60) / 0.40, 0, 1) * 0.12           # slightly lighter worn top
     wear = speckle(n, seed + 1, 0.02, 2)
-    m = 1.0 + AMP * (0.12 * streak + 0.040 * fine - 0.16 * edge - 0.05 * wear) + top
+    m = 1.0 + AMP * (0.12 * streak + 0.06 * fbm(n, 6, seed + 5, aniso=(1.0, 0.12)) + 0.030 * fine - 0.16 * edge - 0.05 * wear) + top
     return np.stack([m, m, m * (1 - AMP * 0.015 * streak)], -1)
 
 

@@ -148,7 +148,8 @@ for sgn, nm in ((-1, "wl"), (1, "wr")):
 # gables: triangle plaster between wall top and the roof surface
 rfz = lambda y: ZE + (y - YE) * math.tan(TH) if y <= YR else ZR - (y - YR) * math.tan(TH)
 gtop = lambda y, d: max(rfz(y) - d - PZ, ZW - PZ + 0.006)     # never below the wall top (a low pitch made the corner vertices cross)
-poly = [(YF2, ZW - PZ), (BY, ZW - PZ), (BY, gtop(BY, 0.028)), (YR, ZR - 0.032 - PZ), (YF2, gtop(YF2, 0.028))]
+GOFF = 0.006      # gable plaster reaches 6 mm under the roof surface (deck bottom is 14 mm under it): no dark slot between gable and roof
+poly = [(YF2, ZW - PZ), (BY, ZW - PZ), (BY, gtop(BY, GOFF)), (YR, ZR - 0.012 - PZ), (YF2, gtop(YF2, GOFF))]
 ptxt = "[" + ",".join("(%.4f,%.4f)" % p for p in poly) + "]"
 for sgn, nm in ((-1, "gl"), (1, "gr")):
     xa = sgn * (XW - 0.05) if sgn < 0 else XW - 0.05
@@ -259,15 +260,15 @@ def foot_run(tag, axis, fixed, a0, a1, face):
     for i in range(n):
         a = a0 + (i + 0.5) * (a1 - a0) / n
         wd = (a1 - a0) / n
-        hd = 0.030 + 0.040 * h(i + 31, 81)                       # damp band height, ragged
-        hm = 0.012 + 0.050 * h(i + 31, 82) ** 1.3                # moss streak, mostly short, a few long
+        hd = 0.030 + 0.016 * h(i + 31, 81)                       # damp band height, ragged
+        hm = 0.008 + 0.022 * h(i + 31, 82) ** 1.5                # moss streak, mostly short, a few long
         hc = 0.006 + 0.026 * h(i + 31, 83)                       # brick chip showing through the worn plaster
-        for nm, hh, depth, col, cn in ((f"{tag}d{i}", hd, (0.03 if FOOT_T else 0.0045), FOOT_DAMP, "footdamp"), (f"{tag}m{i}", hm, (0.04 if FOOT_T else 0.0070), FOOT_MOSS, "footmoss")):
+        for nm, hh, depth, col, cn in ((f"{tag}d{i}", hd, (0.03 if FOOT_T else 0.0035), FOOT_DAMP, "footdamp"), (f"{tag}m{i}", hm, (0.04 if FOOT_T else 0.0050), FOOT_MOSS, "footmoss")):
             if axis == 'y':
                 bx(nm, depth, wd * 0.96, hh, fixed + face * depth / 2, a, ZFOOT, col, 0.95, 0.0008, cname=cn)
             else:
                 bx(nm, wd * 0.96, depth, hh, a, fixed + face * depth / 2, ZFOOT, col, 0.95, 0.0008, cname=cn)
-        if h(i + 31, 84) > 0.35:
+        if h(i + 31, 84) > 0.65:
             cw = wd * (0.35 + 0.4 * h(i + 31, 85))
             if axis == 'y':
                 bx(f"{tag}c{i}", 0.0200, cw, hc, fixed + face * 0.0100, a + (h(i + 31, 86) - 0.5) * wd * 0.4, ZFOOT - 0.002, BRICK[i % 3], 0.9, 0.0008, cname=f"brick{i % 3}")
@@ -335,12 +336,12 @@ for sgn in (-1, 1):
 for v in range(4):
     lc = tuple(min(1.0, c * 1.26) for c in TILE[v])
     for side, rz in (("f", 0), ("b", 180)):
-        w(TL.lip_stmt(f"_rim{side}{v}", mat("lip%d" % v, lc, 0.7), PITCH_DEG, rz))
+        if os.environ.get('NHA_RIM', '0') == '1': w(TL.lip_stmt(f"_rim{side}{v}", mat("lip%d" % v, lc, 0.7), PITCH_DEG, rz))
 for si_, side in enumerate(("f", "b")):
     for v in range(4):
         if tpn[si_][v]: w(f'tile{side}{v} = inst(_tile{side}{v}, at={lst(tpn[si_][v])}, rot={lst(trn[si_][v])}, scale={lst(tsn[si_][v])}, group="{G}")')
         if tpm[si_][v]: w(f'tilem{side}{v} = inst(_tilem{side}{v}, at={lst(tpm[si_][v])}, rot={lst(trm[si_][v])}, scale={lst(tsm[si_][v])}, group="{G}")')
-        w(f'rim{side}{v} = inst(_rim{side}{v}, at={lst(tp[si_][v])}, rot={lst(tr[si_][v])}, scale={lst(ts[si_][v])}, group="{G}")')
+        if os.environ.get('NHA_RIM', '0') == '1': w(f'rim{side}{v} = inst(_rim{side}{v}, at={lst(tp[si_][v])}, rot={lst(tr[si_][v])}, scale={lst(ts[si_][v])}, group="{G}")')
 
 # ridge cap: half-round tiles with a raised lip, along the ridge
 w(f'_ridge = {K.hcyl(0.036, 0.120, "x", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.05, z0=0, at=(0, 0, 0))) | smooth(angle=65) | {mat("ridge4", TILE[1], 0.75)}')

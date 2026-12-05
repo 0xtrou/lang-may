@@ -9,7 +9,7 @@ import math
 
 WT = 0.072                 # tile width
 ARCH = 0.0086              # arch height across the width (0.12 W)
-THICK = 0.0065             # shell thickness (0.09 W)
+THICK = 0.0085             # shell thickness (0.09 W)
 RC = 0.0122                # lower corner radius (0.17 W)
 LIP_R = 0.0066             # radius of the rolled lip (diameter 0.12 W)
 LEN = 0.105                # tile length along the slope
