@@ -126,3 +126,21 @@ Công trình **không có xương** (ADR-0003). Mọi chuyển động là trans
 ## 11. Nhật ký
 
 - 2026-12-05: chủ dự án duyệt **một** lần dùng credit Tripo cho lv1 (chọn "Dựng thật model lv1 bằng Tripo"). `image_to_model` từ `struct_ruonglua_lv1.png`, Smart Mesh Nexus v2, tam giác, `face_limit` 2500, texture standard (2K, sẽ hạ về 512 khi bake), delight bật. Khoá idempotency `langmay-struct-ruonglua-lv1-v1`.
+- 2026-12-05: Tripo xong trong ~30 s. File gốc `design/assets/models/src/struct_ruonglua_lv1_tripo_meshopt.glb` (meshopt), ảnh 4 góc `struct_ruonglua_lv1_tripo_views.jpg`. Đo bằng gltf-transform:
+  - **1.571 tam giác** (≤ 2.500: đạt);
+  - 1 mesh, 1 vật liệu (đạt);
+  - texture 2048 JPEG (phải hạ về 512);
+  - bao 0,98 × 0,35 × 1,0 (cao 0,35 W ≤ 0,5 W: đạt);
+  - **pivot ở tâm khối**, không ở mặt đất (phải dời lên y = 0);
+  - lúa và bờ dính chung một mesh (phải tách `rice_green`, `ready_overlay`);
+  - chưa có vertex colour gió, chưa có LOD1;
+  - mặt ruộng màu bùn, không có lớp nước.
+- Việc còn lại cho lv1 (Blender headless, không tốn credit Tripo):
+  1. dời pivot;
+  2. tách lúa thành child;
+  3. vẽ mask gió;
+  4. thêm mặt nước phẳng;
+  5. bake 512;
+  6. LOD1 ≈ 35%;
+  7. xuất FBX;
+  8. import Unity.
