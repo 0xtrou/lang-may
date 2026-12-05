@@ -44,9 +44,9 @@ if LV == 2:
     K.CLUMPS.update({"a": K._brush(4, 6, 4, 10), "b": K._brush(4, 6, 5, 40), "c": K._brush(4, 6, 4, 70)})   # 14-15 leaves, many drooping
     K.LEAF_COL[:] = [(0.50, 0.74, 0.25), (0.60, 0.80, 0.27), (0.70, 0.86, 0.29), (0.78, 0.92, 0.32)]   # #6FA83A -> #B8D84A, lifted for thin blades
 elif LV == 3:
-    thin_leaves(1.15)       # blade length ~0.17, clump ~0.20 tall
+    thin_leaves(1.50, 0.0072)       # broader smooth blades, length 0.225, clump ~0.27 tall (D-025: rice height per concept)
     K.CLUMPS.update({"a": K._brush(3, 5, 4, 10), "b": K._brush(3, 5, 4, 40), "c": K._brush(3, 5, 4, 70)})
-    K.LEAF_COL[:] = [(0.808, 0.847, 0.439), (0.855, 0.860, 0.452), (0.902, 0.873, 0.465), (0.949, 0.886, 0.478)]   # #CED870 lower -> #F2E27A upper
+    K.LEAF_COL[:] = [(0.85, 0.88, 0.38), (0.90, 0.90, 0.40), (0.95, 0.91, 0.42), (1.0, 0.92, 0.46)]   # #CED870 lower -> #F2E27A upper
     K.LEAF_EMIS = 0.10   # #A8B840 -> #E0C850, lifted for thin blades
 NOTCH = (0.14, 0.30)     # lv2: irrigation inlet cut through the front wall
 def in_notch(x, y):
@@ -262,11 +262,11 @@ for j, y in enumerate(rows):
                     w(xf_text(K.kit_bong_lua_chin(), f"ear{k}_{e}", x, y, 0.190, 360 * h(k * 7 + e, 31), G + "/ready_overlay"))
         elif LV == 2:
             for e in range(2 + (1 if h(k, 33) > 0.6 else 0)):     # 2-3 young green-yellow ears per clump (part of the green state)
-                w(xf_text(K.kit_bong_lua_chin(GRAIN_GREEN, 1.9, 10, 0.72), f"ear{k}_{e}", x, y, 0.140 + 0.12, 360 * h(k * 7 + e, 31), G))
+                w(xf_text(K.kit_bong_lua_chin(GRAIN_GREEN, 1.0, 0, 0.72, False, 0.0, 9), f"ear{k}_{e}", x, y, 0.140 + 0.12, 360 * h(k * 7 + e, 31), G))
         else:
             # lv3 = ripe field: 4-6 slender hook-shaped ears per clump, in the base group so the green frame is golden too
             for e in range(5 + int(h(k, 33) * 2)):
-                w(xf_text(K.kit_bong_lua_chin(GRAIN_GOLD, 2.2, 14, 0.60, True, 0.32), f"ear{k}_{e}", x + (h(k * 3 + e, 41) - 0.5) * 0.04, y + (h(k * 3 + e, 42) - 0.5) * 0.04, 0.140 + 0.085 + 0.03 * h(k * 7 + e, 43), 360 * h(k * 7 + e, 31), G))
+                w(xf_text(K.kit_bong_lua_chin(GRAIN_GOLD, 1.6, 0, 0.85, True, 0.32, 10), f"ear{k}_{e}", x + (h(k * 3 + e, 41) - 0.5) * 0.04, y + (h(k * 3 + e, 42) - 0.5) * 0.04, 0.140 + 0.185 + 0.03 * h(k * 7 + e, 43), 360 * h(k * 7 + e, 31), G))
         k += 1
 
 if LV == 2:

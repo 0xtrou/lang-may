@@ -61,12 +61,12 @@ def _bz(pts, segs):
     return "bezier([" + ",".join("(%s,%s,%s)" % tuple(f(c) for c in p) for p in pts) + f"], segs={segs})"
 
 
-def leaf_parts(v, name, segs=1):
+def leaf_parts(v, name, segs=4):
     """Slender leaf with a V (chevron) fold, widest at ~1/3, round soft tip; 5 graded colour parts along the length (#4E8A2A -> #C9DE5E).
     Returns 5 proto lines named {name}1..{name}5 (~100 tris per leaf)."""
     pts, hw = LEAF_VARIANTS[v]
     cuts = [0.0, 0.25, 0.50, 0.75, 1.0]
-    prof = lambda w_: f"[({w_:.4f},0),(0,{0.54 * hw:.4f}),(-{w_:.4f},0),(0,{0.18 * hw:.4f})]"
+    prof = lambda w_: f"[({w_:.4f},0),({0.75 * w_:.4f},{0.20 * hw:.4f}),({0.40 * w_:.4f},{0.40 * hw:.4f}),(0,{0.48 * hw:.4f}),(-{0.40 * w_:.4f},{0.40 * hw:.4f}),(-{0.75 * w_:.4f},{0.20 * hw:.4f}),(-{w_:.4f},0),(0,{0.14 * hw:.4f})]"
     # width profile along the leaf: widest at ~1/3, tapering to a rounded tip
     wd = lambda t: hw * (0.62 + 0.38 * (t / 0.34) if t < 0.34 else (1.0 - 0.80 * ((t - 0.34) / 0.66) ** 1.4))
     lines = []
@@ -1516,4 +1516,50 @@ def kit_hoa_muop(size=1.0):
         a = 72 * q
         o.append(f'canh{q} = sweep([(0.0130,0),(0.0170,0.0015),(0.0170,0.0035),(0,0.0050),(-0.0170,0.0035),(-0.0170,0.0015),(-0.0130,0),(0,-0.0010)], bezier([(0,0,0),(0,0.006,0.010),(0,0.014,0.020),(0,0.024,0.021)], segs=12), scale_end=0.45) | scale({size},{size},{size}) | rot(-80, 0, 0) | rot(0, {a}, 0) | move(0, 0.014 * {size}, 0) | smooth(angle=70) | {mat("hoa_m", FLOWER_C, 0.7)} | group("{g}")')
     o.append(f'nhuy = cyl({0.0045 * size:.4f}, {0.012 * size:.4f}, segs=12, axis=y, z0=0, at=(0,0,0)) | smooth(angle=70) | {mat("nhuy_m", (0.95, 0.50, 0.12), 0.8)} | group("{g}")')
+    return "\n".join(o)
+
+
+# ======================================================================= rice ear v2 (owner flagged ripe grains: facets, kinked stalks, sparse beads)
+def kit_bong_lua_chin(grain=(0.886, 0.698, 0.227), gs=1.0, n=12, L=1.0, hook=False, emis=0.0, ns=9):
+    """Rice ear v2 (pivot at the stalk base): round 8-sided rachis along a smooth bezier (16 segments) that droops in one arc; a dense chain of ns stations x 4 rows
+    (+0/90/180/270 degrees with jitter) of smooth spindle grains (9-point profile, 12 sides, 2.5 : 1), spacing about 0.8 x grain length so neighbours overlap,
+    size tapering 1.0 -> 0.65 toward the tip, each grain tilted 20-30 degrees outward and pointing toward the tip. gs scales the grain, n is ignored."""
+    g = "kit_bong_lua_chin"
+    p0, p1, p2, p3 = (0, 0, 0), (0, 0.006 * L, 0.090 * L), (0, 0.050 * L, 0.150 * L), (0, 0.105 * L, 0.105 * L)
+    if hook:
+        p0, p1, p2, p3 = (0, 0, 0), (0, 0.004 * L, 0.100 * L), (0, 0.110 * L, 0.130 * L), (0, 0.120 * L, -0.080 * L)
+    rr = 0.0020
+    sec = "[" + ",".join("(%.5f,%.5f)" % (rr * math.cos(2 * math.pi * k / 8), rr * math.sin(2 * math.pi * k / 8)) for k in range(8)) + "]"
+    o = ["# kit_bong_lua_chin v2: bong lua cuong tron 8 canh cong mem, chuoi hat thoi 4 hang."]
+    o.append(f'cuong = sweep({sec}, bezier([{p0},{p1},{p2},{p3}], segs=16), scale_end=0.55) | smooth(angle=70) | {mat("cuong", (0.78, 0.74, 0.40), 0.8)} | group("{g}")')
+    pos, rot, sc = [], [], []
+    N = 200
+    cur = [bez(p0, p1, p2, p3, k / N) for k in range(N + 1)]
+    cum = [0.0]
+    for k in range(N):
+        cum.append(cum[-1] + math.dist(cur[k], cur[k + 1]))
+    total = cum[-1]
+    region = min(0.042 * gs, total * 0.6)          # grain-bearing length at the drooping end
+    for s in range(ns):
+        sd = total - region + region * (s + 0.4) / ns
+        k = max(1, min(N - 1, next(j for j, c in enumerate(cum) if c >= sd)))
+        pt = cur[k]; nt = cur[min(N, k + 2)]; pv = cur[max(0, k - 2)]
+        ang = math.degrees(math.atan2(nt[1] - pv[1], nt[2] - pv[2]))
+        size = (1.0 - 0.35 * s / max(1, ns - 1)) * gs
+        for row in range(4):
+            jit = (h(s * 4 + row, 61) - 0.5) * 16
+            tilt = 25 + (h(s * 4 + row, 62) - 0.5) * 10
+            off = 0.0022 * size
+            if row == 0:
+                rt = (-ang, tilt + jit * 0.3, 0); p = (off, pt[1], pt[2])
+            elif row == 1:
+                rt = (-ang, -(tilt + jit * 0.3), 0); p = (-off, pt[1], pt[2])
+            elif row == 2:
+                rt = (-ang + tilt + jit * 0.3, 0, 0); p = (0, pt[1], pt[2] + off)
+            else:
+                rt = (-ang - (tilt + jit * 0.3), 0, 0); p = (0, pt[1], pt[2] - off)
+            pos.append(p); rot.append(rt); sc.append((size * (0.92 + 0.16 * h(s * 4 + row, 63)),) * 3)
+    prof = [(0, 0), (0.35, 0.06), (0.70, 0.18), (0.93, 0.35), (1.0, 0.52), (0.92, 0.70), (0.70, 0.85), (0.38, 0.96), (0, 1.0)]
+    o.append(f'_hat = revolve([{",".join("(%.2f,%.2f)" % p for p in prof)}], segs=8) | scale(0.0021, 0.0021, 0.0100) | smooth(angle=60) | {mat("chin", grain, 0.7, emis=emis)}')
+    o.append(f'hat = inst(_hat, at={lst(pos)}, rot={lst(rot)}, scale={lst(sc)}, group="{g}")')
     return "\n".join(o)
