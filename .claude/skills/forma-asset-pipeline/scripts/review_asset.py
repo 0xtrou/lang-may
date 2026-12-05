@@ -9,7 +9,7 @@ Inputs (spec keys or flags; flags override the spec):
     concept      concept image (the target)            REQUIRED
     renders      list of model renders from the standard viewer (first one is measured)
     glb          model file for triangle count, size and pivot
-    tri_min      triangle floor for the source model, default 100000 (owner rule D-024)
+    tri_min      triangle floor for the source model, default 500000 (owner rules D-024, D-025)
     tri_max      information only since D-024 (source models are never trimmed)
     size_m       expected [x, y_up, z] in metres (tolerance size_tol_pct, default 10)
     classes      colour classes, see templates/review_spec.json
@@ -189,13 +189,13 @@ def check_geometry(rep, cfg, glb):
     except Exception as e:  # noqa: BLE001
         rep.add("mesh", "triangles", "-", "-", NA, f"cannot read glb: {e}")
         return None
-    # D-024 (owner): every source model has at least 100k triangles and is never reduced to
+    # D-024/D-025 (owner): every source model has at least 500k triangles and is never reduced to
     # fit a ceiling. tri_min is a floor; tri_max is information only (runtime comes after the spike).
-    tmin = cfg.get("tri_min", 100000)
+    tmin = cfg.get("tri_min", 500000)
     v = PASS if s["triangles"] >= tmin else FAIL
-    rep.add("mesh", "triangles (source floor, D-024)", f"{s['triangles']:,}", f">= {tmin:,}", v)
+    rep.add("mesh", "triangles (source floor, D-025)", f"{s['triangles']:,}", f">= {tmin:,}", v)
     if v == FAIL:
-        rep.fixes.append(f"Triangles {s['triangles']:,} under the {tmin:,} floor (D-024): add real detail "
+        rep.fixes.append(f"Triangles {s['triangles']:,} under the {tmin:,} floor (D-025): add real detail "
                          "(leaf curvature, veins, bamboo nodes, lashings, strand fringes), never flat cards.")
     if cfg.get("tri_max") is not None:
         rep.add("mesh", "triangles vs old ceiling", f"{s['triangles']:,}", f"info: {cfg['tri_max']:,}", INFO,

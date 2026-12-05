@@ -27,8 +27,8 @@ group samples §3, order §4), `design/art/forma-style-guide.md` (§3 palette, �
    `design/assets/models/forma/kit/kit_lib.py`. New parts go into it as functions that
    return Forma-Pipe text at the origin (pivot at ground contact, Z-up, 1 unit = 1 m).
    Forma has no `load`; assemble with Python and `place()`.
-4. **Triangles: at least 100k per object, never reduced (D-024).** Owner: "không giảm số poly
-   nữa, tất cả phải 100k min". Every source model has ≥ 100,000 triangles. Spend them on real
+4. **Triangles: at least 500k per object, never reduced (D-024, D-025).** Owner: "không giảm số poly
+   nữa", then "anh muốn tăng lên 500k poly luôn, vì art hiện tại quá xấu". Every source model has ≥ 500,000 triangles. Spend them on real
    shape: curvature, veins, nodes, lashings, strand fringes. Flat cards don't count. Never cut
    detail to fit a ceiling. The baseline-3d §1 figures are floors for the source tier, not caps.
    Runtime reduction happens only after the 60 fps scene spike (ADR-0003), and the owner decides it.
@@ -84,7 +84,7 @@ python3 -I .claude/skills/forma-asset-pipeline/scripts/render_asset.py <asset>.g
 
 ```bash
 cp .claude/skills/forma-asset-pipeline/templates/review_spec.json design/assets/models/forma/review/<asset>/
-# edit: concept, renders, glb, tri_min (default 100000), size_m, classes (HSV + regions), measurements
+# edit: concept, renders, glb, tri_min (default 500000), size_m, classes (HSV + regions), measurements
 python3 -I .claude/skills/forma-asset-pipeline/scripts/review_asset.py \
     --spec design/assets/models/forma/review/<asset>/review_spec.json \
     --out  design/assets/models/forma/review/<asset>/r<N>
@@ -102,7 +102,7 @@ It checks:
 
 | Check | Pass |
 |---|---|
-| triangles (`glb_stats.py`, counts instances) | ≥ `tri_min` (100k, D-024) |
+| triangles (`glb_stats.py`, counts instances) | ≥ `tri_min` (500k, D-025) |
 | pivot | lowest point y = 0 ± 0.01 m |
 | size | `size_m` ± 10% |
 | silhouette IoU after box alignment | ≥ 0.80 |

@@ -7,6 +7,8 @@
 
 ## 1. Ngân sách tam giác (D-020)
 
+> **D-025 (chủ dự án, 2026-12-05):** "anh muốn tăng lên 500k poly luôn. vì art hiện tại quá xấu." **Sàn bản nguồn của mọi object nâng lên 500.000 tam giác**, áp cho cả các bản đã duyệt (ruộng lúa lv1–3 phải làm lại cho đủ). Thay mức sàn 100k của D-024; các quy tắc khác của D-024 giữ nguyên.
+
 > **D-024 (chủ dự án, 2026-12-05):** "không giảm số poly nữa, tất cả phải 100k min em nhé". **Mọi object bản nguồn tối thiểu 100.000 tam giác.** Số trong cột "Bản nguồn" từ nay là **mức sàn**, không phải trần. Agent không cắt chi tiết để vừa ngân sách. Phần tam giác dư dùng cho hình khối thật (độ cong lá, gân, đốt tre, dây buộc, tua rơm), không dùng thẻ phẳng. Linh kiện sinh bằng Tripo dùng chế độ tam giác, không đặt `face_limit` thấp. Bản runtime chỉ giảm lưới sau scene spike 60 fps, và do chủ dự án quyết.
 
 Chủ dự án 2026-12-05: "vẫn chưa được. thử 100k poly đi em. lập mức baseline luôn nhé". Từ D-020 tách hai mức:
