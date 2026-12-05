@@ -34,6 +34,14 @@ Dựng lại: chạy `render.py storyboard_20s_part1.json`, lấy khung cuối l
 
 CH-ERA (self-checked, solo): `neighborhood_v2.png` không còn thỏ. Còn trâu thật gặm cỏ ngoài đồng, có thể lẫn với Sửu là cư dân; chờ quyết định về vật nuôi. So với material bible: NOT ASSESSED (chưa có file).
 
+## M1a: cảnh một công trình + video (2026-12-05, D-016)
+| File | Nguồn | Ghi chú |
+|---|---|---|
+| `upgraded_v3.png`, `sunset_v3.png` | `edit` từ `upgraded_v2` (giàn mướp thay cây bưởi), sunset từ v3 | Ba công trình khớp danh mục (giàn mướp, máy tuốt, chuồng gà); chỉ để so sánh |
+| `upgraded_one.png`, `sunset_one.png` | `edit` từ `base.png` (chỉ máy tuốt + mèo), sunset từ đó | **Một công trình**: đúng luật "một thẻ = một công trình" của #12 (demo cũ làm hiện ba); đã qua CH-ERA ảnh (OK) |
+| `icons_m1a.png`, `storyboard_m1a.json` | ghép từ `m1a/ui_the_*.png`; bản sao storyboard | thẻ: máy tuốt, giàn mướp, chuồng gà; tiền là tờ giấy vẽ |
+| `../video/lang_may_m1a_10s.mp4` | `render.py storyboard_m1a.json` + ffmpeg crf 24 | **Animatic từ ảnh AI, chưa phải game 3D.** `render.py` đã sửa: dấu tiền là tờ giấy xanh xám thay vì đồng xu (xu là đồ sau 2003, MB §2). `sunset.png` và video v1/v2 cũ giữ nguyên, dùng Sửu bốn chân và đồng xu, **không dùng nữa** |
+
 ## Sửa Sửu (2026-12-05, roadmap M1a)
 | File | Nguồn | Ghi chú |
 |---|---|---|

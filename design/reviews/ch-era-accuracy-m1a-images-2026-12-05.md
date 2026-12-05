@@ -55,3 +55,11 @@ NOT ASSESSED: cắt may áo cánh trẻ 1993–97, dáng dép Tiền Phong, đ�
 
 ## Vòng 4 (orchestrator): lượt sinh lại nhỏ cuối
 `char_nguoichoi_nam`: áo cài suốt từ cổ xuống vạt (6 nút vải bọc), không còn kiểu henley; còn một khấc rất nhỏ ở gấu áo bên trái. **Rủi ro mới (tự xem, chưa qua agent):** cổ tròn không ve cộng hàng nút suốt thân có thể gợi đường phục/áo cổ trụ Trung Hoa hơn lần trước; cắt may áo cánh trẻ 1993–97 vẫn `[unsourced]`. `env_odat_trong_01`: bỏ dây nối, chỉ còn 4 cọc tre thấp và viền vạch nhạt. Hai ảnh này chưa chạy lại cổng; theo orchestrator đây là lượt cuối, các ảnh chỉ là concept nội bộ, không ship.
+
+---
+
+## Vòng 5 (D-016): 28 asset cách điệu + cảnh demo
+**Prompt (agent, 28 asset):** CONCERNS → đã sửa prompt (xung đột negatives của mẫu công trình, chặn Tàu/Nhật cho cổng, cối, chuồng, ao, giàn mướp; sơ mi Thân/Tuất/người chơi nam). **Ảnh (agent, 28 ảnh mới):** không lỗi thời đại hay văn hoá nặng; CONCERNS phong cách: ruộng lv2 bờ hai tầng (sinh lại → OK), cối lv2 sàn cao (sinh lại → OK, hình dáng cối NOT ASSESSED), chuồng gà lv1 (sinh lại → OK), chuồng gà lv2 vẫn sàn cao có lan can (**sinh lại lần nữa → chuồng sát đất, vách phên kín, dốc nhỏ, rào phên; tự xem: đạt**), ao lv3 bể nổi (sinh lại, rồi lần nữa → ao đào chìm, bờ đất dốc cỏ, bến gạch đá; tự xem: đạt), tranh thẻ cối vẽ nhầm cối giã (sinh lại → OK; lưu ý dạng đĩa chồng khác dạng thùng gỗ của struct, nên thống nhất).
+**Cảnh demo (agent):** `upgraded_one.png` OK, `sunset_one.png` OK (hai ảnh dựng animatic); `upgraded_v3.png`, `sunset_v3.png` OK (chỉ so sánh). Ghi chú nhỏ: ăng-ten vẽ kiểu xương cá (MB ghi "râu"), ống máng đồng ở hiên, dải đồi xa ở chân trời, gạch sân hình chữ nhật (cách điệu); mèo thực hơn kiểu hoạt hình.
+**NOT ASSESSED còn lại** (D-016: cách điệu, `[unsourced — stylized]`): hình thức máy tuốt đạp chân, cối xay Bắc Bộ, chuồng gà, ao làng, cổng ngõ, nông cụ, sơ mi 90, màu áo. Muốn APPROVE thật cần ảnh tư liệu có nguồn; chưa có. Hai ảnh sinh lại cuối (chuồng gà lv2, ao lv3) chưa qua agent lần hai.
+**Video:** `design/concept/video/lang_may_m1a_10s.mp4` (animatic từ ảnh AI, một thẻ → một công trình, tiền là tờ giấy vẽ). Cảnh dựng bằng `upgraded_one` và `sunset_one` (đã qua cổng).
