@@ -451,7 +451,7 @@ Tranh minh hoạ trên thẻ BUILD/UPGRADE cho `ao_ca`: một vật thể ấm �
 | Nền | trong suốt (prompt dùng nền kem để tách, rồi xoá nền) |
 
 **Visual Description:**
-Biểu tượng thẻ thưởng `tien` khi hết ứng viên (#12 Edge Cases): một xấp tiền giấy tự vẽ buộc dây rơm. Thẻ "Quà lên cấp" được chủ dự án giữ (D-013).
+Biểu tượng thẻ thưởng `tien` khi hết ứng viên (#12 Edge Cases): một xấp tiền giấy tự vẽ buộc **dải lụa vàng thóc có nơ**, kèm vài tia sáng nhỏ (không sao năm cánh). Khác ASSET-039 (xấp tiền trơn buộc lạt). **Orchestrator yêu cầu dải lụa ĐỎ; art bible §4 ghi "Thưởng: vàng rơm và ánh trắng ngà, không bao giờ đỏ" nên spec dùng vàng thóc; chờ orchestrator xác nhận nếu vẫn muốn đỏ.** Thẻ "Quà lên cấp" được chủ dự án giữ (D-013).
 
 **Art Bible Anchors:**
 - §3 Ngữ pháp UI: icon vẽ tay, viền nâu dày, tô phẳng, không emoji
@@ -463,7 +463,7 @@ Biểu tượng thẻ thưởng `tien` khi hết ứng viên (#12 Edge Cases): m
 - Thẻ "Quà lên cấp" đã được giữ (D-013): spec bắt buộc.
 
 **Generation Prompt:**
-`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a small bundle of hand-drawn fictional banknotes tied with a straw string, no numbers. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text.`
+`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a small stack of plain hand-drawn fictional banknotes in pale grey-green tied with a golden-yellow (straw-gold) silk ribbon with a bow, a few tiny soft sparkle rays around it (round glints, not stars), no numbers, no text, no red ribbon. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text.`
 
 **Status:** Needed
 

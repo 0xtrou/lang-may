@@ -61,7 +61,8 @@ Checklist:
 - [ ] Sprite 2D, icon, UI xuất đúng chuẩn art bible §7, §8
 - [ ] Model 3D: **hỏi chủ dự án trước mỗi đợt dùng credit Tripo**; rig và animation cho nhân vật và 4 NPC
 - [ ] Import thử vào Unity (cần ADR-0006 nếu dùng GLB và glTFast)
-- [x] Sửa ảnh `upgraded.png`: Sửu đi hai chân, mặc áo (`design/concept/scenes-v2/upgraded_v2.png`, 2026-12-05; chưa qua CH-ERA trên ảnh, `sunset.png` và video chưa dựng lại)
+- [x] Sửa ảnh `upgraded.png`: Sửu đi hai chân, mặc áo
+  - *Chờ nguồn ảnh (orchestrator 2026-12-05):* chưa dựng lại `sunset.png` và video vì `upgraded_v2.png` còn máy tuốt lúa đạp chân (NOT ASSESSED). (`design/concept/scenes-v2/upgraded_v2.png`, 2026-12-05; chưa qua CH-ERA trên ảnh, `sunset.png` và video chưa dựng lại)
 
 ## M1b. MVP-1 code: chơi một mình ("mở khoá có vui không")
 **Mục tiêu:** trả lời câu hỏi của brief: mở khoá công trình bằng exp và tiền có đủ vui để quay lại hôm sau không. Build order 1–4. Không mạng, lưu cục bộ.
