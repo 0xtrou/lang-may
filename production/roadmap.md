@@ -50,12 +50,13 @@ Checklist:
 **Mục tiêu:** có đủ hình ảnh và model cho M1 trước khi viết code.
 
 **Checkpoint vào:**
-- [ ] GDD #2, #3 (danh mục công trình chốt danh sách) đã duyệt
+- [x] GDD #2, #3 (danh mục công trình chốt danh sách) đã duyệt (`/design-review` 2026-12-05: APPROVED kèm concerns, `design/reviews/`; chờ chủ dự án xác nhận `unlock_cap` máy tuốt = 2)
 - [x] Art bible §8: chuẩn texture vừa ngân sách; ADR-0003 Accepted (60 fps, D-012)
 
 **Checklist thoát:**
 - [ ] `/asset-spec` cho: nhà ba gian (3 cấp nếu có), lô đất và sân, lũy tre, 8 công trình × 3 cấp, nhân vật chibi chung, Sửu, Thân, Hợi, Tuất, vật nuôi (gà, cá), icon thẻ, icon tiền và exp, khung UI
 - [ ] Ảnh concept từng tài sản (pipeline `lang-may-scene-video`, gen.py); mỗi ảnh qua CH-ERA-ACCURACY
+  - *Ghi chú 2026-12-05:* đã viết 57 spec ở `design/assets/specs/` (manifest `design/assets/asset-manifest.md`); chưa tích mục `/asset-spec` ở trên vì CH-ERA-ACCURACY chưa chạy và chủ dự án chưa duyệt spec.
 - [ ] Sprite 2D, icon, UI xuất đúng chuẩn art bible §7, §8
 - [ ] Model 3D: **hỏi chủ dự án trước mỗi đợt dùng credit Tripo**; rig và animation cho nhân vật và 4 NPC
 - [ ] Import thử vào Unity (cần ADR-0006 nếu dùng GLB và glTFast)
