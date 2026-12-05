@@ -97,7 +97,7 @@ Hệ thống (#systems-index): 2 Lô nhà, 3 Danh mục, 4 Đồng hồ (cục b
 ## M2. MVP-2: xóm realtime
 **Mục tiêu:** hai người chơi thật thấy nhau trong một xóm, sang nhà nhau được. Build order 5–6.
 
-Hệ thống: 1 Tài khoản và lưu trữ server, 4 Đồng hồ (chuyển lên server), 11 Mạng realtime, 15 Thăm nhà, emote và nhà vắng chủ, 22 Cửa hàng (bản tạm, chưa thanh toán), 23 Bảng tên cơ bản, 25 Onboarding E0b.
+Hệ thống: 1 Tài khoản và lưu trữ server, 4 Đồng hồ (chuyển lên server), 11 Mạng realtime, 15 Thăm nhà, emote và nhà vắng chủ, 22 Cửa hàng (bản tạm, chưa thanh toán), **22b Kho đồ trang trí nhà (D-016: đi cùng cửa hàng; vật đã mua lắp vào điểm đặt mở theo cấp nhà)**, 23 Bảng tên cơ bản, 25 Onboarding E0b.
 
 **Checkpoint vào:**
 - [ ] M1 thoát và qua checkpoint quyết định
@@ -114,6 +114,7 @@ Hệ thống: 1 Tài khoản và lưu trữ server, 4 Đồng hồ (chuyển lê
 - [ ] Giờ và thời tiết giống nhau trên mọi máy trong xóm
 - [ ] Onboarding E0b: mang rau sang nhà bên
 - [ ] Cửa hàng bán đồ trang trí vào các điểm đặt cố định, chưa có tiền thật
+- [ ] Kho đồ trang trí nhà (22b): vật mua về vào kho, lắp vào điểm đặt đã mở theo cấp nhà; vật cũ về kho khi lắp vật khác; GDD và duyệt trước khi code (chưa viết)
 - [ ] Thu nhập vắng mặt tính trên server, không gian lận được bằng cách chỉnh giờ máy
 - [ ] Đạt ngân sách mạng và hiệu năng ghi trong ADR-0001 và ADR-0003
 - [ ] Không còn bug S1, S2

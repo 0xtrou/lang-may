@@ -51,6 +51,7 @@ Tên hệ thống ở đây là tên làm việc. Tên khẩu hiệu thời 90 (
 | 20 | Lịch lễ Bắc Bộ và treo cờ | Narrative | Alpha | Not Started | — | Đồng hồ, Sự kiện xóm |
 | 21 | Hội thi trâu khoẻ, trâu đẹp | Gameplay | Full Vision | Not Started | — | Lịch lễ, Danh mục |
 | 22 | Cửa hàng đồ trang trí | Economy | MVP (M2, bản tạm) | Not Started | — | Tiền và exp, Lô nhà |
+| 22b | Kho đồ trang trí nhà (vật đã mua, lắp vào điểm đặt theo cấp nhà; D-016) | Economy | MVP (M2, đi cùng #22) | Not Started | — | Cửa hàng, Lô nhà, Nâng cấp nhà |
 | 23 | Tủ đồ nhân vật và bảng tên | Gameplay | Vertical Slice (bảng tên cơ bản: M2) | Not Started | — | Tài khoản, Nhân vật |
 | 24 | Chợ phiên | Economy | Alpha | Not Started | — | Tiền và exp, Sản xuất idle |
 | 25 | Thoại NPC và onboarding (E0 ở M1, E0b ở M2) | Narrative | MVP | Not Started | — | NPC |
@@ -150,7 +151,7 @@ Analytics.
 
 | Metric | Count |
 |--------|-------|
-| Total systems identified | 34 |
+| Total systems identified | 35 |
 | Design docs started | 8 |
 | Design docs reviewed | 8 |
 | Design docs approved | 8 |
