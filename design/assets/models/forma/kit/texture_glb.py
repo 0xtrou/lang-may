@@ -16,7 +16,7 @@ import io, json, math, os, struct, sys
 import numpy as np
 from PIL import Image
 
-TS = float(os.environ.get('NHA_TS', '1.0'))                       # roof tile size factor (same env as tile_lib)
+TS = float(os.environ.get('NHA_TS', '1.85'))                       # roof tile size factor (same env as tile_lib)
 GLOBAL_AMP = float(sys.argv[sys.argv.index('--amp') + 1]) if '--amp' in sys.argv else 1.0
 PITCH = float(sys.argv[sys.argv.index('--pitch') + 1]) if '--pitch' in sys.argv else 24.0     # roof pitch in degrees (tile UV runs along the slope)
 AMP = GLOBAL_AMP
@@ -73,7 +73,7 @@ LIME_SRGB = (0.94, 0.81, 0.47)          # concept pale lime patch core (#F4E4C4 
 def plaster_patch(n=512):
     """hard-edged ragged patch mask: threshold of low-frequency noise plus a ragged high-frequency edge (concept: sharp, irregular lime patches)"""
     rows = (np.arange(n) / n)[:, None] * np.ones((1, n))
-    foot = np.clip(1.0 - (rows - 0.606) / 0.30, 0, 1) * (rows >= 0.60)          # more patches near the wall foot
+    foot = np.clip(1.0 - (rows - 0.7107) / 0.30, 0, 1) * (rows >= 0.70)          # more patches near the wall foot
     x = 0.25 * fbm(n, 3, 16) + 0.80 * fbm(n, 7, 19) + 0.55 * fbm(n, 9, 17) + 0.30 * fbm(n, 10, 18)   # patch size ~ 1/10..1/20 of the wall height, ragged edges
     return np.clip((x - (PATCH_THR - 0.55 * foot)) * 40.0, 0, 1)
 
@@ -83,6 +83,10 @@ def srgb_to_lin(c):
     return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
 
 
+TS_STREAK = float(os.environ.get('NHA_TSTREAK', '0.20'))
+TS_SAT = float(os.environ.get('NHA_TSAT', '0.35'))
+
+
 def tex_tile(n=256, seed=21):
     streak = fbm(n, 5, seed, aniso=(1.0, 0.18))              # worn stripes along the tile length (v), as in the concept's tile faces
     fine = fbm(n, 7, seed + 3)
@@ -90,10 +94,10 @@ def tex_tile(n=256, seed=21):
     edge = np.exp(-v / 0.08)                                # darker lower edge / lip shadow
     top = np.clip((v - 0.60) / 0.40, 0, 1) * 0.12           # slightly lighter worn top
     wear = speckle(n, seed + 1, 0.02, 2)
-    m = 1.0 + AMP * (0.11 * streak + 0.05 * fbm(n, 6, seed + 5, aniso=(1.0, 0.12)) + 0.10 * fine - 0.035 * edge) + top
+    m = 1.0 + AMP * (TS_STREAK * streak + 0.05 * fbm(n, 6, seed + 5, aniso=(1.0, 0.12)) + 0.10 * fine) + top + 0.20 * np.exp(-v / 0.035)      # light thick front face (concept: bright band on the free end)
     g = np.random.default_rng(seed + 77).normal(0, 1, (n, n)); g = (g + np.roll(g, 1, 0) + np.roll(g, 1, 1) + np.roll(np.roll(g, 1, 0), 1, 1)) / 2.0     # clay grain at the 8 px scale
     m = m + 0.034 * AMP * g + 0.0 * AMP * fbm(n, 5, seed + 11) * np.clip(1.0 - 0.0 * g, 0, 1)
-    m = 1.0 + 0.17 * np.tanh((m - 1.0) / 0.17)       # soft saturation: tones blend smoothly (no hard two-tone patches), +-5..10 L                               # clean fired clay: gentle mottling only, no near-black patches (orchestrator r19)
+    m = 1.0 + TS_SAT * np.tanh((m - 1.0) / TS_SAT)       # soft saturation: tones blend smoothly (no hard two-tone patches), +-5..10 L                               # clean fired clay: gentle mottling only, no near-black patches (orchestrator r19)
     return np.stack([m, m, m * (1 - 0.04 * np.clip(streak, -1, 1))], -1)
 
 
@@ -227,11 +231,12 @@ def main(src, dst):
             n_ = lin.shape[0]
             rows = (np.arange(n_) / n_)[:, None] * np.ones((1, n_))
             ragged = fbm(n_, 5, 41, aniso=(1.0, 0.5)) * 0.018 + fbm(n_, 7, 42) * 0.008
-            top_d = 0.606 + 0.115 + ragged                                   # damp band edge above the plinth (row = v, z grows with row)
-            damp = np.clip((top_d - rows) * 55.0, 0, 1) * (rows >= 0.600)    # hard ragged edge
-            soft = np.clip((top_d + 0.05 - rows) / 0.17, 0, 1) * (rows >= 0.600) * 0.35   # faint damp stain above the band
+            FR = float(os.environ.get('NHA_FOOT_ROW', '0.7107'))      # texture row of the top of the wall-base brick courses
+            top_d = FR + 0.085 + ragged                                   # damp band edge above the plinth (row = v, z grows with row)
+            damp = np.clip((top_d - rows) * 55.0, 0, 1) * (rows >= FR - 0.006)    # hard ragged edge
+            soft = np.clip((top_d + 0.05 - rows) / 0.17, 0, 1) * (rows >= FR - 0.006) * 0.35   # faint damp stain above the band
             streak = np.clip(fbm(n_, 5, 43, aniso=(0.25, 1.0)) * 0.6 + 0.2, 0, 1)
-            moss = np.clip((0.606 + 0.055 * streak * 2.2 + ragged - rows) * 70.0, 0, 1) * (rows >= 0.600)
+            moss = np.clip((FR + 0.10 * np.clip((streak - 0.45) * 2.0, 0, 1) + 0.5 * ragged - rows) * 70.0, 0, 1) * (rows >= FR - 0.006)      # moss only in hanging streaks above the brick base
             lin = lin * (1 - np.maximum(damp * 0.28, soft)[..., None] * np.array([0.25, 0.40, 0.65]))
             lin = lin * (1 - moss[..., None]) + srgb_to_lin((0.42, 0.43, 0.14)) * moss[..., None] * (1.0 + 0.3 * (rgb - rgb.mean()))
             m_max = 1.0

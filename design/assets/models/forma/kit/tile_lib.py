@@ -6,7 +6,7 @@ y = normal, pointing away from the deck.  All sizes in metres, taken from the co
   a rolled lip along the lower edge made as a tube (round section, 0.12 W tall in view).
 """
 import math, os
-S = float(os.environ.get('NHA_TS', '1.0'))        # uniform size factor of the tile part (concept: ~19 tiles per row, ~7-8 rows on the front slope; r22 had ~36 x 14)
+S = float(os.environ.get('NHA_TS', '1.85'))        # uniform size factor of the tile part (concept: ~19 tiles per row, ~7-8 rows on the front slope; r22 had ~36 x 14)
 
 WT = 0.072 * S                 # tile width
 ARCH = 0.0086 * S              # arch height across the width (0.12 W)

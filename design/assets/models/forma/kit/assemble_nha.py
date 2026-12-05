@@ -12,7 +12,11 @@ out = []
 G = "base"
 w = out.append
 
-PZ = 0.095                  # plinth top
+BS = float(os.environ.get('NHA_BS', '1.85'))          # size factor of the brick / floor-tile parts (concept: parts ~1.85x larger than r22: 3 plinth courses, ~12 floor tiles along the front)
+BL, BH, BD = 0.058 * BS, 0.0205 * BS, 0.025
+FS = float(os.environ.get('NHA_FS', '1.85'))          # size factor of the floor tiles and step slabs
+NC = int(os.environ.get('NHA_NC', '3'))
+PZ = NC * BH                # plinth top
 ZW = PZ + float(os.environ.get('NHA_WALL', '0.60'))   # wall top
 TH = math.radians(float(os.environ.get('NHA_PITCH', '26')))     # roof pitch
 ZE = ZW + 0.010             # eave z
@@ -32,7 +36,8 @@ PLASTER_L = (0.96, 0.82, 0.50)      # soft pale-lime patches, only slightly ligh
 PLASTER_D = (0.86, 0.62, 0.26)
 BRICK = [(0.68, 0.395, 0.258), (0.63, 0.355, 0.232), (0.74, 0.43, 0.285)]   # concept plinth #CB794E median (probe)
 MORTAR = (0.50, 0.26, 0.16)       # joints: darker red-brown than the bricks (orchestrator r19: bright grout was the source of fine contrast)
-TILE = [tuple(min(1.0, c * f) for c in (0.60, 0.29, 0.155)) for f in (0.90, 0.97, 1.04, 1.12)]   # concept roof #CF6234 median (probe); small tone spread
+TT = float(os.environ.get('NHA_TTONE', '0.5'))   # spread of the 4 per-tile tones (1.0 = -10..+12 %)
+TILE = [tuple(min(1.0, c * f) for c in (0.60, 0.29, 0.155)) for f in (1.0 - 0.10 * TT, 1.0 - 0.03 * TT, 1.0 + 0.04 * TT, 1.0 + 0.12 * TT)]   # concept roof #CF6234 median (probe); small tone spread
 WOOD = (0.62, 0.355, 0.19)            # pillars: concept #B1612D (probe)
 WOOD_D = (0.50, 0.32, 0.19)
 DOOR = (0.50, 0.30, 0.165)           # door leaves: concept #6B3B22 median is lit wood; raised so the eave shadow does not turn them black
@@ -50,8 +55,6 @@ PLX = XW                       # plinth outer half-width = wall outer face (conc
 # ------------------------------------------------------------------ plinth: mortar core + 5 courses of bricks + steps
 w(f'plcore = box({2 * (PLX - 0.025):.3f}, {PBK + PF + 0.025:.3f}, {PZ}, z0=0, at=(0, {(PBK - PF) / 2:.4f}, 0)) | smooth(angle=70) | {mat("mortar", MORTAR, 0.95)} | group("{G}")')
 bpos = [[], [], [], []]; brot = [[], [], [], []]; bsc = [[], [], [], []]
-BL, BH, BD = 0.058, 0.0205, 0.025
-NC = 5
 n_ = 0
 
 
@@ -84,7 +87,7 @@ for c in range(NC):
             brick((xx, y, z), 90, k); k += 1
 # porch nosing: large terracotta slabs with a rounded front edge (concept), not brick strips
 NOSE = 0.035
-NSL_W = 0.074
+NSL_W = 0.074 * FS
 for v in range(4):
     w(f'_brk{v} = box({BL}, {BD}, {BH}) | bevel(all, 0.0010, segs=3) | smooth(angle=65) | {mat("brick%d" % v if v < 3 else "brickm1", BRICK[min(v, 2) if v < 3 else 1], 0.9)}')
     w(f'brk{v} = inst(_brk{v}, at={lst(bpos[v])}, rot={lst(brot[v])}, scale={lst(bsc[v])}, group="{G}")')
@@ -92,7 +95,7 @@ for v in range(4):
 # steps (two treads, centred on the front, half the plinth width as in the concept): brick cores + brick-top slabs + front courses
 SW, SD = PLX, 0.065          # steps: half the plinth width (concept 0.50)
 YF0 = -(PF + 0.0375)                                              # plinth front face
-STEPS = ((YF0 - SD, YF0, 0.0735, 2), (YF0 - 2 * SD, YF0 - SD, 0.0380, 1))      # (y far, y near, top z, courses)
+STEPS = ((YF0 - SD, YF0, 0.774 * PZ, 2), (YF0 - 2 * SD, YF0 - SD, 0.40 * PZ, 1))      # (y far, y near, top z, courses)
 for si, (y0, y1, top, nco) in enumerate(STEPS):
     bx(f"stepcore{si}", SW, (y1 - y0), top - 0.003, 0.0, (y0 + y1) / 2, 0.0, MORTAR, 0.95, 0.001, cname="mortar")
     nsl = int(SW / (NSL_W + 0.004))
@@ -112,10 +115,10 @@ for nm_, mat_, sel_ in (('n', mat("brick0", BRICK[0], 0.9), [k_ for k_, (si_, c_
 
 # terrace floor: square tiles in 4 rows from the front wall to the nosing (no bare strip under the doors)
 tp, tr, ts, tv = [[] for _ in range(4)], [[] for _ in range(4)], [[] for _ in range(4)], 0
-NROW = 2
+NROW = 1 if FS > 1.5 else 2
 PITCH_T = (PF - 0.25 + 0.0025) / NROW
 TLY = PITCH_T - 0.0015
-TLX = 0.0725
+TLX = 0.0725 * FS
 FLX = PLX - 0.03
 nx = int(2 * FLX / (TLX + 0.0015))
 rows_y = [-0.25 - 0.5 * PITCH_T - j * PITCH_T for j in range(NROW)]
@@ -124,7 +127,7 @@ for j, y in enumerate(rows_y):
         x = -FLX + 0.5 * TLX + i * (TLX + 0.0015)
         if abs(x) > FLX: continue
         if abs(x) > EBX - 0.02 and y > YF2 - 0.03: continue      # under the end-bay rooms
-        smooth_ = 0.5 + 0.5 * math.sin(0.55 * i + 1.7 * math.sin(0.35 * j + 0.8) + 0.9 * j)      # tone clusters over 3-6 tiles (coarse variation)
+        smooth_ = 0.5 + 0.5 * math.sin(0.85 * i + 1.7 * math.sin(0.35 * j + 0.8) + 0.9 * j)      # tone clusters over 3-6 tiles (coarse variation)
         v = min(3, int((0.30 * h(i + j * 50, 31) + 0.70 * smooth_) * 4))
         tp[v].append((x, y, PZ + 0.0)); tr[v].append((0, 0, 0)); ts[v].append((1.0, 1.0, 1.0))
 for i in range(int(2 * PLX / (NSL_W + 0.003))):
@@ -163,8 +166,8 @@ for sgn, nm in ((-1, "gl"), (1, "gr")):
 
 # brick base course (3 courses) on the wall feet: front wall (between doors), back, sides
 wp = [[], [], []]; wr = [[], [], []]; wsc = [[], [], []]
-BC = 3
-BH2 = 0.022
+BC = 2 if BS > 1.5 else 3
+BH2 = BH if BS > 1.5 else 0.022
 kk = 900
 
 
@@ -377,11 +380,11 @@ for sgn_, side_ in ((-1, 'f'), (1, 'b')):
     for sx_ in (-1, 1):
         for i_ in range(nseg):
             v_ = 0.042 * TL.S + i_ * 0.0745 * TL.S
-            if v_ > SL + 0.02: continue
+            if v_ > SL - 0.035 * TL.S: continue                      # the top rake piece stops under the ridge end
             yy_ = (YE + v_ * math.cos(TH)) if sgn_ < 0 else ((YR + (YR - YE)) - v_ * math.cos(TH))
             pos_r.append((sx_ * (XW + 0.04 * TL.S), yy_, ZE + v_ * math.sin(TH) + 0.004 * TL.S))
     w(f'rake{side_} = inst(_rake{side_}, at={lst(pos_r)}, rot={lst([(0, 0, 0)] * len(pos_r))}, scale={lst([(1.0, 1.0, 1.0)] * len(pos_r))}, group="{G}")')
-NRP = int(math.ceil(2 * (XW + 0.04 * TL.S) / (0.0745 * TL.S))) + 1
+NRP = int(2 * (XW + 0.02 * TL.S) / (0.0745 * TL.S)) + 1      # ridge ends flush with the rake rolls (no protruding domes at the corners)
 rp = [((i - (NRP - 1) / 2) * 0.0745 * TL.S, YR, ZR + 0.004 * TL.S) for i in range(NRP)]
 w(f'ridge = inst(_ridge, at={lst(rp)}, rot={lst([(0, 0, 0)] * len(rp))}, scale={lst([(1.0, 1.0, 1.0)] * len(rp))}, group="{G}")')
 if False: w(f'_rlip = {K.hcyl(0.0385, 0.012, "x", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.06, z0=0, at=(0, 0, 0))) | smooth(angle=65) | {mat("ridge5", TILE[2], 0.75)}')
