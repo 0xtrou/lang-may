@@ -56,11 +56,12 @@ Checklist:
 **Checklist thoát:**
 - [ ] `/asset-spec` cho: nhà ba gian (3 cấp nếu có), lô đất và sân, lũy tre, 8 công trình × 3 cấp, nhân vật chibi chung, Sửu, Thân, Hợi, Tuất, vật nuôi (gà, cá), icon thẻ, icon tiền và exp, khung UI
 - [ ] Ảnh concept từng tài sản (pipeline `lang-may-scene-video`, gen.py); mỗi ảnh qua CH-ERA-ACCURACY
+  - *Cập nhật 2026-12-05 (D-014, D-015):* spec = 58; CH-ERA prompt lần 2: 29 OK, 2 CONCERNS (032, 058: màu áo), 27 NOT ASSESSED (chờ nguồn); đã sinh 29 ảnh concept ở `design/concept/m1a/` (CH-ERA ảnh: CONCERNS, 3 ảnh đã sinh lại; `design/reviews/ch-era-accuracy-m1a-images-2026-12-05.md`). Còn 29 asset chưa có ảnh concept.
   - *Ghi chú 2026-12-05:* đã viết 57 spec ở `design/assets/specs/` (manifest `design/assets/asset-manifest.md`); chưa tích mục `/asset-spec` ở trên vì CH-ERA-ACCURACY chưa chạy và chủ dự án chưa duyệt spec.
 - [ ] Sprite 2D, icon, UI xuất đúng chuẩn art bible §7, §8
 - [ ] Model 3D: **hỏi chủ dự án trước mỗi đợt dùng credit Tripo**; rig và animation cho nhân vật và 4 NPC
 - [ ] Import thử vào Unity (cần ADR-0006 nếu dùng GLB và glTFast)
-- [ ] Sửa ảnh `upgraded.png`: Sửu đi hai chân, mặc áo
+- [x] Sửa ảnh `upgraded.png`: Sửu đi hai chân, mặc áo (`design/concept/scenes-v2/upgraded_v2.png`, 2026-12-05; chưa qua CH-ERA trên ảnh, `sunset.png` và video chưa dựng lại)
 
 ## M1b. MVP-1 code: chơi một mình ("mở khoá có vui không")
 **Mục tiêu:** trả lời câu hỏi của brief: mở khoá công trình bằng exp và tiền có đủ vui để quay lại hôm sau không. Build order 1–4. Không mạng, lưu cục bộ.
