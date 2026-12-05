@@ -138,6 +138,7 @@ Chủ dự án: "tách từng object luôn đi em, bờ đất, cây gỗ, từn
    - khóm lúa lặp lại để dạng instance;
    - các part theo TASK (`base`, `rice_green`, `ready_overlay`, `fx_anchor`) vẫn tách riêng.
 6. **Đặt tên và tái dùng:** linh kiện dùng chung cho mọi công trình. Ví dụ `kit_coc_tre` và `kit_doan_tre` dùng lại cho giàn mướp, chuồng gà, hàng rào. Sửa một linh kiện thì mọi công trình dùng nó đổi theo.
+7. **Trụ nằm ngang:** trong Forma, `cyl(axis="x")` hoặc `axis="y"` bỏ qua toạ độ z của `at` và lấy `z0` làm độ cao. Nếu quên, xà, thanh mái, tay bù nhìn rơi xuống sát đất (lỗi mái lều "lơ lửng" ở ruộng lv3, vòng 1 D-023). Luôn dùng `hcyl()` trong `kit_lib.py`, hàm này đặt `z0 = z - bán kính`.
 
 ## 9. Bờ ruộng "đá ráp" (chủ dự án 2026-12-05)
 
