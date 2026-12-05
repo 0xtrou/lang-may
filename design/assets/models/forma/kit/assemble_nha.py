@@ -14,23 +14,23 @@ w = out.append
 
 PZ = 0.095                  # plinth top
 ZW = PZ + 0.40              # wall top
-TH = math.radians(28.0)     # roof pitch
+TH = math.radians(25.0)     # roof pitch
 YE, YR = -0.38, 0.035       # front eave y, ridge y
 ZE = ZW + 0.010             # eave z
 ZR = ZE + (YR - YE) * math.tan(TH)
 FY, BY = -0.25, 0.35        # front / back wall outer planes
 XW = 0.77                   # outer wall x
 
-PLASTER = (0.914, 0.612, 0.133)
-PLASTER_L = (0.957, 0.755, 0.349)
-PLASTER_D = (0.793, 0.456, 0.082)
-BRICK = [(0.646, 0.349, 0.181), (0.547, 0.290, 0.148), (0.718, 0.414, 0.227)]
-MORTAR = (0.612, 0.401, 0.258)
-TILE = [(0.547, 0.290, 0.093), (0.485, 0.237, 0.076), (0.612, 0.349, 0.119), (0.428, 0.199, 0.061)]
-WOOD = (0.401, 0.181, 0.082)
-WOOD_D = (0.258, 0.112, 0.047)
-STONE = (0.579, 0.516, 0.401)
-FLOOR = [(0.793, 0.401, 0.218), (0.718, 0.349, 0.181)]
+PLASTER = (0.90, 0.68, 0.28)        # concept lit plaster #F0B54A (probe: front chai #F9B84B median, gable shade #CB9145)
+PLASTER_L = (0.96, 0.82, 0.50)      # soft pale-lime patches, only slightly lighter than the wall (concept patches are low contrast; #F4E4C4 is their brightest core)
+PLASTER_D = (0.86, 0.62, 0.26)
+BRICK = [(0.74, 0.43, 0.28), (0.69, 0.39, 0.25), (0.79, 0.49, 0.32)]   # concept plinth #CB794E median (probe)
+MORTAR = (0.86, 0.68, 0.56)
+TILE = [(0.70, 0.31, 0.16), (0.68, 0.30, 0.155), (0.72, 0.33, 0.17), (0.66, 0.29, 0.15)]   # concept roof #CF6234 median (probe); small tone spread
+WOOD = (0.69, 0.38, 0.18)            # pillars: concept #B1612D (probe)
+WOOD_D = (0.42, 0.23, 0.13)          # doors: concept #6B3B22 (probe)
+STONE = (0.74, 0.70, 0.62)
+FLOOR = [(0.75, 0.43, 0.27), (0.71, 0.40, 0.25)]        # concept floor tiles #CF744A (probe)
 
 
 def bx(name, sx, sy, sz, x, y, z0, colour, rough=0.9, bev=0.003, grp=G, cname=None):
@@ -47,7 +47,8 @@ n_ = 0
 
 def brick(side_pos, rz, k, jit=0.0):
     v = int(h(k, 7) * 3) % 3
-    bpos[v].append(side_pos); brot[v].append((0, 0, rz + (h(k, 8) - 0.5) * 1.2)); bsc[v].append((1.0 + (h(k, 9) - 0.5) * 0.06, 1.0, 1.0 + (h(k, 10) - 0.5) * 0.1))
+    side_pos = (side_pos[0] + (h(k, 13) - 0.5) * 0.004, side_pos[1] + (h(k, 14) - 0.5) * 0.004, side_pos[2] + (h(k, 15) - 0.5) * 0.002)
+    bpos[v].append(side_pos); brot[v].append((0, 0, rz + (h(k, 8) - 0.5) * 4.0)); bsc[v].append((0.92 + h(k, 9) * 0.16, 0.9 + 0.2 * h(k, 16), 0.9 + (h(k, 10)) * 0.12))
 
 
 k = 0
@@ -170,8 +171,8 @@ def blotch(seed, r):
 
 
 zlo, zhi = PZ + BC * BH2 + 0.01, ZW - 0.02
-for v, (col, nn) in enumerate(((PLASTER_L, 34), (PLASTER_D, 22), (PLASTER_L, 20))):
-    w(f'_bl{v} = extrude2d({blotch(40 + 17 * v, 0.045)}, 0, 0.0035) | smooth(angle=60) | {mat("blot%d" % v, col, 0.95)}')
+for v, (col, nn) in enumerate(((PLASTER_L, 30), (PLASTER_L, 22))):
+    w(f'_bl{v} = extrude2d({blotch(40 + 17 * v, 0.032)}, 0, 0.0035) | smooth(angle=60) | {mat("blot%d" % v, col, 0.95)}')
     pp, rr, ss = [], [], []
     for i in range(nn):
         face = int(h(i + 7 * v, 51) * 10)
@@ -218,7 +219,7 @@ def door(tag, xc, width, double):
     # handle rings / bolts
     if double:
         for sx in (-1, 1):
-            w(f'{tag}hd{sx + 1} = cyl(0.004, 0.0045, segs=10) | rot(90, 0, 0) | move({xc + sx * 0.012:.4f}, {ym - 0.0145:.4f}, {z0 + 0.5 * hh:.4f}) | {mat("metal", (0.093, 0.071, 0.052), 0.5)} | group("{G}")')
+            w(f'{tag}hd{sx + 1} = cyl(0.004, 0.0045, segs=10) | rot(90, 0, 0) | move({xc + sx * 0.012:.4f}, {ym - 0.0145:.4f}, {z0 + 0.5 * hh:.4f}) | {mat("metal", (0.34, 0.30, 0.26), 0.5)} | group("{G}")')
 
 
 for i, xc in enumerate(BAYX):
@@ -238,7 +239,7 @@ for i, px in enumerate(PX):
     z0 = PZ + hb
     prof = [(0, 0), (r0 * 1.05, 0), (r0 * 1.04, 0.004), (r0, 0.012), (r1 * 1.02, beam_z - z0 - 0.020), (r1 * 1.12, beam_z - z0 - 0.012), (r1 * 1.12, beam_z - z0 - 0.006), (0, beam_z - z0 - 0.006)]
     w(f'pil{i} = revolve([{",".join("(%.4f,%.4f)" % p for p in prof)}], segs=20) | smooth(angle=60) | move({px}, {PYF}, {z0}) | {mat("wood", WOOD, 0.8)} | group("{G}")')
-bx("xa", 1.62, 0.040, 0.034, 0.0, PYF, beam_z - 0.006, WOOD_D, 0.85, 0.004, cname="woodbeam")
+bx("xa", 1.62, 0.040, 0.034, 0.0, PYF, beam_z - 0.006, (0.52, 0.30, 0.16), 0.85, 0.004, cname="woodbeam")
 bx("xb", 1.62, 0.030, 0.026, 0.0, PYF - 0.032, ZW - 0.012, WOOD_D, 0.85, 0.003, cname="woodbeam")
 cpoly = "[(0,0),(-0.085,0),(-0.085,0.018),(-0.050,0.026),(-0.020,0.046),(0,0.050)]"
 for i, px in enumerate(PX):
@@ -251,14 +252,7 @@ for sgn, nm in ((-1, "rf"), (1, "rb")):
     yy0 = YE if sgn < 0 else (YR + (YR - YE))
     sl_y = (YE + YR) / 2 if sgn < 0 else YR + (YR - YE) / 2
     sl_z = (ZE + ZR) / 2
-    w(f'{nm}deck = box(1.66, {SL + 0.04:.4f}, 0.014, z0=-0.014) | rot({math.degrees(TH) if sgn < 0 else -math.degrees(TH)}, 0, 0) | move(0, {sl_y:.4f}, {sl_z:.4f}) | {mat("deck", (0.218, 0.061, 0.023), 0.9)} | group("{G}")')
-
-# rafter ends under the eaves + fascia
-for sgn, nm, ye_ in ((-1, "rfe", YE), (1, "rbe", YR + (YR - YE))):
-    for i in range(33):
-        x = -0.79 + i * (1.58 / 32)
-        bx(f"{nm}{i}", 0.018, 0.060, 0.022, x, ye_ + sgn * 0.0 + (0.012 if sgn < 0 else -0.012), ZE - 0.028, WOOD_D, 0.9, 0.0025, cname="rafter")
-    bx(f"{nm}fa", 1.66, 0.014, 0.030, 0.0, ye_ + (0.002 if sgn < 0 else -0.002), ZE - 0.020, WOOD_D, 0.9, 0.003, cname="rafter")
+    w(f'{nm}deck = box(1.60, {SL + 0.02:.4f}, 0.014, z0=-0.014) | rot({math.degrees(TH) if sgn < 0 else -math.degrees(TH)}, 0, 0) | move(0, {sl_y:.4f}, {sl_z:.4f}) | {mat("deck", (0.45, 0.25, 0.15), 0.9)} | group("{G}")')
 
 # tiles
 WT = 0.116
@@ -301,8 +295,20 @@ for sgn in (-1, 1):
             tp[si_][ci].append((cx + (h(kk_, 63) - 0.5) * 0.003, y, z))
             tr[si_][ci].append((0, 0, (h(kk_, 62) - 0.5) * 1.5))
             ts[si_][ci].append((1.0 + (h(kk_, 64) - 0.5) * 0.02, 1.0, 1.0))
-            if r <= 3 and h(kk_, 65) > 0.80:
+            if (r <= 1 and h(kk_, 65) > 0.45) or (r <= 4 and h(kk_, 65) > 0.80):
                 mossc.append((cx, y - 0.003 * sgn, z + 0.004, 0.40))
+# rolled lip (mũi hài) along each tile's lower edge: a thin half-round roll, one inst set per colour
+lip_p = [[] for _ in range(4)]
+for si_ in range(2):
+    nrm = (-math.sin(TH), math.cos(TH)); drc = (math.cos(TH), math.sin(TH))
+    sgn_ = 1 if si_ == 0 else -1
+    for v in range(4):
+        for (x_, y_, z_) in tp[si_][v]:
+            lip_p[v].append((x_, y_ + sgn_ * (nrm[0] * 0.0045 + drc[0] * 0.006), z_ + nrm[1] * 0.0045 + drc[1] * 0.006))
+for v in range(4):
+    lc = tuple(min(1.0, c * 1.07) for c in TILE[v])
+    w(f'_lip{v} = {K.hcyl(0.0068, 0.108, "x", 0, 0, 0.0)} | smooth(angle=70) | {mat("lip%d" % v, lc, 0.7)}')
+    w(f'lip{v} = inst(_lip{v}, at={lst(lip_p[v])}, group="{G}")')
 for si_, side in enumerate(("f", "b")):
     for v in range(4):
         w(f'tile{side}{v} = inst(_tile{side}{v}, at={lst(tp[si_][v])}, rot={lst(tr[si_][v])}, scale={lst(ts[si_][v])}, group="{G}")')
@@ -316,9 +322,9 @@ lp = [(-0.80 + 0.004 + i * 0.1155, YR, ZR + 0.004) for i in range(15)]
 w(f'rlip = inst(_rlip, at={lst(lp)}, rot={lst([(0, 0, 0)] * len(lp))}, scale={lst([(1.0, 1.0, 1.0)] * len(lp))}, group="{G}")')
 
 # moss: tufts at the lower tile rows and on the brick feet
-K.MOSS_TONES[:] = [(0.349, 0.401, 0.043), (0.456, 0.547, 0.071), (0.237, 0.325, 0.029), (0.119, 0.199, 0.013)]
+K.MOSS_TONES[:] = [(0.55, 0.62, 0.22), (0.62, 0.70, 0.26), (0.46, 0.55, 0.18), (0.34, 0.44, 0.12)]
 bm = []
-for i in range(70):
+for i in range(130):
     sd = int(h(i, 71) * 4)
     t = h(i, 72)
     if sd == 0: bm.append((-0.80 + 1.60 * t, -0.492, 0.034 + 0.02 * h(i, 73), 0.5))

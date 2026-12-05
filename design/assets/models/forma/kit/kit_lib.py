@@ -608,7 +608,7 @@ def kit_leu_ra():
     for j, x in enumerate((-0.090, 0.090)):
         o.append(f'ry{j} = {hcyl(0.0045, 0.136, "y", x, 0, 0.0675)} | smooth(angle=85) | {mat("tre", POST_C, 0.7)} | group("{g}")')
     for i, (lx, ly) in enumerate(((-0.082, -0.058), (0.082, -0.058), (-0.082, 0.058), (0.082, 0.058))):
-        o.append(f'chan{i} = cyl(0.0075, 0.050, segs=6, z0=0, at=({lx}, {ly}, 0)) | smooth(angle=85) | {mat("tre", POST_C, 0.7)} | group("{g}")')
+        o.append(f'chan{i} = cyl(0.0075, 0.050, segs=8, z0=0, at=({lx}, {ly}, 0)) | smooth(angle=85) | {mat("tre", POST_C, 0.7)} | group("{g}")')
     ang = 28.0
     ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
     rz = H_ + 0.048
