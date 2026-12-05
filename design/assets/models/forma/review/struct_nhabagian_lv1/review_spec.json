@@ -5,7 +5,7 @@
   "renders": [
     "full.png"
   ],
-  "glb": "../../struct_nhabagian_lv1_v20.glb",
+  "glb": "../../struct_nhabagian_lv1_v21.glb",
   "tri_min": 500000,
   "size_m": [
     2.1047,
@@ -123,6 +123,6 @@
   "door_note": "door texture is measured on a close-up (kit/measure_door.py: door_close render scaled to the concept door width, door mask inside the double door); the full view has too few door pixels",
   "coarse_px": {
     "door_wood": 16,
-    "_why": "the double door is only ~139 px wide in the concept, so 32 px blocks give too few windows; 16 px (cover 0.8) matches the size of the object. A scale change, the +-25% tolerance is unchanged. Applied in kit/measure_door.py; review_asset.py has no per-class coarse size yet."
+    "_why": "the double door is only ~139 px wide in the concept, so 32 px blocks give too few windows; 16 px (cover 0.8) matches the size of the object. A scale change, the +-25% tolerance is unchanged. Supported by review_asset.py (coarse_px per class) since r21."
   }
 }

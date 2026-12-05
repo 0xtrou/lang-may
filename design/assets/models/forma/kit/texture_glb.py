@@ -65,14 +65,16 @@ def tex_plaster(n=512):
     return rgb
 
 
-PATCH_THR = float(os.environ.get('NHA_PATCH_THR', '1.05'))
-LIME_SRGB = (0.95, 0.86, 0.62)          # concept pale lime patch core (#F4E4C4 region), lighter than the ochre wall by ~+20 L
+PATCH_THR = float(os.environ.get('NHA_PATCH_THR', '1.15'))
+LIME_SRGB = (0.94, 0.81, 0.47)          # concept pale lime patch core (#F4E4C4 region), lighter than the ochre wall by ~+20 L
 
 
 def plaster_patch(n=512):
     """hard-edged ragged patch mask: threshold of low-frequency noise plus a ragged high-frequency edge (concept: sharp, irregular lime patches)"""
-    x = 0.5 * fbm(n, 3, 16) + 0.85 * fbm(n, 5, 19) + 0.35 * fbm(n, 7, 17)
-    return np.clip((x - PATCH_THR) * 30.0, 0, 1)
+    rows = (np.arange(n) / n)[:, None] * np.ones((1, n))
+    foot = np.clip(1.0 - (rows - 0.606) / 0.30, 0, 1) * (rows >= 0.60)          # more patches near the wall foot
+    x = 0.25 * fbm(n, 3, 16) + 0.80 * fbm(n, 7, 19) + 0.55 * fbm(n, 9, 17) + 0.30 * fbm(n, 10, 18)   # patch size ~ 1/10..1/20 of the wall height, ragged edges
+    return np.clip((x - (PATCH_THR - 0.55 * foot)) * 40.0, 0, 1)
 
 
 def srgb_to_lin(c):
@@ -89,8 +91,8 @@ def tex_tile(n=256, seed=21):
     wear = speckle(n, seed + 1, 0.02, 2)
     m = 1.0 + AMP * (0.06 * streak + 0.05 * fbm(n, 6, seed + 5, aniso=(1.0, 0.12)) + 0.045 * fbm(n, 3, seed + 9) + 0.10 * fine - 0.035 * edge) + top
     g = np.random.default_rng(seed + 77).normal(0, 1, (n, n)); g = (g + np.roll(g, 1, 0) + np.roll(g, 1, 1) + np.roll(np.roll(g, 1, 0), 1, 1)) / 2.0     # clay grain at the 8 px scale
-    m = m + 0.034 * AMP * g + 0.14 * AMP * fbm(n, 5, seed + 11) * np.clip(1.0 - 0.0 * g, 0, 1)
-    m = np.clip(m, 0.78, 1.20)                               # clean fired clay: gentle mottling only, no near-black patches (orchestrator r19)
+    m = m + 0.034 * AMP * g + 0.07 * AMP * fbm(n, 5, seed + 11) * np.clip(1.0 - 0.0 * g, 0, 1)
+    m = 1.0 + 0.17 * np.tanh((m - 1.0) / 0.17)       # soft saturation: tones blend smoothly (no hard two-tone patches), +-5..10 L                               # clean fired clay: gentle mottling only, no near-black patches (orchestrator r19)
     return np.stack([m, m, m * (1 - 0.04 * np.clip(streak, -1, 1))], -1)
 
 

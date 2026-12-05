@@ -452,8 +452,9 @@ def run(cfg, out):
         if spec.get("texture", True):
             tol = cfg.get("texture_tol_pct", 25)
             tgate = cfg.get("texture_gate", False) and gate
-            ca, cb = texture_scales(carr, a), texture_scales(marr, b)
-            for label, i, n in (("fine 8px", 0, 1), ("coarse 32px", 2, 3)):
+            cpx = int((cfg.get("coarse_px") or {}).get(name, 32))      # per-class coarse block size (small objects, e.g. doors); the +-tol is unchanged
+            ca, cb = texture_scales(carr, a, coarse=cpx), texture_scales(marr, b, coarse=cpx)
+            for label, i, n in (("fine 8px", 0, 1), (f"coarse {cpx}px", 2, 3)):
                 if ca[i] is None or cb[i] is None:
                     rep.add("texture", f"{name} {label}", f"windows concept {ca[n]} model {cb[n]}", ">= 10", NA,
                             "too few windows inside the class mask: render a close-up of this surface")

@@ -48,7 +48,7 @@ def bx(name, sx, sy, sz, x, y, z0, colour, rough=0.9, bev=0.003, grp=G, cname=No
 
 PLX = XW                       # plinth outer half-width = wall outer face (concept: brick base flush with the plaster)
 # ------------------------------------------------------------------ plinth: mortar core + 5 courses of bricks + steps
-w(f'plcore = box({2 * (PLX - 0.025):.3f}, {PBK + PF:.3f}, {PZ}, z0=0, at=(0, {(PBK - PF) / 2:.4f}, 0)) | smooth(angle=70) | {mat("mortar", MORTAR, 0.95)} | group("{G}")')
+w(f'plcore = box({2 * (PLX - 0.025):.3f}, {PBK + PF + 0.025:.3f}, {PZ}, z0=0, at=(0, {(PBK - PF) / 2:.4f}, 0)) | smooth(angle=70) | {mat("mortar", MORTAR, 0.95)} | group("{G}")')
 bpos = [[], [], [], []]; brot = [[], [], [], []]; bsc = [[], [], [], []]
 BL, BH, BD = 0.058, 0.0205, 0.025
 NC = 5
@@ -103,7 +103,7 @@ for si, (y0, y1, top, nco) in enumerate(STEPS):
         for i in range(int(SW / (BL + 0.004)) + 1):
             x = -SW / 2 + 0.5 * BL + i * (BL + 0.004) + 0.5 * (BL + 0.004) * (c % 2)
             if abs(x) > SW / 2 - 0.5 * BL + 0.002: continue
-            sp.append((x, y0 + 0.0085, (c + 0.5) * (top - 0.008) / nco)); sr.append((0, 0, 0)); ss.append((1.0, 1.0, (top - 0.008) / nco / BH * 0.96))
+            sp.append((x, y0 + 0.0115, (c + 0.5) * (top - 0.008) / nco)); sr.append((0, 0, 0)); ss.append((1.0, 1.0, (top - 0.008) / nco / BH * 0.96))
 w(f'_brks = box({BL}, {BD}, {BH}) | bevel(all, 0.0010, segs=3) | smooth(angle=65) | {mat("brick0", BRICK[0], 0.9)}')
 w(f'stfr = inst(_brks, at={lst(sp)}, rot={lst(sr)}, scale={lst(ss)}, group="{G}")')
 
@@ -129,7 +129,7 @@ for i in range(int(2 * PLX / (NSL_W + 0.003))):
     if x > PLX - 0.5 * NSL_W + 0.002: continue
     bx(f"nose{i}", NSL_W, NOSE, 0.006, x, -(PF + 0.0375) + 0.5 * NOSE, PZ, FLOOR[(i + 1) % 2], 0.85, 0.001, cname=f"floor{(i + 1) % 2}")
 for v in range(4):
-    w(f'_flt{v} = box({TLX}, {TLY:.4f}, 0.006) | bevel(all, 0.0010, segs=1) | smooth(angle=65) | {mat("floor%d" % v, FLOOR[v], 0.8)}')
+    w(f'_flt{v} = box({TLX}, {TLY:.4f}, 0.0035) | bevel(all, 0.0010, segs=1) | smooth(angle=65) | {mat("floor%d" % v, FLOOR[v], 0.8)}')
     w(f'flt{v} = inst(_flt{v}, at={lst(tp[v])}, rot={lst(tr[v])}, scale={lst(ts[v])}, group="{G}")')
 
 # ------------------------------------------------------------------ walls (lime plaster) with door recesses
@@ -218,15 +218,12 @@ def door(tag, xc, width, double, yf=FY):
             bx(f"{tag}L{l}s{sx + 1}", 0.014, 0.0060, hh - 0.01, lx + sx * (lw / 2 - 0.009), ym - 0.0106, z0 + 0.005, DOOR_D, 0.8, 0.0022, cname="doorrail")
         for ri, rz in enumerate((0.006, 0.45, 0.88)):
             bx(f"{tag}L{l}r{ri}", lw - 0.012, 0.0060, 0.013, lx, ym - 0.0106, z0 + rz * hh - (0.0 if ri < 2 else 0.013), DOOR_D, 0.8, 0.0022, cname="doorrail")
-        # plank grooves: 2-3 vertical planks per leaf (thin dark strips proud of the panel plane by 0.3 mm; the concept leaf is planked)
-        for gi in range(2):
-            gx = lx + (-0.5 + (gi + 1) / 3.0) * (lw - 0.04) * 0.96
-            bx(f"{tag}L{l}g{gi}", 0.0026, 0.0012, hh * 0.86, gx, ym - 0.0130, z0 + hh * 0.07, (0.20, 0.11, 0.06), 0.9, 0.0004, cname="doorgroove")
         # panels: 2 columns x 3 rows
         for ci in range(2):
             for pi_, (pz0, ph) in enumerate(((0.045, 0.34), (0.48, 0.18), (0.69, 0.17))):
                 if not double and False: pass
                 bx(f"{tag}L{l}p{ci}{pi_}", (lw - 0.040) / 2 - 0.004 if double or True else 0.05, 0.0065, ph * hh, lx + (ci - 0.5) * ((lw - 0.04) / 2 + 0.004), ym - 0.0121, z0 + pz0 * hh, DOOR_D, 0.8, 0.0028, cname="doorpanel")
+                bx(f"{tag}L{l}g{ci}{pi_}", 0.0022, 0.0012, ph * hh * 0.90, lx + (ci - 0.5) * ((lw - 0.04) / 2 + 0.004), ym - 0.0121 - 0.00325 - 0.0003, z0 + (pz0 + ph * 0.05) * hh, (0.20, 0.11, 0.06), 0.9, 0.0003, cname="doorgroove")
     # handle rings / bolts
     if double:
         for sx in (-1, 1):
