@@ -1604,7 +1604,7 @@ def kit_bong_lua_chin(grain=(0.93, 0.76, 0.30), gs=1.0, n=12, L=1.0, hook=False,
     return "\n".join(o)
 
 
-def kit_dat_bac(x0=-0.30, x1=0.67, y0=-0.640, y1=0.555, xr=0.640, base_h=0.090, soil=(0.76, 0.64, 0.50), soil_d=(0.70, 0.58, 0.45),
+def kit_dat_bac(x0=-0.30, x1=0.67, y0=-0.640, y1=0.555, xr=0.640, base_h=0.130, soil=(0.78, 0.66, 0.54), soil_d=(0.72, 0.60, 0.49),
                 rw=0.070, rh=0.045):
     """Outer earth bank of the lv2 channel (orchestrator r3 spec): ONE rounded soil base under the L footprint (vertical edges r 0.04, top edges r 0.02), plus
     an outer half-ellipse ridge (9-point profile, width rw, height rh) running along the front and the right side, sitting on the base top. The ridge's outer
@@ -1626,7 +1626,28 @@ def kit_dat_bac(x0=-0.30, x1=0.67, y0=-0.640, y1=0.555, xr=0.640, base_h=0.090, 
         pts.append((rh * math.sin(a), (rw / 2) * math.cos(a)))      # (height, width) -> after rotation: z, y
     poly = "[" + ",".join("(%.4f,%.4f)" % p for p in pts) + "]"
     L1 = (xr - rw / 2) - (x0 - rw / 2)
-    o.append(f'bac_f = extrude2d({poly}, 0, {L1:.3f}) | rot(0, -90, 0) | move({xr - rw / 2:.3f}, {y0:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac", soil, 0.95)} | group("{g}")')
+    o.append(f'bac_f = extrude2d({poly}, 0, {L1:.3f}) | rot(0, -90, 0) | move({xr - rw / 2:.3f}, {y0:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac", (0.70, 0.72, 0.42), 0.95)} | group("{g}")')
     L2 = (y1 + rw / 2) - (y0 + rw / 2)
-    o.append(f'bac_r = extrude2d({poly}, 0, {L2:.3f}) | rot(0, -90, 0) | rot(0, 0, 90) | move({xr:.3f}, {y1 + rw / 2:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac2", soil_d, 0.95)} | group("{g}")')
+    o.append(f'bac_r = extrude2d({poly}, 0, {L2:.3f}) | rot(0, -90, 0) | rot(0, 0, 90) | move({xr:.3f}, {y1 + rw / 2:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac2", (0.66, 0.68, 0.39), 0.95)} | group("{g}")')
+    # corner dome + end connectors so the ridge turns the corner continuously and runs into the main wall foot (no exposed caps)
+    pr = "[" + ",".join("(%.4f,%.4f)" % p for p in [(0, 0)] + [((rw / 2) * math.cos(math.pi / 2 * t_ / 12), rh * math.sin(math.pi / 2 * t_ / 12)) for t_ in range(0, 13)]) + "]"
+    o.append(f'bac_dome = revolve({pr}, segs=24) | move({xr:.3f}, {y0:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac", (0.70, 0.72, 0.42), 0.95)} | group("{g}")')
+    o.append(f'bac_dome2 = revolve({pr}, segs=24) | move({x0 - rw / 2 + rw / 2:.3f}, {y0:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac", (0.70, 0.72, 0.42), 0.95)} | group("{g}")')
+    Lc = (-0.50) - y0
+    o.append(f'bac_conn = extrude2d({poly}, 0, {Lc + 0.04:.3f}) | rot(0, -90, 0) | rot(0, 0, 90) | move({x0:.3f}, {-0.46:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac", (0.70, 0.72, 0.42), 0.95)} | group("{g}")')
+    Lc2 = xr - 0.50
+    o.append(f'bac_conn2 = extrude2d({poly}, 0, {Lc2 + 0.04:.3f}) | rot(0, -90, 0) | move({xr:.3f}, {y1 + 0.0:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac2", (0.66, 0.68, 0.39), 0.95)} | group("{g}")')
+    # soil faces: strata bands + scattered pebbles on the outer faces (lv1 lower-wall treatment, smaller scale)
+    for k_, zb in enumerate((0.035, 0.075, 0.105)):
+        o.append(f'strata_f{k_} = box({lf:.3f}, 0.004, 0.012, z0={zb}, at=({(x0 + x1) / 2:.3f}, {y0 - rw / 2 - 0.0005:.3f}, 0)) | smooth(angle=60) | {mat("strata%d" % (k_ % 2), (0.74 - 0.05 * (k_ % 2), 0.62 - 0.05 * (k_ % 2), 0.48), 0.95)} | group("{g}")')
+        o.append(f'strata_r{k_} = box(0.004, {ll:.3f}, 0.012, z0={zb}, at=({xr + rw / 2 + 0.0005:.3f}, {(y0 + y1) / 2:.3f}, 0)) | smooth(angle=60) | {mat("strata%d" % (k_ % 2), (0.74 - 0.05 * (k_ % 2), 0.62 - 0.05 * (k_ % 2), 0.48), 0.95)} | group("{g}")')
+    pp, pr_, ps = [], [], []
+    for i_ in range(120):
+        if i_ % 2 == 0:
+            pp.append((x0 + (x1 - x0) * h(i_, 11), y0 - rw / 2 - 0.002, 0.012 + 0.10 * h(i_, 12)))
+        else:
+            pp.append((xr + rw / 2 + 0.002, y0 + (y1 - y0) * h(i_, 13), 0.012 + 0.10 * h(i_, 14)))
+        pr_.append((0, 0, 360 * h(i_, 15))); ps.append((0.006 + 0.010 * h(i_, 16), 0.005 + 0.008 * h(i_, 17), 0.004 + 0.006 * h(i_, 18)))
+    o.append(f'_peb = revolve([(0,0),(0.9,0.1),(1.0,0.4),(0.8,0.8),(0,1.0)], segs=14) | smooth(angle=60) | {mat("soi_bac", (0.86, 0.72, 0.56), 0.95)}')
+    o.append(f'peb = inst(_peb, at={"[" + ",".join("(%.3f,%.3f,%.3f)" % p for p in pp) + "]"}, rot={"[" + ",".join("(%.1f,%.1f,%.1f)" % p for p in pr_) + "]"}, scale={"[" + ",".join("(%.4f,%.4f,%.4f)" % p for p in ps) + "]"}, group="{g}")')
     return "\n".join(o)

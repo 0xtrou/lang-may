@@ -108,6 +108,30 @@
       ],
       "gate": false,
       "why": "water is a URP shader in game (D-022)"
+    },
+    "bridge": {
+      "hsv": {
+        "h": [
+          0.06,
+          0.13
+        ],
+        "s": [
+          0.2,
+          0.75
+        ],
+        "v": [
+          0.55,
+          1.0
+        ]
+      },
+      "region": [
+        0.62,
+        0.62,
+        0.88,
+        0.82
+      ],
+      "gate": false,
+      "why": "bridge region approximated in bbox fractions (concept x 0.59-0.82, y 0.55-0.68 of the image); info only until the region is calibrated"
     }
   }
 }
