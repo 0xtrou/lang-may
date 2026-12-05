@@ -91,8 +91,19 @@ def pill(d, box, fill=(255, 248, 230, 235), outline=(120, 80, 45, 255)):
 
 
 def coin(d, c, r):
-    d.ellipse((c[0] - r, c[1] - r, c[0] + r, c[1] + r), fill=(246, 190, 60), outline=(170, 110, 30), width=max(2, r // 5))
-    d.ellipse((c[0] - r * .5, c[1] - r * .5, c[0] + r * .5, c[1] + r * .5), outline=(255, 225, 120), width=max(1, r // 6))
+    """Money marker: a hand-drawn paper banknote (grey-green, brown outline, printed lattice), never a metal coin.
+    Material bible: coins and polymer notes are anachronistic for 1993-97; art bible section 4: money icon = paper note."""
+    w, h = r * 1.7, r * 1.05
+    box = (c[0] - w, c[1] - h, c[0] + w, c[1] + h)
+    d.rounded_rectangle(box, radius=max(2, r // 4), fill=(143, 168, 138), outline=(90, 58, 40), width=max(2, r // 6))
+    step = max(4, int(r * .55))
+    x0, y0, x1, y1 = box[0] + r * .3, box[1] + r * .3, box[2] - r * .3, box[3] - r * .3
+    lc = (104, 132, 100)
+    x = x0
+    while x <= x1:
+        d.line((x, y0, min(x + (y1 - y0), x1), min(y0 + (x1 - x), y1)), fill=lc, width=1)
+        d.line((x, y1, min(x + (y1 - y0), x1), max(y1 - (x1 - x), y0)), fill=lc, width=1)
+        x += step
 
 
 def sparkle(d, c, r, alpha=255):

@@ -1,0 +1,106 @@
+{
+ "out": "lang_may_m1a_10s_raw.mp4",
+ "images": {
+  "base": "base.png",
+  "withchar": "withchar.png",
+  "upgraded": "upgraded_one.png",
+  "sunset": "sunset_one.png"
+ },
+ "crop_center_y": 540,
+ "focus": [
+  620,
+  640
+ ],
+ "sprite": {
+  "box": [
+   570,
+   630,
+   765,
+   905
+  ],
+  "threshold": 70,
+  "walk": {
+   "t0": 0.3,
+   "t1": 2.2,
+   "from": [
+    110,
+    150
+   ]
+  }
+ },
+ "icons": {
+  "file": "icons_m1a.png"
+ },
+ "coins": 1250,
+ "tap_value": 25,
+ "taps": [
+  {
+   "t": 2.5,
+   "at": [
+    190,
+    770
+   ],
+   "label": "Lúa chín"
+  },
+  {
+   "t": 3.1,
+   "at": [
+    300,
+    790
+   ],
+   "label": "Lúa chín"
+  },
+  {
+   "t": 3.7,
+   "at": [
+    760,
+    540
+   ],
+   "label": "Thóc khô"
+  }
+ ],
+ "producers": [
+  {
+   "at": [
+    220,
+    780
+   ]
+  }
+ ],
+ "hud": {
+  "title": "Làng Mây",
+  "subtitle": "xây nhà · làng quê Bắc Bộ 199x"
+ },
+ "cards": {
+  "title": "Lên cấp 2 · chọn 1 trong 3",
+  "pick": 0,
+  "items": [
+   {
+    "name": "Máy tuốt lúa đạp chân",
+    "lines": [
+     "Máy móc",
+     "ra tiền và exp"
+    ]
+   },
+   {
+    "name": "Giàn mướp",
+    "lines": [
+     "Cây cối",
+     "ra tiền và exp"
+    ]
+   },
+   {
+    "name": "Chuồng gà",
+    "lines": [
+     "Chuồng trại",
+     "ra tiền và exp"
+    ]
+   }
+  ]
+ },
+ "toast": "Đã dựng 1 công trình · 2/12 ô đất có chủ",
+ "end": {
+  "title": "Làng Mây",
+  "sub": "concept · animatic từ ảnh AI, chưa phải game 3D"
+ }
+}
