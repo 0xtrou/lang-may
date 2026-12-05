@@ -5,12 +5,12 @@
   "renders": [
     "full.png"
   ],
-  "glb": "../../struct_nhabagian_lv1_v2.glb",
+  "glb": "../../struct_nhabagian_lv1_v3.glb",
   "tri_min": 500000,
   "size_m": [
-    1.607,
-    0.891,
-    1.897
+    1.737,
+    0.905,
+    2.199
   ],
   "size_tol_pct": 10,
   "silhouette_iou_min": 0.8,
@@ -99,9 +99,7 @@
         0.35,
         0.95,
         0.8
-      ],
-      "gate": false,
-      "why": "doors sit in eave shadow in the model; info until the shadow level is matched"
+      ]
     }
   },
   "measurements": []
