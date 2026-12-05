@@ -5,6 +5,8 @@ Accepted (chủ dự án duyệt 2026-12-05 với **60 fps**, D-012; URP chốt)
 Chủ dự án chọn mức C: công trình dựng toàn bằng hình khối (Forma) cho giống concept, không dùng thẻ alpha cho lá cỏ. Công trình 15k/20k/25k tam giác; trần tam giác cảnh M1 400k, M2 600k. Rủi ro: 12 ô lv3 ≈ 300k tam giác có thể không giữ 60 fps trên máy tham chiếu. Biện pháp, theo thứ tự: LOD1 ~35% cho ô xa camera, GPU instancing cho khóm lá lặp, đo ở scene spike giữa M1a. Nếu spike không đạt 60 fps, dừng sản xuất hàng loạt và hỏi chủ dự án: hạ ngân sách, hạ fps (đổi D-012) hay giảm số ô LOD0. Agent không tự chọn.
 ## Amendment 2026-12-05 (D-019)
 Thay D-017. Ngân sách tam giác mọi object 3D lấy theo `design/assets/baseline-3d.md` §1 (công trình 30k/40k/50k, nhà 40k/50k/60k, nhân vật và NPC 15k với ≤ 60 xương…). Trần cảnh M1 1,0 triệu, M2 1,5 triệu tam giác *(G)*. SetPass, draw call, texture, vật liệu giữ nguyên. Rủi ro 60 fps cao: scene spike giữa M1a là cổng bắt buộc trước khi sản xuất hàng loạt; nếu không đạt thì hỏi chủ dự án.
+## Amendment 2026-12-05 (D-020)
+Tách **bản nguồn** (chất lượng, ví dụ công trình lv1 100k tam giác) và **bản runtime** (giảm lưới từ bản nguồn). Bảng ngân sách tài sản ở trên là ngân sách **runtime**; ngân sách bản nguồn ở `design/assets/baseline-3d.md` §1. Bản nguồn không vào build.
 ## Date
 2026-12-05 (Last Verified: 2026-12-05)
 ## Decision Makers

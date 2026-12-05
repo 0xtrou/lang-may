@@ -21,9 +21,9 @@
 
 | Cấp | Bóng dáng (phải đoán ra cấp khi tô đen ở 64 px) | Tam giác LOD0 |
 |---|---|---|
-| lv1 | Tấm phẳng thấp: bờ đất có cỏ, lúa non thẳng hàng, một cọc tre ở góc | ≤ 30.000 (D-019) |
-| lv2 | Bờ cao, rộng hơn; cầu ván tre phẳng qua mương nhỏ; lúa dày; gàu đan tre dựng ở bờ | ≤ 40.000 (D-019) |
-| lv3 | Lúa cao; ụ rơm và chòi canh mái rạ ở một góc; bù nhìn đội nón giữa ruộng | ≤ 50.000 (D-019) |
+| lv1 | Tấm phẳng thấp: bờ đất có cỏ, lúa non thẳng hàng, một cọc tre ở góc | nguồn ≤ 100.000, runtime ≤ 30.000 (D-020) |
+| lv2 | Bờ cao, rộng hơn; cầu ván tre phẳng qua mương nhỏ; lúa dày; gàu đan tre dựng ở bờ | nguồn ≤ 130.000, runtime ≤ 40.000 (D-020) |
+| lv3 | Lúa cao; ụ rơm và chòi canh mái rạ ở một góc; bù nhìn đội nón giữa ruộng | nguồn ≤ 160.000, runtime ≤ 50.000 (D-020) |
 
 ## 3. States (khớp `san-xuat-idle.md`)
 
@@ -99,7 +99,7 @@ Công trình **không có xương** (ADR-0003). Mọi chuyển động là trans
 
 ## 8. Tiêu chí xong (acceptance)
 
-- [ ] Ba cấp có tam giác LOD0 ≤ 30k / 40k / 50k (D-019), LOD1 ≈ 35%.
+- [ ] Ba cấp có tam giác LOD0 bản nguồn ≤ 100k / 130k / 160k, runtime ≤ 30k / 40k / 50k (D-020), LOD1 ≈ 35%.
 - [ ] Tô đen ở 64 px, người xem đoán đúng cấp cả 3 lần.
 - [ ] Mỗi cấp 1 vật liệu, texture 512, không normal; SRP Batcher gom chung với công trình khác (Frame Debugger).
 - [ ] Không có alpha-blend; lá và rơm là alpha-clip.

@@ -75,7 +75,7 @@ Cozy, đồ chơi gỗ sơn hoặc đất nặn, mượt, tươi sáng, ấm. Nh
 ## 5. Ngân sách và kỹ thuật (D-017)
 
 - **Chỉ dùng hình khối thật.** Lá lúa, cỏ, bông chín, cục đất, rêu đều là mesh, không dùng thẻ alpha. Chủ dự án đã từ chối hướng lai, 2026-12-05.
-- Ngân sách công trình lv1, lv2, lv3: theo `design/assets/baseline-3d.md` (D-019): **30.000 / 40.000 / 50.000 tam giác**. Dùng đủ ngân sách để giống concept:
+- Ngân sách công trình lv1, lv2, lv3: theo `design/assets/baseline-3d.md` (D-019): **bản nguồn 100.000 / 130.000 / 160.000 tam giác** (D-020; runtime giảm lưới, xem baseline-3d §1). Dùng đủ ngân sách để giống concept:
   - lá cong mảnh có ngọn tròn (loft hoặc revolve đủ cạnh);
   - bờ rậm cỏ, thành đất có cục đất và đá tròn;
   - mặt nước có gợn nhẹ;

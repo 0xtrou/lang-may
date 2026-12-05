@@ -2,29 +2,34 @@
 
 > Chủ dự án 2026-12-05: "cần tăng số poly lên và làm baseline cho toàn bộ object luôn nha em". Quyết định D-019, thay trần tạm của D-017 và D-018.
 > Baseline gồm ba thứ, áp cho mọi object 3D: **(1) ngân sách tam giác, (2) danh sách linh kiện, (3) thước đo chất lượng so với concept.**
-> Mọi số là *(G)*. Phải đo ở scene spike 60 fps giữa M1a. Nếu spike không đạt: dừng sản xuất hàng loạt và hỏi chủ dự án; agent không tự hạ.
+> Bản nguồn theo D-020; runtime *(G)*. Mọi số runtime là *(G)*. Phải đo ở scene spike 60 fps giữa M1a. Nếu spike không đạt: dừng sản xuất hàng loạt và hỏi chủ dự án; agent không tự hạ.
 > UI (ASSET-039 đến 057) là ảnh 2D, không thuộc baseline này.
 
-## 1. Ngân sách tam giác (LOD0)
+## 1. Ngân sách tam giác (D-020)
 
-| Nhóm | Asset | LOD0 | LOD1 | Ghi chú |
-|---|---|---|---|---|
-| Nhà ba gian lv1/lv2/lv3 | 001–003 | 40k / 50k / 60k | 40% | ngói đếm được từng viên, cột, cửa, hiên |
-| Nền lô, sân, cổng | 004 | 30k | 40% | gạch sân là mảng, cổng có ngói |
-| Lũy tre (mỗi đoạn mô-đun) | 005 | 15k | 30% | thân và cụm lá instance |
-| Ô đất khoá / trống | 006, 007 | 5k / 6k | 50% | |
-| Công trình lv1/lv2/lv3 | 008–031 | 30k / 40k / 50k | 35% | khóm, lá lặp lại thì dùng instance |
-| Người chơi nam, nữ | 032, 058 | 15k | 6k | ≤ 60 xương; mặt và tay mượt |
-| NPC con giáp | 033–036 | 15k | 6k | ≤ 60 xương |
-| Gà mái | 037 | 5k | 2k | ≤ 25 xương |
-| Cá | 038 | 3k | 1,2k | ≤ 12 xương |
+Chủ dự án 2026-12-05: "vẫn chưa được. thử 100k poly đi em. lập mức baseline luôn nhé". Từ D-020 tách hai mức:
 
-**Trần cảnh** (sửa ADR-0003):
-- **M1 một lô: ≤ 1,0 triệu tam giác trên màn.** Tính: 12 ô lv3 × 50k = 600k, nhà 60k, lô 30k, tre 45k, 5 nhân vật 75k, cộng dư.
-- **M2 xóm: ≤ 1,5 triệu,** lô khác dùng LOD1 hoặc proxy.
-- SetPass và draw call giữ như ADR-0003 (M1 ≤ 40 SetPass và ≤ 150 draw call), nhờ gộp mesh và instance.
+- **Bản nguồn (baseline chất lượng):** dựng ở mức này cho giống concept. Đây là chuẩn để chủ dự án duyệt.
+- **Bản chạy trong game (runtime):** giảm lưới (`decimate` QEM của Forma, hoặc Blender) từ bản nguồn. Số cụ thể chốt sau scene spike 60 fps. Mục tiêu tạm: LOD0 runtime khoảng 30% bản nguồn, LOD1 khoảng 10%.
 
-Texture và vật liệu giữ như ADR-0003: 512 cho công trình, 1 vật liệu, không normal. Mức chi tiết mới nằm ở hình khối; texture chỉ là màu vẽ tay và AO.
+| Nhóm | Asset | Bản nguồn | Runtime LOD0 *(G)* | Runtime LOD1 *(G)* | Ghi chú |
+|---|---|---|---|---|---|
+| Công trình lv1 / lv2 / lv3 | 008–031 | **100k / 130k / 160k** | 30k / 40k / 50k | 10k / 13k / 16k | khóm, lá lặp lại dùng instance |
+| Nhà ba gian lv1 / lv2 / lv3 | 001–003 | 130k / 160k / 200k | 40k / 50k / 60k | 13k / 16k / 20k | ngói đếm được từng viên |
+| Nền lô, sân, cổng | 004 | 100k | 30k | 10k | |
+| Lũy tre (mỗi đoạn) | 005 | 50k | 15k | 5k | |
+| Ô đất khoá / trống | 006, 007 | 15k / 20k | 5k / 6k | 2k | |
+| Người chơi nam, nữ | 032, 058 | 50k | 15k | 6k | ≤ 60 xương; rig làm trên bản runtime |
+| NPC con giáp | 033–036 | 50k | 15k | 6k | ≤ 60 xương |
+| Gà mái / cá | 037 / 038 | 15k / 10k | 5k / 3k | 2k / 1,2k | |
+
+**Trần cảnh runtime** (ADR-0003 Amendment D-019, giữ nguyên): M1 1,0 triệu, M2 1,5 triệu tam giác *(G)*. Nếu spike cho thấy máy tham chiếu chịu được nhiều hơn, chủ dự án có thể nâng runtime gần bản nguồn hơn. Agent không tự nâng hay hạ.
+
+**Quy tắc giảm lưới:**
+- Giữ bóng dáng và các chi tiết đọc được ở góc 45°.
+- Bỏ tam giác ở mặt khuất (đáy, mặt trong) trước.
+- Lá dưới 4 đoạn thì cho phép thay bằng bản lá ít đoạn của linh kiện, không decimate tự động.
+- So ảnh runtime với ảnh bản nguồn cùng góc. Mất độ giống thì trả lại.
 
 ## 2. Linh kiện dùng chung (kit)
 
