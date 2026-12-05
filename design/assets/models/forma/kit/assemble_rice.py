@@ -46,7 +46,7 @@ if LV == 2:
 elif LV == 3:
     thin_leaves(1.15)       # blade length ~0.17, clump ~0.20 tall
     K.CLUMPS.update({"a": K._brush(3, 5, 4, 10), "b": K._brush(3, 5, 4, 40), "c": K._brush(3, 5, 4, 70)})
-    K.LEAF_COL[:] = [(0.72, 0.75, 0.28), (0.78, 0.77, 0.29), (0.82, 0.78, 0.30), (0.86, 0.78, 0.31)]   # #B8C048 -> #DCC850   # #A8B840 -> #E0C850, lifted for thin blades
+    K.LEAF_COL[:] = [(0.753, 0.816, 0.314), (0.800, 0.826, 0.335), (0.855, 0.836, 0.356), (0.910, 0.847, 0.376)]   # #C0D050 -> #E8D860   # #A8B840 -> #E0C850, lifted for thin blades
 NOTCH = (0.14, 0.30)     # lv2: irrigation inlet cut through the front wall
 def in_notch(x, y):
     return False
@@ -212,7 +212,7 @@ lp, lr_, ls_ = [], [], []
 for k, (x, y, az) in enumerate(((0.08, -0.50, 0), (-0.30, -0.50, 0), (0.50, 0.05, 90), (-0.50, -0.05, 270))):
     for b in range(3):
         lp.append((x + 0.012 * (b - 1), y - 0.004, 0.100 + 0.018 * b)); lr_.append((-(70 + 10 * b), 0, az + 12 * (b - 1))); ls_.append((1.1,) * 3)
-w(f'_rl = sweep([(0.020,0),(0.014,0.006),(0,0.008),(-0.014,0.006),(-0.020,0),(0,-0.003)], bezier([(0,0,0),(0,0.004,0.014),(0,0.016,0.026),(0,0.034,0.030)], segs=3), scale_end=1.6) | smooth(angle=85) | {mat("lato", (0.36, 0.64, 0.20) if LV != 3 else (0.50, 0.58, 0.26), 0.85)}')
+w(f'_rl = sweep([(0.020,0),(0.014,0.006),(0,0.008),(-0.014,0.006),(-0.020,0),(0,-0.003)], bezier([(0,0,0),(0,0.004,0.014),(0,0.016,0.026),(0,0.034,0.030)], segs=3), scale_end=1.6) | smooth(angle=85) | {mat("lato", (0.36, 0.64, 0.20) if LV != 3 else (0.58, 0.72, 0.30), 0.85)}')
 w(f'rl = inst(_rl, at={lst(lp)}, rot={lst(lr_)}, scale={lst(ls_)}, group="{GB}")')
 
 # ---- 6 x 7 compact V clumps
@@ -247,7 +247,7 @@ k = 0
 SC_POS = (-0.22, -0.16)
 hut_zone = lambda x, y: LV == 3 and ((y > 0.14 and x > -0.03) or math.hypot(x - SC_POS[0], y - SC_POS[1]) < 0.13)
 GRAIN_GREEN = (0.784, 0.816, 0.314)   # #C8D050 young heading ears (lv2)
-GRAIN_GOLD = (0.961, 0.784, 0.220)    # #F0C030 intended; lifted so the render reads golden yellow, not orange
+GRAIN_GOLD = (0.895, 0.847, 0.282)    # #F0C030 intended; lifted so the render reads golden yellow, not orange
 for j, y in enumerate(rows):
     for i, x in enumerate(cols):
         if hut_zone(x, y):
@@ -295,7 +295,7 @@ if LV == 3:
     w(xf_text(K.kit_u_rom(), "urom", -0.005, 0.285, 0.172, 0, GB))
     w(xf_text(K.kit_bu_nhin(), "bunhin", SC_POS[0], SC_POS[1], 0.108, 20, GB))
     for q, (px, py) in enumerate(((0.30, -0.46), (-0.20, -0.47), (0.47, 0.20), (-0.47, 0.18), (0.10, 0.47))):
-        w(xf_text(re.sub(r'mat\("co", color=\([^)]*\)', 'mat("co", color=(0.22, 0.30, 0.055)', K.kit_bui_co()), f"buico{q}", px, py, WH + 0.004, 40 * q, GB))
+        w(xf_text(re.sub(r'mat\("co", color=\([^)]*\)', 'mat("co", color=(0.30, 0.486, 0.07)', K.kit_bui_co()), f"buico{q}", px, py, WH + 0.004, 40 * q, GB))
 
 # ---- bamboo stake on the bund top at the back corner, ~2.5x wall height, with twine
 w(xf_text(K.kit_coc_tre(0.22), "coc", -0.41, 0.41, WH - 0.010, 0, GB))
