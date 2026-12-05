@@ -172,3 +172,15 @@ Tự chấm 7 mục của style guide §7 (đặt cạnh ảnh concept: `preview
 7. Cozy ngang ảnh concept: **chưa đạt**. Concept dày lá mảnh cong và bờ rậm cỏ, bản Forma thưa và dày chắc, bông chín quá nhỏ để thấy.
 
 Chưa làm: lv2, lv3 (chờ duyệt lv1), UV/texture 512, AO, vertex colour gió, LOD1, FBX, 7 clip animation, CH-ERA trên ảnh chụp model.
+
+**Vòng 3 (lv1–lv3 theo hướng dẫn phong cách và phản hồi #13):** lá lúa dựng bằng `sweep` tiết diện thoi dọc `bezier` cong (36 tam giác mỗi lá, ngọn thu nhỏ 30%) thay cho revolve; lv1 9 khóm × 4 lá, lv2 12 khóm × 4 lá, lv3 12 khóm × 5 lá; nước ngọc nhạt thấy rõ; cỏ bờ là búi tròn. lv2: bỏ giá ba chân, bờ cao 0,13, bậc lối lên ở mép trước, cầu ván phẳng bo tròn, gàu tre đặt trên bờ. lv3: lều rạ thấp mái tròn (khối bo, không chóp), ụ rơm tròn như bánh bao, bù nhìn khối mềm đội nón, vẫn giữ cọc tre.
+
+| Cấp | Tam giác xanh | Ngân sách | ready_overlay | Tổng khi chín |
+|---|---|---|---|---|
+| lv1 | 2.316 | ≤ 2.500 | 144 | 2.460 |
+| lv2 | 3.048 | ≤ 3.500 | 288 | 3.336 |
+| lv3 | 3.700 | ≤ 5.000 | 288 | 3.988 |
+
+Ảnh: `preview_soft/contact_3levels_vs_concept.png` (hàng trên 3 cấp, hàng dưới ảnh concept lv1), `preview_soft/silhouette_64px_soft.png`. File: `struct_ruonglua_lv{1,2,3}_soft.forma` và `.glb` (có node rỗng `fx_anchor`).
+
+Tự chấm §7 (cả ba cấp): 1 gần đạt (lá cong, đầu thu nhỏ nhưng còn cạnh nhẹ), 2 đạt, 3 **chưa đạt** (lv1 và lv2 gần như cùng bóng dáng ở 64 px, chỉ lv3 có chòi nhô lên), 4 đạt, 5 đạt, 6 đạt, 7 chưa đạt (concept lá dày và bờ rậm cỏ hơn). Bông chín dạng revolve hai chỗ phồng, chưa phải chuỗi hạt trên cuống cong. Chưa kiểm thị giác ảnh `ready` của lv2 và lv3.
