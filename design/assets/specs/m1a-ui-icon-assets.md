@@ -550,7 +550,7 @@ Khung cho menu, cửa hàng, màn vắng mặt (#13/#31): viền gỗ **dày**, 
 | Nền | trong suốt (prompt dùng nền kem để tách, rồi xoá nền) |
 
 **Visual Description:**
-Khung cho thẻ 1 trong 3 (#12): tờ lịch bloc giấy trắng ngà, phẳng, hơi nghiêng 0° (không tilt, art bible §2 d), mép gấp nhẹ, lỗ treo ở trên. Phần dưới để tên công trình và dòng hành động (chữ do Be Vietnam Pro vẽ lúc chạy, không bake).
+Khung cho thẻ 1 trong 3 (#12): tờ lịch bloc giấy trắng ngà, phẳng, hơi nghiêng 0° (không tilt, art bible §2 d), mép gấp nhẹ. **Không dải đỏ trên đầu, không lỗ treo** (owner 2026-12-05, tránh giống tờ lịch có chỗ điền ngày); khung giấy dó trơn. Phần dưới để tên công trình và dòng hành động (chữ do Be Vietnam Pro vẽ lúc chạy, không bake).
 
 **Art Bible Anchors:**
 - §3 Ngữ pháp UI: icon vẽ tay, viền nâu dày, tô phẳng, không emoji
@@ -563,7 +563,7 @@ Khung cho thẻ 1 trong 3 (#12): tờ lịch bloc giấy trắng ngà, phẳng, 
 - **[unsourced — stylized]** (D-016, orchestrator 2026-12-05): không có nguồn ảnh cho vật này; cách điệu theo hình khối Bắc Bộ chung. Vẫn phải qua CH-ERA (prompt và ảnh) để loại kiểu Trung, Nhật và lỗi thời đại.
 
 **Generation Prompt:**
-`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a flat paper tear-off calendar (lich bloc) page frame, ivory paper (#F3E7C9), slightly folded edge, a small hanging hole at the top, empty picture area on top and empty text area below, flat, no shadow. NEGATIVE: no text, no letters, no numbers, no writing, no signage text, no watermark, no signature. no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text. ALSO NO: Chinese-style red lucky calendar ornaments, zodiac wheel.`
+`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a plain flat do-paper card frame, ivory paper (#F3E7C9), thin warm-brown hand-inked border, slightly folded edge, NO red header strip, NO hanging hole, NO date, NO calendar grid, empty picture area on top and empty text area below, flat, no shadow. NEGATIVE: no text, no letters, no numbers, no writing, no signage text, no watermark, no signature. no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text. ALSO NO: Chinese-style red lucky calendar ornaments, zodiac wheel.`
 
 **Status:** Needed
 

@@ -131,6 +131,7 @@ holding its placeholder is incomplete; a later run fills only those.
 - HUD trên màn hình (screen-space): tiền, exp, cấp trên các tấm nhỏ ở góc màn hình. Gắn vào thế giới (diegetic): bong bóng "sẵn sàng thu hoạch" trên ô đất, bảng tên trên đầu người chơi (§4).
 - **Khung** (`owner` 2026-12-05): HUD khi đi bộ viền mỏng, nhỏ; viền gỗ dày, dáng tờ lịch bloc, biển kẻ tay chỉ ở menu, thẻ 1 trong 3, cửa hàng (§3 Ngữ pháp UI).
 - **Chữ** (`owner` 2026-12-05): **chỉ Be Vietnam Pro** (OFL), dùng nét **Regular và Thin**. Nét "biển kẻ tay" lấy từ khung và icon, không từ font. Repo hiện chỉ có Regular và Bold (`.claude/skills/lang-may-scene-video/fonts/`); cần thêm file Thin.
+- **UI tách khỏi thế giới 3D** (`owner` 2026-12-05): tranh thẻ `ui_the_*` và icon giữ nét mực phẳng, ngôn ngữ vẽ tay riêng; không bắt phải khớp kiểu 3D mềm của `struct_*`. Khung thẻ là giấy dó trơn, không dải đỏ, không lỗ treo.
 - **Icon:** vẽ tay, viền nâu dày, tô phẳng, không emoji (§3).
 - **Chuyển động:** 150–250 ms, nảy nhẹ: lật tờ lịch, đóng con dấu, biển gỗ đung đưa.
 

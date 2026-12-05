@@ -105,6 +105,3 @@
 
 ## Ảnh concept (2026-12-05)
 29 ảnh ở `design/concept/m1a/<naming>.png` cho các asset có CH-ERA = OK (001, 002, 003, 006, 007, 008, 011, 012, 014, 015, 017–019, 033, 035, 037–042, 045–048, 053–055, 057). CH-ERA trên ảnh: `design/reviews/ch-era-accuracy-m1a-images-2026-12-05.md`. Chưa có ảnh cho 29 asset còn lại (2 CONCERNS + 27 NOT ASSESSED). Ảnh chỉ tham khảo nội bộ.
-
-### Quy tắc không chữ (owner 2026-12-05)
-Rà 58 ảnh concept ở độ phân giải đầy đủ: 0 ảnh có chữ, số, ký hiệu tiền hay chữ ký. Sinh lại 2 ảnh theo quyết định owner: `env_nhabagian_vang_lv3` (ăng-ten râu), `ui_the_coixaythoc` (cối xay kiểu struct: thùng gỗ trên nền gạch, cần đẩy kéo treo dây). Ao lv3 (`pet_ca`/ao) chấp nhận cách điệu. Chữ cần có về sau: xem `m2-text-textures.md` (Not Started).
