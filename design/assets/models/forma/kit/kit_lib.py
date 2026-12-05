@@ -1415,7 +1415,7 @@ def kit_day_leo(pts, r=0.0035):
 
 
 # ======================================================================= giàn mướp kit v3 (D-025: every triangle buys visible shape fidelity)
-LEAF_M = [(0.72, 0.78, 0.44), (0.62, 0.68, 0.36)]          # olive top tones (concept mean #727D3D)
+LEAF_M = [(0.66, 0.72, 0.40), (0.54, 0.60, 0.32)]          # olive top tones (concept mean #727D3D)
 LEAF_UNDER = (0.72, 0.78, 0.46)                             # underside, lighter (#9AA85A)
 VEIN_C = (0.72, 0.78, 0.40)
 BAM = (0.80, 0.70, 0.50); BAM_D = (0.70, 0.62, 0.42); ROPE_M = (0.72, 0.60, 0.42)
