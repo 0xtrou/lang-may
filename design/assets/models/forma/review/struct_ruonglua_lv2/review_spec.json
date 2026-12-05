@@ -133,5 +133,6 @@
       "gate": false,
       "why": "bridge region approximated in bbox fractions (concept x 0.59-0.82, y 0.55-0.68 of the image); info only until the region is calibrated"
     }
-  }
+  },
+  "aspect_note": "L footprint; orchestrator exception 2026-12-05"
 }
