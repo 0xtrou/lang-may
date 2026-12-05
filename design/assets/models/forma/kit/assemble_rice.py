@@ -280,21 +280,21 @@ if LV == 2:
     # L-shaped irrigation channel OUTSIDE the wall (right + front), width 0.10, with a low mossy outer bank (~1/2 wall height)
     X0 = -0.30
     for nm_, bx, by, sx_, sy_ in (("lf", (X0 + 0.67) / 2, -0.585, 0.67 - X0, 0.17), ("lr", 0.585, -0.085, 0.17, 1.17)):
-        w(f'{nm_}slab = box({sx_:.3f}, {sy_:.3f}, 0.040, z0=0) | bevel(all, 0.008, segs=2) | smooth(angle=70) | move({bx:.3f}, {by:.3f}, 0) | {mat("tuong", WALL, 0.95)} | group("{GB}")')
+        w(f'{nm_}slab = box({sx_:.3f}, {sy_:.3f}, 0.040, z0=0) | bevel(all, 0.018, segs=6) | smooth(angle=70) | move({bx:.3f}, {by:.3f}, 0) | {mat("dat_s", (0.68, 0.54, 0.38), 0.95)} | group("{GB}")')
     for nm_, bx, by, sx_, sy_ in (("lf", (X0 + 0.60) / 2, -0.55, 0.60 - X0, 0.10), ("lr", 0.55, -0.05, 0.10, 1.10)):
-        w(f'{nm_}bed = box({sx_:.3f}, {sy_:.3f}, 0.022, z0=0.038) | smooth(angle=70) | move({bx:.3f}, {by:.3f}, 0) | {mat("bun", (0.69, 0.54, 0.35), 1.0)} | group("{GB}")')
+        w(f'{nm_}bed = box({sx_:.3f}, {sy_:.3f}, 0.022, z0=0.038) | smooth(angle=70) | move({bx:.3f}, {by:.3f}, 0) | {mat("bun_c", (0.50, 0.36, 0.22), 1.0)} | group("{GB}")')
         w(f'{nm_}water = box({sx_:.3f}, {sy_:.3f}, 0.004, z0=0.066) | move({bx:.3f}, {by:.3f}, 0) | {mat("nuoc", (0.612, 0.784, 0.816), 0.05, 0.50)} | group("{GB}")')
     for nm_, bx, by, sx_, sy_ in (("bf", (X0 + 0.67) / 2, -0.635, 0.67 - X0, 0.07), ("br", 0.635, -0.085, 0.07, 1.17)):
-        w(f'{nm_} = box({sx_:.3f}, {sy_:.3f}, 0.085, z0=0) | bevel(all, 0.015, segs=3) | smooth(angle=70) | move({bx:.3f}, {by:.3f}, 0) | {mat("tuong", WALL, 0.95)} | group("{GB}")')
+        w(f'{nm_} = box({sx_:.3f}, {sy_:.3f}, 0.115, z0=0) | bevel(all, 0.035, segs=8) | smooth(angle=60) | move({bx:.3f}, {by:.3f}, 0) | {mat("dat_b", (0.66, 0.52, 0.36), 0.95)} | group("{GB}")')
     bc = []
     for i in range(70 if False else 46):
         t = i / 45
-        bc.append((X0 + 0.02 + (0.67 - X0 - 0.04) * t, -0.635 + (h(i, 91) - 0.5) * 0.03, 0.082, 0.9))
-        bc.append((0.635 + (h(i, 92) - 0.5) * 0.03, -0.64 + 1.12 * t, 0.082, 0.9))
+        bc.append((X0 + 0.02 + (0.67 - X0 - 0.04) * t, -0.635 + (h(i, 91) - 0.5) * 0.03, 0.110, 0.9))
+        bc.append((0.635 + (h(i, 92) - 0.5) * 0.03, -0.64 + 1.12 * t, 0.110, 0.9))
     K.MOSS_TONES[:] = K.MOSS_TONES
     for ln in K._tuft_leaves("bmoss", GB, bc, 301, n=4):
         w(ln)
-    w(xf_text(K.kit_cau_van(), "cau", 0.15, -0.55, 0.078, 0, GB))
+    w(xf_text(K.kit_cau_van().replace(" | mat(", " | scale(2.0, 1.1, 1.6) | mat("), "cau", 0.585, -0.20, 0.092, 90, GB))
     if os.environ.get("FORMA_PROPS"):      # default: scoop from Tripo (ruong_gau_v1.glb)
         w(xf_text(K.kit_gau_tre(), "gau", -0.43, -0.57, 0.0, 0, GB))
 if LV == 3:

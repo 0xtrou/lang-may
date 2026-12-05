@@ -1595,6 +1595,6 @@ def kit_bong_lua_chin(grain=(0.93, 0.76, 0.30), gs=1.0, n=12, L=1.0, hook=False,
                 rt = (-ang - (tilt + jit * 0.3), 0, 0); p = (0, pt[1], pt[2] - off)
             pos.append(p); rot.append(rt); sc.append((size * (0.92 + 0.16 * h(s * 4 + row, 63)),) * 3)
     prof = [(0, 0), (0.35, 0.06), (0.70, 0.18), (0.93, 0.35), (1.0, 0.52), (0.92, 0.70), (0.70, 0.85), (0.38, 0.96), (0, 1.0)]
-    o.append(f'_hat = revolve([{",".join("(%.2f,%.2f)" % p for p in prof)}], segs=8) | scale(0.0025, 0.0025, 0.0115) | smooth(angle=60) | {mat("chin", grain, 0.7, emis=emis)}')
+    o.append(f'_hat = revolve([{",".join("(%.2f,%.2f)" % p for p in prof)}], segs=8) | scale(0.0025, 0.0025, 0.0115) | smooth(angle=60) | {mat("chin", grain, 0.88, emis=emis)}')
     o.append(f'hat = inst(_hat, at={lst(pos)}, rot={lst(rot)}, scale={lst(sc)}, group="{g}")')
     return "\n".join(o)
