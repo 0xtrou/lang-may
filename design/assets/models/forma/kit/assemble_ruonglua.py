@@ -47,18 +47,18 @@ def place(text, sfx, tx=0.0, ty=0.0, tz=0.0, th=0.0, group_prefix="struct_ruongl
 
 
 HALF = 0.32         # inner half-extent of the paddy
-BASE_Z = 0.000      # bund wall starts at ground, cake slab is only 0.07 thick
-CAKE = 1.02
+BASE_Z = 0.065      # bund sits on the cake slab (0.07 thick, rim peeks out 1-2 cm)
+CAKE = 0.97
 out = ["# struct_ruonglua_lv1 assembled from kit (assemble_ruonglua.py), 7x7 clumps."]
 out.append(place(K.kit_nen_banh_dat(CAKE), "nen"))
 # water bed + water sheet
 step = 0.088
 cols = [(-3 + i) * step for i in range(7)]
 grid = [(x, y) for x in cols for y in cols]
-out.append(place(K.kit_mat_nuoc(2 * HALF, grid), "nuoc", tz=0.045))
+out.append(place(K.kit_mat_nuoc(2 * HALF), "nuoc", tz=0.045))
 # bund: 4 straights + 4 corners
 L = 2 * HALF
-for k, (cx, cy, th) in enumerate(((0, -(HALF + 0.08), 0), (HALF + 0.08, 0, 90), (0, HALF + 0.08, 180), (-(HALF + 0.08), 0, 270))):
+for k, (cx, cy, th) in enumerate(((0, -(HALF + 0.055), 0), (HALF + 0.055, 0, 90), (0, HALF + 0.055, 180), (-(HALF + 0.055), 0, 270))):
     out.append(place(K.kit_bo_dat_thang(L), f"bt{k}", cx, cy, BASE_Z, th))
 for k, (cx, cy, th) in enumerate(((HALF, -HALF, 270), (HALF, HALF, 0), (-HALF, HALF, 90), (-HALF, -HALF, 180))):
     out.append(place(K.kit_bo_dat_goc(), f"bg{k}", cx, cy, BASE_Z, th))
@@ -72,7 +72,7 @@ if MODE != "green":
         if K.h(i, 30) < 0.28:
             out.append(place(K.kit_bong_lua_chin(), f"ear{i}", x, y, 0.100 + 0.11, 360 * K.h(i, 31), grp="struct_ruonglua_lv1/ready_overlay"))
 out.append(place(K.kit_coc_tre(), "coc", HALF + 0.14, HALF + 0.14, BASE_Z + 0.05))
-for k, (px, py, ph) in enumerate(((HALF + 0.09, HALF + 0.09, 0), (-HALF - 0.09, -HALF - 0.09, 40), (-HALF - 0.09, HALF + 0.09, 80), (0.0, HALF + 0.09, 15), (-HALF - 0.09, 0.05, 130))):
-    out.append(place(K.kit_cay_la_to(), f"lato{k}", px, py, BASE_Z + 0.15, ph))
+for k, (px, py, ph) in enumerate(((HALF + 0.065, HALF + 0.065, 0), (-HALF - 0.065, -HALF - 0.065, 40), (-HALF - 0.065, HALF + 0.065, 80), (0.0, HALF + 0.07, 15), (-HALF - 0.07, 0.05, 130))):
+    out.append(place(K.kit_cay_la_to(), f"lato{k}", px, py, BASE_Z + 0.135, ph))
 out.append("")
 print("\n".join(out))

@@ -101,7 +101,7 @@ def _brush(nin, nmid, nout, seed):
     return spec
 
 
-CLUMPS = {"a": _brush(3, 3, 3, 10), "b": _brush(3, 4, 3, 40), "c": _brush(3, 3, 3, 70)}
+CLUMPS = {"a": _brush(3, 3, 2, 10), "b": _brush(3, 3, 3, 40), "c": _brush(2, 3, 3, 70)}
 
 
 CLUMP_SCALE = 0.80
@@ -162,12 +162,12 @@ def _spray(name, group, cx, cy, cz, n, seed, scale=1.0):
             f'{name} = inst(_{name}, at={lst(pos)}, rot={lst(rot)}, scale={lst(sc)}, group="{group}")']
 
 
-FUR_COL = [(0.690, 0.820, 0.250), (0.470, 0.710, 0.230), (0.800, 0.870, 0.300)]
+FUR_COL = [(0.612, 0.769, 0.353), (0.710, 0.847, 0.416), (0.498, 0.659, 0.271)]
 
 
 def _fur(name, g, centres, z, n, seed, scale=1.0, outward=None):
     """Moss tufts: each centre gets n narrow pointed leaves fanned and lying outward, in 3 yellow-green tones (mane-like)."""
-    path = "bezier([(0,0,0),(0,0.014,0.030),(0,0.045,0.050),(0,0.085,0.040)], segs=4)"
+    path = "bezier([(0,0,0),(0,0.016,0.030),(0,0.050,0.044),(0,0.090,0.012)], segs=4)"
     out = []
     for t in range(3):
         pos, rot, sc = [], [], []
@@ -202,43 +202,101 @@ def _cobbles(g, rows, L, seed0):
     return o
 
 
-def kit_bo_dat_thang(length=0.70):
-    """Straight bund: rounded log wall of orange-brown cobbles (3 tones, no grey stones), thick shaggy moss carpet on top.
-    Runs along +x (centred), outer face at -y, ground z=0, footprint length x 0.16, top ~0.19."""
+STONE_TONES = [((0.788, 0.541, 0.306), "da1"), ((0.831, 0.604, 0.353), "da2"), ((0.725, 0.478, 0.267), "da3"), ((0.761, 0.510, 0.298), "da4")]
+CORE = (0.420, 0.255, 0.153)
+CROWN = (0.659, 0.416, 0.235)
+PEBBLE = "revolve([(0,0),(0.60,0.04),(0.90,0.14),(1.0,0.40),(0.95,0.70),(0.70,0.92),(0.30,0.99),(0,1.0)], segs=14) | smooth(angle=60)"
+# 5 variants (length, height, depth) in metres, section 9
+DA_VAR = [(0.070, 0.040, 0.050), (0.080, 0.045, 0.055), (0.060, 0.038, 0.045), (0.090, 0.050, 0.060), (0.055, 0.036, 0.042)]
+
+
+def _da_protos(prefix, g):
+    return [f'_{prefix}{t} = {PEBBLE} | {mat(nm, c, 0.9)}' for t, (c, nm) in enumerate(STONE_TONES)]
+
+
+def _da_insts(prefix, g, stones):
+    """stones = [(x,y,z,len,h,depth,rz,rx)] -> inst sets per tone."""
+    out = []
+    for t in range(4):
+        sub = [st for i, st in enumerate(stones) if (i + t) % 4 == 0]
+        if sub:
+            pos = [(x, y, z) for x, y, z, l, hh, d, rz, rx in sub]
+            rot = [(rx, 0, rz) for x, y, z, l, hh, d, rz, rx in sub]
+            sc = [(l / 2, d / 2, hh) for x, y, z, l, hh, d, rz, rx in sub]
+            out.append(f'{prefix}{t} = inst(_{prefix}{t}, at={lst(pos)}, rot={lst(rot)}, scale={lst(sc)}, group="{g}")')
+    return out
+
+
+def _row(x0, x1, y, z, seed, size=1.0, offset=0.0, rx=7.0):
+    stones = []
+    x = x0 + offset
+    i = 0
+    while True:
+        l, hh, d = DA_VAR[int(h(seed + i, 1) * 5) % 5]
+        l, hh, d = l * size, hh * size, d * size
+        if x + l > x1:
+            break
+        stones.append((x + l / 2, y + (h(seed + i, 2) - 0.5) * 0.006, z + (h(seed + i, 3) - 0.5) * 0.006, l, hh, d, (h(seed + i, 4) - 0.5) * 16, rx + (h(seed + i, 5) - 0.5) * 10))
+        x += l + 0.004 + 0.002 * h(seed + i, 6)
+        i += 1
+    return stones
+
+
+def kit_da_rap(variants="01234"):
+    """Dry-stone pebbles (standalone): flattened rounded pebbles, 5 proportion variants, warm earth tones, ~168 tris each."""
+    o = ["# kit_da_rap: vien cuoi det bo tron, 5 bien the ti le, mau cam dat (khong da xam)."]
+    for i in variants:
+        l, hh, d = DA_VAR[int(i)]
+        c, nm = STONE_TONES[int(i) % 4]
+        o.append(f'da_{i} = {PEBBLE} | scale({l / 2}, {d / 2}, {hh}) | {mat(nm, c, 0.9)} | group("kit_da_rap")')
+    return "\n".join(o)
+
+
+def kit_bo_dat_thang(length=0.64):
+    """Straight dry-stone bund (section 9): dark rounded core, outer face of 2 staggered rows of flattened pebbles leaning in 7 deg,
+    inner row of smaller pebbles, soil crown, moss tufts over ~70% of the crown draping the top outer row. Runs along +x (centred),
+    outer face at -y, ground z=0, footprint 0.16 wide."""
     g = "kit_bo_dat_thang"
     L = length
-    o = [f"# kit_bo_dat_thang: doan bo dat thang {L} m x 0.16 m, thanh cuc dat nau cam xep lop, mat bo reu tham xu."]
-    o.append(f'tuong = box({L}, 0.16, 0.13, z0=0) | bevel(all, 0.06, segs=4) | smooth(angle=85) | {mat("dat", DAT, 0.9)} | group("{g}")')
-    o += _cobbles(g, ((0.030, -0.090, 14, 11), (0.068, -0.086, 13, 21), (0.104, -0.080, 13, 31)), L, 0)
-    o.append(f'reu = box({L - 0.03}, 0.15, 0.055, z0=0.112) | bevel(all, 0.027, segs=3) | smooth(angle=85) | {mat("reu", MOSS, 0.85)} | group("{g}")')
-    cs = [(-L / 2 + 0.05 + (L - 0.10) * i / 5, (-0.035 if i % 2 else 0.035)) for i in range(6)]
-    o += _fur("fur", g, cs, 0.160, 16, 51, 0.9)
+    o = [f"# kit_bo_dat_thang: bo da rap {L} m: loi toi, 2 hang vien so le mat ngoai, 1 hang vien trong, noc dat, reu tham."]
+    o.append(f'loi = box({L}, 0.11, 0.13, z0=0) | bevel(vertical, 0.03, segs=3) | bevel(top_rim, 0.03, segs=3) | smooth(angle=60) | {mat("loi", CORE, 0.95)} | group("{g}")')
+    o.append(f'noc = box({L - 0.01}, 0.115, 0.040, z0=0.105) | bevel(vertical, 0.04, segs=3) | bevel(top_rim, 0.025, segs=3) | smooth(angle=60) | {mat("noc", CROWN, 0.95)} | group("{g}")')
+    o += _da_protos("dr", g)
+    stones = _row(-L / 2 + 0.01, L / 2 - 0.01, -0.062, 0.000, 11) + _row(-L / 2 + 0.01, L / 2 - 0.01, -0.058, 0.044, 31, offset=0.035)
+    inner = _row(-L / 2 + 0.01, L / 2 - 0.01, 0.060, 0.000, 51, 0.7, rx=-7.0) + _row(-L / 2 + 0.01, L / 2 - 0.01, 0.057, 0.034, 71, 0.7, offset=0.025, rx=-7.0)
+    o += _da_insts("dr", g, stones + inner)
+    cs = [(-0.27, -0.025), (-0.15, -0.035), (0.00, -0.030), (0.13, -0.035), (0.25, -0.025)]
+    o += _fur("fur", g, cs, 0.140, 16, 51, 0.9)
     return "\n".join(o)
 
 
 def kit_bo_dat_goc():
-    """Rounded corner module: inner corner at the origin, occupies x,y in [0,0.19] (quarter disc, outer arc rounded)."""
+    """Rounded corner of the dry-stone bund: dark core + crown as a quarter disc (inner corner at the origin), two rows of pebbles
+    running along the outer arc, moss tufts; occupies x,y in [0,0.17]."""
     g = "kit_bo_dat_goc"
-    o = ["# kit_bo_dat_goc: goc bo bo tron (goc trong o goc toa do), noi hai doan kit_bo_dat_thang."]
-    quad = "box(0.21, 0.21, 0.3, z0=0, at=(0.105, 0.105, 0))"
-    o.append(f'_b = revolve([(0,0),(0.186,0),(0.192,0.03),(0.192,0.085),(0.178,0.118),(0.10,0.126),(0,0.126)], segs=28) | intersect({quad})')
-    o.append(f'tuong = _b | smooth(angle=85) | {mat("dat", DAT, 0.9)} | group("{g}")')
-    pos = [[], [], []]; sc = [[], [], []]
-    for row, (z, n) in enumerate(((0.035, 6), (0.088, 5))):
-        for i in range(n):
-            a = math.radians(6 + 78 * (i + (0.0 if row == 0 else 0.5)) / n)
-            r = 0.186
-            t = int(h(row * 9 + i + 70, 9) * 3) % 3
-            s0 = 0.046 + 0.012 * h(row * 9 + i, 3)
-            pos[t].append((r * math.cos(a), r * math.sin(a), z)); sc[t].append((s0 * 1.15, s0 * 1.15, s0 * 0.95))
-    tones = [(DAT3, "dat3"), (DAT, "dat"), (DAT2, "dat2")]
-    for t in range(3):
-        if pos[t]:
-            o.append(f'_cg{t} = revolve([(0,0),(0.85,0.10),(1.0,0.50),(0.65,0.92),(0,1.0)], segs=7) | smooth(angle=85) | {mat(tones[t][1], tones[t][0], 0.95)}')
-            o.append(f'cg{t} = inst(_cg{t}, at={lst(pos[t])}, scale={lst(sc[t])}, group="{g}")')
-    o.append(f'_m = revolve([(0,0.112),(0.176,0.112),(0.182,0.128),(0.178,0.150),(0.160,0.166),(0,0.168)], segs=28) | intersect({quad})')
-    o.append(f'reu = _m | smooth(angle=85) | {mat("reu", MOSS, 0.85)} | group("{g}")')
-    o += _fur("fur", g, [(0.05, 0.05), (0.13, 0.06), (0.06, 0.13)], 0.160, 16, 91, 0.9)
+    o = ["# kit_bo_dat_goc: goc bo da rap bo cung (goc trong o goc toa do)."]
+    quad = "box(0.20, 0.20, 0.3, z0=0, at=(0.10, 0.10, 0))"
+    o.append(f'_c = revolve([(0,0),(0.150,0),(0.162,0.03),(0.162,0.10),(0.150,0.125),(0,0.130)], segs=28) | intersect({quad})')
+    o.append(f'loi = _c | smooth(angle=60) | {mat("loi", CORE, 0.95)} | group("{g}")')
+    o.append(f'_n = revolve([(0,0.105),(0.150,0.105),(0.160,0.118),(0.152,0.140),(0.130,0.146),(0,0.146)], segs=28) | intersect({quad})')
+    o.append(f'noc = _n | smooth(angle=60) | {mat("noc", CROWN, 0.95)} | group("{g}")')
+    o += _da_protos("dr", g)
+    stones = []
+    for row, (z, r, off, seed) in enumerate(((0.0, 0.170, 0.0, 91), (0.044, 0.166, 0.5, 111))):
+        a = math.radians(6)
+        i = 0
+        while True:
+            l, hh, d = DA_VAR[int(h(seed + i, 1) * 5) % 5]
+            da = l / r
+            if a + da > math.radians(84):
+                break
+            mid = a + da / 2 + (0.5 * da if off else 0) * 0
+            ang = a + da / 2 + off * 0.4 * da
+            stones.append((r * math.cos(ang), r * math.sin(ang), z, l, hh, d, math.degrees(ang) + 90 + (h(seed + i, 4) - 0.5) * 10, 7.0 + (h(seed + i, 5) - 0.5) * 8))
+            a += da + 0.004 / r
+            i += 1
+    o += _da_insts("dr", g, stones)
+    o += _fur("fur", g, [(0.08, 0.08), (0.12, 0.04)], 0.140, 16, 131, 0.9)
     return "\n".join(o)
 
 
@@ -258,38 +316,24 @@ def kit_nen_banh_dat(size=1.02):
     g = "kit_nen_banh_dat"
     o = ["# kit_nen_banh_dat: nen banh dat bo tron."]
     o.append(f'nen = box({size}, {size}, 0.07, z0=0) | bevel(vertical, 0.10, segs=4) | bevel(top_rim, 0.03, segs=3) | smooth(angle=85) | {mat("nen", DAT, 0.9)} | group("{g}")')
-    pos, sc = [], []
-    hs = size / 2
-    for side in range(4):
-        for j in range(8):
-            t = -hs * 0.72 + hs * 1.44 * (j + 0.5 * h(side * 9 + j, 1)) / 8
-            x, y = [(t, -hs), (hs, t), (-t, hs), (-hs, -t)][side]
-            s0 = 0.036 + 0.012 * h(side * 9 + j, 2)
-            pos.append((x, y, 0.025 + 0.02 * h(side * 9 + j, 3))); sc.append((s0 * 1.2, s0, s0 * 0.8))
-    o.append(f'_nc = revolve([(0,0),(0.85,0.10),(1.0,0.50),(0.65,0.92),(0,1.0)], segs=7) | smooth(angle=85) | {mat("dat2", DAT2, 0.95)}')
-    o.append(f'nc = inst(_nc, at={lst(pos)}, scale={lst(sc)}, group="{g}")')
     return "\n".join(o)
 
 
 def kit_mat_nuoc(size=0.64, grid=None):
-    """Water with a visible muddy bed: orange-brown mud with soft mounds under jade water (alpha 0.5), hexagon ripple rings at clump
-    positions (grid = list of (x,y))."""
+    """Shallow water over a visible warm mud bed with small tan pebbles (water-reference.md: nearly transparent, light jade tint).
+    No geometric ring/streak decals (ripples belong to the shader)."""
     g = "kit_mat_nuoc"
-    o = ["# kit_mat_nuoc: day bun nau cam co go nhe thay xuyen qua nuoc ngoc, vong gon quanh khom."]
-    o.append(f'bun = box({size}, {size}, 0.02, z0=0) | bevel(vertical, 0.06, segs=3) | smooth(angle=85) | {mat("bun", (0.90, 0.60, 0.32), 1.0)} | group("{g}")')
+    o = ["# kit_mat_nuoc: day bun nau cam co mounds va soi nho, lop nuoc ngoc rat trong."]
+    o.append(f'bun = box({size}, {size}, 0.02, z0=0) | bevel(vertical, 0.06, segs=3) | smooth(angle=85) | {mat("bun", (0.78, 0.52, 0.30), 1.0)} | group("{g}")')
     mp = [((h(i, 1) - 0.5) * size * 0.8, (h(i, 2) - 0.5) * size * 0.8, 0.018) for i in range(14)]
     ms = [(0.07 + 0.04 * h(i, 3), 0.06 + 0.03 * h(i, 4), 0.012) for i in range(14)]
-    o.append(f'_mo = revolve([(0,0),(1.0,0.2),(0.8,0.7),(0,1.0)], segs=7) | smooth(angle=85) | {mat("bun2", (0.80, 0.52, 0.28), 1.0)}')
+    o.append(f'_mo = revolve([(0,0),(1.0,0.2),(0.8,0.7),(0,1.0)], segs=7) | smooth(angle=85) | {mat("bun2", (0.70, 0.46, 0.27), 1.0)}')
     o.append(f'mo = inst(_mo, at={lst(mp)}, scale={lst(ms)}, group="{g}")')
-    o.append(f'nuoc = box({size}, {size}, 0.012, z0=0.060) | bevel(vertical, 0.06, segs=3) | {mat("nuoc", (0.55, 0.82, 0.80), 0.05, 0.42)} | group("{g}")')
-    if grid:
-        hexa = lambda r: "[" + ", ".join("(%.3f,%.3f)" % (r * math.cos(math.radians(60 * i)), r * math.sin(math.radians(60 * i))) for i in range(6)) + "]"
-        o.append(f'_ring = extrude2d({hexa(0.031)}, 0.073, 0.077, holes=[{hexa(0.026)}]) | {mat("gon", (0.92, 0.97, 0.95), 0.05, 0.45)}')
-        o.append(f'ring = inst(_ring, at={lst([(x, y, 0) for x, y in grid])}, group="{g}")')
-    sp = [((h(i, 21) - 0.5) * size * 0.8, (h(i, 22) - 0.5) * size * 0.8, 0.0745) for i in range(10)]
-    ss = [(0.05 + 0.04 * h(i, 23), 0.008 + 0.006 * h(i, 24), 0.004) for i in range(10)]
-    o.append(f'_st = revolve([(0,0),(1.0,0.5),(0,1.0)], segs=6) | smooth(angle=85) | {mat("vet", (0.95, 0.99, 0.97), 0.05, 0.65)}')
-    o.append(f'st = inst(_st, at={lst(sp)}, scale={lst(ss)}, group="{g}")')
+    sp = [((h(i, 31) - 0.5) * size * 0.9, (h(i, 32) - 0.5) * size * 0.9, 0.019) for i in range(40)]
+    ss = [(0.010 + 0.008 * h(i, 33),) * 2 + (0.007 + 0.005 * h(i, 34),) for i in range(40)]
+    o.append(f'_sj = revolve([(0,0),(0.9,0.2),(1.0,0.6),(0.5,0.95),(0,1.0)], segs=6) | smooth(angle=60) | {mat("soi", (0.80, 0.66, 0.46), 0.9)}')
+    o.append(f'soi = inst(_sj, at={lst(sp)}, scale={lst(ss)}, group="{g}")')
+    o.append(f'nuoc = box({size}, {size}, 0.012, z0=0.060) | bevel(vertical, 0.06, segs=3) | {mat("nuoc", (0.58, 0.84, 0.82), 0.05, 0.22)} | group("{g}")')
     return "\n".join(o)
 
 

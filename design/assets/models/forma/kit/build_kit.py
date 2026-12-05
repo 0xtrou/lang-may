@@ -39,7 +39,7 @@ def shot(glb, out, d, ty, az=45, el=30):
 
 KITS = {
     "kit_la_lua": K.kit_la_lua, "kit_khom_lua_xanh": K.kit_khom_lua_xanh, "kit_bo_dat_thang": K.kit_bo_dat_thang,
-    "kit_bo_dat_goc": K.kit_bo_dat_goc, "kit_cuc_dat": K.kit_cuc_dat, "kit_nen_banh_dat": K.kit_nen_banh_dat,
+    "kit_bo_dat_goc": K.kit_bo_dat_goc, "kit_da_rap": K.kit_da_rap, "kit_cuc_dat": K.kit_cuc_dat, "kit_nen_banh_dat": K.kit_nen_banh_dat,
     "kit_mat_nuoc": K.kit_mat_nuoc, "kit_reu_tham": K.kit_reu_tham, "kit_bui_co": K.kit_bui_co,
     "kit_cay_la_to": K.kit_cay_la_to, "kit_bong_lua_chin": K.kit_bong_lua_chin,
 }
