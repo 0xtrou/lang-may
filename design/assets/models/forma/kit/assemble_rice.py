@@ -58,7 +58,7 @@ def in_notch(x, y):
     return False
 
 O = 0.50            # outer half extent
-WH = 0.17           # wall height
+WH = 0.17 if LV != 3 else 0.195           # wall height (lv3 +15 %: thicker brick-like base)
 WIN = 0.41          # inner half extent at the water line
 w(f'_wo = box({2 * O}, {2 * O}, {WH}, z0=0) | bevel(vertical, 0.10, segs=4) | bevel(top_rim, 0.035, segs=3)')
 w(f"_wi = loft([{sec(0.04, WIN, 0.06)}, {sec(WH - 0.04, WIN, 0.06)}, {sec(WH - 0.012, WIN + 0.01, 0.065)}, {sec(WH + 0.005, WIN + 0.02, 0.07)}])")
@@ -174,7 +174,7 @@ w(f'bump = inst(_bump, at={lst(bp_)}, scale={lst(bs_)}, group="{GB}")')
 K.MOSS_TONES[:] = [(0.816, 0.809, 0.553), (0.791, 0.788, 0.519), (0.711, 0.728, 0.454), (0.478, 0.558, 0.314)]   # tops #B5CC45 ... base #6E9A2C
 centres = []
 N = 190 if LV == 1 else (14 if LV == 3 else 120)
-MN = 5 if LV == 1 else 4
+MN = 5 if LV == 1 else (2 if LV == 3 else 4)
 for i in range(N):
     t = 4.0 * i / N
     for off in (-0.022, 0.012, 0.040):
@@ -201,17 +201,18 @@ for ln in K._tuft_leaves("imoss", GB, ic, 91, n=MN):
     w(ln)
 
 # ---- small ferns (fan tufts) at corners and along the bund + round-leaf plants on the outer face
-fern_pos = [(-0.37, 0.43), (0.40, 0.43), (-0.43, -0.20), (0.43, -0.30), (-0.05, 0.45), (0.15, -0.46)]
-fp, fr, fs = [], [], []
-for k, (x, y) in enumerate(fern_pos):
-    for b in range(9):
-        a = 360 * (b + 0.4 * h(k * 9 + b, 1)) / 9
-        fp.append((x, y, WH + 0.010)); fr.append((-(18 + 14 * h(k * 9 + b, 2)), 0, a + 90)); fs.append(((0.95 + 0.30 * h(k * 9 + b, 3)) * 0.50,) * 3)
-lines = K.leaf_parts("c", "_fern")
-for ln in lines:
-    w(ln.replace("lua", "fern"))
-for q in range(1, K.NP + 1):
-    w(f'fern{q} = inst(_fern{q}, at={lst(fp)}, rot={lst(fr)}, scale={lst(fs)}, group="{GB}")')
+fern_pos = [(-0.37, 0.43), (0.40, 0.43), (-0.43, -0.20), (0.43, -0.30), (-0.05, 0.45), (0.15, -0.46)] if LV != 3 else []
+if fern_pos:
+    fp, fr, fs = [], [], []
+    for k, (x, y) in enumerate(fern_pos):
+        for b in range(9):
+            a = 360 * (b + 0.4 * h(k * 9 + b, 1)) / 9
+            fp.append((x, y, WH + 0.010)); fr.append((-(18 + 14 * h(k * 9 + b, 2)), 0, a + 90)); fs.append(((0.95 + 0.30 * h(k * 9 + b, 3)) * 0.50,) * 3)
+    lines = K.leaf_parts("c", "_fern")
+    for ln in lines:
+        w(ln.replace("lua", "fern"))
+    for q in range(1, K.NP + 1):
+        w(f'fern{q} = inst(_fern{q}, at={lst(fp)}, rot={lst(fr)}, scale={lst(fs)}, group="{GB}")')
 lp, lr_, ls_ = [], [], []
 for k, (x, y, az) in enumerate(((0.08, -0.50, 0), (-0.30, -0.50, 0), (0.50, 0.05, 90), (-0.50, -0.05, 270))):
     for b in range(3):
@@ -250,7 +251,7 @@ def xf_text(text, sfx, tx, ty, tz, th, grp):
 k = 0
 CL = {}
 SC_POS = (-0.14, -0.28)
-hut_zone = lambda x, y: LV == 3 and ((y > 0.08 and x > -0.12) or math.hypot(x - SC_POS[0], y - SC_POS[1]) < 0.13)
+hut_zone = lambda x, y: LV == 3 and ((y > 0.06 and x > -0.24) or math.hypot(x - SC_POS[0], y - SC_POS[1]) < 0.13)
 GRAIN_GREEN = (0.784, 0.816, 0.314)   # #C8D050 young heading ears (lv2)
 GRAIN_GOLD = (0.980, 0.863, 0.353)   # #FADC5A    # #F0C030 intended; lifted so the render reads golden yellow, not orange
 for j, y in enumerate(rows):
@@ -311,17 +312,17 @@ if LV == 2:
 if LV == 3:
     w(f'_mound = revolve([(0,0),(0.19,0),(0.205,0.012),(0.195,0.040),(0.15,0.062),(0,0.066)], segs=18) | scale(1.0, 0.85, 1.0) | smooth(angle=70) | {mat("go", (0.66, 0.48, 0.30), 0.95)}')
     w(f'mound = _mound | move(0.15, 0.255, 0.108) | group("{GB}")')
-    w(f'clearing = box(0.40, 0.30, 0.040, z0=0.085, at=(0.10, 0.30, 0)) | bevel(all, 0.018, segs=6) | smooth(angle=60) | {mat("dat_san", (0.76, 0.58, 0.42), 0.95)} | group("{GB}")')
+    w(f'clearing = box(0.62, 0.40, 0.050, z0=0.085, at=(0.08, 0.30, 0)) | bevel(all, 0.018, segs=6) | smooth(angle=60) | {mat("dat_san", (0.76, 0.58, 0.42), 0.95)} | group("{GB}")')
     w(xf_text(K.kit_leu_ra(), "leu", 0.21, 0.26, 0.172, 0, GB))
-    w(xf_text(K.kit_u_rom(), "urom", -0.005, 0.285, 0.172, 0, GB))
+    w(xf_text(K.kit_u_rom(), "urom", -0.12, 0.30, 0.135, 0, GB))
     if os.environ.get("FORMA_PROPS"):      # default: scarecrow comes from Tripo (design/assets/models/forma/tripo/ruong_bunhin_v1.glb), merged by merge_glb.py
         w(xf_text(K.kit_bu_nhin(), "bunhin", SC_POS[0], SC_POS[1], 0.108, 20, GB))
-    for q, (px, py) in enumerate(((0.30, -0.46), (-0.20, -0.47), (0.47, 0.20), (-0.47, 0.18), (0.10, 0.47))):
+    for q, (px, py) in enumerate(()):    # lv3: no tall corner plants (bare soil rim)
         w(xf_text(re.sub(r'mat\("co", color=\([^)]*\)', 'mat("co", color=(0.30, 0.486, 0.07)', K.kit_bui_co()), f"buico{q}", px, py, WH + 0.004, 40 * q, GB))
 
 # ---- bamboo stake on the bund top at the back corner, ~2.5x wall height, with twine
 if LV != 2:
-    _b0 = K.BAM; K.BAM = (0.79, 0.64, 0.37)       # pale straw bamboo ~#C9A25E lit
+    _b0 = K.BAM; K.BAM = (0.84, 0.74, 0.58)       # pale straw bamboo ~#C9A25E lit
     w(xf_text(K.kit_doan_tre(0.22, 0.0208, (0.32, 0.64)), "coc", -0.41, 0.41, WH - 0.010, 0, GB))
     w(xf_text(K.kit_khop_buoc(0.0240, 4), "cocb", -0.41, 0.41, WH - 0.010 + 0.165, 0, GB))
     K.BAM = _b0
