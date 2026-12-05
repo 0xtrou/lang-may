@@ -20,7 +20,7 @@ GLOBAL_AMP = float(sys.argv[sys.argv.index('--amp') + 1]) if '--amp' in sys.argv
 PITCH = float(sys.argv[sys.argv.index('--pitch') + 1]) if '--pitch' in sys.argv else 24.0     # roof pitch in degrees (tile UV runs along the slope)
 AMP = GLOBAL_AMP
 # per-family amplitude, tuned so the window std of L (8x8 px) per review class lands within +-25% of the concept (see the r6 report)
-AMPS = {'plaster': 4.0, 'ngoi': 4.1, 'ngoim': 4.1, 'ridge': 0.4, 'brickm': 1.0, 'lip': 1.3, 'brick': 0.30, 'floor': 0.30, 'door': 2.2, 'doorrail': 2.2, 'doorpanel': 2.2, 'doorframe': 2.2, 'woodbeam': 0.9, 'wood': 0.9}
+AMPS = {'plaster': 4.0, 'ngoi': 2.05, 'ngoim': 2.05, 'ridge': 0.4, 'brickm': 1.0, 'lip': 1.3, 'brick': 0.30, 'floor': 0.30, 'door': 2.2, 'doorrail': 2.2, 'doorpanel': 2.2, 'doorframe': 2.2, 'woodbeam': 0.9, 'wood': 0.9}
 
 
 def fbm(n, octaves, seed, aniso=(1, 1)):

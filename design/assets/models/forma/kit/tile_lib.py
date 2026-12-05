@@ -11,7 +11,7 @@ WT = 0.072                 # tile width
 ARCH = 0.0086              # arch height across the width (0.12 W)
 THICK = 0.0065             # shell thickness (0.09 W)
 RC = 0.0122                # lower corner radius (0.17 W)
-LIP_R = 0.0050             # radius of the rolled lip (diameter 0.12 W)
+LIP_R = 0.0066             # radius of the rolled lip (diameter 0.12 W)
 LEN = 0.105                # tile length along the slope
 N_ARC = 32
 SIGN = -1.0                # profile y flips under rot(0,0,-90): -1 gives a convex (bulged) visible top, +1 gave a trough
@@ -57,7 +57,7 @@ def body_stmt(name, mat_str, pitch_deg, rz, prism="_tprism"):
 
 def lip_stmt(name, mat_str, pitch_deg, rz):
     """rolled lip: a round tube (stays manifold, unlike a bevelled ring) along the lower edge and a short way up both sides"""
-    pts = rpath(WT / 2 - LIP_R * 0.4, RC, 0.0, RC + 0.004, n=8)
+    pts = rpath(WT / 2 - LIP_R * 0.4, RC, 0.0, RC + 0.004, n=8)[5:-5]      # along the rounded lower edge only, ending part-way round the corners: no upturned ends
     def surf(x):
         return THICK - ARCH * (2 * x / WT) ** 2                 # visible top surface height after the flip
     path = "[" + ",".join("(%.4f,%.4f,%.4f)" % (x, surf(x) + LIP_R * 0.05, z) for x, z in pts) + "]"

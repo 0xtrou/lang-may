@@ -23,8 +23,9 @@ PF = 0.46 + EXT             # plinth front distance from y = 0
 YE = float(os.environ.get('NHA_YE', '-0.40'))   # front eave y (a short overhang keeps the facade out of the eave shadow)
 YR = (YE + BY + 0.10) / 2   # ridge y (back eave 0.10 beyond the back wall)
 ZR = ZE + (YR - YE) * math.tan(TH)
-XW = 0.77                   # outer wall x
-EBX, YF2 = 0.55, -0.32      # end bays (single doors) are enclosed rooms whose front wall sits on the porch column line (concept crop)
+SX = float(os.environ.get('NHA_SX', '1.5'))   # house length factor: the concept house is longer than the 1.0-scale plan; bays, walls, roof run in x at true length, parts keep their size (no global stretch)
+XW = 0.77 * SX              # outer wall x
+EBX, YF2 = 0.55 * SX, -0.32      # end bays (single doors) are enclosed rooms whose front wall sits on the porch column line (concept crop)
 
 PLASTER = (0.90, 0.68, 0.28)        # concept lit plaster #F0B54A (probe: front chai #F9B84B median, gable shade #CB9145)
 PLASTER_L = (0.96, 0.82, 0.50)      # soft pale-lime patches, only slightly lighter than the wall (concept patches are low contrast; #F4E4C4 is their brightest core)
@@ -86,7 +87,7 @@ for v in range(4):
     w(f'brk{v} = inst(_brk{v}, at={lst(bpos[v])}, rot={lst(brot[v])}, scale={lst(bsc[v])}, group="{G}")')
 
 # steps (two treads, centred on the front, half the plinth width as in the concept): brick cores + brick-top slabs + front courses
-SW, SD = 0.80, 0.065
+SW, SD = PLX, 0.065          # steps: half the plinth width (concept 0.50)
 YF0 = -(PF + 0.0375)                                              # plinth front face
 STEPS = ((YF0 - SD, YF0, 0.0735, 2), (YF0 - 2 * SD, YF0 - SD, 0.0380, 1))      # (y far, y near, top z, courses)
 for si, (y0, y1, top, nco) in enumerate(STEPS):
@@ -129,10 +130,10 @@ for v in range(2):
     w(f'flt{v} = inst(_flt{v}, at={lst(tp[v])}, rot={lst(tr[v])}, scale={lst(ts[v])}, group="{G}")')
 
 # ------------------------------------------------------------------ walls (lime plaster) with door recesses
-DW, DH = float(os.environ.get('NHA_DW', '0.140')), float(os.environ.get('NHA_DH', str(round(float(os.environ.get('NHA_WALL', '0.60')) - 0.085, 3))))     # concept: double door ~0.52 of the bay pitch, door height ~94% of the wall height
-BAYX = (-0.3667, 0.0, 0.3667)
-SDX = (-0.66, 0.66)
-SDW = 0.100
+DW, DH = float(os.environ.get('NHA_DW', '0.290')), float(os.environ.get('NHA_DH', str(round(float(os.environ.get('NHA_WALL', '0.60')) - 0.085, 3))))     # concept: double door ~0.52 of the bay pitch, door height ~94% of the wall height
+BAYX = (-0.3667 * SX, 0.0, 0.3667 * SX)
+SDX = (-0.66 * SX, 0.66 * SX)
+SDW = 0.190
 for i, xc in enumerate(BAYX):
     w(f'_cutd{i} = box({DW}, 0.04, {DH}, z0={PZ + 0.012}, at=({xc}, {FY + 0.005}, 0))')
 for i, xc in enumerate(SDX):
@@ -170,9 +171,9 @@ for c in range(BC):
     z = PZ + (c + 0.5) * BH2
     off = 0.5 * (BL + 0.004) * (c % 2)
     for yy0 in (FY - 0.0085, BY + 0.0085):
-        for i in range(int(1.54 / (BL + 0.004))):
-            x = -0.77 + 0.5 * BL + i * (BL + 0.004) + off
-            if x > 0.77 - 0.5 * BL: continue
+        for i in range(int(2 * XW / (BL + 0.004))):
+            x = -XW + 0.5 * BL + i * (BL + 0.004) + off
+            if x > XW - 0.5 * BL: continue
             yy = (YF2 - 0.0085 if abs(x) > EBX else yy0) if yy0 < 0 else yy0
             if yy < 0 and any(abs(x - xc) < DW / 2 + 0.01 for xc in BAYX): continue
             if yy < 0 and any(abs(x - xc) < SDW / 2 + 0.01 for xc in SDX): continue
@@ -223,7 +224,7 @@ for i, xc in enumerate(SDX):
     door(f"ds{i}", xc, SDW, False, YF2)
 
 # ------------------------------------------------------------------ pillars on stone feet, eave beam, corbels
-PX = (-0.53, -0.1833, 0.1833, 0.53)
+PX = (-0.53 * SX, -0.1833 * SX, 0.1833 * SX, 0.53 * SX)
 PYF = -0.32
 beam_z = ZW - 0.030
 for i, px in enumerate(PX):
@@ -238,15 +239,18 @@ for i, px in enumerate(PX):
     w(f'pil{i} = revolve([{",".join("(%.4f,%.4f)" % p for p in prof)}], segs=20) | smooth(angle=60) | move({px}, {PYF}, {z0}) | {mat("wood", WOOD, 0.8)} | group("{G}")')
 # one thin porch beam directly under the eave (concept: a single dark line), and 6 small stepped corbels, symmetric about the centre line:
 # two at the end-bay outer corners, two on the thin posts, two on the big pillars (concept probe: ~30 x 38 px of the 1536 px image = 0.021 x 0.027 of the object width)
-bx("xa", 1.62, 0.030, 0.026, 0.0, PYF, beam_z - 0.004, (0.60, 0.35, 0.19), 0.85, 0.003, cname="woodbeam")
+bx("xa", 2 * XW + 0.02, 0.030, 0.026, 0.0, PYF, beam_z - 0.004, (0.60, 0.35, 0.19), 0.85, 0.003, cname="woodbeam")
 CORB_W, CORB_D, CORB_H = 0.050, 0.028, 0.062
 cpoly = f"[(0,0),(-{CORB_D},0),(-{CORB_D},0.012),(-{CORB_D * 0.65:.4f},0.012),(-{CORB_D * 0.65:.4f},0.034),(-{CORB_D * 0.3:.4f},0.034),(-{CORB_D * 0.3:.4f},0.052),(0,{CORB_H})]"
-CORBELS = [(-(XW - 0.045), YF2), ((XW - 0.045), YF2)] + [(sx * 0.53, PYF - 0.020) for sx in (-1, 1)] + [(sx * 0.1833, PYF - 0.025) for sx in (-1, 1)]
+CORBELS = [(-(XW - 0.045), YF2), ((XW - 0.045), YF2)] + [(sx * 0.53 * SX, PYF - 0.020) for sx in (-1, 1)] + [(sx * 0.1833 * SX, PYF - 0.025) for sx in (-1, 1)]
 for i, (cx_, cy_) in enumerate(CORBELS):
     w(f'corb{i} = extrude2d({cpoly}, -{CORB_W / 2}, {CORB_W / 2}) | rot(90, 0, 0) | rot(0, 0, 90) | move({cx_:.4f}, {cy_:.4f}, {beam_z - 0.004 - CORB_H + 0.0:.4f}) | {mat("woodbeam", WOOD_D, 0.85)} | group("{G}")')
 
 # ------------------------------------------------------------------ wall foot: damp band, ragged worn-plaster edge (brick chips) and hanging moss (concept: dark damp band + olive streaks above the plinth)
-FOOT_DAMP, FOOT_MOSS = (0.36, 0.25, 0.09), (0.26, 0.36, 0.05)
+FOOT_DAMP, FOOT_MOSS = (0.50, 0.36, 0.14), (0.40, 0.41, 0.11)
+ZFOOT = PZ + BC * BH2 - 0.004                                 # top of the 3-course brick base on the wall feet
+FOOT_T = os.environ.get('NHA_FOOTTEST')
+if FOOT_T: FOOT_DAMP, FOOT_MOSS = (1.0, 0.0, 0.0), (0.0, 0.0, 1.0)
 
 
 def foot_run(tag, axis, fixed, a0, a1, face):
@@ -255,25 +259,25 @@ def foot_run(tag, axis, fixed, a0, a1, face):
     for i in range(n):
         a = a0 + (i + 0.5) * (a1 - a0) / n
         wd = (a1 - a0) / n
-        hd = 0.045 + 0.045 * h(i + 31, 81)                       # damp band height, ragged
-        hm = 0.014 + 0.050 * h(i + 31, 82) ** 1.3                # moss streak, mostly short, a few long
+        hd = 0.030 + 0.040 * h(i + 31, 81)                       # damp band height, ragged
+        hm = 0.012 + 0.050 * h(i + 31, 82) ** 1.3                # moss streak, mostly short, a few long
         hc = 0.006 + 0.026 * h(i + 31, 83)                       # brick chip showing through the worn plaster
-        for nm, hh, depth, col, cn in ((f"{tag}d{i}", hd, 0.0070, FOOT_DAMP, "footdamp"), (f"{tag}m{i}", hm, 0.0100, FOOT_MOSS, "footmoss")):
+        for nm, hh, depth, col, cn in ((f"{tag}d{i}", hd, (0.03 if FOOT_T else 0.0045), FOOT_DAMP, "footdamp"), (f"{tag}m{i}", hm, (0.04 if FOOT_T else 0.0070), FOOT_MOSS, "footmoss")):
             if axis == 'y':
-                bx(nm, depth, wd * 0.96, hh, fixed + face * depth / 2, a, PZ, col, 0.95, 0.0008, cname=cn)
+                bx(nm, depth, wd * 0.96, hh, fixed + face * depth / 2, a, ZFOOT, col, 0.95, 0.0008, cname=cn)
             else:
-                bx(nm, wd * 0.96, depth, hh, a, fixed + face * depth / 2, PZ, col, 0.95, 0.0008, cname=cn)
+                bx(nm, wd * 0.96, depth, hh, a, fixed + face * depth / 2, ZFOOT, col, 0.95, 0.0008, cname=cn)
         if h(i + 31, 84) > 0.35:
             cw = wd * (0.35 + 0.4 * h(i + 31, 85))
             if axis == 'y':
-                bx(f"{tag}c{i}", 0.0090, cw, hc, fixed + face * 0.0045, a + (h(i + 31, 86) - 0.5) * wd * 0.4, PZ, BRICK[i % 3], 0.9, 0.0008, cname=f"brick{i % 3}")
+                bx(f"{tag}c{i}", 0.0200, cw, hc, fixed + face * 0.0100, a + (h(i + 31, 86) - 0.5) * wd * 0.4, ZFOOT - 0.002, BRICK[i % 3], 0.9, 0.0008, cname=f"brick{i % 3}")
             else:
-                bx(f"{tag}c{i}", cw, 0.0090, hc, a + (h(i + 31, 86) - 0.5) * wd * 0.4, fixed + face * 0.0045, PZ, BRICK[i % 3], 0.9, 0.0008, cname=f"brick{i % 3}")
+                bx(f"{tag}c{i}", cw, 0.0200, hc, a + (h(i + 31, 86) - 0.5) * wd * 0.4, fixed + face * 0.0100, ZFOOT - 0.002, BRICK[i % 3], 0.9, 0.0008, cname=f"brick{i % 3}")
 
 
 foot_run("fl", 'y', -XW, FY + 0.01, BY - 0.01, -1)         # left gable wall
 foot_run("fr", 'y', XW, FY + 0.01, BY - 0.01, 1)           # right gable wall
-for k, (xa, xb) in enumerate(((-0.55, -(0.3667 + DW / 2)), (-(0.3667 - DW / 2), -DW / 2), (DW / 2, 0.3667 - DW / 2), (0.3667 + DW / 2, 0.55))):
+for k, (xa, xb) in enumerate(((-EBX, BAYX[0] - DW / 2), (BAYX[0] + DW / 2, BAYX[1] - DW / 2), (BAYX[1] + DW / 2, BAYX[2] - DW / 2), (BAYX[2] + DW / 2, EBX))):
     foot_run(f"ff{k}", 'x', FY, xa + 0.01, xb - 0.01, -1)       # piers between the doors
 for i, px in enumerate(PX):                                    # moss collar on the stone column bases
     thick = i in (1, 2)
@@ -287,7 +291,7 @@ for sgn, nm in ((-1, "rf"), (1, "rb")):
     yy0 = YE if sgn < 0 else (YR + (YR - YE))
     sl_y = (YE + YR) / 2 if sgn < 0 else YR + (YR - YE) / 2
     sl_z = (ZE + ZR) / 2
-    w(f'{nm}deck = box(1.64, {SL + 0.02:.4f}, 0.014, z0=-0.014) | rot({math.degrees(TH) if sgn < 0 else -math.degrees(TH)}, 0, 0) | move(0, {sl_y:.4f}, {sl_z:.4f}) | {mat("deck", tuple(min(1.0, c * float(os.environ.get("NHA_DECK", "0.95"))) for c in (0.60, 0.30, 0.17)), 0.9)} | group("{G}")')
+    w(f'{nm}deck = box({2 * (XW + 0.05):.3f}, {SL + 0.02:.4f}, 0.014, z0=-0.014) | rot({math.degrees(TH) if sgn < 0 else -math.degrees(TH)}, 0, 0) | move(0, {sl_y:.4f}, {sl_z:.4f}) | {mat("deck", tuple(min(1.0, c * float(os.environ.get("NHA_DECK", "0.95"))) for c in (0.60, 0.30, 0.17)), 0.9)} | group("{G}")')
 
 # tiles: ONE proto from tile_lib (convex bulged body, rounded lower end, rolled lip as a tube), instanced for every tile
 import tile_lib as TL
@@ -302,15 +306,15 @@ for v in range(4):
 tp = [[[] for _ in range(4)] for _ in range(2)]; tr = [[[] for _ in range(4)] for _ in range(2)]; ts = [[[] for _ in range(4)] for _ in range(2)]
 tpm = [[[] for _ in range(4)] for _ in range(2)]; trm = [[[] for _ in range(4)] for _ in range(2)]; tsm = [[[] for _ in range(4)] for _ in range(2)]      # moss tiles (texture 'ngoim')
 tpn = [[[] for _ in range(4)] for _ in range(2)]; trn = [[[] for _ in range(4)] for _ in range(2)]; tsn = [[[] for _ in range(4)] for _ in range(2)]
-NR, NCOL = 14, 24
+NR, NCOL = 14, int(2 * (XW + 0.05) / 0.07) + 2
 ROWP = 0.076        # concept: exposed length ~0.75 of the tile width
 mossc = []
 for sgn in (-1, 1):
     for r in range(NR):
         for c in range(NCOL):
-            if r % 2 == 0 and c >= 23: continue                                  # even rows: 21 tiles, centred; odd rows: 22 tiles, centred
-            cx = (c - 11) * CP if r % 2 == 0 else (c - 11.5) * CP
-            if abs(cx) > 0.80: continue
+            if r % 2 == 0 and c >= NCOL - 1: continue                                  # even rows: 21 tiles, centred; odd rows: 22 tiles, centred
+            cx = (c - (NCOL - 2) / 2) * CP if r % 2 == 0 else (c - (NCOL - 1) / 2) * CP
+            if abs(cx) > XW + 0.04: continue
             v_ = float(os.environ.get("NHA_V0", "-0.012")) + r * ROWP + (h(r * 40 + c, 5) - 0.5) * 0.002
             if v_ > SL - float(os.environ.get("NHA_VMAX", "0.060")): continue
             if sgn < 0:
@@ -340,10 +344,11 @@ for si_, side in enumerate(("f", "b")):
 
 # ridge cap: half-round tiles with a raised lip, along the ridge
 w(f'_ridge = {K.hcyl(0.036, 0.120, "x", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.05, z0=0, at=(0, 0, 0))) | smooth(angle=65) | {mat("ridge4", TILE[1], 0.75)}')
-rp = [((i - 6.5) * 0.1155, YR, ZR + 0.004) for i in range(14)]
+NRP = int(math.ceil(2 * (XW + 0.05) / 0.1155))
+rp = [((i - (NRP - 1) / 2) * 0.1155, YR, ZR + 0.004) for i in range(NRP)]
 w(f'ridge = inst(_ridge, at={lst(rp)}, rot={lst([(0, 0, 0)] * len(rp))}, scale={lst([(1.0, 1.0, 1.0)] * len(rp))}, group="{G}")')
 w(f'_rlip = {K.hcyl(0.0385, 0.012, "x", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.06, z0=0, at=(0, 0, 0))) | smooth(angle=65) | {mat("ridge5", TILE[2], 0.75)}')
-lp = [((i - 7) * 0.1155, YR, ZR + 0.004) for i in range(15)]
+lp = [((i - NRP / 2) * 0.1155, YR, ZR + 0.004) for i in range(NRP + 1)]
 w(f'rlip = inst(_rlip, at={lst(lp)}, rot={lst([(0, 0, 0)] * len(lp))}, scale={lst([(1.0, 1.0, 1.0)] * len(lp))}, group="{G}")')
 
 # moss: tufts at the lower tile rows and on the brick feet
