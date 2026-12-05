@@ -109,3 +109,32 @@ Renderer của Forma (`--render`) chỉ để kiểm hình học, không dùng �
 5. Trong ngân sách tam giác.
 6. Không có khối debug, không có chữ.
 7. Đặt cạnh ảnh concept: model trông "cozy" ngang hoặc hơn ảnh concept.
+
+## 8. Dựng theo linh kiện rồi lắp ráp (chủ dự án 2026-12-05)
+
+Chủ dự án: "tách từng object luôn đi em, bờ đất, cây gỗ, từng cọng lúa,... rồi sau đó gộp lại".
+
+1. **Thư viện linh kiện** ở `design/assets/models/forma/kit/`:
+   - mỗi linh kiện một file `kit_<ten>.forma`, cùng `.glb` và một ảnh xem trước 45° đặt cạnh crop tương ứng của ảnh concept;
+   - mỗi linh kiện đứng riêng, pivot ở gốc (chỗ chạm đất).
+2. **Linh kiện cho ruộng lúa** (dùng lại cho công trình khác):
+   - Đất và nền: `kit_nen_banh_dat`, `kit_bo_dat_thang` (đoạn bờ thẳng), `kit_bo_dat_goc` (góc bờ bo), `kit_cuc_dat`, `kit_da_tron`.
+   - Nước và cỏ: `kit_mat_nuoc`, `kit_bui_co`.
+   - Lúa:
+     - `kit_la_lua`: một cọng, có 3 biến thể cong;
+     - `kit_khom_lua_xanh`: 3 biến thể, ghép từ `kit_la_lua`;
+     - `kit_bong_lua_chin`: chuỗi hạt trên cuống cong;
+     - `kit_khom_lua_chin`.
+   - Tre và gỗ: `kit_coc_tre`, `kit_doan_tre`, `kit_day_lat`, `kit_van_go`.
+   - Đồ lv2–lv3: `kit_cau_van`, `kit_gau_tre`, `kit_leu_ra`, `kit_u_rom`, `kit_bu_nhin`.
+3. **Duyệt từng linh kiện trước khi lắp:**
+   - Mỗi linh kiện phải đạt §2–§3 ở cỡ cận cảnh.
+   - Linh kiện lá lúa, khóm lúa, bờ đất gửi chủ dự án duyệt trước, vì chúng quyết định độ giống concept.
+4. **Lắp ráp:**
+   - `struct_<id>_lvN.forma` chỉ gồm lệnh `load` hoặc `inst` linh kiện cộng biến đổi vị trí, không dựng hình mới;
+   - cấp cao hơn dùng lại linh kiện của cấp thấp và thêm linh kiện.
+5. **Khi xuất cho engine:**
+   - gộp các linh kiện tĩnh của một công trình thành một mesh, một vật liệu (ADR-0003: 1 vật liệu, ít draw call);
+   - khóm lúa lặp lại để dạng instance;
+   - các part theo TASK (`base`, `rice_green`, `ready_overlay`, `fx_anchor`) vẫn tách riêng.
+6. **Đặt tên và tái dùng:** linh kiện dùng chung cho mọi công trình. Ví dụ `kit_coc_tre` và `kit_doan_tre` dùng lại cho giàn mướp, chuồng gà, hàng rào. Sửa một linh kiện thì mọi công trình dùng nó đổi theo.
