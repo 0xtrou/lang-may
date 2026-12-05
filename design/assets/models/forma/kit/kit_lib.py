@@ -36,9 +36,9 @@ LUA = (0.500, 0.790, 0.230); LUA2 = (0.640, 0.860, 0.250)
 LEAF_VARIANTS = {
     "a": ([(0, 0, 0), (0, 0.001, 0.05), (0, 0.005, 0.10), (0, 0.014, 0.148)], 0.011),   # straight (tip ~10 deg)
     "b": ([(0, 0, 0), (0, 0.003, 0.05), (0, 0.016, 0.10), (0, 0.045, 0.138)], 0.011),   # medium bend (~35 deg)
-    "c": ([(0, 0, 0), (0, 0.006, 0.055), (0, 0.032, 0.108), (0, 0.075, 0.100)], 0.011), # drooping (~60 deg, tip below apex)
+    "c": ([(0, 0, 0), (0, 0.007, 0.055), (0, 0.040, 0.105), (0, 0.090, 0.080)], 0.011), # drooping (~60 deg, tip below apex)
 }
-LEAF_COL = [(0.306, 0.541, 0.165), (0.430, 0.665, 0.205), (0.600, 0.780, 0.285), (0.788, 0.871, 0.369)]   # #4E8A2A -> #C9DE5E in 5 steps
+LEAF_COL = [(0.330, 0.600, 0.170), (0.470, 0.720, 0.215), (0.650, 0.840, 0.300), (0.830, 0.910, 0.420)]   # #4E8A2A -> #C9DE5E in 5 steps
 
 
 def _split(pts, t):
@@ -98,7 +98,7 @@ def _brush(nin, nmid, nout, seed):
         elif i < nin + nmid:
             spec.append(("b", az, 4 + 4 * h(seed + i, 2), 0.92 + 0.08 * h(seed + i, 3)))
         else:
-            spec.append(("c", az, 8 + 6 * h(seed + i, 2), 0.84 + 0.08 * h(seed + i, 3)))
+            spec.append(("c", az, 12 + 8 * h(seed + i, 2), 0.84 + 0.08 * h(seed + i, 3)))
     return spec
 
 
@@ -166,34 +166,53 @@ def _spray(name, group, cx, cy, cz, n, seed, scale=1.0):
 
 
 FUR_COL = [(0.612, 0.769, 0.353), (0.710, 0.847, 0.416), (0.498, 0.659, 0.271)]
-MOSS_BLOB = "revolve([(0,0),(1.0,0.30),(0.80,0.78),(0.35,0.97),(0,1.0)], segs=7) | smooth(angle=85)"
+MOSS_TONES = [(0.612, 0.761, 0.227), (0.710, 0.839, 0.353), (0.788, 0.871, 0.369), (0.369, 0.557, 0.165)]   # #9CC23A, #B5D65A, #C9DE5E, core #5E8E2A
+MOSS_LEAF = "sweep([(0.0085,0),(0,0.006),(-0.0085,0)], bezier([(0,0,0),(0,0.004,0.016),(0,0.012,0.030),(0,0.024,0.034)], segs=1), scale_end=0.15) | smooth(angle=85)"
+
+
+def _tuft_leaves(name, g, centres, seed, n=10):
+    """Moss tuft: n small blades (0.2-0.3 scale of a rice leaf, length ~0.015-0.035) fanned in all directions, tips slightly drooping;
+    dark core blades low in the middle, light blades outside. centres = [(x, y, z, scale)]."""
+    sets = [([], [], []) for _ in range(4)]
+    k = 0
+    for ci, (cx, cy, cz, sc0) in enumerate(centres):
+        for i in range(n):
+            core = i < n // 4
+            az = (i * 137.5 + 360 * h(seed + ci * 31 + i, 1)) % 360
+            lean = (6 + 14 * h(seed + ci * 31 + i, 2)) if core else (30 + 36 * h(seed + ci * 31 + i, 2))
+            r = (0.002 if core else 0.006 + 0.008 * h(seed + ci * 31 + i, 3))
+            x = cx + r * math.cos(math.radians(az)); y = cy + r * math.sin(math.radians(az))
+            sz = sc0 * (0.55 + 0.9 * h(seed + ci * 31 + i, 4)) * (0.8 if core else 1.0)
+            t = 3 if core else int(h(seed + ci * 31 + i, 5) * 3) % 3
+            sets[t][0].append((x, y, cz)); sets[t][1].append((-lean, 0, az + 90)); sets[t][2].append((sz, sz, sz))
+    out = []
+    for t in range(4):
+        if sets[t][0]:
+            out.append(f'_{name}{t} = {MOSS_LEAF} | {mat("reu" + str(t), MOSS_TONES[t], 0.85)}')
+            out.append(f'{name}{t} = inst(_{name}{t}, at={lst(sets[t][0])}, rot={lst(sets[t][1])}, scale={lst(sets[t][2])}, group="{g}")')
+    return out
 
 
 def _moss(name, g, boxes, n, seed, drape=None):
-    """Shaggy moss carpet from many overlapping round cushions in 3 yellow-green tones (~70% coverage of the given boxes
-    [(x0,x1,y0,y1,z)]), plus draping cushions hanging over the outer edge (drape = [(x0,x1,y,z)]). Round shapes only, no spiky fans."""
-    sets = [([], []), ([], []), ([], [])]
-    k = 0
+    """Continuous shaggy moss strip: tufts packed in rows (~70% coverage) over the given boxes [(x0,x1,y0,y1,z)] plus draping tufts over the
+    outer edge (drape = [(x0,x1,y,z)]). n = tuft density per metre of length."""
+    centres = []
     for (x0, x1, y0, y1, z) in boxes:
-        for i in range(n):
-            x = x0 + (x1 - x0) * h(seed + k, 1); y = y0 + (y1 - y0) * h(seed + k, 2)
-            r = 0.016 + 0.014 * h(seed + k, 3)
-            t = int(h(seed + k, 4) * 3) % 3
-            sets[t][0].append((x, y, z + 0.008 * h(seed + k, 5))); sets[t][1].append((r * 1.15, r, r * 0.95))
-            k += 1
+        nx = max(3, int((x1 - x0) * n))
+        rows = 3 if (y1 - y0) > 0.06 else 2
+        for r in range(rows):
+            for i in range(nx):
+                if h(seed + r * 57 + i, 7) < 0.18:
+                    continue    # leave ~15-20% soil showing
+                x = x0 + (x1 - x0) * (i + 0.5 + 0.35 * (h(seed + r * 57 + i, 1) - 0.5)) / nx
+                y = y0 + (y1 - y0) * (r + 0.5 + 0.3 * (h(seed + r * 57 + i, 2) - 0.5)) / rows
+                centres.append((x, y, z, 1.35 + 0.3 * h(seed + r * 57 + i, 3)))
     for (x0, x1, y, z) in (drape or []):
-        for i in range(max(4, int((x1 - x0) / 0.04))):
-            x = x0 + (x1 - x0) * (i + 0.5 * h(seed + k, 6)) / max(4, int((x1 - x0) / 0.04))
-            r = 0.018 + 0.010 * h(seed + k, 7)
-            t = int(h(seed + k, 8) * 3) % 3
-            sets[t][0].append((x, y + (h(seed + k, 9) - 0.5) * 0.01, z)); sets[t][1].append((r * 1.2, r * 0.9, r * 1.1))
-            k += 1
-    out = []
-    for t in range(3):
-        if sets[t][0]:
-            out.append(f'_{name}{t} = {MOSS_BLOB} | {mat("reu" + str(t), FUR_COL[t], 0.85)}')
-            out.append(f'{name}{t} = inst(_{name}{t}, at={lst(sets[t][0])}, scale={lst(sets[t][1])}, group="{g}")')
-    return out
+        nx = max(4, int((x1 - x0) * n))
+        for i in range(nx):
+            x = x0 + (x1 - x0) * (i + 0.5 * h(seed + i, 8)) / nx
+            centres.append((x, y + (h(seed + i, 9) - 0.5) * 0.008, z, 1.5))
+    return _tuft_leaves(name, g, centres, seed)
 
 
 def _fur(name, g, centres, z, n, seed, scale=1.0, outward=None):
@@ -288,7 +307,7 @@ def kit_bo_dat_thang(length=0.64):
             for yy in (-0.035, 0.0, 0.035):
                 ends.append((sx_ * (L / 2 - 0.014), yy, z, 0.050, 0.034, 0.040, 90 + (h(k * 3 + sx_ + 9, 4) - 0.5) * 10, 0.0))
     o += _da_insts("dr", g, out + inner + ends)
-    o += _moss("moss", g, [(-L / 2 + 0.02, L / 2 - 0.02, -0.050, 0.045, 0.118)], int(L * 70), 51, drape=[(-L / 2 + 0.04, L / 2 - 0.04, -0.060, 0.098)])
+    o += _moss("moss", g, [(-L / 2 + 0.02, L / 2 - 0.02, -0.050, 0.045, 0.118)], 9, 51, drape=[(-L / 2 + 0.03, L / 2 - 0.03, -0.062, 0.100)])
     return "\n".join(o)
 
 
@@ -318,7 +337,7 @@ def kit_bo_dat_goc():
             a_ += da + 0.003 / r
             i += 1
     o += _da_insts("dr", g, stones)
-    o += _moss("moss", g, [(0.02, 0.10, 0.02, 0.10, 0.118)], 14, 131)
+    o += _moss("moss", g, [(0.02, 0.11, 0.02, 0.11, 0.118)], 9, 131)
     return "\n".join(o)
 
 
@@ -370,7 +389,7 @@ def kit_reu_tham():
     g = "kit_reu_tham"
     o = ["# kit_reu_tham: mang reu tham xu 0.2 x 0.14."]
     o.append(f'base = box(0.20, 0.14, 0.03, z0=0) | bevel(all, 0.014, segs=3) | smooth(angle=85) | {mat("noc", (0.659, 0.416, 0.235), 0.95)} | group("{g}")')
-    o += _moss("moss", g, [(-0.09, 0.09, -0.06, 0.06, 0.030)], 60, 7, drape=[(-0.08, 0.08, -0.068, 0.012)])
+    o += _moss("moss", g, [(-0.09, 0.09, -0.06, 0.06, 0.030)], 13, 7, drape=[(-0.08, 0.08, -0.068, 0.012)])
     return "\n".join(o)
 
 
@@ -406,16 +425,22 @@ def kit_cay_la_to():
 
 
 def kit_bong_lua_chin():
-    """Ripe rice ear: curved stalk with a chain of 6 round grains drooping (standalone, pivot at stalk base)."""
+    """Ripe rice ear: one arched drooping stalk with ~16 small oval grains (~0.006 long) packed close on both sides (standalone, pivot at the
+    stalk base)."""
     g = "kit_bong_lua_chin"
-    o = ["# kit_bong_lua_chin: bong lua chin, cuong cong va chuoi 6 hat ru xuong."]
-    p0, p1, p2, p3 = (0, 0, 0), (0, 0.010, 0.080), (0, 0.055, 0.150), (0, 0.105, 0.110)
-    o.append(f'cuong = sweep([(0.007,0),(0,0.0045),(-0.007,0),(0,-0.0045)], bezier([{p0},{p1},{p2},{p3}], segs=5), scale_end=0.8) | smooth(angle=85) | {mat("cuong", (0.78, 0.74, 0.34), 0.8)} | group("{g}")')
-    beads = []
-    for tt in (0.55, 0.68, 0.81, 0.94, 1.0):
-        pt = bez(p0, p1, p2, p3, tt); beads.append((pt[0], pt[1] + 0.008, pt[2] - 0.010 - 0.0 * tt))
-    o.append(f'_hat = revolve([(0,0),(1.0,0.35),(0.85,0.80),(0,1.0)], segs=6) | scale(0.014, 0.014, 0.026) | smooth(angle=85) | {mat("chin", CHIN, 0.7)}')
-    o.append(f'hat = inst(_hat, at={lst(beads)}, group="{g}")')
+    o = ["# kit_bong_lua_chin: bong lua chin, cuong cong vong cung tru xuong, hat bau duc nho xep sat hai ben."]
+    p0, p1, p2, p3 = (0, 0, 0), (0, 0.006, 0.090), (0, 0.050, 0.150), (0, 0.105, 0.105)
+    o.append(f'cuong = sweep([(0.0035,0),(0,0.0025),(-0.0035,0),(0,-0.0025)], bezier([{p0},{p1},{p2},{p3}], segs=4), scale_end=0.8) | smooth(angle=85) | {mat("cuong", (0.78, 0.74, 0.34), 0.8)} | group("{g}")')
+    pos, rot, sc = [], [], []
+    for i in range(12):
+        tt = 0.40 + 0.58 * (i // 2) / 5
+        pt = bez(p0, p1, p2, p3, tt); nt = bez(p0, p1, p2, p3, min(1.0, tt + 0.02))
+        dy, dz = nt[1] - pt[1], nt[2] - pt[2]
+        ang = math.degrees(math.atan2(dy, dz))          # tangent angle from +z towards +y
+        side = 1 if i % 2 == 0 else -1
+        pos.append((side * 0.0042, pt[1], pt[2])); rot.append((-ang, 0, 0)); sc.append((1.0, 1.0, 1.0))
+    o.append(f'_hat = revolve([(0,0),(1.0,0.5),(0,1.0)], segs=4) | scale(0.0028, 0.0028, 0.0065) | smooth(angle=85) | {mat("chin", (0.886, 0.698, 0.227), 0.7)}')
+    o.append(f'hat = inst(_hat, at={lst(pos)}, rot={lst(rot)}, scale={lst(sc)}, group="{g}")')
     return "\n".join(o)
 
 

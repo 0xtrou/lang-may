@@ -69,10 +69,11 @@ for i, (x, y) in enumerate(grid):
 # ripe ears on ~55% of clumps (ready_overlay), stake, big-leaf plants
 if MODE != "green":
     for i, (x, y) in enumerate(grid):
-        if K.h(i, 30) < 0.28:
-            out.append(place(K.kit_bong_lua_chin(), f"ear{i}", x, y, 0.100 + 0.11, 360 * K.h(i, 31), grp="struct_ruonglua_lv1/ready_overlay"))
-out.append(place(K.kit_coc_tre(), "coc", HALF + 0.14, HALF + 0.14, BASE_Z + 0.05))
-for k, (px, py, ph) in enumerate(((HALF + 0.065, HALF + 0.065, 0), (-HALF - 0.065, -HALF - 0.065, 40), (-HALF - 0.065, HALF + 0.065, 80), (0.0, HALF + 0.07, 15), (-HALF - 0.07, 0.05, 130))):
+        if K.h(i, 30) < 0.32:
+            for e in range(2):
+                out.append(place(K.kit_bong_lua_chin(), f"ear{i}_{e}", x, y, 0.097 + 0.02, 360 * K.h(i * 7 + e, 31), grp="struct_ruonglua_lv1/ready_overlay"))
+out.append(place(K.kit_coc_tre(), "coc", HALF + 0.045, HALF + 0.045, BASE_Z + 0.115))
+for k, (px, py, ph) in enumerate(((-HALF - 0.065, -HALF - 0.065, 40), (-HALF - 0.065, HALF + 0.065, 80), (0.0, HALF + 0.07, 15), (-HALF - 0.07, 0.05, 130))):
     out.append(place(K.kit_cay_la_to(), f"lato{k}", px, py, BASE_Z + 0.115, ph))
 out.append("")
 print("\n".join(out))
