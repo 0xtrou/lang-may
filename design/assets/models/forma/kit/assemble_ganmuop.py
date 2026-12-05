@@ -8,14 +8,15 @@ from kit_lib import h, mat, lst
 
 out = []
 GB = "base"
-SLAB_Z = 0.07
+SLAB_Z = 0.09
+DY = -0.10
 ROT = 73.3        # ridge direction in model XY; measured 16.2 degrees rise on screen at the standard camera (concept about 15)
 SOIL = (0.80, 0.68, 0.54)
 
 
 def emit(line, rot=True):
     if rot and " | mat(" in line and "inst(" not in line:
-        line = line.replace(" | mat(", f" | rot(0, 0, {ROT}) | mat(", 1)
+        line = line.replace(" | mat(", f" | move(0, {DY}, 0) | rot(0, 0, {ROT}) | mat(", 1)
     out.append(line)
 
 
@@ -39,13 +40,20 @@ def put(text, sfx, ops, rot=True, grp=GB):
 
 # ---- soil plot: one thick soft slab with irregular rounded rim chunks, flat irregular clods, moss, sparse light sprouts (no inner recess line)
 out.append(f'slab = box(1.0, 1.0, {SLAB_Z}, z0=0) | bevel(vertical, 0.04, segs=6) | bevel(top_rim, 0.035, segs=6) | smooth(angle=75) | {mat("dat_m", SOIL, 0.95)} | group("{GB}")')
+ep, er, es = [], [], []
+for i in range(130):
+    t_ = i / 130 * 4; sd = int(t_); u_ = (t_ - sd) * 0.9 - 0.45
+    x_, y_ = ((u_, -0.495), (0.495, u_), (-u_, 0.495), (-0.495, -u_))[sd]
+    ep.append((x_, y_, 0.008 + 0.070 * h(i, 21))); er.append((0, 0, 360 * h(i, 22))); es.append((0.55 + 0.6 * h(i, 23), 0.45 + 0.5 * h(i, 24), 0.40 + 0.5 * h(i, 25)))
+out.append(f'_edge = revolve([(0,0),(0.030,0),(0.034,0.012),(0.028,0.026),(0.016,0.034),(0,0.037)], segs=14) | smooth(angle=65) | {mat("dat_e", (SOIL[0] - 0.05, SOIL[1] - 0.05, SOIL[2] - 0.04), 0.95)}')
+out.append(f'edge = inst(_edge, at={lst(ep)}, rot={lst(er)}, scale={lst(es)}, group="{GB}")')
 cp, cr, cs = [], [], []
 for i in range(90):
     x = -0.40 + 0.80 * h(i, 1); y = -0.40 + 0.80 * h(i, 2)
     cp.append((x, y, SLAB_Z + 0.001)); cr.append((0, 0, 360 * h(i, 3))); cs.append((1.0 + 1.6 * h(i, 4), 0.8 + 1.2 * h(i, 5), 0.45 + 0.3 * h(i, 6)))
 out.append(f'_clod = revolve([(0,0),(0.022,0),(0.024,0.003),(0.020,0.007),(0.012,0.010),(0.004,0.0115),(0,0.012)], segs=24) | smooth(angle=70) | {mat("dat_c", (SOIL[0] - 0.02, SOIL[1] - 0.02, SOIL[2] - 0.02), 0.95)}')
 out.append(f'clod = inst(_clod, at={lst(cp)}, rot={lst(cr)}, scale={lst(cs)}, group="{GB}")')
-K.MOSS_TONES[:] = [(0.47, 0.57, 0.20), (0.55, 0.66, 0.24), (0.62, 0.72, 0.28), (0.36, 0.46, 0.15)]
+K.MOSS_TONES[:] = [(0.55, 0.62, 0.27), (0.62, 0.70, 0.32), (0.68, 0.76, 0.36), (0.48, 0.56, 0.24)]
 centres = []
 for i in range(40):
     t = i / 40 * 4
@@ -53,25 +61,23 @@ for i in range(40):
     o_ = 0.470
     x, y = ((u, -o_), (o_, u), (-u, o_), (-o_, -u))[side]
     centres.append((x, y, SLAB_Z + 0.012, 0.9 + 0.6 * h(i, 8)))
-for ln in K._tuft_leaves("gmoss", GB, centres, 11, n=6):
+for ln in K._tuft_leaves("gmoss", GB, centres, 11, n=3):
     out.append(ln)
-for si, (sx, sy) in enumerate(((0.36, -0.28), (-0.33, 0.28), (0.18, 0.36), (-0.10, -0.38), (0.40, 0.10), (0.05, 0.05), (-0.38, -0.12), (0.12, -0.12), (-0.18, 0.12), (0.30, 0.30), (-0.30, -0.30), (0.0, -0.22))):
-    pts, rots, scs = [], [], []
-    for b in range(6):
-        a = 360 * (b + 0.4 * h(si * 6 + b, 40)) / 6
-        pts.append((sx + 0.004 * math.cos(math.radians(a)), sy + 0.004 * math.sin(math.radians(a)), SLAB_Z))
-        rots.append((0, 0, a - 90)); scs.append((0.6 + 0.4 * h(si * 6 + b, 41),) * 3)
-    for ln in K._straw_strands(f"gr{si}", GB, pts, rots, scs, (0.62, 0.74, 0.34), 0.030, droop=False):
-        out.append(ln.replace('mat("rom"', 'mat("co_m"'))
+K.CLUMPS["a"] = K._brush(2, 1, 0, 5)
+_lc = list(K.LEAF_COL); _cs = K.CLUMP_SCALE
+K.LEAF_COL[:] = [(0.44, 0.58, 0.24), (0.54, 0.70, 0.27), (0.64, 0.80, 0.30), (0.72, 0.86, 0.33), (0.78, 0.90, 0.36)]
+K.CLUMP_SCALE = 0.36
+out.append(K.clump_multi("a", [(sx, sy, SLAB_Z, 360 * h(si, 45)) for si, (sx, sy) in enumerate(((0.36, -0.28), (-0.33, 0.28), (0.18, 0.36), (-0.10, -0.38), (0.40, 0.10), (-0.38, -0.12), (0.30, 0.30), (-0.30, -0.34)))], name="sprout").replace('group="base"', f'group="{GB}"'))
+K.LEAF_COL[:] = _lc; K.CLUMP_SCALE = _cs
 
 # ---- frame geometry
-HALF, HGT = 0.31, 0.54
+HALF, HGT = 0.30, 0.50
 M = HALF / HGT
 A = math.degrees(math.atan2(HALF, HGT))
 LEG_L = 1.20 * math.hypot(HALF, HGT)
-XS = (-0.30, 0.30)
+XS = (-0.28, 0.28)
 ZC = SLAB_Z + HALF / M
-BAR_Z = (SLAB_Z + 0.16, SLAB_Z + 0.30, SLAB_Z + 0.43)
+BAR_Z = (SLAB_Z + 0.14, SLAB_Z + 0.30)
 FRONT = -1
 
 
@@ -83,17 +89,19 @@ for xi, x in enumerate(XS):
     for sg in (-1, 1):
         base_y = HALF * (1 if sg > 0 else -1)
         tilt = -A if sg < 0 else A
-        put(K.kit_doan_tre(LEG_L, 0.022, (0.17, 0.34, 0.51, 0.68, 0.85)), f"leg{xi}{sg + 1}", f"rot({tilt:.2f}, 0, 0) | move({x}, {base_y}, {SLAB_Z - 0.012})")
+        put(K.kit_doan_tre(LEG_L, 0.030, (0.17, 0.34, 0.51, 0.68, 0.85)), f"leg{xi}{sg + 1}", f"rot({tilt:.2f}, 0, 0) | move({x}, {base_y}, {SLAB_Z - 0.012})")
         wp = K.helix_pts(0.032, 0.05, LEG_L * 0.80, 3.0, 22, 0.7 * xi)
         emit(f'wrap{xi}{sg + 1} = tube([{",".join("(%.4f,%.4f,%.4f)" % p for p in wp)}], r=0.0042) | rot({tilt:.2f}, 0, 0) | move({x}, {base_y}, {SLAB_Z - 0.012}) | {mat("vine_m", K.VINE_C, 0.8)} | group("{GB}")')
-        put(K.kit_khop_buoc(0.0275, 3), f"lt{xi}{sg + 1}", f"rot({tilt:.2f}, 0, 0) | move({x}, {base_y}, {SLAB_Z - 0.012})")
-    put(K.kit_khop_buoc(0.036, 4), f"top{xi}", f"move({x}, 0, {ZC - 0.012})")
+        put(K.kit_khop_buoc(0.0360, 4), f"lt{xi}{sg + 1}", f"rot({tilt:.2f}, 0, 0) | move({x}, {base_y}, {SLAB_Z - 0.012})")
+    put(K.kit_khop_buoc(0.044, 4), f"top{xi}", f"move({x}, 0, {ZC - 0.012})")
 for bi, z in enumerate(BAR_Z):
     for sg in (-1, 1):
+        if bi == 0 and sg > 0:
+            continue                      # low rail on the front face only
         yy = face_y(sg, z) + sg * 0.020
-        put(K.kit_doan_tre(0.72, 0.0125, (0.16, 0.32, 0.48, 0.64, 0.80, 0.94)), f"rail{bi}{sg + 1}", f"rot(0, 90, 0) | move(-0.36, {yy:.4f}, {z})")
+        put(K.kit_doan_tre(0.72, 0.0160, (0.16, 0.32, 0.48, 0.64, 0.80, 0.94)), f"rail{bi}{sg + 1}", f"rot(0, 90, 0) | move(-0.36, {yy:.4f}, {z})")
         for xq, xk in enumerate(XS):
-            put(K.kit_khop_buoc(0.0185, 2), f"rj{bi}{sg + 1}{xq}", f"rot(0, 90, 0) | move({xk - 0.008}, {yy:.4f}, {z})")
+            put(K.kit_khop_buoc(0.0215, 3), f"rj{bi}{sg + 1}{xq}", f"rot(0, 90, 0) | move({xk - 0.008}, {yy:.4f}, {z})")
 put(K.kit_doan_tre(0.76, 0.0155, (0.16, 0.32, 0.48, 0.64, 0.80, 0.94)), "ridge", f"rot(0, 90, 0) | move(-0.38, 0, {ZC + 0.008})")
 
 # ---- vine stems hugging the faces (no free-standing strands)
@@ -113,7 +121,7 @@ for sg in (FRONT, 1):
     for i in range(n_l):
         x = -0.32 + 0.64 * h(i * 3 + sg + 11, 70)
         u = h(i * 5 + sg + 2, 71)
-        z = ZC - 0.05 - 0.50 * (u ** 2.2)
+        z = ZC - 0.04 - 0.46 * (u ** 3.0)
         if sg == FRONT and i % 7 == 6:
             z = SLAB_Z + 0.12 + 0.10 * h(i, 35)                     # a few hang low on the front face
         elif sg == FRONT and z < SLAB_Z + 0.22:
@@ -121,7 +129,7 @@ for sg in (FRONT, 1):
         if sg == FRONT and (-0.19 < x < 0.03 or 0.07 < x < 0.30) and 0.34 < z < ZC - 0.02:
             continue                                                 # keep the two gourds in the open
         yy = face_y(sg, z) + sg * 0.036
-        size = 0.062 + 0.026 * h(i + sg * 9, 32)
+        size = 0.054 + 0.020 * h(i + sg * 9, 32)
         rz = 360 * h(i + sg * 3, 33)
         dev = (-45 + 85 * h(i, 34))                                   # mixed orientation: turns -45..+40 degrees away from the face plane
         tn = (90 - A) * (1 if sg < 0 else -1) + dev
@@ -130,16 +138,16 @@ for sg in (FRONT, 1):
         li += 1
 
 # ---- flowers (3) on the front face, gourds: two in front under the upper rail, two extra in group ready_overlay
-for fi, (fx, fz) in enumerate(((-0.20, 0.60), (0.20, 0.50), (-0.26, 0.34))):
+for fi, (fx, fz) in enumerate(((-0.20, 0.50), (0.20, 0.44), (-0.26, 0.30), (0.04, 0.58))):
     yy = face_y(FRONT, fz) + FRONT * 0.050
-    put(K.kit_hoa_muop(1.45), f"hoa{fi}", f"rot(0, 0, 180) | rot(-25, 0, 0) | move({fx}, {yy:.3f}, {fz})")
-RZ = BAR_Z[2]
+    put(K.kit_hoa_muop(1.30), f"hoa{fi}", f"rot(0, 0, 180) | rot(-25, 0, 0) | move({fx}, {yy:.3f}, {fz})")
+RZ = ZC
 for qi, qx in enumerate((-0.08, 0.19)):
     yy = face_y(FRONT, RZ) + FRONT * 0.085
-    put(K.kit_qua_muop(0.200 + 0.010 * qi, 0.026), f"qua{qi}", f"move({qx}, {yy:.3f}, {RZ - 0.030})")
+    put(K.kit_qua_muop(0.170 + 0.008 * qi, 0.033), f"qua{qi}", f"move({qx}, {yy:.3f}, {RZ - 0.012})")
 for qi, qx in enumerate((-0.24, 0.26)):
     yy = face_y(1, RZ) - 0.075
-    put(K.kit_qua_muop(0.140, 0.033), f"qr{qi}", f"move({qx}, {yy:.3f}, {RZ - 0.030})", grp="ready_overlay")
+    put(K.kit_qua_muop(0.140, 0.033), f"qr{qi}", f"move({qx}, {yy:.3f}, {RZ - 0.012})", grp="ready_overlay")
 # tendrils at leaf-mass edges
 for ti in range(5):
     sg = FRONT if ti % 2 == 0 else 1

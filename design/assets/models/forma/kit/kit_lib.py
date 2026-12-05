@@ -1514,14 +1514,14 @@ def kit_la_muop(size=0.075, tone=0, seed=0):
     for ang, ext, w in ((90, 0.90, 1.0), (18, 0.84, 1.0), (162, 0.84, 1.0), (54, 0.86, 1.0), (126, 0.86, 1.0)):
         a = math.radians(ang)
         pts = [((f * ext * R) * math.cos(a), (f * ext * R) * math.sin(a) + 1.25 * R, zo(f * ext * R) + 0.0016) for f in (0.06, 0.16, 0.28, 0.40, 0.52, 0.64, 0.76, 0.88, 1.0)]
-        o.append(f'gn{vi} = tube([{",".join("(%.4f,%.4f,%.4f)" % p for p in pts)}], r=0.0015) | {mat("gan_la", VEIN_C, 0.8)} | group("{g}")')
+        o.append(f'gn{vi} = tube([{",".join("(%.4f,%.4f,%.4f)" % p for p in pts)}], r=0.0007) | {mat("gan_la", VEIN_C, 0.8)} | group("{g}")')
         vi += 1
         for side in (-1, 1):
             for fb in (0.40, 0.65):
                 b = (fb * ext * R) * math.cos(a), (fb * ext * R) * math.sin(a)
                 aa = a + side * math.radians(48)
                 pp = [(b[0] + (j * 0.22 * R) * math.cos(aa), b[1] + (j * 0.22 * R) * math.sin(aa) + 1.25 * R, zo(math.hypot(b[0] + (j * 0.22 * R) * math.cos(aa), b[1] + (j * 0.22 * R) * math.sin(aa))) + 0.0014) for j in (0.0, 0.3, 0.6, 1.0)]
-                o.append(f'gl{vi} = tube([{",".join("(%.4f,%.4f,%.4f)" % p for p in pp)}], r=0.0010) | {mat("gan_la", VEIN_C, 0.8)} | group("{g}")')
+                o.append(f'gl{vi} = tube([{",".join("(%.4f,%.4f,%.4f)" % p for p in pp)}], r=0.0005) | {mat("gan_la", VEIN_C, 0.8)} | group("{g}")')
                 vi += 1
     pp = [(0, 0.0, 0.0), (0, 0.18 * R, -0.004), (0, 0.42 * R, -0.008), (0, 0.72 * R, -0.006), (0, 1.0 * R, -0.001), (0, 1.25 * R, 0.003)]
     o.append(f'cuonglm = tube([{",".join("(%.4f,%.4f,%.4f)" % p for p in pp)}], r=0.0026) | {mat("vine_m", VINE_C, 0.8)} | group("{g}")')
@@ -1537,10 +1537,10 @@ def kit_qua_muop(length=0.17, r=0.036):
     prof = [(0, 0)] + [(r * a, -length * f) for f, a in zip(fr, rr)] + [(0, -length * 1.004)]
     o = ["# kit_qua_muop v3: qua muop 64 canh, 10 gan noi, cuong cong, dau hoa kho."]
     o.append(f'qua = revolve([{",".join("(%.4f,%.4f)" % p for p in prof)}], segs=64) | smooth(angle=70) | {mat("qua_m", LUFFA_C, 0.8)} | group("{g}")')
-    for q in range(10):
-        a = 36 * q + 6 * math.sin(q)
+    for q in range(7):
+        a = 360 / 7 * q + 6 * math.sin(q)
         pts = [((r * k_ * 1.010) * math.cos(math.radians(a + 5 * f_)), (r * k_ * 1.010) * math.sin(math.radians(a + 5 * f_)), -length * f_) for f_, k_ in zip(fr[3:-2], rr[3:-2])]
-        o.append(f'gan{q} = tube([{",".join("(%.4f,%.4f,%.4f)" % p for p in pts)}], r=0.0019) | {mat("gan_m", LUFFA_D, 0.8)} | group("{g}")')
+        o.append(f'gan{q} = tube([{",".join("(%.4f,%.4f,%.4f)" % p for p in pts)}], r=0.0011) | {mat("gan_m", LUFFA_D, 0.8)} | group("{g}")')
     o.append(f'cuong = tube([(0.012,0.004,0.070),(0.010,0.002,0.050),(0.006,0,0.032),(0.002,0,0.016),(0,0,0.004),(0,0,-0.003)], r=0.0040) | {mat("vine_m", VINE_C, 0.8)} | group("{g}")')
     o.append(f'tip = revolve([(0,0),(0.0040,0.0),(0.0068,-0.0035),(0.0075,-0.0070),(0.0050,-0.0115),(0.0024,-0.0150),(0,-0.016)], segs=16) | move(0, 0, {-length - 0.002:.4f}) | smooth(angle=70) | {mat("hoa_kho", (0.64, 0.50, 0.24), 0.9)} | group("{g}")')
     return "\n".join(o)
@@ -1654,3 +1654,11 @@ def kit_dat_bac(x0=-0.30, x1=0.67, y0=-0.640, y1=0.555, xr=0.640, base_h=0.160, 
     o.append(f'_peb = revolve([(0,0),(0.9,0.1),(1.0,0.4),(0.8,0.8),(0,1.0)], segs=14) | smooth(angle=60) | {mat("soi_bac", (soil[0] - 0.05, soil[1] - 0.05, soil[2] - 0.04), 0.95)}')
     o.append(f'peb = inst(_peb, at={"[" + ",".join("(%.3f,%.3f,%.3f)" % p for p in pp) + "]"}, rot={"[" + ",".join("(%.1f,%.1f,%.1f)" % p for p in pr_) + "]"}, scale={"[" + ",".join("(%.4f,%.4f,%.4f)" % p for p in ps) + "]"}, group="{g}")')
     return "\n".join(o)
+
+
+# ---- giàn mướp r6 overrides (orchestrator): olive blade #8FAE4C lit / #5E7A2E shade, dark subtle veins, smooth light-green gourds with 7 shallow ribs
+LEAF_M = [(0.62, 0.72, 0.34), (0.50, 0.60, 0.27)]
+LEAF_UNDER = (0.62, 0.72, 0.36)
+VEIN_C = (0.47, 0.58, 0.25)
+LUFFA_C = (0.50, 0.63, 0.29); LUFFA_D = (0.45, 0.57, 0.26)
+BAM = (0.80, 0.70, 0.50)
