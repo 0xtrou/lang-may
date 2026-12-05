@@ -257,3 +257,59 @@ So sánh `preview_kit/compare_concept_green_ready.png` và `kit/preview/kit_khom
 1. Chụp riêng một khóm, góc ngang và góc 45°, đặt cạnh crop concept. Phải thấy bóng dáng xòe kiểu bình hoa.
 2. Chụp ruộng ở góc 45°. Giữa các khóm phải thấy nước và bùn; lúa không che kín ruộng.
 3. Chụp cận một gốc lúa để thấy gốc chìm dưới nước.
+
+## 11. Dự phòng: Tripo sinh từng phần, agent ráp và rig (D-021)
+
+Quy trình này chỉ áp dụng khi lượt Forma kế tiếp không đạt §7, §9, §10 và `water-reference.md` §4. Orchestrator là người quyết định chuyển sang Tripo.
+
+### 1. Ảnh nguồn cho từng linh kiện
+- Mỗi linh kiện một ảnh: cắt từ concept `design/concept/m1a/`, hoặc sinh bằng Solo Engineer (miễn phí).
+- Yêu cầu ảnh:
+  - một vật duy nhất, nền trơn sáng;
+  - góc 3/4, ánh sáng đều;
+  - đúng màu §3; không có chữ.
+- Linh kiện cho ruộng lúa:
+  - khóm lúa xanh (3 biến thể) và khóm lúa chín;
+  - viên đá ráp (3–5 biến thể);
+  - cụm rêu thảm, cây lá tròn to;
+  - cọc tre có dây lạt.
+- Đáy bùn và mặt nước vẫn dựng bằng Forma, theo water-reference §2, vì đó là mặt phẳng đơn giản.
+
+### 2. Sinh bằng Tripo
+- Dùng bản **HD** (`family: hd`, ví dụ `v3.1-20260211`). Không dùng Smart Mesh Nexus v2: bản đó đã cho kết quả xấu (TASK-A008 §11).
+- Bật texture, khai báo `face_limit` rõ ràng cho từng linh kiện:
+
+  | Linh kiện | face_limit |
+  |---|---|
+  | Khóm lúa | 1,5–3k |
+  | Viên đá | 500–800 |
+  | Cụm rêu | 1–2k |
+  | Cọc | khoảng 2k |
+
+- Một `idempotency_key` cố định cho mỗi linh kiện. Không gửi lại để "thử lại miễn phí".
+- **Phiên cloud không có công cụ Tripo:** chuẩn bị ảnh và bảng thông số, gửi cho orchestrator để orchestrator chạy. Có công cụ thì tự chạy và ghi credit đã dùng.
+- Không in URL đã ký hay upload grant.
+
+### 3. Ráp
+- Chuẩn hoá từng linh kiện:
+  - 1 đơn vị = 1 m;
+  - pivot ở gốc;
+  - Y-up;
+  - gỡ meshopt bằng skill `blender-cli`.
+- Ráp bằng Python hoặc Blender headless theo bố cục §9 và §10 (lưới 7×7, xoay và scale ngẫu nhiên).
+- Gộp texture thành một atlas 512, một material cho mỗi công trình (ADR-0003).
+
+### 4. Rig
+- **Công trình** (ruộng lúa):
+  - Gió lay do shader xử lý, dùng vertex colour R làm mặt nạ gió.
+  - Các clip `build`, `harvest`, `upgrade_pop`… (TASK-A008) dùng transform của các nhóm `base` / `rice_green` / `ready_overlay`.
+  - Chỉ thêm xương (một chuỗi 2–3 xương mỗi khóm) khi clip cần uốn khóm lúa.
+- **Nhân vật và vật nuôi:**
+  - Dùng `tripo_rig_model` hoặc Blender, tối đa 60 xương.
+  - Gộp rig với các clip đã retarget thành một GLB (skill `blender-cli`).
+
+### 5. Duyệt
+Duyệt như bản Forma:
+- ảnh 45° đặt cạnh concept;
+- 7 mục ở §7;
+- số tam giác bản nguồn và runtime theo `design/assets/baseline-3d.md`.
