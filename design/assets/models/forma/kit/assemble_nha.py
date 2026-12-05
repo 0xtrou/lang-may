@@ -36,7 +36,7 @@ WOOD = (0.62, 0.355, 0.19)            # pillars: concept #B1612D (probe)
 WOOD_D = (0.50, 0.32, 0.19)
 DOOR = (0.50, 0.30, 0.165)           # door leaves: concept #6B3B22 median is lit wood; raised so the eave shadow does not turn them black
 DOOR_D = (0.44, 0.26, 0.14)          # doors: concept #6B3B22 (probe)
-STONE = (0.74, 0.70, 0.62)
+STONE = (0.58, 0.55, 0.48)
 FLOOR = [(0.73, 0.415, 0.26), (0.69, 0.385, 0.245), (0.73, 0.415, 0.26), (0.69, 0.385, 0.245)]        # concept floor tiles #CF744A (probe)
 
 
@@ -77,13 +77,9 @@ for c in range(NC):
             y = -(PF + 0.0375) + 0.5 * BL + i * (BL + 0.004) + off
             if y > PBK + 0.0375 - 0.5 * BL: continue
             brick((xx, y, z), 90, k); k += 1
-# porch nosing: a row of flat bricks along the front edge of the terrace (concept: thick bull-nose border)
+# porch nosing: large terracotta slabs with a rounded front edge (concept), not brick strips
 NOSE = 0.035
-for i in range(int(1.65 / (BL + 0.004))):
-    x = -0.825 + 0.5 * BL + i * (BL + 0.004)
-    if x > 0.825 - 0.5 * BL + 0.002: continue
-    v = int(h(i, 41) * 3) % 3
-    bpos[v].append((x, -(PF + 0.0375) + 0.5 * NOSE, PZ + 0.0065)); brot[v].append((0, 0, 0)); bsc[v].append((1.0, NOSE / BD, 0.62))
+NSL_W = 0.074
 for v in range(4):
     w(f'_brk{v} = box({BL}, {BD}, {BH}) | bevel(all, 0.0010, segs=3) | smooth(angle=65) | {mat("brick%d" % v if v < 3 else "brickm1", BRICK[min(v, 2) if v < 3 else 1], 0.9)}')
     w(f'brk{v} = inst(_brk{v}, at={lst(bpos[v])}, rot={lst(brot[v])}, scale={lst(bsc[v])}, group="{G}")')
@@ -94,9 +90,9 @@ YF0 = -(PF + 0.0375)                                              # plinth front
 STEPS = ((YF0 - SD, YF0, 0.0735, 4), (YF0 - 2 * SD, YF0 - SD, 0.0380, 2))      # (y far, y near, top z, courses)
 for si, (y0, y1, top, nco) in enumerate(STEPS):
     bx(f"stepcore{si}", SW, (y1 - y0), top - 0.008, 0.0, (y0 + y1) / 2, 0.0, BRICK[si], 0.9, 0.003, cname=f"stepb{si}")
-    nsl = int(SW / (BL + 0.004))
+    nsl = int(SW / (NSL_W + 0.004))
     for i in range(nsl):
-        bx(f"steptile{si}_{i}", SW / nsl - 0.004, (y1 - y0) - 0.004, 0.008, -SW / 2 + (i + 0.5) * SW / nsl, (y0 + y1) / 2, top - 0.008, FLOOR[i % 2], 0.85, 0.0018, cname=f"floor{i % 2}")
+        bx(f"steptile{si}_{i}", SW / nsl - 0.004, (y1 - y0) - 0.002, 0.012, -SW / 2 + (i + 0.5) * SW / nsl, (y0 + y1) / 2, top - 0.012, FLOOR[i % 2], 0.85, 0.004, cname=f"floor{i % 2}")
 sp, sr, ss = [], [], []
 for si, (y0, y1, top, nco) in enumerate(STEPS):
     for c in range(nco):
@@ -111,18 +107,23 @@ w(f'stfr = inst(_brks, at={lst(sp)}, rot={lst(sr)}, scale={lst(ss)}, group="{G}"
 tp, tr, ts, tv = [[] for _ in range(4)], [[] for _ in range(4)], [[] for _ in range(4)], 0
 NROW = 2
 PITCH_T = (PF - 0.25 + 0.0025) / NROW
-TL = PITCH_T - 0.004
-nx = int(1.58 / (TL + 0.004))
+TLY = PITCH_T - 0.003
+TLX = 0.072
+nx = int(1.58 / (TLX + 0.003))
 rows_y = [-0.25 - 0.5 * PITCH_T - j * PITCH_T for j in range(NROW)]
 for j, y in enumerate(rows_y):
     for i in range(nx):
-        x = -0.79 + 0.5 * TL + i * (TL + 0.004)
+        x = -0.79 + 0.5 * TLX + i * (TLX + 0.003)
         if abs(x) > 0.79: continue
         if abs(x) > EBX - 0.02 and y > YF2 - 0.03: continue      # under the end-bay rooms
         v = int(h(i + j * 50, 31) * 2) % 2
-        tp[v].append((x, y, PZ + 0.002)); tr[v].append((0, 0, 0)); ts[v].append((1.0, 1.0, 1.0))
+        tp[v].append((x, y, PZ + 0.0)); tr[v].append((0, 0, 0)); ts[v].append((1.0, 1.0, 1.0))
+for i in range(int(1.65 / (NSL_W + 0.004))):
+    x = -0.825 + 0.5 * NSL_W + i * (NSL_W + 0.004)
+    if x > 0.825 - 0.5 * NSL_W + 0.002: continue
+    bx(f"nose{i}", NSL_W, NOSE, 0.013, x, -(PF + 0.0375) + 0.5 * NOSE, PZ, FLOOR[i % 2], 0.85, 0.004, cname=f"floor{i % 2}")
 for v in range(2):
-    w(f'_flt{v} = box({TL}, {TL}, 0.004) | bevel(all, 0.0012, segs=2) | smooth(angle=65) | {mat("floor%d" % v, FLOOR[v], 0.8)}')
+    w(f'_flt{v} = box({TLX}, {TLY:.4f}, 0.006) | bevel(all, 0.0012, segs=2) | smooth(angle=65) | {mat("floor%d" % v, FLOOR[v], 0.8)}')
     w(f'flt{v} = inst(_flt{v}, at={lst(tp[v])}, rot={lst(tr[v])}, scale={lst(ts[v])}, group="{G}")')
 
 # ------------------------------------------------------------------ walls (lime plaster) with door recesses
@@ -200,14 +201,14 @@ def door(tag, xc, width, double, yf=FY):
         bx(f"{tag}L{l}", lw, 0.016, hh, lx, ym, z0, DOOR, 0.8, 0.0025, cname="door")
         # stiles / rails (proud)
         for sx in (-1, 1):
-            bx(f"{tag}L{l}s{sx + 1}", 0.014, 0.0045, hh - 0.01, lx + sx * (lw / 2 - 0.009), ym - 0.0098, z0 + 0.005, DOOR_D, 0.8, 0.0015, cname="doorrail")
+            bx(f"{tag}L{l}s{sx + 1}", 0.014, 0.0060, hh - 0.01, lx + sx * (lw / 2 - 0.009), ym - 0.0106, z0 + 0.005, DOOR_D, 0.8, 0.0022, cname="doorrail")
         for ri, rz in enumerate((0.006, 0.45, 0.88)):
-            bx(f"{tag}L{l}r{ri}", lw - 0.012, 0.0045, 0.013, lx, ym - 0.0098, z0 + rz * hh - (0.0 if ri < 2 else 0.013), DOOR_D, 0.8, 0.0015, cname="doorrail")
+            bx(f"{tag}L{l}r{ri}", lw - 0.012, 0.0060, 0.013, lx, ym - 0.0106, z0 + rz * hh - (0.0 if ri < 2 else 0.013), DOOR_D, 0.8, 0.0022, cname="doorrail")
         # panels: 2 columns x 3 rows
         for ci in range(2):
             for pi_, (pz0, ph) in enumerate(((0.045, 0.34), (0.48, 0.18), (0.69, 0.17))):
                 if not double and False: pass
-                bx(f"{tag}L{l}p{ci}{pi_}", (lw - 0.040) / 2 - 0.004 if double or True else 0.05, 0.0042, ph * hh, lx + (ci - 0.5) * ((lw - 0.04) / 2 + 0.004), ym - 0.0108, z0 + pz0 * hh, DOOR_D, 0.8, 0.0012, cname="doorpanel")
+                bx(f"{tag}L{l}p{ci}{pi_}", (lw - 0.040) / 2 - 0.004 if double or True else 0.05, 0.0065, ph * hh, lx + (ci - 0.5) * ((lw - 0.04) / 2 + 0.004), ym - 0.0121, z0 + pz0 * hh, DOOR_D, 0.8, 0.0028, cname="doorpanel")
     # handle rings / bolts
     if double:
         for sx in (-1, 1):
@@ -226,8 +227,10 @@ beam_z = ZW - 0.030
 for i, px in enumerate(PX):
     thick = i in (1, 2)
     r0, r1 = (0.0265, 0.0235) if thick else (0.0195, 0.0175)
-    sb, hb = (0.098, 0.058) if thick else (0.074, 0.045)
-    w(f'pbase{i} = box({sb}, {sb}, {hb}, z0={PZ}, at=({px}, {PYF}, 0)) | bevel(all, 0.004, segs=3) | smooth(angle=65) | {mat("stone", STONE, 0.95)} | group("{G}")')
+    sb, hb = (0.098, 0.078) if thick else (0.074, 0.060)
+    hb1, hb2 = hb * 0.58, hb * 0.42
+    w(f'pbase{i} = box({sb}, {sb}, {hb1:.4f}, z0={PZ}, at=({px}, {PYF}, 0)) | bevel(all, 0.003, segs=2) | smooth(angle=65) | {mat("stone", STONE, 0.95)} | group("{G}")')
+    w(f'pbcap{i} = box({sb * 0.80:.4f}, {sb * 0.80:.4f}, {hb2:.4f}, z0={PZ + hb1:.4f}, at=({px}, {PYF}, 0)) | bevel(all, 0.007, segs=2) | smooth(angle=65) | {mat("stone", STONE, 0.95)} | group("{G}")')
     z0 = PZ + hb
     prof = [(0, 0), (r0 * 1.05, 0), (r0 * 1.04, 0.004), (r0, 0.012), (r1 * 1.02, beam_z - z0 - 0.020), (r1 * 1.12, beam_z - z0 - 0.012), (r1 * 1.12, beam_z - z0 - 0.006), (0, beam_z - z0 - 0.006)]
     w(f'pil{i} = revolve([{",".join("(%.4f,%.4f)" % p for p in prof)}], segs=20) | smooth(angle=60) | move({px}, {PYF}, {z0}) | {mat("wood", WOOD, 0.8)} | group("{G}")')
@@ -247,23 +250,33 @@ for sgn, nm in ((-1, "rf"), (1, "rb")):
     yy0 = YE if sgn < 0 else (YR + (YR - YE))
     sl_y = (YE + YR) / 2 if sgn < 0 else YR + (YR - YE) / 2
     sl_z = (ZE + ZR) / 2
-    w(f'{nm}deck = box(1.64, {SL + 0.02:.4f}, 0.014, z0=-0.014) | rot({math.degrees(TH) if sgn < 0 else -math.degrees(TH)}, 0, 0) | move(0, {sl_y:.4f}, {sl_z:.4f}) | {mat("deck", tuple(min(1.0, c * float(os.environ.get("NHA_DECK", "1.0"))) for c in (0.60, 0.30, 0.17)), 0.9)} | group("{G}")')
+    w(f'{nm}deck = box(1.64, {SL + 0.02:.4f}, 0.014, z0=-0.014) | rot({math.degrees(TH) if sgn < 0 else -math.degrees(TH)}, 0, 0) | move(0, {sl_y:.4f}, {sl_z:.4f}) | {mat("deck", tuple(min(1.0, c * float(os.environ.get("NHA_DECK", "0.55"))) for c in (0.60, 0.30, 0.17)), 0.9)} | group("{G}")')
 
 # tiles
 WT = 0.070
 CP = 0.074      # column pitch (concept: ~21 tiles across the slope, width : exposed length ~1.5 : 1)
 n_arc = 32
-top = [(-WT / 2 + WT * i / n_arc, 0.009 * (2 * i / n_arc - 1) ** 2) for i in range(n_arc + 1)]
-bot = [(x, y - 0.0052) for x, y in reversed(top)]
+top = [(-WT / 2 + WT * i / n_arc, 0.0045 * (2 * i / n_arc - 1) ** 2) for i in range(n_arc + 1)]
+bot = [(x, y - 0.0042) for x, y in reversed(top)]
 prof = ",".join("(%.4f,%.4f)" % p for p in top + bot)
-tile_path = "bezier([(0,0,0),(0,0.0015,0.024),(0,0.005,0.048),(0,0.010,0.072)], segs=20)"
+tile_path = "bezier([(0,0,0),(0,0.0010,0.024),(0,0.0035,0.048),(0,0.0070,0.072)], segs=20)"
 PITCH_DEG = 90 - math.degrees(TH)
 # rounded-end outline (x across, z along the slope; the free end z=0 faces the eave)
-oc = []
-for i in range(25):
-    a = math.pi * i / 24
-    oc.append((-0.0350 * math.cos(a), 0.030 - 0.032 * math.sin(a)))      # arc from left, through the bottom, to right: z from 0.034 down to -0.002
-oc += [(0.0350, 0.085), (-0.0350, 0.085)]
+def rpath(sx, rc, zb, zt, n=8):
+    """open polyline: down the left side, round the lower-left corner, along the flat free end, round the lower-right corner, up the right side"""
+    pts = [(-sx, zt), (-sx, zb + rc)]
+    for i in range(1, n):
+        th = math.pi + (math.pi / 2) * i / n
+        pts.append((-sx + rc + rc * math.cos(th), zb + rc + rc * math.sin(th)))
+    pts.append((-sx + rc, zb)); pts.append((sx - rc, zb))
+    for i in range(1, n):
+        th = 1.5 * math.pi + (math.pi / 2) * i / n
+        pts.append((sx - rc + rc * math.cos(th), zb + rc + rc * math.sin(th)))
+    pts += [(sx, zb + rc), (sx, zt)]
+    return pts
+
+
+oc = rpath(0.0350, 0.016, -0.002, 0.085)          # concept tile: flat plate, rounded lower corners (radius ~0.23 of the width)
 otxt = "[" + ",".join("(%.4f,%.4f)" % p for p in oc) + "]"
 w(f'_tprism = extrude2d({otxt}, -0.03, 0.03) | rot(90, 0, 0)')
 for v in range(4):
@@ -298,13 +311,7 @@ for sgn in (-1, 1):
             if (r <= 1 and h(kk_, 65) > 0.45) or (r <= 4 and h(kk_, 65) > 0.80):
                 mossc.append((cx, y - 0.003 * sgn, z + 0.004, 0.40))
 # rolled lip (mũi hài): a thick rounded rim that follows the tile's rounded end (ring polygon extruded on the tile's top), one proto per colour and slope side
-ring = []
-for i in range(25):
-    a = math.pi * i / 24
-    ring.append((-0.0350 * math.cos(a), 0.030 - 0.032 * math.sin(a)))
-for i in range(24, -1, -1):
-    a = math.pi * i / 24
-    ring.append((-0.0285 * math.cos(a), 0.030 - 0.026 * math.sin(a) + 0.002))
+ring = rpath(0.0350, 0.016, -0.002, 0.030) + list(reversed(rpath(0.0285, 0.012, 0.0045, 0.030)))
 rtxt = "[" + ",".join("(%.4f,%.4f)" % p for p in ring) + "]"
 for v in range(4):
     lc = tuple(min(1.0, c * 1.26) for c in TILE[v])

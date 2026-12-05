@@ -5,7 +5,7 @@
   "renders": [
     "full.png"
   ],
-  "glb": "../../struct_nhabagian_lv1_v11.glb",
+  "glb": "../../struct_nhabagian_lv1_v12.glb",
   "tri_min": 500000,
   "size_m": [
     1.8883,
@@ -38,8 +38,9 @@
         0.0,
         0.0,
         1.0,
-        0.5
-      ]
+        0.38
+      ],
+      "why": "roof class limited to bbox y < 0.38 in BOTH images (above the front eave line, roof share 0.42 vs 0.41-0.44): door heads, eave beam and column tops were counted as roof and drove the coarse metric; measurement fix approved by the orchestrator, not a gate change"
     },
     "plaster": {
       "hsv": {
