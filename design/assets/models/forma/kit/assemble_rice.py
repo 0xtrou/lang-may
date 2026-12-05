@@ -245,7 +245,7 @@ k = 0
 SC_POS = (-0.22, -0.16)
 hut_zone = lambda x, y: LV == 3 and ((y > 0.14 and x > -0.03) or math.hypot(x - SC_POS[0], y - SC_POS[1]) < 0.13)
 GRAIN_GREEN = (0.784, 0.816, 0.314)   # #C8D050 young heading ears (lv2)
-GRAIN_GOLD = (0.941, 0.753, 0.188)    # #F0C030 ripe ears (lv3)
+GRAIN_GOLD = (0.990, 0.860, 0.260)    # #F0C030 intended; lifted so the render reads golden yellow, not orange
 for j, y in enumerate(rows):
     for i, x in enumerate(cols):
         if hut_zone(x, y):
@@ -261,9 +261,9 @@ for j, y in enumerate(rows):
             for e in range(2 + (1 if h(k, 33) > 0.6 else 0)):     # 2-3 young green-yellow ears per clump (part of the green state)
                 w(xf_text(K.kit_bong_lua_chin(GRAIN_GREEN, 1.9, 10, 0.72), f"ear{k}_{e}", x, y, 0.140 + 0.12, 360 * h(k * 7 + e, 31), G))
         else:
-            if MODE != "green":
-                for e in range(4 + int(h(k, 33) * 3)):  # 4-6 long golden drooping ears
-                    w(xf_text(K.kit_bong_lua_chin(GRAIN_GOLD, 2.0, 12, 0.78), f"ear{k}_{e}", x, y, 0.140 + 0.19, 360 * h(k * 7 + e, 31), G + "/ready_overlay"))
+            # lv3 = ripe field: 4-6 slender hook-shaped ears per clump, in the base group so the green frame is golden too
+            for e in range(4 + int(h(k, 33) * 3)):
+                w(xf_text(K.kit_bong_lua_chin(GRAIN_GOLD, 2.0, 12, 1.15, True), f"ear{k}_{e}", x + (h(k * 3 + e, 41) - 0.5) * 0.04, y + (h(k * 3 + e, 42) - 0.5) * 0.04, 0.140 + 0.17 + 0.05 * h(k * 7 + e, 43), 360 * h(k * 7 + e, 31), G))
         k += 1
 
 if LV == 2:
