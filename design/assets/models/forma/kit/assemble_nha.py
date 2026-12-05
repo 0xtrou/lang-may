@@ -245,6 +245,41 @@ CORBELS = [(-(XW - 0.045), YF2), ((XW - 0.045), YF2)] + [(sx * 0.53, PYF - 0.020
 for i, (cx_, cy_) in enumerate(CORBELS):
     w(f'corb{i} = extrude2d({cpoly}, -{CORB_W / 2}, {CORB_W / 2}) | rot(90, 0, 0) | rot(0, 0, 90) | move({cx_:.4f}, {cy_:.4f}, {beam_z - 0.004 - CORB_H + 0.0:.4f}) | {mat("woodbeam", WOOD_D, 0.85)} | group("{G}")')
 
+# ------------------------------------------------------------------ wall foot: damp band, ragged worn-plaster edge (brick chips) and hanging moss (concept: dark damp band + olive streaks above the plinth)
+FOOT_DAMP, FOOT_MOSS = (0.52, 0.37, 0.14), (0.36, 0.42, 0.10)
+
+
+def foot_run(tag, axis, fixed, a0, a1, face):
+    """boxes along a wall foot: axis 'y' for a side wall at x = fixed, axis 'x' for a front wall at y = fixed; face = outward normal sign"""
+    n = max(2, int((a1 - a0) / 0.045))
+    for i in range(n):
+        a = a0 + (i + 0.5) * (a1 - a0) / n
+        wd = (a1 - a0) / n
+        hd = 0.045 + 0.045 * h(i + 31, 81)                       # damp band height, ragged
+        hm = 0.014 + 0.050 * h(i + 31, 82) ** 1.3                # moss streak, mostly short, a few long
+        hc = 0.006 + 0.026 * h(i + 31, 83)                       # brick chip showing through the worn plaster
+        for nm, hh, depth, col, cn in ((f"{tag}d{i}", hd, 0.0060, FOOT_DAMP, "footdamp"), (f"{tag}m{i}", hm, 0.0085, FOOT_MOSS, "footmoss")):
+            if axis == 'y':
+                bx(nm, depth, wd * 0.96, hh, fixed + face * depth / 2, a, PZ, col, 0.95, 0.0008, cname=cn)
+            else:
+                bx(nm, wd * 0.96, depth, hh, a, fixed + face * depth / 2, PZ, col, 0.95, 0.0008, cname=cn)
+        if h(i + 31, 84) > 0.35:
+            cw = wd * (0.35 + 0.4 * h(i + 31, 85))
+            if axis == 'y':
+                bx(f"{tag}c{i}", 0.0046, cw, hc, fixed + face * 0.0023, a + (h(i + 31, 86) - 0.5) * wd * 0.4, PZ, BRICK[i % 3], 0.9, 0.0008, cname=f"brick{i % 3}")
+            else:
+                bx(f"{tag}c{i}", cw, 0.0046, hc, a + (h(i + 31, 86) - 0.5) * wd * 0.4, fixed + face * 0.0023, PZ, BRICK[i % 3], 0.9, 0.0008, cname=f"brick{i % 3}")
+
+
+foot_run("fl", 'y', -XW, FY + 0.01, BY - 0.01, -1)         # left gable wall
+foot_run("fr", 'y', XW, FY + 0.01, BY - 0.01, 1)           # right gable wall
+for k, (xa, xb) in enumerate(((-0.55, -(0.3667 + DW / 2)), (-(0.3667 - DW / 2), -DW / 2), (DW / 2, 0.3667 - DW / 2), (0.3667 + DW / 2, 0.55))):
+    foot_run(f"ff{k}", 'x', FY, xa + 0.01, xb - 0.01, -1)       # piers between the doors
+for i, px in enumerate(PX):                                    # moss collar on the stone column bases
+    thick = i in (1, 2)
+    sb_ = 0.098 if thick else 0.074
+    bx(f"pmoss{i}", sb_ + 0.004, sb_ + 0.004, 0.012, px, PYF, PZ, FOOT_MOSS, 0.95, 0.002, cname="footmoss")
+
 # ------------------------------------------------------------------ roof: deck, rafter ends, fascia, tiles (4 colours), ridge cap, moss
 SL = (ZR - ZE) / math.sin(TH)        # slope length from the eave edge to the ridge
 for sgn, nm in ((-1, "rf"), (1, "rb")):
@@ -252,16 +287,16 @@ for sgn, nm in ((-1, "rf"), (1, "rb")):
     yy0 = YE if sgn < 0 else (YR + (YR - YE))
     sl_y = (YE + YR) / 2 if sgn < 0 else YR + (YR - YE) / 2
     sl_z = (ZE + ZR) / 2
-    w(f'{nm}deck = box(1.64, {SL + 0.02:.4f}, 0.014, z0=-0.014) | rot({math.degrees(TH) if sgn < 0 else -math.degrees(TH)}, 0, 0) | move(0, {sl_y:.4f}, {sl_z:.4f}) | {mat("deck", tuple(min(1.0, c * float(os.environ.get("NHA_DECK", "0.70"))) for c in (0.60, 0.30, 0.17)), 0.9)} | group("{G}")')
+    w(f'{nm}deck = box(1.64, {SL + 0.02:.4f}, 0.014, z0=-0.014) | rot({math.degrees(TH) if sgn < 0 else -math.degrees(TH)}, 0, 0) | move(0, {sl_y:.4f}, {sl_z:.4f}) | {mat("deck", tuple(min(1.0, c * float(os.environ.get("NHA_DECK", "0.95"))) for c in (0.60, 0.30, 0.17)), 0.9)} | group("{G}")')
 
 # tiles
 WT = 0.072
-CP = 0.0735      # column pitch (concept: ~21 tiles across the slope, width : exposed length ~1.5 : 1)
-n_arc = 32
-top = [(-WT / 2 + WT * i / n_arc, 0.0045 * (2 * i / n_arc - 1) ** 2) for i in range(n_arc + 1)]
-bot = [(x, y - 0.0042) for x, y in reversed(top)]
+CP = 0.0700      # column pitch (concept: ~21 tiles across the slope, width : exposed length ~1.5 : 1)
+n_arc = 24
+top = [(-WT / 2 + WT * i / n_arc, 0.0086 * (2 * i / n_arc - 1) ** 2) for i in range(n_arc + 1)]
+bot = [(x, y - 0.0065) for x, y in reversed(top)]
 prof = ",".join("(%.4f,%.4f)" % p for p in top + bot)
-tile_path = "bezier([(0,0,0),(0,0.0010,0.024),(0,0.0035,0.048),(0,0.0070,0.072)], segs=20)"
+tile_path = "bezier([(0,0,0),(0,0.0012,0.024),(0,0.0042,0.048),(0,0.0085,0.072)], segs=20)"
 PITCH_DEG = 90 - math.degrees(TH)
 # rounded-end outline (x across, z along the slope; the free end z=0 faces the eave)
 def rpath(sx, rc, zb, zt, n=8):
@@ -278,7 +313,7 @@ def rpath(sx, rc, zb, zt, n=8):
     return pts
 
 
-oc = rpath(0.0350, 0.016, -0.002, 0.085)          # concept tile: flat plate, rounded lower corners (radius ~0.23 of the width)
+oc = rpath(0.0350, 0.022, -0.002, 0.085, n=12)          # concept tile: flat plate, rounded lower corners (radius ~0.23 of the width)
 otxt = "[" + ",".join("(%.4f,%.4f)" % p for p in oc) + "]"
 w(f'_tprism = extrude2d({otxt}, -0.03, 0.03) | rot(90, 0, 0)')
 for v in range(4):
@@ -288,14 +323,15 @@ for v in range(4):
 tp = [[[] for _ in range(4)] for _ in range(2)]; tr = [[[] for _ in range(4)] for _ in range(2)]; ts = [[[] for _ in range(4)] for _ in range(2)]
 tpm = [[[] for _ in range(4)] for _ in range(2)]; trm = [[[] for _ in range(4)] for _ in range(2)]; tsm = [[[] for _ in range(4)] for _ in range(2)]      # moss tiles (texture 'ngoim')
 tpn = [[[] for _ in range(4)] for _ in range(2)]; trn = [[[] for _ in range(4)] for _ in range(2)]; tsn = [[[] for _ in range(4)] for _ in range(2)]
-NR, NCOL = 14, 22
+NR, NCOL = 14, 24
 ROWP = 0.060        # concept: exposed length ~0.75 of the tile width
 mossc = []
 for sgn in (-1, 1):
     for r in range(NR):
         for c in range(NCOL):
-            if r % 2 == 0 and c >= 21: continue                                  # even rows: 21 tiles, centred; odd rows: 22 tiles, centred
-            cx = (c - 10) * CP if r % 2 == 0 else (c - 10.5) * CP
+            if r % 2 == 0 and c >= 23: continue                                  # even rows: 21 tiles, centred; odd rows: 22 tiles, centred
+            cx = (c - 11) * CP if r % 2 == 0 else (c - 11.5) * CP
+            if abs(cx) > 0.80: continue
             v_ = float(os.environ.get("NHA_V0", "-0.012")) + r * ROWP + (h(r * 40 + c, 5) - 0.5) * 0.002
             if v_ > SL - float(os.environ.get("NHA_VMAX", "0.060")): continue
             if sgn < 0:
@@ -313,7 +349,7 @@ for sgn in (-1, 1):
             if (r <= 1 and h(kk_, 65) > 0.45) or (r <= 4 and h(kk_, 65) > 0.80):
                 mossc.append((cx, y - 0.003 * sgn, z + 0.004, 0.40))
 # rolled lip (mũi hài): a thick rounded rim that follows the tile's rounded end (ring polygon extruded on the tile's top), one proto per colour and slope side
-ring = rpath(0.0350, 0.016, -0.002, 0.030) + list(reversed(rpath(0.0285, 0.012, 0.0045, 0.030)))
+ring = rpath(0.0350, 0.022, -0.002, 0.030, n=12) + list(reversed(rpath(0.0275, 0.016, 0.0055, 0.030, n=12)))
 rtxt = "[" + ",".join("(%.4f,%.4f)" % p for p in ring) + "]"
 for v in range(4):
     lc = tuple(min(1.0, c * 1.26) for c in TILE[v])

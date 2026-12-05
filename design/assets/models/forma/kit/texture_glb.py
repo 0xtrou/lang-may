@@ -57,8 +57,8 @@ def tex_plaster(n=512):
     streak = fbm(n, 5, 12, aniso=(1.0, 0.18))              # vertical damp streaks: stretched along v
     stain = np.clip(fbm(n, 3, 13), 0, None)
     fine = fbm(n, 8, 15)
-    patch = np.clip((fbm(n, 3, 16) + 0.35 * fbm(n, 6, 17) - 0.40) * 7.0, 0, 1)        # irregular pale-lime patches with soft edges (concept: lighter than the wall, #F4E4C4 core)
-    m = 1.0 + AMP * (0.045 * mott + 0.035 * streak - 0.025 * stain + 0.075 * fine) + 0.30 * patch
+    patch = np.clip((fbm(n, 3, 16) + 0.35 * fbm(n, 6, 17) - 0.62) * 7.0, 0, 1)        # irregular pale-lime patches with soft edges (concept: lighter than the wall, #F4E4C4 core)
+    m = 1.0 + AMP * (0.045 * mott + 0.035 * streak - 0.025 * stain + 0.075 * fine) + 0.26 * patch
     # warm / cool drift (lime vs damp ochre): a small per-channel tilt
     tint = fbm(n, 3, 14)
     rgb = np.stack([m * (1 + AMP * 0.012 * tint), m * (1 + 0.04 * patch), m * (1 - AMP * 0.030 * tint) * (1 + 0.45 * patch)], -1)
@@ -70,9 +70,9 @@ def tex_tile(n=256, seed=21):
     fine = fbm(n, 7, seed + 3)
     v = np.linspace(0, 1, n)[:, None] * np.ones((1, n))     # v = 0 is the free (lower) end of the tile
     edge = np.exp(-v / 0.08)                                # darker lower edge / lip shadow
-    top = np.clip((v - 0.75) / 0.25, 0, 1) * 0.10           # slightly lighter worn top
+    top = np.clip((v - 0.60) / 0.40, 0, 1) * 0.12           # slightly lighter worn top
     wear = speckle(n, seed + 1, 0.02, 2)
-    m = 1.0 + AMP * (0.07 * streak + 0.075 * fine - 0.14 * edge - 0.05 * wear) + top
+    m = 1.0 + AMP * (0.12 * streak + 0.040 * fine - 0.16 * edge - 0.05 * wear) + top
     return np.stack([m, m, m * (1 - AMP * 0.015 * streak)], -1)
 
 

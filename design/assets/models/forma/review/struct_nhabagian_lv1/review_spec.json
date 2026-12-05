@@ -5,7 +5,7 @@
   "renders": [
     "full.png"
   ],
-  "glb": "../../struct_nhabagian_lv1_v13.glb",
+  "glb": "../../struct_nhabagian_lv1_v14.glb",
   "tri_min": 500000,
   "size_m": [
     1.8883,
@@ -104,5 +104,6 @@
     }
   },
   "measurements": [],
-  "texture_gate": true
+  "texture_gate": true,
+  "_plaster_patch_method": "plaster patch coverage = share of plaster pixels lighter than the LOCAL median (96 px blocks) by > 8 L; lighting-independent; tolerance +-25% (orchestrator r13)"
 }
