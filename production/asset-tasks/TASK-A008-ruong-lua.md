@@ -226,3 +226,20 @@ Tự chấm: lv2: mương và bờ phủ rêu, cầu bè, lúa cao có bông non
 | lv3 | 214.592 |
 
 lv2 vượt mức 200k khoảng 12k; lv3 trong mức 230k. Nước mương lv2 dùng cùng vật liệu và cùng thông số viewer với lv1 #32.
+
+**lv2 #35 và lv3 #36 đến #41 (vòng 4 đến 9, 2026-12-05):**
+
+- Vòng 4 (#36, commit d17d70f): lv3 bông cong móc câu, vàng; bù nhìn cao 0,30 thân `#E0C070` tay ngang vai 0,16 nón phẳng 0,10; mái lều 7 dải rạ riêng mỗi mái, mép răng cưa, đè bậc 0,01, xen `#D9B060`/`#CFA555`, có tre nóc và thanh ngang (mái sau đã nghiêng đúng nhưng orchestrator chấm vẫn lơ lửng); rổ húc nón cụt vát miệng, ô đan hai tông, dây võng (orchestrator chấm: úp ngược, quai gãy góc). lv2 212.340 tam giác, lv3 207.120.
+- Props (lều, bù nhìn, rổ húc) TẠM DỪNG theo orchestrator, chờ chủ dự án quyết Tripo hay Forma. Chưa dùng Tripo.
+- Vòng 5 (#37, commit e21da36): khóm lúa thấp còn ~0,20 (lá 0,17, scale 1,15), bông ngắn ~0,05 và ít hơn. lv3 192.492.
+- Vòng 6 (#38, commit 815d5ff): lưới khóm 8×8 (cách 0,105) phủ kín tới mép, chừa góc gò lều và chỗ bù nhìn; 5–6 bông, hạt 2,2×, 14 hạt, `#F5C838`; mầm xanh ở mép bờ đổi sang tông rêu. lv3 229.800.
+- Vòng 7 (#39, commit fdddb13): chỉnh hue: bông `#F8D848` (R giảm ~8%), lá `#C0D050` đến `#E8D860`, cỏ mép sáng tông rêu. 229.800.
+- Vòng 8 (#40, commit bcf8b0b): thêm hỗ trợ `emissive` vào `mat()` (kit_lib.py); bông emissive 0,32; lá `#C8D058` đến `#EEE070`. Vòng này tạm giảm AO viewer xuống 0,54 (đã bỏ ở vòng 9). 229.800.
+- Vòng 9 (#41, commit 832d4e6, ỨNG VIÊN lv3): lá dưới `#CED870` đến trên `#F2E27A`, emissive lá 0,10 (`K.LEAF_EMIS`), bông `#FADC5A`; viewer chuẩn lv1 (AO 0,9). 229.800 tam giác. Đo cùng hộp trên cả hai ảnh (orchestrator): concept (179,147,28), model (154,116,31), lệch R −14%, G −21%; chấp nhận tạm, dừng chỉnh màu.
+
+| Cấp | Tam giác (index GLB) | File |
+|---|---|---|
+| lv2 (#35) | 212.340 | `struct_ruonglua_lv2_v2.forma/.glb` |
+| lv3 (#41) | 229.800 | `struct_ruonglua_lv3_v2.forma/.glb` |
+
+Ảnh: `design/assets/models/forma/preview_v2/cmp_lv2.png`, `cmp_lv3.png`. Kit: `design/assets/models/forma/kit/` (`kit_lib.py`, `assemble_rice.py lv`). Lỗi props còn mở: mái sau lều tách rời, nón bù nhìn tách khỏi đầu và cọc xuyên nón, rổ húc úp ngược, dây quai gãy góc.
