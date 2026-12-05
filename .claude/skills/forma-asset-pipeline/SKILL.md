@@ -224,9 +224,12 @@ python3 -I .claude/skills/forma-asset-pipeline/scripts/render_asset.py <asset>.g
   - the triangles.
 
   Use renders only as a second check.
-- **Don't name a cause you have not tested.** "Too dark because of the gamma bug" was wrong: the
-  colour literals had been tuned against the bug, so removing it changed nothing on screen. State
-  the measured difference; name a cause only after changing it and re-measuring.
+- **Don't name a cause, or withdraw one, without a test that changes only that factor.** On nhà
+  lv1 r1 the reviewer first blamed the gamma bug, then withdrew that because the refactor changed
+  nothing on screen. The withdrawal was the mistake: the refactor deliberately preserved the old,
+  double-converted output, so it could not test the cause. The real test was to re-render the same
+  geometry with the concept's sRGB passed once. That cut dark pixels from 25.6% to 9.5% (concept
+  5.0%), so the gamma bug was the cause. Name or withdraw a cause only after that kind of test.
 - **Render after every export.** The review refuses a render older than its GLB (NOT ASSESSED).
 - Exit code 2 means the render failed. Report NOT ASSESSED, not an old image.
 
