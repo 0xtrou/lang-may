@@ -261,3 +261,5 @@ lv2 vượt mức 200k khoảng 12k; lv3 trong mức 230k. Nước mương lv2 d
 **lv2 sửa theo duyệt (2026-12-05):** hạt bông nhám 0,88 hết lóe kim loại; cầu ván phóng (2,0 x 1,1 x 1,6) đặt vắt qua mương phải (0,585, -0,20); bờ ngoài và nền mương đổi sang đất bo tròn (bevel 0,035, cao 0,115) có tua rêu, đáy mương nâu đậm để nước hiện rõ. Còn lại: bờ ngoài vẫn là khối đất trơn, chưa có viền cỏ dày như concept; cầu chưa to bằng concept; lv1 giữ 660.572, lv2 1.323.248. File `struct_ruonglua_lv2_v3.glb`.
 
 **lv2 vòng sau duyệt d0beb13 (2026-12-05):** lá nhám 0,95; cầu ván làm lại bằng 6 tấm ván xẻ + 2 thanh ngang, đặt lên bờ ngoài và mép bờ chính, nghiêng nhẹ; bỏ cọc góc ở lv2; bờ ngoài tuft rêu dày hơn (n=9), bevel 0,05, màu đất sáng hơn; cổ bùn dùng chung với lv1. Còn: bờ ngoài vẫn là tấm đất phẳng, chưa có hồ sơ mềm dốc xuống nước và một khối đất liền như concept. lv2 1.354.856 tam giác.
+
+**lv1 v7 (2026-12-05):** cổ bùn nâng 3 mm trên mặt nước, lá có mảnh chồng 1,5% để giấu nắp khớp, cọc dày x1,3. 674.972 tam giác, review PASS. Còn: điểm trắng ở mép cổ bùn, dải màu mờ trên lá. File `struct_ruonglua_lv1_v7.forma/.glb`.

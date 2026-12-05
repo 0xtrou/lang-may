@@ -90,6 +90,9 @@ def leaf_parts(v, name, segs=3):
         w0 = max(wd(t0), 1e-4); w1 = max(wd(t1), hw * 0.02)
         # sweep along +x (stable frame; a path close to +z gave an unstable start frame and a kink at every piece), then rotate x -> z
         part_x = [(p[2], p[1], p[0]) for p in part]
+        if k < NP - 1:      # overlap the next piece by 1.5 % of the blade so the end cap is buried inside it (no seam notch)
+            q = part_x[-1]; r_ = part_x[-2]
+            part_x = part_x[:-1] + [(q[0] + 0.015 * (q[0] - r_[0]) * 3, q[1] + 0.015 * (q[1] - r_[1]) * 3, q[2] + 0.015 * (q[2] - r_[2]) * 3)]
         lines.append(f'{name}{k + 1} = sweep({prof(w0)}, {_bz(part_x, segs)}, scale_end={w1 / w0:.3f}) | smooth(angle=85) | rot(0, -90, 0) | {mat("lua%d%s" % (k + 1, v), _leaf_col(k), 0.95, emis=LEAF_EMIS)}')
         t0 = t1
     return lines

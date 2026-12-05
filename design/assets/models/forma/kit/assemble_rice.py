@@ -273,7 +273,7 @@ for j, y in enumerate(rows):
                 w(xf_text(K.kit_bong_lua_chin(GRAIN_GOLD, 1.2, 0, 1.0, True, 0.32, 18), f"ear{k}_{e}", x + (h(k * 3 + e, 41) - 0.5) * 0.04, y + (h(k * 3 + e, 42) - 0.5) * 0.04, 0.140 + 0.150 + 0.03 * h(k * 7 + e, 43), 360 * h(k * 7 + e, 31), G))
         k += 1
 
-_cp = [(px_, py_, 0.1490) for pl_ in CL.values() for (px_, py_, pz_, th_) in pl_]
+_cp = [(px_, py_, 0.1515) for pl_ in CL.values() for (px_, py_, pz_, th_) in pl_]
 w(f'_collar = revolve([(0,0),(0.020,0),(0.017,0.004),(0.012,0.009),(0.008,0.0105),(0,0.0105)], segs=16) | smooth(angle=70) | {mat("bun_collar", (0.66, 0.54, 0.38), 1.0)}')
 w(f'collar = inst(_collar, at={lst(_cp)}, group="{G}")')
 for v_, pl_ in CL.items():
@@ -317,7 +317,7 @@ if LV == 3:
 # ---- bamboo stake on the bund top at the back corner, ~2.5x wall height, with twine
 if LV != 2:
     _b0 = K.BAM; K.BAM = (0.79, 0.64, 0.37)       # pale straw bamboo ~#C9A25E lit
-    w(xf_text(K.kit_doan_tre(0.22, 0.016, (0.32, 0.64)), "coc", -0.41, 0.41, WH - 0.010, 0, GB))
-    w(xf_text(K.kit_khop_buoc(0.0185, 4), "cocb", -0.41, 0.41, WH - 0.010 + 0.165, 0, GB))
+    w(xf_text(K.kit_doan_tre(0.22, 0.0208, (0.32, 0.64)), "coc", -0.41, 0.41, WH - 0.010, 0, GB))
+    w(xf_text(K.kit_khop_buoc(0.0240, 4), "cocb", -0.41, 0.41, WH - 0.010 + 0.165, 0, GB))
     K.BAM = _b0
 print("\n".join(out))
