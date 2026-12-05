@@ -13,12 +13,12 @@ G = "base"
 w = out.append
 
 PZ = 0.095                  # plinth top
-ZW = PZ + float(os.environ.get('NHA_WALL', '0.44'))   # wall top
-TH = math.radians(float(os.environ.get('NHA_PITCH', '24')))     # roof pitch
+ZW = PZ + float(os.environ.get('NHA_WALL', '0.60'))   # wall top
+TH = math.radians(float(os.environ.get('NHA_PITCH', '26')))     # roof pitch
 ZE = ZW + 0.010             # eave z
 FY, BY = -0.25, float(os.environ.get('NHA_BY', '0.45'))        # front / back wall outer planes (deeper house: the concept gable is ~17% of the object width)
 PBK = BY + 0.05             # plinth back edge
-EXT = float(os.environ.get('NHA_EXT', '0.36'))   # deeper terrace in front: the concept's floor + steps band below the doors is 0.40 of the object height (model r6: 0.28)
+EXT = float(os.environ.get('NHA_EXT', '0.0'))   # deeper terrace in front: the concept's floor + steps band below the doors is 0.40 of the object height (model r6: 0.28)
 PF = 0.46 + EXT             # plinth front distance from y = 0
 YE = float(os.environ.get('NHA_YE', '-0.34'))   # front eave y (a short overhang keeps the facade out of the eave shadow)
 YR = (YE + BY + 0.10) / 2   # ridge y (back eave 0.10 beyond the back wall)
@@ -34,10 +34,10 @@ MORTAR = (0.77, 0.54, 0.41)
 TILE = [(0.60, 0.29, 0.155), (0.58, 0.28, 0.15), (0.62, 0.31, 0.165), (0.56, 0.27, 0.145)]   # concept roof #CF6234 median (probe); small tone spread
 WOOD = (0.69, 0.38, 0.18)            # pillars: concept #B1612D (probe)
 WOOD_D = (0.50, 0.32, 0.19)
-DOOR = (0.70, 0.52, 0.30)           # door leaves: concept #6B3B22 median is lit wood; raised so the eave shadow does not turn them black
-DOOR_D = (0.62, 0.45, 0.26)          # doors: concept #6B3B22 (probe)
+DOOR = (0.50, 0.30, 0.165)           # door leaves: concept #6B3B22 median is lit wood; raised so the eave shadow does not turn them black
+DOOR_D = (0.44, 0.26, 0.14)          # doors: concept #6B3B22 (probe)
 STONE = (0.74, 0.70, 0.62)
-FLOOR = [(0.72, 0.41, 0.255), (0.60, 0.33, 0.21), (0.81, 0.465, 0.295), (0.66, 0.37, 0.235)]        # concept floor tiles #CF744A (probe)
+FLOOR = [(0.73, 0.415, 0.26), (0.69, 0.385, 0.245), (0.73, 0.415, 0.26), (0.69, 0.385, 0.245)]        # concept floor tiles #CF744A (probe)
 
 
 def bx(name, sx, sy, sz, x, y, z0, colour, rough=0.9, bev=0.003, grp=G, cname=None):
@@ -116,7 +116,7 @@ for v in range(4):
     w(f'flt{v} = inst(_flt{v}, at={lst(tp[v])}, rot={lst(tr[v])}, scale={lst(ts[v])}, group="{G}")')
 
 # ------------------------------------------------------------------ walls (lime plaster) with door recesses
-DW, DH = float(os.environ.get('NHA_DW', '0.140')), float(os.environ.get('NHA_DH', '0.345'))     # concept: double door ~0.52 of the bay pitch, door height ~94% of the wall height
+DW, DH = float(os.environ.get('NHA_DW', '0.140')), float(os.environ.get('NHA_DH', str(round(float(os.environ.get('NHA_WALL', '0.60')) - 0.085, 3))))     # concept: double door ~0.52 of the bay pitch, door height ~94% of the wall height
 BAYX = (-0.3667, 0.0, 0.3667)
 SDX = (-0.66, 0.66)
 SDW = 0.100
