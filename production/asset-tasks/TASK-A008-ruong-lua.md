@@ -122,3 +122,7 @@ Công trình **không có xương** (ADR-0003). Mọi chuyển động là trans
 
 1. `build` 1,2 s có quá dài khi mở thẻ liên tục không? Playtest M1.
 2. Gió bằng shader cần shader chung có tham số gió. Chốt ở spike; nếu đổi thì cập nhật mọi task công trình.
+
+## 11. Nhật ký
+
+- 2026-12-05: chủ dự án duyệt **một** lần dùng credit Tripo cho lv1 (chọn "Dựng thật model lv1 bằng Tripo"). `image_to_model` từ `struct_ruonglua_lv1.png`, Smart Mesh Nexus v2, tam giác, `face_limit` 2500, texture standard (2K, sẽ hạ về 512 khi bake), delight bật. Khoá idempotency `langmay-struct-ruonglua-lv1-v1`.
