@@ -3,7 +3,7 @@
 > **Status**: Draft
 > **Owned By**: art-director
 > **Last Updated**: 2026-12-05
-> **Art Director Sign-Off (AD-ART-BIBLE)**: CONCERNS (accepted) 2026-12-05 — chạy trong phiên (solo, không spawn agent). Đã sửa: §3 khung UI theo §7; §4/§5 thẻ tên đổi từ lam sang nâu gỗ vì giữ tường xanh lơ (§6); §7 chốt màn hình ngang. Còn mở: §5 nhân vật chính chung chưa có loài và dáng (xử lý ở `/story-bible`); §8 NOT ASSESSED — chưa có ngân sách hiệu năng (`performance.*` trống) nên chưa kiểm được chuẩn texture riêng có vừa mobile không.
+> **Art Director Sign-Off (AD-ART-BIBLE)**: CONCERNS (accepted) 2026-12-05 — chạy trong phiên (solo, không spawn agent). Đã sửa: §3 khung UI theo §7; §4/§5 thẻ tên đổi từ lam sang nâu gỗ vì giữ tường xanh lơ (§6); §7 chốt màn hình ngang. Còn mở: §5 nhân vật chính: đã chốt là người chibi tại `/story-bible`; §8 NOT ASSESSED — chưa có ngân sách hiệu năng (`performance.*` trống) nên chưa kiểm được chuẩn texture riêng có vừa mobile không.
 > **Canon:** `design/material/material-bible.md` (MB). Mọi luật về màu, trang phục, kiến trúc dẫn MB và không trái dòng `owner`. Ảnh concept chuẩn: `design/concept/scenes-v2/base.png`, `neighborhood_v2.png`.
 
 `/art-bible` writes these nine sections in this order and replaces each
@@ -101,7 +101,7 @@ holding its placeholder is incomplete; a later run fills only those.
 
 ## 5. Character Design Direction
 
-- **Nhân vật người chơi** (`owner` 2026-12-05): **một nhân vật chính chung, cố định** cho mọi người chơi; 12 con giáp là NPC. Người chơi khác nhau ở bảng tên, quần áo, phụ kiện. *Còn mở: nhân vật chính là con gì, dáng ra sao.*
+- **Nhân vật người chơi** (`owner` 2026-12-05): **một nhân vật chính chung, cố định** cho mọi người chơi; 12 con giáp là NPC. Người chơi khác nhau ở bảng tên, quần áo, phụ kiện. Nhân vật chính là **người**, dáng chibi ấm, 3D theo phong cách game (`owner` 2026-12-05, xem story bible §1).
 - **Phân biệt ở một cái nhìn:**
   - Người chơi: đi tự do, thẻ tên nâu gỗ chữ trắng ngà (§4).
   - Con giáp NPC: không bảng tên; gắn với ô, nhà hoặc điểm chung (đình, chợ); lặp động tác nghề đọc được từ bóng dáng (cày, cào thóc, đạp máy tuốt).
