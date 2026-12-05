@@ -311,7 +311,7 @@ for sgn, nm in ((-1, "rf"), (1, "rb")):
 # tiles: ONE proto from tile_lib (convex bulged body, rounded lower end, rolled lip as a tube), instanced for every tile
 import tile_lib as TL
 WT = TL.WT
-CP = 0.0700      # column pitch: neighbours touch (concept: gap ~0.04 W, rows staggered by half a tile)
+CP = 0.0700 * TL.S      # column pitch: neighbours touch (concept: gap ~0.04 W, rows staggered by half a tile)
 PITCH_DEG = 90 - math.degrees(TH)
 w(TL.prism_stmt())
 for v in range(4):
@@ -324,8 +324,8 @@ tp = [[[] for _ in range(4)] for _ in range(2)]; tr = [[[] for _ in range(4)] fo
 tpm = [[[] for _ in range(4)] for _ in range(2)]; trm = [[[] for _ in range(4)] for _ in range(2)]; tsm = [[[] for _ in range(4)] for _ in range(2)]      # moss tiles (texture 'ngoim')
 tpc = [[[[] for _ in range(4)] for _ in range(2)] for _ in range(2)]; trc = [[[[] for _ in range(4)] for _ in range(2)] for _ in range(2)]; tsc = [[[[] for _ in range(4)] for _ in range(2)] for _ in range(2)]
 tpn = [[[] for _ in range(4)] for _ in range(2)]; trn = [[[] for _ in range(4)] for _ in range(2)]; tsn = [[[] for _ in range(4)] for _ in range(2)]
-NR, NCOL = int(SL / 0.062) + 2, int(2 * (XW + 0.11) / 0.07) + 2
-ROWP = 0.062        # concept: exposed length ~0.75 of the tile width
+ROWP = 0.062 * TL.S        # concept: exposed length ~0.75 of the tile width
+NR, NCOL = int(SL / ROWP) + 2, int(2 * (XW + 0.11) / CP) + 2
 mossc = []
 for sgn in (-1, 1):
     for r in range(NR):
@@ -333,8 +333,8 @@ for sgn in (-1, 1):
             if r % 2 == 0 and c >= NCOL - 1: continue                                  # even rows: 21 tiles, centred; odd rows: 22 tiles, centred
             cx = (c - (NCOL - 2) / 2) * CP if r % 2 == 0 else (c - (NCOL - 1) / 2) * CP
             if abs(cx) > XW + 0.10: continue
-            v_ = float(os.environ.get("NHA_V0", "-0.012")) + r * ROWP + (h(r * 40 + c, 5) - 0.5) * 0.002
-            if v_ > SL - float(os.environ.get("NHA_VMAX", "0.060")): continue
+            v_ = float(os.environ.get("NHA_V0", str(-0.012 * TL.S))) + r * ROWP + (h(r * 40 + c, 5) - 0.5) * 0.002
+            if v_ > SL - float(os.environ.get("NHA_VMAX", str(0.060 * TL.S))): continue
             if sgn < 0:
                 y = YE + v_ * math.cos(TH); z = ZE + v_ * math.sin(TH)
             else:
@@ -368,21 +368,21 @@ for si_, side in enumerate(("f", "b")):
         if os.environ.get('NHA_RIM', '0') == '1': w(f'rim{side}{v} = inst(_rim{side}{v}, at={lst(tp[si_][v])}, rot={lst(tr[si_][v])}, scale={lst(ts[si_][v])}, group="{G}")')
 
 # ridge cap: half-round tiles with a raised lip, along the ridge
-w(f'_ridge = {K.hcyl(0.032, 0.084, "x", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.05, z0=0, at=(0, 0, 0))) | smooth(angle=65) | {mat("ridge4", TILE[1], 0.75)}')
+w(f'_ridge = {K.hcyl(0.032 * TL.S, 0.084 * TL.S, "x", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.05, z0=0, at=(0, 0, 0))) | smooth(angle=65) | {mat("ridge4", TILE[1], 0.75)}')
 for sgn_, side_ in ((-1, 'f'), (1, 'b')):
     ang = math.degrees(TH) if sgn_ < 0 else -math.degrees(TH)
-    w(f'_rake{side_} = {K.hcyl(0.029, 0.084, "y", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.05, z0=0, at=(0, 0, 0))) | smooth(angle=65) | rot({ang:.3f}, 0, 0) | {mat("ridge4", TILE[1], 0.75)}')
-    nseg = int(math.ceil(SL / 0.0745))
+    w(f'_rake{side_} = {K.hcyl(0.029 * TL.S, 0.084 * TL.S, "y", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.05, z0=0, at=(0, 0, 0))) | smooth(angle=65) | rot({ang:.3f}, 0, 0) | {mat("ridge4", TILE[1], 0.75)}')
+    nseg = int(math.ceil(SL / (0.0745 * TL.S)))
     pos_r = []
     for sx_ in (-1, 1):
         for i_ in range(nseg):
-            v_ = 0.042 + i_ * 0.0745
+            v_ = 0.042 * TL.S + i_ * 0.0745 * TL.S
             if v_ > SL + 0.02: continue
             yy_ = (YE + v_ * math.cos(TH)) if sgn_ < 0 else ((YR + (YR - YE)) - v_ * math.cos(TH))
-            pos_r.append((sx_ * (XW + 0.075), yy_, ZE + v_ * math.sin(TH) + 0.004))
+            pos_r.append((sx_ * (XW + 0.04 * TL.S), yy_, ZE + v_ * math.sin(TH) + 0.004 * TL.S))
     w(f'rake{side_} = inst(_rake{side_}, at={lst(pos_r)}, rot={lst([(0, 0, 0)] * len(pos_r))}, scale={lst([(1.0, 1.0, 1.0)] * len(pos_r))}, group="{G}")')
-NRP = int(math.ceil(2 * (XW + 0.075) / 0.0745)) + 1
-rp = [((i - (NRP - 1) / 2) * 0.0745, YR, ZR + 0.004) for i in range(NRP)]
+NRP = int(math.ceil(2 * (XW + 0.04 * TL.S) / (0.0745 * TL.S))) + 1
+rp = [((i - (NRP - 1) / 2) * 0.0745 * TL.S, YR, ZR + 0.004 * TL.S) for i in range(NRP)]
 w(f'ridge = inst(_ridge, at={lst(rp)}, rot={lst([(0, 0, 0)] * len(rp))}, scale={lst([(1.0, 1.0, 1.0)] * len(rp))}, group="{G}")')
 if False: w(f'_rlip = {K.hcyl(0.0385, 0.012, "x", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.06, z0=0, at=(0, 0, 0))) | smooth(angle=65) | {mat("ridge5", TILE[2], 0.75)}')
 lp = []

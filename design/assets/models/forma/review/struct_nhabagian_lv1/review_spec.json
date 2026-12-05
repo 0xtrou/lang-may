@@ -5,12 +5,12 @@
   "renders": [
     "full.png"
   ],
-  "glb": "../../struct_nhabagian_lv1_v22.glb",
+  "glb": "../../struct_nhabagian_lv1_v23.glb",
   "tri_min": 500000,
   "size_m": [
-    2.1047,
+    2.1564,
     1.1691,
-    2.7878
+    2.8622
   ],
   "size_tol_pct": 10,
   "silhouette_iou_min": 0.8,
@@ -103,7 +103,27 @@
       ]
     }
   },
-  "measurements": [],
+  "measurements": {
+    "roof_tiles_per_row": {
+      "concept": "~19 (front eave edge ~1085 px / tile pitch ~57 px; pitch read on a 400 px crop with 7 tiles, concept_probe crop 560 330 960 460)",
+      "model_r22": "~36 (2*(XW+0.11)/0.070)",
+      "model_r23": "~19 (TS 1.85)"
+    },
+    "roof_rows_front_slope": {
+      "concept": "~7-8 (column x=850, roof y 143..447 = 304 px / row pitch 43 px)",
+      "model_r22": "~14-16 (SL/0.062)",
+      "model_r23": "~8 (TS 1.85)"
+    },
+    "floor_tiles_along_front": {
+      "concept": "12 cycles over 710 px (FFT of a row at y=700..720, slope -0.11, x 420..1130) = 59 px pitch",
+      "model_r22": "~30 over the terrace (2*FLX/0.074), ~32 px pitch"
+    },
+    "plinth_brick_rows": {
+      "concept": "3 rows incl. the nosing course (visual count on a 3x crop of x 40..560 y 640..920), brick ~40 px long",
+      "model_r22": "5 courses of 25 px bricks"
+    },
+    "_method": "kit/ scripts: FFT/period counts in scratchpad (period.py, row FFT), column scan meas2.py; counts are estimates (+-2), not gates"
+  },
   "texture_gate": true,
   "_plaster_patch_method": "plaster patch coverage = share of plaster pixels lighter than the LOCAL median (96 px blocks) by > 8 L; lighting-independent; tolerance +-25% (orchestrator r13)",
   "exceptions": [

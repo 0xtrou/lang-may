@@ -16,6 +16,7 @@ import io, json, math, os, struct, sys
 import numpy as np
 from PIL import Image
 
+TS = float(os.environ.get('NHA_TS', '1.0'))                       # roof tile size factor (same env as tile_lib)
 GLOBAL_AMP = float(sys.argv[sys.argv.index('--amp') + 1]) if '--amp' in sys.argv else 1.0
 PITCH = float(sys.argv[sys.argv.index('--pitch') + 1]) if '--pitch' in sys.argv else 24.0     # roof pitch in degrees (tile UV runs along the slope)
 AMP = GLOBAL_AMP
@@ -204,6 +205,7 @@ def main(src, dst):
         k = fam_of_mat[mi]
         if k is None or 'pbrMetallicRoughness' not in m: continue
         pre, gen, size, proj = FAMILY[k]
+        if pre in ('ngoim', 'ngoi', 'lip', 'ridge'): size = (size[0] * TS, size[1] * TS)      # texture covers one (scaled) tile
         name = m['name']
         global AMP
         AMP = GLOBAL_AMP * AMPS.get(pre, 1.0)
