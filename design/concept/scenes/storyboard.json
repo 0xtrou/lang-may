@@ -1,0 +1,24 @@
+{
+  "out": "lang_may_10s_raw.mp4",
+  "images": {"base": "base.png", "withchar": "withchar.png", "upgraded": "upgraded.png", "sunset": "sunset.png"},
+  "crop_center_y": 470,
+  "focus": [760, 520],
+  "sprite": {"box": [240, 570, 450, 830], "threshold": 70, "walk": {"t0": 0.3, "t1": 2.2, "from": [-200, 110]}},
+  "icons": {"file": "icons.png"},
+  "coins": 5380,
+  "tap_value": 15,
+  "taps": [
+    {"t": 2.5, "at": [1215, 375], "label": "Cà chua"},
+    {"t": 3.1, "at": [1565, 355], "label": "Bí đỏ"},
+    {"t": 3.7, "at": [505, 625], "label": "Cam, chuối"}
+  ],
+  "producers": [{"at": [750, 455]}, {"at": [95, 400]}],
+  "hud": {"title": "Làng Mây", "subtitle": "nông trại idle · làng quê Bắc Bộ"},
+  "cards": {"title": "Chọn một thẻ", "pick": 1, "items": [
+    {"name": "Cây vải", "lines": ["+1 cây", "15 quả / 2 giờ"]},
+    {"name": "Ao sen", "lines": ["Mùa hè:", "giá món +10%"]},
+    {"name": "Giá chợ", "lines": ["Nông sản", "+3%"]}
+  ]},
+  "toast": "Ao sen nở rộ · có cư dân mới",
+  "end": {"title": "Làng Mây", "sub": "concept cozy idle 3D · animatic từ ảnh AI"}
+}

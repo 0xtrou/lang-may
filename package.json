@@ -1,0 +1,16 @@
+{
+  "name": "lang-may",
+  "private": true,
+  "type": "module",
+  "description": "Repo tooling for Làng Mây (commit linting).",
+  "scripts": {
+    "prepare": "husky",
+    "commitlint": "commitlint --edit"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.2.4",
+    "@commitlint/config-conventional": "21.2.4",
+    "husky": "9.1.7"
+  },
+  "packageManager": "pnpm@12.11.2"
+}

@@ -1,0 +1,183 @@
+<title>Làng Mây</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion-leaning everyday: a cheerful game pitch, warm and playful but readable
+   IDEA a game's store page / trailer sheet: the demo video first, then how it plays and how it is made
+   PICTURE the 10-second animatic, full width under the title
+   COLOUR ground white / night earth; terracotta roof, rice-field green, lotus pink accent
+   TYPE Baloo 2 (rounded, game lettering) + Be Vietnam Pro
+   LAYOUT laptop: title row, video full width, then two-column bands; phone: stacked, video first */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16130f);--ink:light-dark(#2b2118,#f3ebe0);--soft:light-dark(#6b5a4a,#c9b9a6);--roof:light-dark(#c4552f,#e2774f);--leaf:light-dark(#3f8a3a,#79c06d);--lotus:light-dark(#d94f8c,#f08bb6);--panel:light-dark(#fbf3ea,#221d17);--line:light-dark(#ead9c6,#3a3128)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(40px,6vw,64px);color:var(--roof);font-weight:800}
+h2{font-size:clamp(26px,3vw,36px);font-weight:800;margin-bottom:14px}
+h3{font-size:22px;font-weight:700;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:20px}
+.lede{font-size:18px;color:var(--soft);max-width:60ch;margin:6px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.tag.g{border-color:var(--leaf);color:var(--leaf)}.tag.r{border-color:var(--roof);color:var(--roof)}.tag.p{border-color:var(--lotus);color:var(--lotus)}
+video{width:100%;display:block;border-radius:22px;background:#000;aspect-ratio:16/9;box-shadow:0 0 0 4px var(--line)}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+.green{background:color-mix(in srgb,var(--leaf) 10%,var(--bg))}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+.loop{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;counter-reset:s}
+.step{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:14px}
+.step b{display:block;font-family:"Baloo 2";font-size:20px;color:var(--leaf)}
+.step span{font-size:14px;color:var(--soft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:12px;text-align:center}
+.card img{border-radius:14px;aspect-ratio:1;object-fit:cover;width:100%}
+.card b{display:block;font-family:"Baloo 2";font-size:20px;margin-top:6px}
+.card span{font-size:14px;color:var(--soft)}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+figure{margin:0}
+figure img{border-radius:16px;width:100%;display:block}
+figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+pre{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-size:13.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 12px}
+button{font:600 14px "Be Vietnam Pro";border:2px solid var(--roof);color:var(--roof);background:transparent;border-radius:999px;padding:8px 16px;cursor:pointer;min-height:40px}
+button:hover{background:color-mix(in srgb,var(--roof) 12%,transparent)}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px}
+.cast div{border-left:5px solid var(--lotus);padding:4px 0 4px 12px}
+ul{margin:0 0 12px;padding-left:20px}
+@media(max-width:600px){.cards{grid-template-columns:1fr 1fr 1fr;gap:8px}.card b{font-size:16px}.card span{font-size:13px}.gal{grid-template-columns:1fr}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Làng Mây</h1>
+      <p class="lede">Nghiên cứu cho game mới: nông trại idle 3D kiểu sa bàn, làng quê Bắc Bộ, cư dân là thú bông. Mỗi lần lên cấp, chọn một trong ba thẻ nâng cấp.</p>
+    </div>
+    <div class="tags"><span class="tag g">Cozy · idle farming</span><span class="tag r">Thẻ nâng cấp kiểu roguelite</span><span class="tag p">3D sa bàn, bóng đổ thật</span></div>
+  </div>
+  <video src="video/lang_may_10s.mp4" poster="img/poster.jpg" controls playsinline muted loop autoplay></video>
+  <p class="note">Demo 10 giây là animatic dựng từ ảnh AI (đi bộ, thu hoạch, chọn thẻ, nông trại lớn lên, hoàng hôn), chưa phải gameplay 3D thật. Tên "Làng Mây" là tên tạm.</p>
+</div></section>
+
+<section class="band green"><div class="wrap grid2">
+  <div>
+    <h2>Thể loại là gì</h2>
+    <p>Game trong ảnh tham chiếu là <b>cozy idle farming</b> (nông trại nhàn rỗi, thư giãn) lai <b>chọn thẻ nâng cấp</b> kiểu roguelite, đặt trong cảnh 3D sa bàn có ánh sáng thật.</p>
+    <ul>
+      <li><b>Idle:</b> cây cho sản lượng theo giờ ("15 quả / 2 giờ"), có đồng hồ cát; tài nguyên vẫn tăng khi không chơi.</li>
+      <li><b>Thẻ nâng cấp:</b> mỗi mốc chọn 1 trong 3 (thêm cây, tăng giá món theo mùa, tăng giá nông sản).</li>
+      <li><b>Cozy:</b> không combat, không thua, cư dân thú hài hước, phiên ngắn, quay lại nhiều lần mỗi ngày.</li>
+      <li><b>Hợp nền tảng:</b> mobile và Steam; bán một lần trên PC, gói trang trí trên mobile.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Vòng chơi</h2>
+    <div class="loop">
+      <div class="step"><b>Trồng, nuôi</b><span>Ruộng, ao sen, cây ăn quả sinh hàng theo giờ</span></div>
+      <div class="step"><b>Thu hoạch</b><span>Chạm để gom, xu bay về quầy</span></div>
+      <div class="step"><b>Nấu, chế biến</b><span>Món theo mùa, giá cao hơn</span></div>
+      <div class="step"><b>Bán, tặng</b><span>Chợ phiên, tình cảm với hàng xóm</span></div>
+      <div class="step"><b>Chọn thẻ</b><span>1 trong 3 nâng cấp, mỗi ván khác nhau</span></div>
+      <div class="step"><b>Làng lớn lên</b><span>Cư dân mới, nhà mới, mùa mới</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+  <div>
+    <h2>Vì sao trông như 3D thật</h2>
+    <div class="scroll"><table>
+      <tr><th>Thấy trên màn hình</th><th>Kỹ thuật</th></tr>
+      <tr><td>Bóng mái, cây đổ dài và sắc trên nền</td><td>Đèn mặt trời với shadow map thời gian thực, chia tầng theo khoảng cách</td></tr>
+      <tr><td>Mép bóng mềm, xa thì nhoè</td><td>Lọc mềm bóng (PCF / soft shadows)</td></tr>
+      <tr><td>Tối dưới ghế, giữa đá cuội</td><td>Ambient occlusion (SSAO) hoặc contact shadows</td></tr>
+      <tr><td>Cỏ dày tối ở gốc, nhận bóng</td><td>Cỏ instancing, màu đậm dần theo chiều cao</td></tr>
+      <tr><td>Nắng vàng, bóng ngả tím xanh</td><td>Color grading ấm, ánh sáng môi trường lạnh</td></tr>
+      <tr><td>Mép trên dưới mờ như mô hình</td><td>Depth of field kiểu tilt-shift</td></tr>
+    </table></div>
+  </div>
+  <div>
+    <h2>Làm được bằng Unity URP không</h2>
+    <p>Được. URP 17 trong repo có đủ: bóng mặt trời nhiều tầng, SSAO, post-processing (bloom, color grading, depth of field).</p>
+    <p><b>Trên mobile cần tiết kiệm:</b></p>
+    <ul>
+      <li>Tối đa 2 tầng bóng, khoảng cách bóng ngắn vì camera cố định.</li>
+      <li>Cỏ nhận bóng nhưng không đổ bóng; dùng GPU instancing.</li>
+      <li>SSAO bản nhẹ, hoặc texture bóng giả dưới chân nhân vật và đồ vật.</li>
+      <li>Camera sa bàn cố định nên có thể bake ánh sáng gián tiếp, chỉ để bóng mặt trời chạy thời gian thực (đổi giờ trong ngày).</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band green"><div class="wrap">
+  <h2>Thẻ nâng cấp trong demo</h2>
+  <div class="cards">
+    <div class="card"><img src="img/card_vai.jpg" alt="Chậu cây vải sai quả"><b>Cây vải</b><span>+1 cây · 15 quả / 2 giờ</span></div>
+    <div class="card"><img src="img/card_sen.jpg" alt="Bông sen hồng trên lá"><b>Ao sen</b><span>Mùa hè: giá món +10%</span></div>
+    <div class="card"><img src="img/card_cho.jpg" alt="Bí đỏ, rau muống, ớt và xu"><b>Giá chợ</b><span>Nông sản +3%</span></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Ảnh đã gen</h2>
+  <div class="gal">
+    <figure><img src="img/base.jpg" alt="Sân nhà làng quê buổi sáng"><figcaption>Cảnh nền: nhà ngói, sân gạch, ao sen, giàn bí, đống rơm.</figcaption></figure>
+    <figure><img src="img/withchar.jpg" alt="Chú nghé đội nón lá trên đường đất"><figcaption>Thêm nhân vật: chú nghé đội nón lá (cắt ra làm sprite đi bộ).</figcaption></figure>
+    <figure><img src="img/upgraded.jpg" alt="Nông trại đã nâng cấp"><figcaption>Sau khi chọn thẻ: cây vải, sen nở, cư dân mới (mèo, vịt).</figcaption></figure>
+    <figure><img src="img/sunset.jpg" alt="Nông trại lúc hoàng hôn"><figcaption>Đổi giờ: hoàng hôn, bóng đổ dài sang trái, đèn lồng sáng.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band green"><div class="wrap grid2">
+  <div>
+    <h2>Prompt phong cách</h2>
+    <p>Dán trước mọi prompt cảnh. Các biến thể bắt đầu bằng "SAME FRAME, SAME CAMERA… ONLY CHANGE" để giữ bố cục.</p>
+    <pre id="style">STYLE: cozy stylized 3D game screenshot, real-time render (Unity HDRP / Unreal look). Miniature diorama feel: high three-quarter top-down camera at about 45 degrees, slight tilt-shift depth of field blurring the top and bottom edges. Chunky, rounded, toy-like shapes with soft bevelled edges; clay and soft-plastic materials; oversized roof tiles and stones you can count. Dense, tall, swaying stylized grass that receives shadows, darker at the roots. Warm late-morning sun: crisp real-time directional shadows from roofs, trees and props cast across the ground, soft penumbra, ambient occlusion under furniture and between pebbles, cool blue-violet shadow tint, warm golden key light, gentle bloom. Saturated pastel palette: fresh greens, terracotta, cream, lotus pink, sky blue. Characters are plush toy-like anthropomorphic animals with big heads, small bodies, simple dot eyes, soft fur. Clean, cheerful, no grime. No text, no UI, no watermark, no logos.
+SETTING: an original Vietnamese northern countryside village (Bắc Bộ) — not Japanese, not European, not Chinese.</pre>
+    <button type="button" data-copy="style">Chép prompt phong cách</button> <span id="copied" class="note" aria-live="polite"></span>
+  </div>
+  <div>
+    <h2>Prompt cảnh nền</h2>
+    <pre id="base">SCENE 1.1 – EXT. LÀNG MÂY FARMYARD – LATE MORNING
+Fixed high diorama camera. Centre: a small Vietnamese village house with a low terracotta-tile roof with gently curved ends, ochre plastered walls, wooden lattice doors, a front porch with round wooden columns, and a sun-dried brick courtyard (sân gạch) with a woven bamboo tray of drying rice. Left: a lotus pond with pink lotus flowers and round leaves, a small wooden plank jetty. Back: a clump of feathery green bamboo and a big banana plant, a stack of golden rice straw (đống rơm). Right: neat vegetable beds with ripe red tomatoes, green morning-glory (rau muống), orange pumpkins on a bamboo trellis, and a low brick wall with a moss-covered village gate. Foreground: a winding dirt path with pebbles running from the bottom-left to the house, wooden crates of fruit, a clay water jar (chum), a little wooden cart. Leave the dirt path empty of characters. Strong real shadows from the roof, bamboo and trellis across the courtyard and path.</pre>
+    <button type="button" data-copy="base">Chép prompt cảnh</button>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+  <div>
+    <h2>Concept gốc: Làng Mây</h2>
+    <p>Không chép game tham chiếu. Lấy cấu trúc thể loại, đổi toàn bộ chất liệu sang làng quê Bắc Bộ: sân gạch phơi thóc, ao sen, luỹ tre, đống rơm, giàn bí, chum nước, cổng làng rêu.</p>
+    <div class="cast">
+      <div><b>Nghé</b><br><span class="note">Chủ vườn, đội nón lá, chậm mà chăm</span></div>
+      <div><b>Mèo</b><br><span class="note">Áo bà ba xanh, lo sân thóc và sổ sách</span></div>
+      <div><b>Vịt</b><br><span class="note">Khăn đỏ, giữ ao sen, hay buôn chuyện</span></div>
+    </div>
+  </div>
+  <div>
+    <h2>Bước tiếp</h2>
+    <ul>
+      <li>Chạy <code>/game-research</code> cho hướng này: số liệu thị trường cozy idle, giá, đánh giá.</li>
+      <li>Chốt mùa và Tết làm sự kiện (cấy, gặt, Trung thu, Tết).</li>
+      <li>Prototype Unity: một sân, camera sa bàn, bóng mặt trời đổi theo giờ, chạm thu hoạch, màn chọn thẻ.</li>
+    </ul>
+    <p class="note">Tham chiếu: trailer một game indie cozy idle 3D đăng trong nhóm Indie Game Devs (chưa rõ tên game). Ảnh ở đây đều là ảnh AI gen mới.</p>
+  </div>
+</div></section>
+
+<script>
+{
+  document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+    const t=document.getElementById(b.dataset.copy).textContent;const o=document.getElementById('copied');
+    try{await navigator.clipboard.writeText(t);o.textContent='Đã chép.'}catch(e){o.textContent='Không chép được, hãy bôi đen để chép.'}
+  }));
+}
+</script>
