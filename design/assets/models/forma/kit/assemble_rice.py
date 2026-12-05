@@ -12,7 +12,7 @@ MODE = sys.argv[1] if len(sys.argv) > 1 else "full"
 LV = int(sys.argv[2]) if len(sys.argv) > 2 else 1
 G = f"struct_ruonglua_lv{LV}"
 GB = G + "/base"
-WALL = (0.77, 0.684, 0.481)      # #B9733A
+WALL = (0.563, 0.434, 0.200)      # #B9733A
 WALL_TOP = (0.788, 0.541, 0.306)  # #C98A4E
 out = [f"# struct_ruonglua_lv{LV} v2 (section 12). Sinh boi assemble_rice.py."]
 w = out.append
@@ -47,11 +47,11 @@ if LV == 1:
 if LV == 2:
     thin_leaves(1.40)       # blade length 0.15 * 1.4 = 0.21
     K.CLUMPS.update({"a": K._brush(4, 6, 4, 10), "b": K._brush(4, 6, 5, 40), "c": K._brush(4, 6, 4, 70)})   # 14-15 leaves, many drooping
-    K.LEAF_COL[:] = [(0.52, 0.64, 0.26), (0.64, 0.80, 0.28), (0.74, 0.86, 0.30), (0.82, 0.90, 0.32), (0.88, 0.94, 0.36)]   # #6FA83A -> #B8D84A, lifted for thin blades
+    K.LEAF_COL[:] = [(0.237, 0.375, 0.052), (0.375, 0.612, 0.061), (0.516, 0.718, 0.071), (0.646, 0.793, 0.082), (0.755, 0.873, 0.106)]   # #6FA83A -> #B8D84A, lifted for thin blades
 elif LV == 3:
     thin_leaves(1.80, 0.0072)       # broader smooth blades, length 0.225, clump ~0.27 tall (D-025: rice height per concept)
     K.CLUMPS.update({"a": K._brush(3, 5, 4, 10), "b": K._brush(3, 5, 4, 40), "c": K._brush(3, 5, 4, 70)})
-    K.LEAF_COL[:] = [(0.60, 0.62, 0.30), (0.85, 0.88, 0.38), (0.90, 0.90, 0.40), (0.95, 0.91, 0.42), (1.0, 0.92, 0.46)]   # #CED870 lower -> #F2E27A upper
+    K.LEAF_COL[:] = [(0.325, 0.349, 0.071), (0.699, 0.755, 0.119), (0.793, 0.793, 0.133), (0.893, 0.813, 0.148), (1.000, 0.832, 0.181)]   # #CED870 lower -> #F2E27A upper
     K.LEAF_EMIS = 0.10   # #A8B840 -> #E0C850, lifted for thin blades
 NOTCH = (0.14, 0.30)     # lv2: irrigation inlet cut through the front wall
 def in_notch(x, y):
@@ -65,7 +65,7 @@ w(f"_wi = loft([{sec(0.04, WIN, 0.06)}, {sec(WH - 0.04, WIN, 0.06)}, {sec(WH - 0
 w(f'wall = _wo | cut(_wi) | smooth(angle=85) | {mat("tuong", WALL, 0.95)} | group("{GB}")')
 
 # ---- stone bumps embedded ~40% into the wall (soft lumps, faint seams)
-K.STONE_TONES[:] = [((0.79, 0.684, 0.494), "da1"), ((0.76, 0.649, 0.455), "da2"), ((0.81, 0.708, 0.52), "da3"), ((0.71, 0.614, 0.442), "da4")]
+K.STONE_TONES[:] = [((0.595, 0.434, 0.212), "da1"), ((0.547, 0.386, 0.177), "da2"), ((0.629, 0.468, 0.237), "da3"), ((0.471, 0.342, 0.166), "da4")]
 w(K._da_protos("dr", GB)[0]); [w(l) for l in K._da_protos("dr", GB)[1:]]
 stones = []
 R = 0.10   # corner radius of the outer face
@@ -138,10 +138,10 @@ def rsq(t, half, rad):
     if d < L: return (-half, (half - rad) - d, 270.0)
     a = (d - L) / rad; return (-(half - rad) - rad * math.cos(a), -(half - rad) - rad * math.sin(a), 270.0)
 
-MOSS_BASE = (0.658, 0.688, 0.424)   # #6E9A2C
+MOSS_BASE = (0.398, 0.439, 0.151)   # #6E9A2C
 w(f'_mo = box({2 * O + 0.016}, {2 * O + 0.016}, 0.060, z0={WH - 0.040}) | bevel(vertical, 0.11, segs=4) | bevel(top_rim, 0.028, segs=3)')
 w(f"_mi = loft([{sec(WH - 0.05, WIN + 0.03, 0.07)}, {sec(WH + 0.03, WIN + 0.03, 0.07)}])")
-w(f'mosbase = _mo | cut(_mi) | smooth(angle=85) | {mat("reunen", (0.74, 0.60, 0.46) if LV == 3 else MOSS_BASE, 0.9)} | group("{GB}")')
+w(f'mosbase = _mo | cut(_mi) | smooth(angle=85) | {mat("reunen", (0.516, 0.325, 0.181) if LV == 3 else MOSS_BASE, 0.9)} | group("{GB}")')
 # hanging mane fringe over the outer rim: soft pointed blades 0.03-0.05 long curving outward then down (two staggered rows)
 fp2, fr2, fs2 = [], [], []
 for row, (off, zz, nn) in enumerate(((0.000, WH + 0.006, 190), (-0.012, WH + 0.012, 170))):
@@ -156,8 +156,8 @@ for row, (off, zz, nn) in enumerate(((0.000, WH + 0.006, 190), (-0.012, WH + 0.0
             ll = math.hypot(x - cxq, y - cyq) or 1; nx, ny = (x - cxq) / ll, (y - cyq) / ll
         th = math.degrees(math.atan2(-nx, ny)) + (h(i + row * 300, 72) - 0.5) * 24
         fp2.append((x, y, zz + 0.012 * h(i + row * 300, 73))); fr2.append((0, 0, th)); sc_ = 0.75 + 0.55 * h(i + row * 300, 74); fs2.append((sc_,) * 3)
-w(f'_fr1 = sweep([(0.0095,0),(0,0.005),(-0.0095,0)], bezier([(0,0,0),(0,0.010,0.003),(0,0.020,-0.012),(0,0.024,-0.040)], segs=3), scale_end=0.12) | smooth(angle=85) | {mat("fr1", mul_(K.MOSS_TONES[0]) if False else (0.79, 0.84, 0.41), 0.85)}')
-w(f'_fr2 = sweep([(0.0095,0),(0,0.005),(-0.0095,0)], bezier([(0,0,0),(0,0.010,0.003),(0,0.020,-0.012),(0,0.024,-0.040)], segs=3), scale_end=0.12) | smooth(angle=85) | {mat("fr2", (0.62, 0.72, 0.32), 0.85)}')
+w(f'_fr1 = sweep([(0.0095,0),(0,0.005),(-0.0095,0)], bezier([(0,0,0),(0,0.010,0.003),(0,0.020,-0.012),(0,0.024,-0.040)], segs=3), scale_end=0.12) | smooth(angle=85) | {mat("fr1", mul_(K.MOSS_TONES[0]) if False else (0.595, 0.681, 0.141), 0.85)}')
+w(f'_fr2 = sweep([(0.0095,0),(0,0.005),(-0.0095,0)], bezier([(0,0,0),(0,0.010,0.003),(0,0.020,-0.012),(0,0.024,-0.040)], segs=3), scale_end=0.12) | smooth(angle=85) | {mat("fr2", (0.349, 0.485, 0.082), 0.85)}')
 sel1 = [i for i in range(len(fp2)) if i % 3 != 0]; sel2 = [i for i in range(len(fp2)) if i % 3 == 0]
 sel1 = [i for i in sel1 if not in_notch(fp2[i][0], fp2[i][1])]; sel2 = [i for i in sel2 if not in_notch(fp2[i][0], fp2[i][1])]
 if LV != 3:      # lv3: bare soil rim (no draping moss fringe)
@@ -168,11 +168,11 @@ for i in range(100):
     t = 4.0 * (i + 0.5 * h(i, 51)) / 100
     x, y, ang = rsq(t, HW + (h(i, 52) - 0.5) * 0.05, 0.08)
     bp_.append((x, y, WH - 0.004)); r_ = 0.026 + 0.012 * h(i, 53); bs_.append((r_ * 1.2, r_, r_ * 0.9))
-w(f'_bump = revolve([(0,0),(1.0,0.25),(0.8,0.75),(0,1.0)], segs=6) | smooth(angle=85) | {mat("bump", (0.764, 0.767, 0.485) if LV != 3 else (0.72, 0.57, 0.42), 0.9)}')
+w(f'_bump = revolve([(0,0),(1.0,0.25),(0.8,0.75),(0,1.0)], segs=6) | smooth(angle=85) | {mat("bump", (0.553, 0.558, 0.204) if LV != 3 else (0.485, 0.290, 0.148), 0.9)}')
 keep_ = [i for i in range(len(bp_)) if not in_notch(bp_[i][0], bp_[i][1])]
 bp_ = [bp_[i] for i in keep_]; bs_ = [bs_[i] for i in keep_]
 w(f'bump = inst(_bump, at={lst(bp_)}, scale={lst(bs_)}, group="{GB}")')
-K.MOSS_TONES[:] = [(0.816, 0.809, 0.553), (0.791, 0.788, 0.519), (0.711, 0.728, 0.454), (0.478, 0.558, 0.314)] if LV != 2 else [(0.856, 0.849, 0.593), (0.831, 0.828, 0.559), (0.751, 0.768, 0.494), (0.518, 0.598, 0.354)]   # tops #B5CC45 ... base #6E9A2C
+K.MOSS_TONES[:] = [(0.639, 0.627, 0.272), (0.597, 0.592, 0.236), (0.472, 0.497, 0.176), (0.197, 0.277, 0.078)] if LV != 2 else [(0.710, 0.698, 0.317), (0.665, 0.660, 0.278), (0.533, 0.559, 0.212), (0.235, 0.323, 0.102)]   # tops #B5CC45 ... base #6E9A2C
 centres = []
 N = 190 if LV == 1 else (8 if LV == 3 else 120)
 MN = 5 if LV == 1 else (2 if LV == 3 else 4)
@@ -218,7 +218,7 @@ lp, lr_, ls_ = [], [], []
 for k, (x, y, az) in enumerate(((0.08, -0.50, 0), (-0.30, -0.50, 0), (0.50, 0.05, 90), (-0.50, -0.05, 270))):
     for b in range(3):
         lp.append((x + 0.012 * (b - 1), y - 0.004, 0.100 + 0.018 * b)); lr_.append((-(70 + 10 * b), 0, az + 12 * (b - 1))); ls_.append((1.1,) * 3)
-w(f'_rl = sweep([(0.020,0),(0.014,0.006),(0,0.008),(-0.014,0.006),(-0.020,0),(0,-0.003)], bezier([(0,0,0),(0,0.004,0.014),(0,0.016,0.026),(0,0.034,0.030)], segs=3), scale_end=1.6) | smooth(angle=85) | {mat("lato", (0.36, 0.64, 0.20) if LV != 3 else (0.58, 0.72, 0.30), 0.85)}')
+w(f'_rl = sweep([(0.020,0),(0.014,0.006),(0,0.008),(-0.014,0.006),(-0.020,0),(0,-0.003)], bezier([(0,0,0),(0,0.004,0.014),(0,0.016,0.026),(0,0.034,0.030)], segs=3), scale_end=1.6) | smooth(angle=85) | {mat("lato", (0.106, 0.375, 0.029) if LV != 3 else (0.302, 0.485, 0.071), 0.85)}')
 w(f'rl = inst(_rl, at={lst(lp)}, rot={lst(lr_)}, scale={lst(ls_)}, group="{GB}")')
 
 # ---- 6 x 7 compact V clumps
@@ -254,8 +254,8 @@ CL = {}
 SC_POS = (-0.14, -0.28)
 hut_zone = lambda x, y: LV == 3 and ((y > 0.02 and x > -0.24) or math.hypot(x - SC_POS[0], y - SC_POS[1]) < 0.13)
 near_zone = lambda x, y: LV == 3 and (y > -0.07 and x > -0.33) and not hut_zone(x, y)   # next to the pad: 30 % lower
-GRAIN_GREEN = (0.784, 0.816, 0.314)   # #C8D050 young heading ears (lv2)
-GRAIN_GOLD = (0.980, 0.863, 0.353)   # #FADC5A    # #F0C030 intended; lifted so the render reads golden yellow, not orange
+GRAIN_GREEN = (0.585, 0.639, 0.078)   # #C8D050 young heading ears (lv2)
+GRAIN_GOLD = (0.957, 0.723, 0.101)   # #FADC5A    # #F0C030 intended; lifted so the render reads golden yellow, not orange
 for j, y in enumerate(rows):
     for i, x in enumerate(cols):
         if hut_zone(x, y):
@@ -267,7 +267,7 @@ for j, y in enumerate(rows):
         if LV == 1:
             if MODE != "green" and h(k, 30) < 0.30:
                 for e in range(2):
-                    w(xf_text(K.kit_bong_lua_chin((0.98, 0.86, 0.35), 0.8, 0, 0.8, True, 0.0, 14), f"ear{k}_{e}", x, y, 0.150 + 0.045, (135 if h(k * 7 + e, 32) < 0.5 else -45) + 70 * (h(k * 7 + e, 31) - 0.5), G + "/ready_overlay"))
+                    w(xf_text(K.kit_bong_lua_chin((0.957, 0.718, 0.099), 0.8, 0, 0.8, True, 0.0, 14), f"ear{k}_{e}", x, y, 0.150 + 0.045, (135 if h(k * 7 + e, 32) < 0.5 else -45) + 70 * (h(k * 7 + e, 31) - 0.5), G + "/ready_overlay"))
         elif LV == 2:
             for e in range(2 + (1 if h(k, 33) > 0.6 else 0)):     # 2-3 young green-yellow ears per clump (part of the green state)
                 w(xf_text(K.kit_bong_lua_chin(GRAIN_GREEN, 1.0, 0, 0.72, False, 0.0, 9), f"ear{k}_{e}", x, y, 0.140 + 0.12, 360 * h(k * 7 + e, 31), G))
@@ -278,7 +278,7 @@ for j, y in enumerate(rows):
         k += 1
 
 _cp = [(px_, py_, 0.1515) for pl_ in CL.values() for (px_, py_, pz_, th_, *_f) in pl_]
-w(f'_collar = revolve([(0,0),(0.020,0),(0.017,0.004),(0.012,0.009),(0.008,0.0105),(0,0.0105)], segs=16) | smooth(angle=70) | {mat("bun_collar", (0.66, 0.54, 0.38), 1.0)}')
+w(f'_collar = revolve([(0,0),(0.020,0),(0.017,0.004),(0.012,0.009),(0.008,0.0105),(0,0.0105)], segs=16) | smooth(angle=70) | {mat("bun_collar", (0.401, 0.258, 0.119), 1.0)}')
 w(f'collar = inst(_collar, at={lst(_cp)}, group="{G}")')
 for v_, pl_ in CL.items():
     w(K.clump_multi(v_, pl_).replace('group="base"', f'group="{G}"'))
@@ -286,12 +286,12 @@ for v_, pl_ in CL.items():
 if LV == 2:
     # L-shaped irrigation channel OUTSIDE the wall (right + front), width 0.10, with a low mossy outer bank (~1/2 wall height)
     X0 = -0.30
-    for ln in K.kit_dat_bac(x0=X0, soil=(0.80, 0.66, 0.52), soil_d=(0.80, 0.66, 0.52)).split("\n"):
+    for ln in K.kit_dat_bac(x0=X0, soil=(0.612, 0.401, 0.237), soil_d=(0.612, 0.401, 0.237)).split("\n"):
         if ln and not ln.startswith("#"):
             w(ln.replace('group("kit_dat_bac")', f'group("{GB}")'))
     for nm_, bx, by, sx_, sy_ in (("lf", (X0 + 0.60) / 2, -0.55, 0.60 - X0, 0.10), ("lr", 0.55, -0.05, 0.10, 1.10)):
-        w(f'{nm_}bed = box({sx_:.3f}, {sy_:.3f}, 0.022, z0=0.150) | smooth(angle=70) | move({bx:.3f}, {by:.3f}, 0) | {mat("bun_c", (0.50, 0.36, 0.22), 1.0)} | group("{GB}")')
-        w(f'{nm_}water = box({sx_:.3f}, {sy_:.3f}, 0.004, z0=0.182) | move({bx:.3f}, {by:.3f}, 0) | {mat("nuoc", (0.612, 0.784, 0.816), 0.05, 0.50)} | group("{GB}")')
+        w(f'{nm_}bed = box({sx_:.3f}, {sy_:.3f}, 0.022, z0=0.150) | smooth(angle=70) | move({bx:.3f}, {by:.3f}, 0) | {mat("bun_c", (0.218, 0.106, 0.036), 1.0)} | group("{GB}")')
+        w(f'{nm_}water = box({sx_:.3f}, {sy_:.3f}, 0.004, z0=0.182) | move({bx:.3f}, {by:.3f}, 0) | {mat("nuoc", (0.340, 0.585, 0.639), 0.05, 0.50)} | group("{GB}")')
     bc = []
     for i in range(110):
         t = i / 109
@@ -300,32 +300,32 @@ if LV == 2:
     K.MOSS_TONES[:] = K.MOSS_TONES
     for ln in K._tuft_leaves("bmoss", GB, bc, 301, n=10):
         w(ln)
-    PL = (0.80, 0.70, 0.54)       # light tan (desaturated: sun + saturation 1.10 push it orange)
+    PL = (0.612, 0.456, 0.258)       # light tan (desaturated: sun + saturation 1.10 push it orange)
     BX, BY, BZ = 0.600, -0.30, 0.232
     for p_ in range(6):
         jz = (h(p_, 71) - 0.5) * 0.004; jr = (h(p_, 72) - 0.5) * 4
-        w(f'plank{p_} = box(0.324, 0.0282, 0.013, z0=0.0, at=(0, {(p_ - 2.5) * 0.033:.4f}, {jz:.4f})) | bevel(all, 0.002, segs=2) | smooth(angle=60) | rot(0, -4, {jr:.2f}) | move({BX}, {BY}, {BZ}) | {mat("van_go", (PL[0] - 0.02 * (p_ % 2), PL[1] - 0.02 * (p_ % 2), PL[2] - 0.015 * (p_ % 2)), 0.9)} | group("{GB}")')
+        w(f'plank{p_} = box(0.324, 0.0282, 0.013, z0=0.0, at=(0, {(p_ - 2.5) * 0.033:.4f}, {jz:.4f})) | bevel(all, 0.002, segs=2) | smooth(angle=60) | rot(0, -4, {jr:.2f}) | move({BX}, {BY}, {BZ}) | {mat("van_go", K.shade(PL, 0.02 * (p_ % 2), 0.02 * (p_ % 2), 0.015 * (p_ % 2)), 0.9)} | group("{GB}")')
     for b_ in (-0.102, 0.102):
-        w(f'batten{0 if b_ < 0 else 1} = box(0.024, 0.241, 0.014, z0=-0.011, at=({b_}, 0, 0)) | bevel(all, 0.002, segs=2) | smooth(angle=60) | rot(0, -4, 0) | move({BX}, {BY}, {BZ}) | {mat("van_go2", (0.70, 0.58, 0.40), 0.9)} | group("{GB}")')
+        w(f'batten{0 if b_ < 0 else 1} = box(0.024, 0.241, 0.014, z0=-0.011, at=({b_}, 0, 0)) | bevel(all, 0.002, segs=2) | smooth(angle=60) | rot(0, -4, 0) | move({BX}, {BY}, {BZ}) | {mat("van_go2", (0.456, 0.302, 0.133), 0.9)} | group("{GB}")')
     for kx in (-0.102, 0.102):
         for ky in (-0.100, 0.100):
-            w(f'knot{int(kx > 0)}{int(ky > 0)} = revolve([(0,0),(0.015,0),(0.018,0.006),(0.0135,0.0135),(0,0.0165)], segs=12) | move({kx}, {ky}, 0.010) | rot(0, -4, 0) | move({BX}, {BY}, {BZ}) | {mat("day_cau", (0.54, 0.42, 0.23), 0.9)} | group("{GB}")')
+            w(f'knot{int(kx > 0)}{int(ky > 0)} = revolve([(0,0),(0.015,0),(0.018,0.006),(0.0135,0.0135),(0,0.0165)], segs=12) | move({kx}, {ky}, 0.010) | rot(0, -4, 0) | move({BX}, {BY}, {BZ}) | {mat("day_cau", (0.258, 0.148, 0.039), 0.9)} | group("{GB}")')
     if os.environ.get("FORMA_PROPS"):      # default: scoop from Tripo (ruong_gau_v1.glb)
         w(xf_text(K.kit_gau_tre(), "gau", -0.43, -0.57, 0.0, 0, GB))
 if LV == 3:
-    w(f'_mound = revolve([(0,0),(0.19,0),(0.205,0.012),(0.195,0.040),(0.15,0.062),(0,0.066)], segs=18) | scale(1.0, 0.85, 1.0) | smooth(angle=70) | {mat("go", (0.66, 0.48, 0.30), 0.95)}')
+    w(f'_mound = revolve([(0,0),(0.19,0),(0.205,0.012),(0.195,0.040),(0.15,0.062),(0,0.066)], segs=18) | scale(1.0, 0.85, 1.0) | smooth(angle=70) | {mat("go", (0.401, 0.199, 0.071), 0.95)}')
     w(f'mound = _mound | move(0.15, 0.255, 0.108) | group("{GB}")')
-    w(f'clearing = box(0.62, 0.40, 0.050, z0=0.085, at=(0.08, 0.30, 0)) | bevel(all, 0.018, segs=6) | smooth(angle=60) | {mat("dat_san", (0.76, 0.58, 0.42), 0.95)} | group("{GB}")')
+    w(f'clearing = box(0.62, 0.40, 0.050, z0=0.085, at=(0.08, 0.30, 0)) | bevel(all, 0.018, segs=6) | smooth(angle=60) | {mat("dat_san", (0.547, 0.302, 0.148), 0.95)} | group("{GB}")')
     w(xf_text(K.kit_leu_ra(), "leu", 0.21, 0.26, 0.172, 0, GB))
     w(xf_text(K.kit_dong_rom(), "urom", -0.07, 0.31, 0.135, 0, GB))
     if os.environ.get("FORMA_PROPS"):      # default: scarecrow comes from Tripo (design/assets/models/forma/tripo/ruong_bunhin_v1.glb), merged by merge_glb.py
         w(xf_text(K.kit_bu_nhin(), "bunhin", SC_POS[0], SC_POS[1], 0.108, 20, GB))
     for q, (px, py) in enumerate(()):    # lv3: no tall corner plants (bare soil rim)
-        w(xf_text(re.sub(r'mat\("co", color=\([^)]*\)', 'mat("co", color=(0.30, 0.486, 0.07)', K.kit_bui_co()), f"buico{q}", px, py, WH + 0.004, 40 * q, GB))
+        w(xf_text(re.sub(r'mat\("co", color=\([^)]*\)', 'mat("co", color=(0.071, 0.204, 0.003)', K.kit_bui_co()), f"buico{q}", px, py, WH + 0.004, 40 * q, GB))
 
 # ---- bamboo stake on the bund top at the back corner, ~2.5x wall height, with twine
 if LV != 2:
-    _b0 = K.BAM; K.BAM = (0.84, 0.74, 0.58)       # pale straw bamboo ~#C9A25E lit
+    _b0 = K.BAM; K.BAM = (0.681, 0.516, 0.302)       # pale straw bamboo ~#C9A25E lit
     w(xf_text(K.kit_doan_tre(0.22, 0.0208, (0.32, 0.64)), "coc", -0.41, 0.41, WH - 0.010, 0, GB))
     w(xf_text(K.kit_khop_buoc(0.0240, 4), "cocb", -0.41, 0.41, WH - 0.010 + 0.165, 0, GB))
     K.BAM = _b0

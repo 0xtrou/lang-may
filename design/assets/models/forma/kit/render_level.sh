@@ -1,11 +1,12 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 # usage: runlv.sh LV  -> LV{N}.forma/.glb, v{N}_g.png v{N}_full.png, cmp_lv{N}.png, tri count
 cd /tmp/claude-0/s/921084068307/scratchpad/forma
 LV=$1
 K=/home/user/lang-may/design/assets/models/forma/kit
-python3 -I $K/assemble_rice.py full $LV > lv${LV}_v2.forma && npx forma-3d eval --scene --strict --out lv${LV}_v2.glb lv${LV}_v2.forma 2>&1 | head -2 | cut -c1-200
+python3 -I $K/assemble_rice.py full $LV > lv${LV}_v2.forma && $K/forma_eval.sh lv${LV}_v2.forma lv${LV}_v2.glb lv${LV}_v2.log
 python3 -I /home/user/lang-may/design/assets/models/forma/postprocess_glb.py lv${LV}_v2.glb lv${LV}_final.glb
-python3 -I $K/assemble_rice.py green $LV > lv${LV}g.forma && npx forma-3d eval --scene --strict --out lv${LV}g.glb lv${LV}g.forma >/dev/null 2>&1
+python3 -I $K/assemble_rice.py green $LV > lv${LV}g.forma && $K/forma_eval.sh lv${LV}g.forma lv${LV}g.glb lv${LV}g.log > /dev/null
 for M in g full; do if [ $M = g ]; then cp lv${LV}g.glb model.glb; else cp lv${LV}_v2.glb model.glb; fi; NODE_PATH=$(npm root -g) node shott.js . ${HW:-0.86} ${CY:-0.15} 0 0 lv${LV}_$M.png; done
 python3 -I - <<P
 from PIL import Image

@@ -21,16 +21,16 @@ ZR = ZE + (YR - YE) * math.tan(TH)
 FY, BY = -0.25, 0.35        # front / back wall outer planes
 XW = 0.77                   # outer wall x
 
-PLASTER = (0.96, 0.80, 0.40)
-PLASTER_L = (0.98, 0.88, 0.62)
-PLASTER_D = (0.90, 0.70, 0.32)
-BRICK = [(0.82, 0.62, 0.46), (0.76, 0.57, 0.42), (0.86, 0.67, 0.51)]
-MORTAR = (0.80, 0.66, 0.54)
-TILE = [(0.76, 0.57, 0.34), (0.72, 0.52, 0.31), (0.80, 0.62, 0.38), (0.68, 0.48, 0.28)]
-WOOD = (0.66, 0.46, 0.32)
-WOOD_D = (0.54, 0.37, 0.25)
-STONE = (0.78, 0.74, 0.66)
-FLOOR = [(0.90, 0.66, 0.50), (0.86, 0.62, 0.46)]
+PLASTER = (0.914, 0.612, 0.133)
+PLASTER_L = (0.957, 0.755, 0.349)
+PLASTER_D = (0.793, 0.456, 0.082)
+BRICK = [(0.646, 0.349, 0.181), (0.547, 0.290, 0.148), (0.718, 0.414, 0.227)]
+MORTAR = (0.612, 0.401, 0.258)
+TILE = [(0.547, 0.290, 0.093), (0.485, 0.237, 0.076), (0.612, 0.349, 0.119), (0.428, 0.199, 0.061)]
+WOOD = (0.401, 0.181, 0.082)
+WOOD_D = (0.258, 0.112, 0.047)
+STONE = (0.579, 0.516, 0.401)
+FLOOR = [(0.793, 0.401, 0.218), (0.718, 0.349, 0.181)]
 
 
 def bx(name, sx, sy, sz, x, y, z0, colour, rough=0.9, bev=0.003, grp=G, cname=None):
@@ -218,7 +218,7 @@ def door(tag, xc, width, double):
     # handle rings / bolts
     if double:
         for sx in (-1, 1):
-            w(f'{tag}hd{sx + 1} = cyl(0.004, 0.0045, segs=10) | rot(90, 0, 0) | move({xc + sx * 0.012:.4f}, {ym - 0.0145:.4f}, {z0 + 0.5 * hh:.4f}) | {mat("metal", (0.34, 0.30, 0.26), 0.5)} | group("{G}")')
+            w(f'{tag}hd{sx + 1} = cyl(0.004, 0.0045, segs=10) | rot(90, 0, 0) | move({xc + sx * 0.012:.4f}, {ym - 0.0145:.4f}, {z0 + 0.5 * hh:.4f}) | {mat("metal", (0.093, 0.071, 0.052), 0.5)} | group("{G}")')
 
 
 for i, xc in enumerate(BAYX):
@@ -251,7 +251,7 @@ for sgn, nm in ((-1, "rf"), (1, "rb")):
     yy0 = YE if sgn < 0 else (YR + (YR - YE))
     sl_y = (YE + YR) / 2 if sgn < 0 else YR + (YR - YE) / 2
     sl_z = (ZE + ZR) / 2
-    w(f'{nm}deck = box(1.66, {SL + 0.04:.4f}, 0.014, z0=-0.014) | rot({math.degrees(TH) if sgn < 0 else -math.degrees(TH)}, 0, 0) | move(0, {sl_y:.4f}, {sl_z:.4f}) | {mat("deck", (0.50, 0.28, 0.18), 0.9)} | group("{G}")')
+    w(f'{nm}deck = box(1.66, {SL + 0.04:.4f}, 0.014, z0=-0.014) | rot({math.degrees(TH) if sgn < 0 else -math.degrees(TH)}, 0, 0) | move(0, {sl_y:.4f}, {sl_z:.4f}) | {mat("deck", (0.218, 0.061, 0.023), 0.9)} | group("{G}")')
 
 # rafter ends under the eaves + fascia
 for sgn, nm, ye_ in ((-1, "rfe", YE), (1, "rbe", YR + (YR - YE))):
@@ -316,7 +316,7 @@ lp = [(-0.80 + 0.004 + i * 0.1155, YR, ZR + 0.004) for i in range(15)]
 w(f'rlip = inst(_rlip, at={lst(lp)}, rot={lst([(0, 0, 0)] * len(lp))}, scale={lst([(1.0, 1.0, 1.0)] * len(lp))}, group="{G}")')
 
 # moss: tufts at the lower tile rows and on the brick feet
-K.MOSS_TONES[:] = [(0.62, 0.66, 0.24), (0.70, 0.76, 0.30), (0.52, 0.60, 0.20), (0.38, 0.48, 0.14)]
+K.MOSS_TONES[:] = [(0.349, 0.401, 0.043), (0.456, 0.547, 0.071), (0.237, 0.325, 0.029), (0.119, 0.199, 0.013)]
 bm = []
 for i in range(70):
     sd = int(h(i, 71) * 4)

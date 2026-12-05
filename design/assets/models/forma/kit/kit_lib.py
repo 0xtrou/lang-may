@@ -2,6 +2,8 @@
 (pivot = ground contact, Z-up, 1 unit = 1 m). Forma has no `load`, so assemblies are produced by importing these functions
 and wrapping the text with `place()` (moves/rotates every part) instead of re-modelling. Deterministic (hash noise).
 Palette from design/art/forma-style-guide.md s3, brightened where ACES darkens.
+COLOURS ARE PLAIN sRGB (concept hex / 255): mat() passes them to Forma unchanged and Forma converts sRGB to linear once on export.
+(Before 2026-12-05 mat() also applied x ** 2.2, a double conversion; every literal was converted by c ** 2.2 so the look is unchanged. D-026 era.)
 """
 import math
 
@@ -22,18 +24,21 @@ def rgb(c):
     return f"({c[0]:.3f}, {c[1]:.3f}, {c[2]:.3f})"
 
 
-def _lin(c):
-    return tuple(x ** 2.2 for x in c)
+def shade(c, d0, d1=None, d2=None):
+    """Darken an sRGB colour by (d0, d1, d2) measured in sRGB steps: returns the sRGB of (c_srgb - d)."""
+    d = (d0, d0 if d1 is None else d1, d0 if d2 is None else d2)
+    return tuple(max(0.0, v ** (1 / 2.2) - dd) ** 2.2 for v, dd in zip(c, d))
 
 
 def mat(name, c, rough=0.85, alpha=None, emis=0.0):
+    """Colours are plain sRGB (the concept hex, as 0-1 floats). Forma converts sRGB to linear itself on export, so nothing is converted here."""
     a = f", alpha={alpha}" if alpha is not None else ""
     if emis:
-        a += f", emissive={rgb(tuple(v * emis for v in _lin(c)))}"
-    return f'mat("{name}", color={rgb(_lin(c))}, roughness={rough}{a})'
+        a += f", emissive={rgb(tuple(v * emis for v in c))}"
+    return f'mat("{name}", color={rgb(c)}, roughness={rough}{a})'
 
 
-DAT = (0.780, 0.500, 0.290); DAT2 = (0.680, 0.430, 0.250); DAT3 = (0.860, 0.580, 0.330)
+DAT = (0.579, 0.218, 0.066); DAT2 = (0.428, 0.156, 0.047); DAT3 = (0.718, 0.302, 0.087)
 STONE = (0.700, 0.650, 0.580)
 MOSS = (0.470, 0.690, 0.250); MOSS2 = (0.560, 0.760, 0.290); FROND = (0.560, 0.780, 0.200)
 LUA = (0.500, 0.790, 0.230); LUA2 = (0.640, 0.860, 0.250)
@@ -45,7 +50,7 @@ LEAF_VARIANTS = {
     "c": ([(0, 0, 0), (0, 0.004, 0.05), (0, 0.022, 0.10), (0, 0.060, 0.125)], 0.0120), # drooping (~60 deg, tip below apex)
 }
 LEAF_EMIS = 0.0
-LEAF_COL = [(0.52, 0.64, 0.28), (0.62, 0.82, 0.30), (0.70, 0.88, 0.32), (0.78, 0.92, 0.35), (0.84, 0.95, 0.40)]   # R as #29, tip #C8E060
+LEAF_COL = [(0.237, 0.375, 0.061), (0.349, 0.646, 0.071), (0.456, 0.755, 0.082), (0.579, 0.832, 0.099), (0.681, 0.893, 0.133)]   # R as #29, tip #C8E060
 
 
 def _split(pts, t):
@@ -69,7 +74,8 @@ def _leaf_col(k):
     """Colour of part k (0..NP-1): piecewise-linear interpolation of LEAF_COL (sRGB) along the blade."""
     t = (k + 0.5) / NP * (len(LEAF_COL) - 1)
     i = min(int(t), len(LEAF_COL) - 2); f = t - i
-    return tuple(LEAF_COL[i][c] + (LEAF_COL[i + 1][c] - LEAF_COL[i][c]) * f for c in range(3))
+    g = 1 / 2.2     # interpolate in the encoding the gradient was authored in, so the approved look is unchanged
+    return tuple((LEAF_COL[i][c] ** g + (LEAF_COL[i + 1][c] ** g - LEAF_COL[i][c] ** g) * f) ** 2.2 for c in range(3))
 
 
 def leaf_parts(v, name, segs=3):
@@ -287,8 +293,8 @@ def _cobbles(g, rows, L, seed0):
 
 
 STONE_TONES = [((0.788, 0.541, 0.306), "da1"), ((0.831, 0.604, 0.353), "da2"), ((0.725, 0.478, 0.267), "da3"), ((0.761, 0.510, 0.298), "da4")]
-CORE = (0.420, 0.255, 0.153)
-CROWN = (0.659, 0.416, 0.235)
+CORE = (0.148, 0.049, 0.016)
+CROWN = (0.400, 0.145, 0.041)
 PEBBLE = "revolve([(0,0),(0.40,0.012),(0.70,0.05),(0.88,0.12),(0.97,0.24),(1.0,0.40),(0.98,0.56),(0.90,0.72),(0.74,0.86),(0.50,0.95),(0.24,0.99),(0,1.0)], segs=20) | smooth(angle=60)"
 # 5 variants (length, height, depth) in metres, section 9
 DA_VAR = [(0.072, 0.030, 0.045), (0.080, 0.034, 0.050), (0.064, 0.028, 0.040), (0.090, 0.036, 0.056), (0.058, 0.026, 0.036)]
@@ -412,22 +418,22 @@ def kit_mat_nuoc(size=0.64, grid=None):
     stone foot, ONE very thin transparent plane 5 cm above the mud (#5FB8B0, alpha 0.2, preview only). No white rings or streaks."""
     g = "kit_mat_nuoc"
     o = ["# kit_mat_nuoc: day bun nau that, soi, dai bun uot sat bo, mot mat nuoc trong rat mong."]
-    o.append(f'bun = box({size}, {size}, 0.02, z0=0) | bevel(vertical, 0.05, segs=3) | smooth(angle=85) | {mat("bun", (0.69, 0.54, 0.35), 1.0)} | group("{g}")')
+    o.append(f'bun = box({size}, {size}, 0.02, z0=0) | bevel(vertical, 0.05, segs=3) | smooth(angle=85) | {mat("bun", (0.442, 0.258, 0.099), 1.0)} | group("{g}")')
     mp = [((h(i, 1) - 0.5) * size * 0.85, (h(i, 2) - 0.5) * size * 0.85, 0.018) for i in range(18)]
     ms = [(0.06 + 0.05 * h(i, 3), 0.05 + 0.04 * h(i, 4), 0.010 + 0.006 * h(i, 5)) for i in range(18)]
-    o.append(f'_mo = revolve([(0,0),(1.0,0.2),(0.8,0.7),(0,1.0)], segs=24) | smooth(angle=85) | {mat("bun2", (0.700, 0.570, 0.390), 1.0)}')
+    o.append(f'_mo = revolve([(0,0),(1.0,0.2),(0.8,0.7),(0,1.0)], segs=24) | smooth(angle=85) | {mat("bun2", (0.456, 0.290, 0.126), 1.0)}')
     o.append(f'mo = inst(_mo, at={lst(mp)}, scale={lst(ms)}, group="{g}")')
     sp = [((h(i, 31) - 0.5) * size * 0.9, (h(i, 32) - 0.5) * size * 0.9, 0.019) for i in range(48)]
     ss = [(0.006 + 0.016 * h(i, 33), 0.005 + 0.010 * h(i, 35), 0.004 + 0.007 * h(i, 34)) for i in range(48)]
-    o.append(f'_sj = revolve([(0,0),(0.9,0.2),(1.0,0.6),(0.5,0.95),(0,1.0)], segs=16) | smooth(angle=60) | {mat("soi", (0.740, 0.600, 0.410), 0.9)}')
+    o.append(f'_sj = revolve([(0,0),(0.9,0.2),(1.0,0.6),(0.5,0.95),(0,1.0)], segs=16) | smooth(angle=60) | {mat("soi", (0.516, 0.325, 0.141), 0.9)}')
     o.append(f'soi = inst(_sj, at={lst(sp)}, scale={lst(ss)}, group="{g}")')
     hs = size / 2
-    wet = f"{mat('bunuot', (0.420, 0.270, 0.176), 1.0)}"
+    wet = f"{mat('bunuot', (0.148, 0.056, 0.022), 1.0)}"
     o.append(f'uot1 = box({size}, 0.045, 0.006, z0=0.019, at=(0, {-hs + 0.0225}, 0)) | {wet} | group("{g}")')
     o.append(f'uot2 = box({size}, 0.045, 0.006, z0=0.019, at=(0, {hs - 0.0225}, 0)) | {wet} | group("{g}")')
     o.append(f'uot3 = box(0.045, {size - 0.09}, 0.006, z0=0.019, at=({-hs + 0.0225}, 0, 0)) | {wet} | group("{g}")')
     o.append(f'uot4 = box(0.045, {size - 0.09}, 0.006, z0=0.019, at=({hs - 0.0225}, 0, 0)) | {wet} | group("{g}")')
-    o.append(f'nuoc = box({size}, {size}, 0.004, z0=0.070) | {mat("nuoc", (0.612, 0.784, 0.816), 0.05, 0.50)} | group("{g}")')
+    o.append(f'nuoc = box({size}, {size}, 0.004, z0=0.070) | {mat("nuoc", (0.340, 0.585, 0.639), 0.05, 0.50)} | group("{g}")')
     return "\n".join(o)
 
 
@@ -435,7 +441,7 @@ def kit_reu_tham():
     """Moss carpet patch 0.2 x 0.14 (standalone)."""
     g = "kit_reu_tham"
     o = ["# kit_reu_tham: mang reu tham xu 0.2 x 0.14."]
-    o.append(f'base = box(0.20, 0.14, 0.03, z0=0) | bevel(all, 0.014, segs=3) | smooth(angle=85) | {mat("noc", (0.659, 0.416, 0.235), 0.95)} | group("{g}")')
+    o.append(f'base = box(0.20, 0.14, 0.03, z0=0) | bevel(all, 0.014, segs=3) | smooth(angle=85) | {mat("noc", (0.400, 0.145, 0.041), 0.95)} | group("{g}")')
     o += _moss("moss", g, [(-0.09, 0.09, -0.06, 0.06, 0.030)], 13, 7, drape=[(-0.08, 0.08, -0.068, 0.012)])
     return "\n".join(o)
 
@@ -448,7 +454,7 @@ def kit_bui_co():
     for b in range(7):
         a = 360 * (b + 0.4 * h(b, 5)) / 7
         pos.append((0, 0, 0)); rot.append((10 + 22 * h(b, 6), 0, a)); sc.append(((0.75 + 0.5 * h(b, 7)),) * 3)
-    o.append(f'_bl = sweep([(0.016,0),(0.008,0.0056),(0,0.007),(-0.008,0.0056),(-0.016,0),(0,-0.003)], bezier([(0,0,0),(0,0.006,0.035),(0,0.025,0.065),(0,0.060,0.075)], segs=10), scale_end=0.22) | smooth(angle=85) | {mat("co", (0.50, 0.76, 0.26), 0.85)}')
+    o.append(f'_bl = sweep([(0.016,0),(0.008,0.0056),(0,0.007),(-0.008,0.0056),(-0.016,0),(0,-0.003)], bezier([(0,0,0),(0,0.006,0.035),(0,0.025,0.065),(0,0.060,0.075)], segs=10), scale_end=0.22) | smooth(angle=85) | {mat("co", (0.218, 0.547, 0.052), 0.85)}')
     o.append(f'bl = inst(_bl, at={lst(pos)}, rot={lst(rot)}, scale={lst(sc)}, group="{g}")')
     return "\n".join(o)
 
@@ -462,11 +468,11 @@ def kit_cay_la_to():
         a = 360 * (b + 0.35 * h(b, 15)) / 4
         pos.append((0, 0, 0.022)); rot.append((-(40 + 14 * h(b, 16)), 0, a)); sc.append(((0.85 + 0.3 * h(b, 17)),) * 3)
     # stems
-    o.append(f'_st = sweep([(0.004,0),(0.0028,0.0028),(0,0.004),(-0.0028,0.0028),(-0.004,0),(-0.0028,-0.0028),(0,-0.004),(0.0028,-0.0028)], bezier([(0,0,0),(0,0.002,0.015),(0,0.008,0.030),(0,0.016,0.040)], segs=8), scale_end=0.9) | smooth(angle=85) | {mat("cuong", (0.360, 0.560, 0.200), 0.85)}')
+    o.append(f'_st = sweep([(0.004,0),(0.0028,0.0028),(0,0.004),(-0.0028,0.0028),(-0.004,0),(-0.0028,-0.0028),(0,-0.004),(0.0028,-0.0028)], bezier([(0,0,0),(0,0.002,0.015),(0,0.008,0.030),(0,0.016,0.040)], segs=8), scale_end=0.9) | smooth(angle=85) | {mat("cuong", (0.106, 0.279, 0.029), 0.85)}')
     o.append(f'st = inst(_st, at={lst([(0, 0, 0)] * 4)}, rot={lst([(-(40 + 14 * h(b, 16)) * 0.0, 0, 360 * (b + 0.35 * h(b, 15)) / 4) for b in range(4)])}, group="{g}")')
     # oval leaf with a V fold (vein): wide in the middle, round ends
     path = "bezier([(0,0,0),(0,0.006,0.026),(0,0.026,0.052),(0,0.062,0.060)], segs=12)"
-    o.append(f'_lt1 = sweep([(0.012,0),(0.006,0.004),(0,0.005),(-0.006,0.004),(-0.012,0),(0,0.002)], {path}, scale_end=2.4) | smooth(angle=85) | {mat("lato", (0.420, 0.690, 0.230), 0.85)}')
+    o.append(f'_lt1 = sweep([(0.012,0),(0.006,0.004),(0,0.005),(-0.006,0.004),(-0.012,0),(0,0.002)], {path}, scale_end=2.4) | smooth(angle=85) | {mat("lato", (0.148, 0.442, 0.039), 0.85)}')
     o.append(f'lt = inst(_lt1, at={lst([(p[0], p[1], 0.036) for p in pos])}, rot={lst(rot)}, scale={lst(sc)}, group="{g}")')
     return "\n".join(o)
 
@@ -484,7 +490,7 @@ CHIN = (0.886, 0.698, 0.227)
 def kit_coc_tre(height=0.30):
     """Bamboo stake: thick round-top post with two swollen nodes and a straw twine band (standalone)."""
     g = "kit_coc_tre"
-    TRE_ = (0.839, 0.702, 0.416); DOT_ = (0.700, 0.540, 0.280); ROM_ = (0.910, 0.761, 0.416)
+    TRE_ = (0.680, 0.459, 0.145); DOT_ = (0.456, 0.258, 0.061); ROM_ = (0.813, 0.548, 0.145)
     o = ["# kit_coc_tre: coc tre dau bo tron, 2 dot phong va day buoc."]
     o.append(f'coc = cyl(0.015, {height}, segs=10, z0=0) | smooth(angle=85) | {mat("tre", TRE_, 0.7)} | group("{g}")')
     for i, zz in enumerate((0.07 * height / 0.30, 0.17 * height / 0.30)):
@@ -495,8 +501,8 @@ def kit_coc_tre(height=0.30):
 
 
 # ======================================================================= lv2/lv3 props (bamboo, straw)
-TRE_C = (0.839, 0.702, 0.416); TRE_D = (0.700, 0.540, 0.280)
-ROM_C = (0.910, 0.761, 0.416); ROM_D = (0.780, 0.620, 0.320)
+TRE_C = (0.680, 0.459, 0.145); TRE_D = (0.456, 0.258, 0.061)
+ROM_C = (0.813, 0.548, 0.145); ROM_D = (0.780, 0.620, 0.320)
 
 
 def _straw_strands(name, g, pts, rots, scs, col=ROM_C, length=0.05, droop=True):
@@ -570,9 +576,9 @@ def hcyl(r, L, axis, x, y, z, segs=8):
     return f"cyl({r}, {L}, segs={segs}, axis={axis}, z0={z - r:.4f}, at=({x:.4f}, {y:.4f}, 0))"
 
 
-POST_C = (0.800, 0.700, 0.500)          # bamboo, desaturated 25 % (orchestrator r3)
-ROPE = (0.700, 0.580, 0.380)
-THATCH_A = (0.880, 0.760, 0.520); THATCH_B = (0.800, 0.680, 0.460)   # straw lit / shade (orchestrator r2 colour table)
+POST_C = (0.612, 0.456, 0.218)          # bamboo, desaturated 25 % (orchestrator r3)
+ROPE = (0.456, 0.302, 0.119)
+THATCH_A = (0.755, 0.547, 0.237); THATCH_B = (0.612, 0.428, 0.181)   # straw lit / shade (orchestrator r2 colour table)
 
 
 def kit_leu_ra():
@@ -590,13 +596,13 @@ def kit_leu_ra():
     for j, x in enumerate((-0.105, 0.105)):
         o.append(f'hamy{j} = {hcyl(0.0065, 0.17, "y", x, 0, H_ - 0.015)} | smooth(angle=85) | {mat("tre", POST_C, 0.7)} | group("{g}")')
     # woven deck between the posts: panel + weave relief + edge rails + 4 short legs
-    o.append(f'deck = box(0.176, 0.128, 0.010, z0=0.050) | bevel(all, 0.002, segs=2) | smooth(angle=70) | {mat("san", (0.88, 0.72, 0.42), 0.9)} | group("{g}")')
+    o.append(f'deck = box(0.176, 0.128, 0.010, z0=0.050) | bevel(all, 0.002, segs=2) | smooth(angle=70) | {mat("san", (0.755, 0.485, 0.148), 0.9)} | group("{g}")')
     for i in range(12):
         y = -0.0605 + 0.0110 * i
-        o.append(f'dx{i} = box(0.170, 0.0092, 0.003, z0=0.0595, at=(0, {y:.4f}, 0)) | smooth(angle=70) | {mat("san%d" % (i % 2), (0.92, 0.77, 0.45) if i % 2 == 0 else (0.86, 0.70, 0.38), 0.9)} | group("{g}")')
+        o.append(f'dx{i} = box(0.170, 0.0092, 0.003, z0=0.0595, at=(0, {y:.4f}, 0)) | smooth(angle=70) | {mat("san%d" % (i % 2), (0.832, 0.563, 0.173) if i % 2 == 0 else (0.718, 0.456, 0.119), 0.9)} | group("{g}")')
     for i in range(16):
         x = -0.0835 + 0.0112 * i
-        o.append(f'dy{i} = box(0.0094, 0.122, 0.0025, z0=0.0625, at=({x:.4f}, 0, 0)) | smooth(angle=70) | {mat("sany%d" % (i % 2), (0.84, 0.68, 0.38) if i % 2 == 0 else (0.90, 0.75, 0.43), 0.9)} | group("{g}")')
+        o.append(f'dy{i} = box(0.0094, 0.122, 0.0025, z0=0.0625, at=({x:.4f}, 0, 0)) | smooth(angle=70) | {mat("sany%d" % (i % 2), (0.681, 0.428, 0.119) if i % 2 == 0 else (0.793, 0.531, 0.156), 0.9)} | group("{g}")')
     for j, y in enumerate((-0.066, 0.066)):
         o.append(f'rx{j} = {hcyl(0.0045, 0.182, "x", 0, y, 0.0675)} | smooth(angle=85) | {mat("tre", POST_C, 0.7)} | group("{g}")')
     for j, x in enumerate((-0.090, 0.090)):
@@ -674,7 +680,7 @@ def kit_gau_tre():
     prof = [(0.012, 0.000), (0.017, 0.003), (0.022, 0.006), (0.028, 0.012), (0.033, 0.018), (0.038, 0.027), (0.043, 0.036), (0.047, 0.048), (0.050, 0.060)]
     tw = 0.004
     place = "rot(62, 0, 0) | move(0, 0.005, 0.030)"
-    TONE = [(0.80, 0.66, 0.38), (0.78, 0.645, 0.37)]
+    TONE = [(0.612, 0.401, 0.119), (0.579, 0.381, 0.112)]
     nb = 8
     for b in range(nb):
         (ra, za), (rb, zb) = prof[b], prof[b + 1]
@@ -697,8 +703,8 @@ def kit_u_rom():
     g = "kit_u_rom"
     o = ["# kit_u_rom v6: dong rom hinh chuong, rong nhat o 25% cao, 4 tang tua rom rui, co buoc day, bup nhon ngan tren dinh."]
     o.append(f'coc = cyl(0.013, 0.30, segs=8, z0=0) | smooth(angle=85) | {mat("tre", POST_C, 0.7)} | group("{g}")')
-    HL, HD = (0.90, 0.74, 0.42), (0.88, 0.72, 0.42)
-    o.append(f'core = revolve([(0,-0.040),(0.090,-0.040),(0.092,0),(0.095,0.060),(0.084,0.120),(0.058,0.180),(0.030,0.240),(0,0.240)], segs=16) | smooth(angle=70) | {mat("romcore", (0.80, 0.64, 0.34), 0.95)} | group("{g}")')
+    HL, HD = (0.793, 0.516, 0.148), (0.755, 0.485, 0.148)
+    o.append(f'core = revolve([(0,-0.040),(0.090,-0.040),(0.092,0),(0.095,0.060),(0.084,0.120),(0.058,0.180),(0.030,0.240),(0,0.240)], segs=16) | smooth(angle=70) | {mat("romcore", (0.612, 0.375, 0.093), 0.95)} | group("{g}")')
     bounds = [(0.000, 0.088), (0.060, 0.101), (0.120, 0.090), (0.180, 0.064), (0.240, 0.032)]
     for t in range(4):
         (z0_, r0), (z1_, r1) = bounds[t], bounds[t + 1]
@@ -729,8 +735,8 @@ def kit_dong_rom():
     g = "kit_dong_rom"
     o = ["# kit_dong_rom: dong rom cao 4 tang bac thang, tua rom rui moi tang, day buoc vai, nut buoc tren dinh."]
     o.append(f'coc = cyl(0.013, 0.36, segs=8, z0=0) | smooth(angle=85) | {mat("tre", POST_C, 0.7)} | group("{g}")')
-    HL, HD = (0.90, 0.74, 0.42), (0.88, 0.72, 0.42)
-    o.append(f'core = revolve([(0,-0.040),(0.082,-0.040),(0.084,0),(0.086,0.070),(0.074,0.150),(0.052,0.230),(0.030,0.290),(0.016,0.318),(0,0.318)], segs=16) | smooth(angle=70) | {mat("romcore", (0.80, 0.64, 0.34), 0.95)} | group("{g}")')
+    HL, HD = (0.793, 0.516, 0.148), (0.755, 0.485, 0.148)
+    o.append(f'core = revolve([(0,-0.040),(0.082,-0.040),(0.084,0),(0.086,0.070),(0.074,0.150),(0.052,0.230),(0.030,0.290),(0.016,0.318),(0,0.318)], segs=16) | smooth(angle=70) | {mat("romcore", (0.612, 0.375, 0.093), 0.95)} | group("{g}")')
     bounds = [(0.000, 0.082), (0.075, 0.094), (0.150, 0.084), (0.225, 0.062), (0.290, 0.030)]
     for t in range(4):
         (z0_, r0), (z1_, r1) = bounds[t], bounds[t + 1]
@@ -760,7 +766,7 @@ def kit_bu_nhin():
     1.3x neck) -> waist tie -> flared strand skirt -> bare pole. One horizontal bamboo cross-bar under the neck with rope rings and a broom-head fan of straw
     strands at each end (cone half-angle 20-25 degrees, only outward along the bar axis)."""
     g = "kit_bu_nhin"
-    STR = (0.890, 0.760, 0.460)
+    STR = (0.774, 0.547, 0.181)
     Z0 = 0.070
     o = ["# kit_bu_nhin v6: non la -> dau bo rom -> day co -> than phinh giua -> day eo -> vay tua -> coc tran; thanh ngang vai, choi rom xoe doc truc."]
     o.append(f'coc = cyl(0.0085, {Z0 + 0.20:.3f}, segs=8, z0=0) | smooth(angle=85) | {mat("tre", POST_C, 0.7)} | group("{g}")')
@@ -788,7 +794,7 @@ def kit_bu_nhin():
     o += _straw_strands("skirt", g, pts, rots, scs, STR, 0.055)
     o.append(f'dau = revolve([(0,0),(0.9,0.12),(1.0,0.5),(0.8,0.9),(0,1.0)], segs=8) | scale(0.026, 0.026, 0.060) | smooth(angle=70) | move(0, 0, {Z0 + 0.176:.3f}) | {mat("dau", STR, 0.95)} | group("{g}")')
     hat = "rot(0, 6, 0) | move(0, 0, %.3f)" % (Z0 + 0.212)
-    o.append(f'non = cone(0.058, 0.002, 0.036, segs=24, z0=0) | smooth(angle=60) | {hat} | {mat("non", (0.910, 0.850, 0.680), 0.95)} | group("{g}")')
+    o.append(f'non = cone(0.058, 0.002, 0.036, segs=24, z0=0) | smooth(angle=60) | {hat} | {mat("non", (0.813, 0.699, 0.428), 0.95)} | group("{g}")')
     pts, rots, scs = [], [], []
     for sx_ in (-1, 1):
         for i in range(22):
@@ -802,7 +808,7 @@ def kit_bu_nhin():
 # ======================================================================= giàn mướp kit (ASSET-014)
 BAM = (0.88, 0.70, 0.38); BAM_D = (0.74, 0.57, 0.30); ROPE_M = (0.78, 0.62, 0.40)
 LEAF_M = [(0.62, 0.72, 0.33), (0.50, 0.62, 0.28)]
-LUFFA_C = (0.58, 0.66, 0.32); LUFFA_D = (0.48, 0.56, 0.26); FLOWER_C = (1.00, 0.80, 0.25); VINE_C = (0.46, 0.54, 0.22)
+LUFFA_C = (0.58, 0.66, 0.32); LUFFA_D = (0.48, 0.56, 0.26); FLOWER_C = (1.000, 0.612, 0.047); VINE_C = (0.181, 0.258, 0.036)
 
 
 
@@ -820,7 +826,7 @@ LUFFA_C = (0.58, 0.66, 0.32); LUFFA_D = (0.48, 0.56, 0.26); FLOWER_C = (1.00, 0.
 # ======================================================================= giàn mướp kit v2 (D-024: real 3D shape, no flat cards)
 LEAF_M = [(0.74, 0.80, 0.48), (0.60, 0.66, 0.38)]      # muted: concept leaf mean #727D3D
 VEIN_C = (0.78, 0.84, 0.52)
-BAM = (0.78, 0.66, 0.46); BAM_D = (0.66, 0.54, 0.36); ROPE_M = (0.72, 0.60, 0.42)
+BAM = (0.78, 0.66, 0.46); BAM_D = (0.66, 0.54, 0.36); ROPE_M = (0.485, 0.325, 0.148)
 
 
 def helix_pts(r, z0, z1, turns, n_per_turn=14, phase=0.0, taper=0.0):
@@ -861,7 +867,7 @@ def kit_day_leo(pts, r=0.0035):
 LEAF_M = [(0.66, 0.72, 0.40), (0.54, 0.60, 0.32)]          # olive top tones (concept mean #727D3D)
 LEAF_UNDER = (0.72, 0.78, 0.46)                             # underside, lighter (#9AA85A)
 VEIN_C = (0.72, 0.78, 0.40)
-BAM = (0.80, 0.70, 0.50); BAM_D = (0.70, 0.62, 0.42); ROPE_M = (0.72, 0.60, 0.42)
+BAM = (0.612, 0.456, 0.218); BAM_D = (0.70, 0.62, 0.42); ROPE_M = (0.485, 0.325, 0.148)
 
 
 def kit_doan_tre(length=0.5, r=0.018, nodes=(0.30, 0.62), cut_top=True):
@@ -985,14 +991,14 @@ def kit_qua_muop(length=0.17, r=0.036):
         pts = [((r * k_ * 1.010) * math.cos(math.radians(a + 5 * f_)), (r * k_ * 1.010) * math.sin(math.radians(a + 5 * f_)), -length * f_) for f_, k_ in zip(fr[3:-2], rr[3:-2])]
         o.append(f'gan{q} = tube([{",".join("(%.4f,%.4f,%.4f)" % p for p in pts)}], r=0.0011) | {mat("gan_m", LUFFA_D, 0.8)} | group("{g}")')
     o.append(f'cuong = tube([(0.012,0.004,0.070),(0.010,0.002,0.050),(0.006,0,0.032),(0.002,0,0.016),(0,0,0.004),(0,0,-0.003)], r=0.0040) | {mat("vine_m", VINE_C, 0.8)} | group("{g}")')
-    o.append(f'tip = revolve([(0,0),(0.0060,0.0),(0.0070,-0.0040),(0.0035,-0.0130),(0.0012,-0.0190),(0,-0.0200)], segs=7) | scale(1.6, 1.6, 1.6) | move(0, 0, {-length - 0.002:.4f}) | smooth(angle=70) | {mat("hoa_kho", (0.62, 0.46, 0.20), 0.9)} | group("{g}")')
+    o.append(f'tip = revolve([(0,0),(0.0060,0.0),(0.0070,-0.0040),(0.0035,-0.0130),(0.0012,-0.0190),(0,-0.0200)], segs=7) | scale(1.6, 1.6, 1.6) | move(0, 0, {-length - 0.002:.4f}) | smooth(angle=70) | {mat("hoa_kho", (0.349, 0.181, 0.029), 0.9)} | group("{g}")')
     return "\n".join(o)
 
 
 
 
 # ======================================================================= rice ear v2 (owner flagged ripe grains: facets, kinked stalks, sparse beads)
-def kit_bong_lua_chin(grain=(0.93, 0.76, 0.30), gs=1.0, n=12, L=1.0, hook=False, emis=0.0, ns=9):
+def kit_bong_lua_chin(grain=(0.852, 0.547, 0.071), gs=1.0, n=12, L=1.0, hook=False, emis=0.0, ns=9):
     """Rice ear v2 (pivot at the stalk base): round 8-sided rachis along a smooth bezier (16 segments) that droops in one arc; a dense chain of ns stations x 4 rows
     (+0/90/180/270 degrees with jitter) of smooth spindle grains (9-point profile, 12 sides, 2.5 : 1), spacing about 0.8 x grain length so neighbours overlap,
     size tapering 1.0 -> 0.65 toward the tip, each grain tilted 20-30 degrees outward and pointing toward the tip. gs scales the grain, n is ignored."""
@@ -1003,7 +1009,7 @@ def kit_bong_lua_chin(grain=(0.93, 0.76, 0.30), gs=1.0, n=12, L=1.0, hook=False,
     rr = 0.0020
     sec = "[" + ",".join("(%.5f,%.5f)" % (rr * math.cos(2 * math.pi * k / 8), rr * math.sin(2 * math.pi * k / 8)) for k in range(8)) + "]"
     o = ["# kit_bong_lua_chin v2: bong lua cuong tron 8 canh cong mem, chuoi hat thoi 4 hang."]
-    o.append(f'cuong = sweep({sec}, bezier([{p0},{p1},{p2},{p3}], segs=16), scale_end=0.55) | smooth(angle=70) | {mat("cuong", (0.78, 0.74, 0.40), 0.8)} | group("{g}")')
+    o.append(f'cuong = sweep({sec}, bezier([{p0},{p1},{p2},{p3}], segs=16), scale_end=0.55) | smooth(angle=70) | {mat("cuong", (0.579, 0.516, 0.133), 0.8)} | group("{g}")')
     pos, rot, sc = [], [], []
     N = 200
     cur = [bez(p0, p1, p2, p3, k / N) for k in range(N + 1)]
@@ -1037,7 +1043,7 @@ def kit_bong_lua_chin(grain=(0.93, 0.76, 0.30), gs=1.0, n=12, L=1.0, hook=False,
     return "\n".join(o)
 
 
-def kit_dat_bac(x0=-0.30, x1=0.67, y0=-0.640, y1=0.555, xr=0.640, base_h=0.160, soil=(0.80, 0.66, 0.52), soil_d=(0.80, 0.66, 0.52),
+def kit_dat_bac(x0=-0.30, x1=0.67, y0=-0.640, y1=0.555, xr=0.640, base_h=0.160, soil=(0.612, 0.401, 0.237), soil_d=(0.612, 0.401, 0.237),
                 rw=0.070, rh=0.045):
     """Outer earth bank of the lv2 channel (orchestrator r3 spec): ONE rounded soil base under the L footprint (vertical edges r 0.04, top edges r 0.02), plus
     an outer half-ellipse ridge (9-point profile, width rw, height rh) running along the front and the right side, sitting on the base top. The ridge's outer
@@ -1054,7 +1060,7 @@ def kit_dat_bac(x0=-0.30, x1=0.67, y0=-0.640, y1=0.555, xr=0.640, base_h=0.160, 
     for nm_, (cx, cy, sx, sy) in (("f", ((x0 + x1) / 2, fy, lf, wf)), ("r", (rx, (y0 + y1) / 2, wf, ll))):
         for L_ in range(3):
             hz = base_h / 3
-            tone = (soil[0] + 0.04 * (1 - L_), soil[1] + 0.035 * (1 - L_), soil[2] + 0.03 * (1 - L_))
+            tone = shade(soil, -0.04 * (1 - L_), -0.035 * (1 - L_), -0.03 * (1 - L_))
             top = "| bevel(top_rim, 0.02, segs=6) " if L_ == 2 else ""
             o.append(f'base_{nm_}{L_} = box({sx:.3f}, {sy:.3f}, {hz:.4f}, z0={hz * L_:.4f}, at=({cx:.3f}, {cy:.3f}, 0)) | bevel(vertical, 0.06, segs=10) {top}| smooth(angle=55) | {mat("dat_nen%d" % L_, tone, 0.95)} | group("{g}")')
     pts = []
@@ -1063,18 +1069,18 @@ def kit_dat_bac(x0=-0.30, x1=0.67, y0=-0.640, y1=0.555, xr=0.640, base_h=0.160, 
         pts.append((rh * math.sin(a), (rw / 2) * math.cos(a)))      # (height, width) -> after rotation: z, y
     poly = "[" + ",".join("(%.4f,%.4f)" % p for p in pts) + "]"
     L1 = (xr - rw / 2) - (x0 - rw / 2)
-    o.append(f'bac_f = extrude2d({poly}, 0, {L1:.3f}) | rot(0, -90, 0) | move({xr - rw / 2:.3f}, {y0:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac", (0.70, 0.72, 0.42), 0.95)} | group("{g}")')
+    o.append(f'bac_f = extrude2d({poly}, 0, {L1:.3f}) | rot(0, -90, 0) | move({xr - rw / 2:.3f}, {y0:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac", (0.456, 0.485, 0.148), 0.95)} | group("{g}")')
     L2 = (y1 + rw / 2) - (y0 + rw / 2)
-    o.append(f'bac_r = extrude2d({poly}, 0, {L2:.3f}) | rot(0, -90, 0) | rot(0, 0, 90) | move({xr:.3f}, {y1:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac2", (0.66, 0.68, 0.39), 0.95)} | group("{g}")')
+    o.append(f'bac_r = extrude2d({poly}, 0, {L2:.3f}) | rot(0, -90, 0) | rot(0, 0, 90) | move({xr:.3f}, {y1:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac2", (0.401, 0.428, 0.126), 0.95)} | group("{g}")')
     # corner dome + end connectors so the ridge turns the corner continuously and runs into the main wall foot (no exposed caps)
     pr = "[" + ",".join("(%.4f,%.4f)" % p for p in [(0, 0)] + [((rw / 2) * math.cos(math.pi / 2 * t_ / 12), rh * math.sin(math.pi / 2 * t_ / 12)) for t_ in range(0, 13)]) + "]"
-    o.append(f'bac_dome = revolve({pr}, segs=24) | move({xr:.3f}, {y0:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac", (0.70, 0.72, 0.42), 0.95)} | group("{g}")')
-    o.append(f'bac_dome3 = revolve({pr}, segs=24) | scale(1, 1, 0.55) | move({xr:.3f}, {y1:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac2", (0.66, 0.68, 0.39), 0.95)} | group("{g}")')
-    o.append(f'bac_dome2 = revolve({pr}, segs=24) | move({x0 - rw / 2 + rw / 2:.3f}, {y0:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac", (0.70, 0.72, 0.42), 0.95)} | group("{g}")')
+    o.append(f'bac_dome = revolve({pr}, segs=24) | move({xr:.3f}, {y0:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac", (0.456, 0.485, 0.148), 0.95)} | group("{g}")')
+    o.append(f'bac_dome3 = revolve({pr}, segs=24) | scale(1, 1, 0.55) | move({xr:.3f}, {y1:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac2", (0.401, 0.428, 0.126), 0.95)} | group("{g}")')
+    o.append(f'bac_dome2 = revolve({pr}, segs=24) | move({x0 - rw / 2 + rw / 2:.3f}, {y0:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac", (0.456, 0.485, 0.148), 0.95)} | group("{g}")')
     Lc = (-0.50) - y0
-    o.append(f'bac_conn = extrude2d({poly}, 0, {Lc + 0.04:.3f}) | rot(0, -90, 0) | rot(0, 0, 90) | move({x0:.3f}, {-0.46:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac", (0.70, 0.72, 0.42), 0.95)} | group("{g}")')
+    o.append(f'bac_conn = extrude2d({poly}, 0, {Lc + 0.04:.3f}) | rot(0, -90, 0) | rot(0, 0, 90) | move({x0:.3f}, {-0.46:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac", (0.456, 0.485, 0.148), 0.95)} | group("{g}")')
     Lc2 = xr - 0.50
-    o.append(f'bac_conn2 = extrude2d({poly}, 0, {Lc2 + 0.04:.3f}) | rot(0, -90, 0) | move({xr:.3f}, {y1 + 0.0:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac2", (0.66, 0.68, 0.39), 0.95)} | group("{g}")')
+    o.append(f'bac_conn2 = extrude2d({poly}, 0, {Lc2 + 0.04:.3f}) | rot(0, -90, 0) | move({xr:.3f}, {y1 + 0.0:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac2", (0.401, 0.428, 0.126), 0.95)} | group("{g}")')
     # soil faces: strata bands + scattered pebbles on the outer faces (lv1 lower-wall treatment, smaller scale)
     pp, pr_, ps = [], [], []
     for i_ in range(40):
@@ -1084,7 +1090,7 @@ def kit_dat_bac(x0=-0.30, x1=0.67, y0=-0.640, y1=0.555, xr=0.640, base_h=0.160, 
         else:
             pp.append((xr + rw / 2 - 0.001, y0 + (y1 - y0) * h(i_, 13), zz))
         pr_.append((0, 0, 360 * h(i_, 15))); ps.append((0.010 + 0.012 * h(i_, 16), 0.008 + 0.010 * h(i_, 17), 0.0022 + 0.002 * h(i_, 18)))
-    o.append(f'_peb = revolve([(0,0),(0.9,0.1),(1.0,0.4),(0.8,0.8),(0,1.0)], segs=14) | smooth(angle=60) | {mat("soi_bac", (soil[0] - 0.05, soil[1] - 0.05, soil[2] - 0.04), 0.95)}')
+    o.append(f'_peb = revolve([(0,0),(0.9,0.1),(1.0,0.4),(0.8,0.8),(0,1.0)], segs=14) | smooth(angle=60) | {mat("soi_bac", shade(soil, 0.05, 0.05, 0.04), 0.95)}')
     o.append(f'peb = inst(_peb, at={"[" + ",".join("(%.3f,%.3f,%.3f)" % p for p in pp) + "]"}, rot={"[" + ",".join("(%.1f,%.1f,%.1f)" % p for p in pr_) + "]"}, scale={"[" + ",".join("(%.4f,%.4f,%.4f)" % p for p in ps) + "]"}, group="{g}")')
     return "\n".join(o)
 
@@ -1094,14 +1100,14 @@ LEAF_M = [(0.62, 0.72, 0.34), (0.50, 0.60, 0.27)]
 LEAF_UNDER = (0.62, 0.72, 0.36)
 VEIN_C = (0.47, 0.58, 0.25)
 LUFFA_C = (0.50, 0.63, 0.29); LUFFA_D = (0.45, 0.57, 0.26)
-BAM = (0.80, 0.70, 0.50)
+BAM = (0.612, 0.456, 0.218)
 
 
 # ---- giàn mướp r8 overrides
-LEAF_M = [(0.66, 0.74, 0.48), (0.56, 0.63, 0.40)]
-LEAF_UNDER = (0.62, 0.70, 0.44)
-VEIN_C = (0.58, 0.68, 0.32)
-LUFFA_C = (0.66, 0.76, 0.48); LUFFA_D = (0.62, 0.72, 0.44)
+LEAF_M = [(0.401, 0.516, 0.199), (0.279, 0.362, 0.133)]
+LEAF_UNDER = (0.349, 0.456, 0.164)
+VEIN_C = (0.302, 0.428, 0.082)
+LUFFA_C = (0.401, 0.547, 0.199); LUFFA_D = (0.349, 0.485, 0.164)
 
 
 def kit_hoa_muop(size=1.0):
@@ -1114,5 +1120,5 @@ def kit_hoa_muop(size=1.0):
     for q in range(5):
         a = 72 * q
         o.append(f'canh{q} = sweep({prof}, bezier([(0,0,0),(0,0.006,0.010),(0,0.015,0.020),(0,0.026,0.024)], segs=16), scale_end=0.62) | scale({size},{size},{size}) | rot(-78, 0, 0) | rot(0, {a}, 0) | move(0, 0.014 * {size}, 0) | smooth(angle=88) | {mat("hoa_m", FLOWER_C, 0.7)} | group("{g}")')
-    o.append(f'tam = revolve([(0,0),(0.0085,0),(0.0080,0.0025),(0.0040,0.0045),(0,0.0050)], segs=16) | scale({size},{size},{size}) | rot(-90, 0, 0) | move(0, 0.013 * {size}, 0) | smooth(angle=85) | {mat("nhuy_m", (0.98, 0.58, 0.14), 0.8)} | group("{g}")')
+    o.append(f'tam = revolve([(0,0),(0.0085,0),(0.0080,0.0025),(0.0040,0.0045),(0,0.0050)], segs=16) | scale({size},{size},{size}) | rot(-90, 0, 0) | move(0, 0.013 * {size}, 0) | smooth(angle=85) | {mat("nhuy_m", (0.957, 0.302, 0.013), 0.8)} | group("{g}")')
     return "\n".join(o)

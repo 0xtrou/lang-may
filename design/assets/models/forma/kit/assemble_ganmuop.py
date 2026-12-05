@@ -12,7 +12,7 @@ SLAB_Z = 0.09
 DY = 0.0
 LEAF_UP = float(os.environ.get('LEAF_UP', '25'))
 ROT = 73.3        # ridge direction in model XY; measured 16.2 degrees rise on screen at the standard camera (concept about 15)
-SOIL = (0.80, 0.70, 0.58)
+SOIL = (0.612, 0.456, 0.302)
 
 
 def emit(line, rot=True):
@@ -46,22 +46,22 @@ for i in range(220):                                  # crumbs flush on the SIDE
     sd = i % 4; u_ = -0.47 + 0.94 * h(i, 26)
     x_, y_ = ((u_, -0.5), (0.5, u_), (-u_, 0.5), (-0.5, -u_))[sd]
     sp_.append((x_, y_, 0.010 + 0.075 * h(i, 21))); sr_.append((0, 0, 360 * h(i, 22))); ss_.append((0.22 + 0.35 * h(i, 23), 0.22 + 0.30 * h(i, 24), 0.20 + 0.30 * h(i, 25)))
-out.append(f'_edge = revolve([(0,0),(0.030,0),(0.034,0.012),(0.028,0.026),(0.016,0.034),(0,0.037)], segs=12) | smooth(angle=65) | {mat("dat_e", (SOIL[0] - 0.05, SOIL[1] - 0.05, SOIL[2] - 0.04), 0.95)}')
+out.append(f'_edge = revolve([(0,0),(0.030,0),(0.034,0.012),(0.028,0.026),(0.016,0.034),(0,0.037)], segs=12) | smooth(angle=65) | {mat("dat_e", K.shade(SOIL, 0.05, 0.05, 0.04), 0.95)}')
 out.append(f'edge = inst(_edge, at={lst(sp_)}, rot={lst(sr_)}, scale={lst(ss_)}, group="{GB}")')
 fp_, fr_, fs_ = [], [], []
 for i in range(18):                                   # crumbs at the foot
     sd = i % 4; u_ = -0.46 + 0.92 * h(i + 50, 26)
     x_, y_ = ((u_, -0.515), (0.515, u_), (-u_, 0.515), (-0.515, -u_))[sd]
     fp_.append((x_, y_, 0.004)); fr_.append((0, 0, 360 * h(i, 32))); fs_.append((0.5 + 0.5 * h(i, 33), 0.45 + 0.4 * h(i, 34), 0.45 + 0.3 * h(i, 35)))
-out.append(f'_edge2 = revolve([(0,0),(0.030,0),(0.034,0.012),(0.028,0.026),(0.016,0.034),(0,0.037)], segs=12) | smooth(angle=65) | {mat("dat_e2", (SOIL[0] - 0.03, SOIL[1] - 0.03, SOIL[2] - 0.03), 0.95)}')
+out.append(f'_edge2 = revolve([(0,0),(0.030,0),(0.034,0.012),(0.028,0.026),(0.016,0.034),(0,0.037)], segs=12) | smooth(angle=65) | {mat("dat_e2", K.shade(SOIL, 0.03), 0.95)}')
 out.append(f'peb = inst(_edge2, at={lst(fp_)}, rot={lst(fr_)}, scale={lst(fs_)}, group="{GB}")')
 cp, cr, cs = [], [], []
 for i in range(90):
     x = -0.40 + 0.80 * h(i, 1); y = -0.40 + 0.80 * h(i, 2)
     cp.append((x, y, SLAB_Z + 0.001)); cr.append((0, 0, 360 * h(i, 3))); cs.append((1.0 + 1.6 * h(i, 4), 0.8 + 1.2 * h(i, 5), 0.45 + 0.3 * h(i, 6)))
-out.append(f'_clod = revolve([(0,0),(0.022,0),(0.024,0.003),(0.020,0.007),(0.012,0.010),(0.004,0.0115),(0,0.012)], segs=24) | smooth(angle=70) | {mat("dat_c", (SOIL[0] - 0.02, SOIL[1] - 0.02, SOIL[2] - 0.02), 0.95)}')
+out.append(f'_clod = revolve([(0,0),(0.022,0),(0.024,0.003),(0.020,0.007),(0.012,0.010),(0.004,0.0115),(0,0.012)], segs=24) | smooth(angle=70) | {mat("dat_c", K.shade(SOIL, 0.02), 0.95)}')
 out.append(f'clod = inst(_clod, at={lst(cp)}, rot={lst(cr)}, scale={lst(cs)}, group="{GB}")')
-K.MOSS_TONES[:] = [(0.55, 0.62, 0.27), (0.62, 0.70, 0.32), (0.68, 0.76, 0.36), (0.48, 0.56, 0.24)]
+K.MOSS_TONES[:] = [(0.268, 0.349, 0.056), (0.349, 0.456, 0.082), (0.428, 0.547, 0.106), (0.199, 0.279, 0.043)]
 centres = []
 for i in range(40):
     t = i / 40 * 4
@@ -74,7 +74,7 @@ for ln in K._tuft_leaves("gmoss", GB, centres, 11, n=6):
     out.append(ln)
 K.CLUMPS["a"] = K._brush(3, 0, 0, 5)
 _lc = list(K.LEAF_COL); _cs = K.CLUMP_SCALE
-K.LEAF_COL[:] = [(0.50, 0.64, 0.26), (0.58, 0.72, 0.28), (0.64, 0.78, 0.30), (0.68, 0.80, 0.32), (0.72, 0.84, 0.34)]
+K.LEAF_COL[:] = [(0.218, 0.375, 0.052), (0.302, 0.485, 0.061), (0.375, 0.579, 0.071), (0.428, 0.612, 0.082), (0.485, 0.681, 0.093)]
 K.CLUMP_SCALE = 0.32
 out.append(K.clump_multi("a", [(sx, sy, SLAB_Z, 360 * h(si, 45)) for si, (sx, sy) in enumerate(((0.36, -0.28), (-0.33, 0.28), (0.18, 0.36), (-0.10, -0.38), (0.40, 0.10), (-0.38, -0.12), (0.30, 0.30), (-0.30, -0.34), (0.05, 0.10), (-0.15, 0.33)))], name="sprout").replace('group="base"', f'group="{GB}"'))
 K.LEAF_COL[:] = _lc; K.CLUMP_SCALE = _cs
