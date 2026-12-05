@@ -5,11 +5,11 @@
   "renders": [
     "full.png"
   ],
-  "glb": "../../struct_ruonglua_lv3_v2.glb",
-  "tri_max": 230000,
+  "glb": "../../struct_ruonglua_lv3_v3.glb",
+  "tri_max": 400000,
   "size_m": [
     1.08,
-    0.505,
+    0.5,
     1.08
   ],
   "size_tol_pct": 10,
@@ -110,5 +110,6 @@
       "why": "water is a URP shader in game (D-022)"
     }
   },
-  "measurements": []
+  "measurements": [],
+  "tri_min": 100000
 }

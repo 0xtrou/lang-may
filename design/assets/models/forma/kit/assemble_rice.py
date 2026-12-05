@@ -288,13 +288,15 @@ if LV == 2:
     for ln in K._tuft_leaves("bmoss", GB, bc, 301, n=4):
         w(ln)
     w(xf_text(K.kit_cau_van(), "cau", 0.15, -0.55, 0.078, 0, GB))
-    w(xf_text(K.kit_gau_tre(), "gau", -0.43, -0.57, 0.0, 0, GB))
+    if os.environ.get("FORMA_PROPS"):      # default: scoop from Tripo (ruong_gau_v1.glb)
+        w(xf_text(K.kit_gau_tre(), "gau", -0.43, -0.57, 0.0, 0, GB))
 if LV == 3:
     w(f'_mound = revolve([(0,0),(0.19,0),(0.205,0.012),(0.195,0.040),(0.15,0.062),(0,0.066)], segs=18) | scale(1.0, 0.85, 1.0) | smooth(angle=70) | {mat("go", (0.66, 0.48, 0.30), 0.95)}')
     w(f'mound = _mound | move(0.15, 0.255, 0.108) | group("{GB}")')
     w(xf_text(K.kit_leu_ra(), "leu", 0.21, 0.26, 0.172, 0, GB))
     w(xf_text(K.kit_u_rom(), "urom", -0.005, 0.285, 0.172, 0, GB))
-    w(xf_text(K.kit_bu_nhin(), "bunhin", SC_POS[0], SC_POS[1], 0.108, 20, GB))
+    if os.environ.get("FORMA_PROPS"):      # default: scarecrow comes from Tripo (design/assets/models/forma/tripo/ruong_bunhin_v1.glb), merged by merge_glb.py
+        w(xf_text(K.kit_bu_nhin(), "bunhin", SC_POS[0], SC_POS[1], 0.108, 20, GB))
     for q, (px, py) in enumerate(((0.30, -0.46), (-0.20, -0.47), (0.47, 0.20), (-0.47, 0.18), (0.10, 0.47))):
         w(xf_text(re.sub(r'mat\("co", color=\([^)]*\)', 'mat("co", color=(0.30, 0.486, 0.07)', K.kit_bui_co()), f"buico{q}", px, py, WH + 0.004, 40 * q, GB))
 
