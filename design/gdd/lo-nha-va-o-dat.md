@@ -1,6 +1,6 @@
 # Lô nhà và ô đất (System #2)
 
-> **Status**: In Design
+> **Status**: Approved (design-review 2026-12-05, còn câu hỏi mở cho chủ dự án; xem design/reviews/lo-nha-va-o-dat-review.md)
 > **Author**: systems-designer (agent) — chờ chủ dự án duyệt
 > **Last Updated**: 2026-12-05
 > **Nguồn**: `design/concept/layout-plan.md` (luật ô đất 1–6), `design/game-brief.md`
@@ -26,7 +26,7 @@ Người chơi sở hữu một lô. Lô dùng chung khuôn cho mọi người c
 5. **Khởi tạo lô mới:** `F1 = built(ruong_lua, 1)`; `F2–F4, L1–L4, R1–R4 = locked`.
 6. **Cùng một `structure_id` được dựng trên nhiều ô** (mỗi bản là một công trình riêng, mỗi bản đúng một ô) *(đối chiếu 2026-12-05: cho phép nhiều ô cùng loại công trình; luật layout là "một công trình chiếm đúng một ô", không phải "mỗi loại một ô"; brief muốn mở rộng ruộng. Chủ dự án xác nhận 2026-12-05, D-008)*. Mỗi loại có thể có trần số bản `max_copies` trong danh mục.
 7. **Nâng cấp tại chỗ:** `level` 1→2→3 trong cùng ô; hình dựng lớn hơn nhưng nằm trong chân ô. Không có cấp 4 ở M1.
-8. **Đặt công trình lên ô trống** chỉ qua thẻ chọn 1 trong 3 (#12); mỗi thẻ được chọn tạo đúng **một** công trình trên đúng **một** ô (sửa lỗi demo). Mở ô và chọn công trình là hai bước riêng.
+8. **Đặt công trình lên ô trống** qua thẻ BUILD của chọn 1 trong 3 (#12), thẻ miễn `tien` *(giả định của balance-check 2026-12-05; chờ chủ dự án xác nhận, Open Questions 5)*; mỗi thẻ được chọn tạo đúng **một** công trình trên đúng **một** ô (sửa lỗi demo). Mở ô và chọn công trình là hai bước riêng. Đường dựng trực tiếp trả `cost_tien[1]` (`cap-va-mo-o.md` quy tắc 7) có tồn tại hay không cũng chờ Open Questions 5.
 9. **Điểm đặt trang trí (cố định, 15 điểm *(guessed — tuning)*):**
 
 | Nhóm | Id | Số điểm | Vị trí |
@@ -50,13 +50,15 @@ Người chơi sở hữu một lô. Lô dùng chung khuôn cho mọi người c
 
 | Từ | Đến | Điều kiện |
 |---|---|---|
-| `locked` | `unlockable` | `cap` ≥ yêu cầu của ô (số do #10 quyết) |
-| `unlockable` | `empty` | trả `tien` mở ô (số do #10 quyết) |
-| `empty` | `built(1)` | chọn công trình qua thẻ (#12) và trả `cost_tien[1]` (#3) |
+| `locked` | `unlockable` | `cap` ≥ yêu cầu của ô **và ô đứng trước trong thứ tự mở đã mở** (thứ tự và số do #10 quyết) |
+| `unlockable` | `empty` | trả `tien` mở ô (số do #10 quyết); riêng L1 mở tự động ở `cap` 2, không tốn `tien` |
+| `empty` | `built(1)` | chọn thẻ BUILD (#12, miễn `tien`); hoặc, nếu chủ dự án duyệt đường dựng trực tiếp (Open Questions 5), trả `cost_tien[1]` (#3) |
 | `built(n)` | `built(n+1)` | n < 3, đủ `cap` và `cost_tien[n+1]` |
 | `built(n)` | `empty` | **đề xuất, chờ duyệt:** dỡ công trình (xem Open Questions 1) |
 
 Không có chuyển ngược `empty → locked`. `cap` không giảm nên `unlockable` không quay về `locked`.
+
+Tên trạng thái ở `cap-va-mo-o.md` khác tên ở đây; bảng ánh xạ (tên ở đây là chuẩn): `Locked` = `locked`; `Sẵn sàng` = `unlockable`; `Trống (đã mở)` = `empty`; `Occupied` / `Có công trình` = `built(1..3)`.
 
 ### Interactions with Other Systems
 
@@ -90,7 +92,8 @@ Không có chuyển ngược `empty → locked`. `cap` không giảm nên `unloc
 ## Acceptance Criteria
 
 1. **Given** lô mới, **when** vào game, **then** `F1=built(ruong_lua,1)` và đúng 11 ô `locked`.
-2. **Given** ô `locked` và `cap` đủ, **when** kiểm tra, **then** ô thành `unlockable`; **when** trả đủ `tien`, **then** thành `empty`.
+2. **Given** ô `locked`, `cap` đủ và ô đứng trước trong thứ tự mở đã mở, **when** kiểm tra, **then** ô thành `unlockable`; **when** trả đủ `tien`, **then** thành `empty`.
+2b. **Given** ô `locked`, `cap` đủ nhưng ô đứng trước chưa mở, **when** kiểm tra, **then** ô vẫn `locked`.
 3. **Given** ô `empty`, **when** chọn một thẻ build, **then** đúng một ô thành `built(1)` và đúng một công trình được tạo.
 4. **Given** số bản của `structure_id` trong lô đã bằng `max_copies`, **when** mở thẻ build, **then** id đó không xuất hiện.
 5. **Given** `built(3)`, **when** nâng cấp, **then** bị từ chối.
@@ -101,6 +104,7 @@ Không có chuyển ngược `empty → locked`. `cap` không giảm nên `unloc
 ## Open Questions
 
 1. **Dỡ công trình (layout-plan luật 5, guessed):** đề xuất cho dỡ công trình để đặt cái khác; hoàn 50% tổng `tien` đã chi *(guessed — tuning)*, mất cấp, có hộp xác nhận, không dỡ được lúc đang có tiền chưa thu. Chủ dự án duyệt hay bỏ?
-2. Thứ tự mở ô cố định (F2 trước…) hay tự chọn ô? Thuộc `cap-va-mo-o.md`, cần thống nhất.
+2. ~~Thứ tự mở ô~~: đã chốt cố định L1, R1, F2, L2, R2, F3, L3, R3, F4, L4, R4 (`cap-va-mo-o.md` quy tắc 4; D-009 ghi "thứ tự mở ô cố định").
 3. ~~8 công trình cho 12 ô~~: đã giải bằng quy tắc 6 mới (cho nhiều bản). Chủ dự án xác nhận (D-008).
 4. Số điểm đặt trang trí 3/4/4/4 có đủ cho cửa hàng M2 không?
+5. Thẻ BUILD miễn `tien` và có (hay không) đường dựng trực tiếp trả `cost_tien[1]`? Các GDD đang cùng giả định thẻ miễn (balance-check mô phỏng như vậy); nếu thẻ không miễn thì phải chạy lại `/balance-check`. Cùng câu hỏi ở `cap-va-mo-o.md` Q2, `the-chon-1-trong-3.md` Q1, `tien-va-exp.md`.

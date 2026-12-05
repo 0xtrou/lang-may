@@ -1,6 +1,6 @@
 # Thẻ chọn 1 trong 3 (System #12)
 
-> **Status**: In Design
+> **Status**: Approved (design-review 2026-12-05, còn câu hỏi mở cho chủ dự án; xem design/reviews/the-chon-1-trong-3-review.md)
 > **Author**: game-designer (agent) — chờ chủ dự án duyệt
 > **Last Updated**: 2026-12-05
 
@@ -29,7 +29,7 @@ Thẻ biến "lên cấp" thành một lựa chọn có nghĩa (Autonomy) thay c
 8. **Bỏ qua ("Để sau"):** đóng giao diện, bộ thẻ giữ nguyên, hiện huy hiệu số bộ chờ ở HUD; mở lại bất kỳ lúc nào, bộ cũ nhất trước; không hết hạn, không mất thẻ. Không có nút "bỏ thẻ".
 9. **Đổi thẻ (reroll): không có ở M1.** Đề xuất sau M1: tối đa 1 lần miễn phí mỗi bộ, không bao giờ trả tiền hoặc xem quảng cáo (brief, Avoid).
 10. **Kiểm lại khi mở:** thẻ không còn hợp lệ (ô đã đầy, Y đã nâng bằng `tien`, X đã hết chỗ) được thay riêng ô đó bằng cùng luật chọn, không trùng thẻ đang hiện.
-11. **Bộ đầu tiên (`cap = 2`, kịch bản E0):** L1 vừa tự mở; 3 thẻ đều BUILD, gồm `may_moc` (Thân dựng máy đầu tiên) và 2 nhóm khác lấy theo luật chung.
+11. **Bộ đầu tiên (`cap = 2`, kịch bản E0):** L1 vừa tự mở; 3 thẻ đều BUILD, gồm `may_moc` (Thân dựng máy đầu tiên) và 2 nhóm khác lấy theo luật chung. Với danh mục hiện hành ở `cap` 2 chỉ có đúng 3 ứng viên BUILD, mỗi nhóm một: `ruong_lua` (bản thứ hai), `gian_muop`, `may_tuot_dap_chan` (đòi `unlock_cap` của máy = 2; đối chiếu 2026-12-05).
 12. **Không gacha:** không độ hiếm, không tỷ lệ trúng, không thẻ trùng thành mất, không tiền hay quảng cáo cho đổi thẻ.
 
 ### States and Transitions
@@ -44,7 +44,7 @@ Thẻ biến "lên cấp" thành một lựa chọn có nghĩa (Autonomy) thay c
 
 Thoát app khi "Chọn ô": về "Đang hiện", chưa chốt gì.
 
-**Giao diện (art bible §2 d):** thế giới mờ và nhạt màu ~40%; thẻ như tờ lịch bloc, giấy trắng ngà, phẳng, không tilt-shift; nhịp thấp, không giục. **Sau khi chốt:** công trình mọc lên với vầng sáng ấm trên ô (art bible §2 c), rồi NPC con giáp bước vào làm: Sửu cho `ruong`, Thân cho `may_moc`, Hợi cho `cay_coi`. UPGRADE: công trình lớn lên tại chỗ, vầng sáng ngắn hơn *(guessed — tuning)*. `chuong_trai`: chưa NPC ở M1.
+**Giao diện (art bible §2 d):** thế giới mờ và nhạt màu ~40%; thẻ như tờ lịch bloc, giấy trắng ngà, phẳng, không tilt-shift; nhịp thấp, không giục. **Sau khi chốt:** công trình mọc lên với vầng sáng ấm trên ô (art bible §2 c), rồi NPC con giáp bước vào làm: Sửu cho `ruong`, Thân cho `may_moc`, Hợi cho `cay_coi`, Tuất cho `chuong_trai` (D-009). UPGRADE: công trình lớn lên tại chỗ, vầng sáng ngắn hơn *(guessed — tuning)*.
 
 ### Interactions with Other Systems
 - **#10 Cấp và mở ô:** nhận `level_up` và `cap`; đọc danh sách ô trống đã mở; ghi trạng thái ô.
@@ -73,7 +73,7 @@ Hệ quả: nhóm có ứng viên xuất hiện sau tối đa 3 bộ liên tiế
 |---|---|
 | BUILD công trình chưa có | 3 *(guessed — tuning)* |
 | UPGRADE | 2 *(guessed — tuning)* |
-| BUILD công trình đã có (bản thứ hai) | 1 *(guessed — tuning)* |
+| BUILD công trình đã có (bản kế tiếp, tới `max_copies`) | 1 *(guessed — tuning)* |
 
 Ví dụ: nhóm `may_moc` có BUILD máy mới (3) và UPGRADE máy đã có (2) → P = 0,6 / 0,4.
 
@@ -94,9 +94,9 @@ Ví dụ: nhóm `may_moc` có BUILD máy mới (3) và UPGRADE máy đã có (2)
 - **Công trình đã nâng bằng `tien` làm thẻ UPGRADE lỗi thời:** thay khi mở (Core Rules 10).
 
 ## Dependencies
-- **Phụ thuộc vào:** #10 (`level_up`, `cap`, ô trống đã mở, trạng thái ô), #3 (nhóm, `unlock_cap`, cấp tối đa).
+- **Phụ thuộc vào:** #10 (`level_up`, `cap`, ô trống đã mở, trạng thái ô), #3 (nhóm, `unlock_cap`, `max_copies`, cấp tối đa), #2 Lô nhà (`lo-nha-va-o-dat.md`: danh sách ô `empty`, ghi `built(1)` cho đúng một ô).
 - **Được dùng bởi:** #9 (công trình mới sản xuất), #14 (NPC), #25 (onboarding E0), #29 (HUD), #33 (sự kiện).
-- Dữ liệu cần từ #3: mỗi nhóm có ≥1 công trình `unlock_cap <= 2` (để bộ đầu có 3 nhóm khác nhau), ≥5 công trình, mỗi công trình 3 cấp.
+- Dữ liệu cần từ #3: ≥3 nhóm có công trình `unlock_cap <= 2`, trong đó có `may_moc` (để bộ đầu có 3 nhóm khác nhau, quy tắc 11), ≥5 công trình, mỗi công trình 3 cấp. (Câu cũ "mỗi nhóm" sai với danh mục: `chuong_trai` bắt đầu ở `unlock_cap` 4.)
 - Phải khớp hai chiều với `cap-va-mo-o.md` và `danh-muc-cong-trinh.md`.
 
 ## Acceptance Criteria
@@ -116,10 +116,10 @@ Ví dụ: nhóm `may_moc` có BUILD máy mới (3) và UPGRADE máy đã có (2)
 14. **Given** bản ghi analytics của ≥5 người chơi thử, **Then** mỗi `level_up` có `card_offered` tương ứng (trừ bộ chưa mở), mỗi `card_picked` khớp một `card_offered`, thời gian giữa hai sự kiện có trung vị ≤20 s, và không nhóm nào chiếm >60% số thẻ được chọn *(guessed — tuning)*.
 
 ## Open Questions
-1. Xác nhận thẻ miễn `tien` và nâng cấp trực tiếp bằng `tien` song song (cùng câu hỏi ở #10).
+1. Xác nhận thẻ miễn `tien` và nâng cấp trực tiếp bằng `tien` song song (cùng câu hỏi ở #10 Q2 và `lo-nha-va-o-dat.md` Q5). Balance-check mô phỏng thẻ miễn; trả lời "không miễn" thì phải chạy lại.
 2. Thẻ "Quà lên cấp" (loại thứ ba, ngoài hợp đồng "build hoặc upgrade") có chấp nhận không? Phương án khác: không hiện gì.
-3. Công trình có giới hạn số bản (ví dụ chỉ 1 `may_moc` loại đó) không? Danh mục quyết; ảnh hưởng trọng số BUILD thứ hai.
+3. ~~Giới hạn số bản~~: đã có, `max_copies` (D-008; `danh-muc-cong-trinh.md` quy tắc 6).
 4. Có cần cổng `cap` cho từng cấp nâng cấp (lv2, lv3) hay chỉ `unlock_cap` của công trình?
 5. Reroll miễn phí 1 lần mỗi bộ có đưa vào sau M1 không?
 6. Bộ chờ có đồng bộ lên server ở M2 không (ADR-0004)?
-7. `chuong_trai` chưa có NPC ở M1 (cùng #10).
+7. ~~`chuong_trai` chưa có NPC~~: đã giải, Tuất (D-009).

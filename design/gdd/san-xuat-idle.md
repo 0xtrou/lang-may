@@ -1,6 +1,6 @@
 # Sản xuất idle
 
-> **Status**: In Design
+> **Status**: Approved (design-review 2026-12-05, còn câu hỏi mở cho chủ dự án; xem design/reviews/san-xuat-idle-review.md)
 > **Author**: economy-designer (agent) — chờ chủ dự án duyệt
 > **Last Updated**: 2026-12-05
 > **Implements**: brief core loop ("Ruộng và công trình tự làm ra thóc, tiền, exp, kể cả khi vắng mặt")
@@ -24,7 +24,7 @@
 ### Core Rules
 
 1. Một ô có 0 hoặc 1 công trình. Ô trống không sản xuất. F1 có `ruong_lua` lv1 từ đầu.
-2. Mỗi công trình lưu: `lv`, `t0` (mốc bắt đầu chu kỳ đang chạy), `pend_tien`, `pend_exp` (số đã hoá thành lượng chờ thu).
+2. Mỗi công trình lưu: `lv`, `t0` (mốc bắt đầu chu kỳ đang chạy), `pend_cycles` (số chu kỳ đã chốt, chờ thu; số nguyên, lưu riêng), `pend_tien`, `pend_exp` (số đã hoá thành lượng chờ thu). `pend_cycles` không suy từ `pend_tien` vì sản lượng đổi khi nâng cấp.
 3. Số chu kỳ xong chưa chốt: `n = min(stack_max - pend_cycles, floor((now - t0)/cycle_s[lv]))`. Chốt thì cộng `n*output_*[lv]` vào `pend_*`, `t0 += n*cycle_s`.
 4. **Kho:** trần `stack_max` chu kỳ mỗi công trình, mặc định đủ 10 phút sản xuất (Formulas F5). Kho đầy thì `t0` bị giữ ở `now` mỗi lần tính (chu kỳ dừng, không tích nợ).
 5. **Thu:** chạm công trình có `pend_* > 0` thì `Credit(pend_tien, pend_exp)`, `pend_*=0`. Nếu kho chưa đầy, tiến độ chu kỳ dở giữ nguyên; nếu kho đầy, chu kỳ mới bắt đầu từ lúc chạm.
@@ -67,7 +67,7 @@ Mẫu ruộng lúa lv1: `ceil(600/20)` = 30 chu kỳ → kho tối đa 180 tien,
 | Biến | Ý nghĩa | Khoảng | Mặc định |
 |---|---|---|---|
 | `now`, `t0` | giây UTC | số nguyên | — |
-| `pend_cycles` | số chu kỳ đang chờ (= pend_tien / output hiện hành) | 0–`stack_max` | 0 |
+| `pend_cycles` | số chu kỳ đang chờ (trường lưu riêng, quy tắc 2) | 0–`stack_max` | 0 |
 
 Mẫu: ruộng lv1, bỏ 90 s: `n = floor(90/20) = 4` → 24 tien, 16 exp chờ, `t0` dịch 80 s, còn dở 10 s.
 
@@ -80,7 +80,7 @@ Mẫu: ruộng lv1, bỏ 90 s: `n = floor(90/20) = 4` → 24 tien, 16 exp chờ,
 - Giờ máy lùi (`now < t0`): coi `n=0`, đặt `t0 = now`; không trừ, không thưởng.
 - Giờ máy nhảy tiến lớn: `n` bị trần `stack_max` nên một công trình không quá 10 phút sản lượng; phần lớn hơn nằm ở #13 (xem Open Questions chống gian lận).
 - Chạm thu khi `pend_* = 0`: không làm gì, chỉ rung nhẹ công trình; không tiêu chu kỳ dở.
-- Nâng cấp lúc kho đầy: chốt kho cũ, kho rỗng, chu kỳ chạy lại; không mất lượng chờ.
+- Nâng cấp lúc kho đầy (`Day`): chốt kho theo cấp cũ, `pend_*` và `pend_cycles` giữ nguyên, `t0 = now`; công trình vẫn `Day` tới khi người chơi chạm thu (`cycle_s` không đổi theo cấp nên `stack_max` không đổi); không mất lượng chờ.
 - Danh mục đổi `cycle_s` hoặc `output_*` ở bản cập nhật: lượng chờ đã chốt giữ nguyên; chu kỳ dở tính theo thông số mới.
 - Công trình `pend_cycles > stack_max` do `stack_max` giảm: không cắt lượng đã có, chỉ chặn tích thêm.
 - Hai thu cùng lúc (chạm đôi): lần thứ hai thấy `pend_*=0`, không cộng đôi (Credit chỉ chạy khi `pend>0`, đọc-và-xoá nguyên tử).
@@ -89,15 +89,15 @@ Mẫu: ruộng lv1, bỏ 90 s: `n = floor(90/20) = 4` → 24 tien, 16 exp chờ,
 ## Dependencies
 
 - Phụ thuộc: #2 Lô nhà, #3 Danh mục, #8 Tiền và exp, #4 Đồng hồ.
-- Được dùng bởi: #13 Thu nhập vắng mặt, #10 Cấp và mở ô, #14 NPC (hoạt cảnh), #24 Chợ phiên (sau).
-- Danh mục cần thêm trường `stack_max` (tuỳ chọn) và phải ghi cấp 1–3 cho mỗi công trình đủ 4 nhóm.
+- Được dùng bởi: #13 Thu nhập vắng mặt, #10 Cấp và mở ô, #12 Thẻ (công trình mới/nâng cấp sản xuất ngay khi chốt, qua hàm Build/Upgrade ở #10), #14 NPC (hoạt cảnh), #24 Chợ phiên (sau).
+- Danh mục đã có trường `stack_max` (tuỳ chọn, `danh-muc-cong-trinh.md` quy tắc 2) và ghi cấp 1–3 cho cả 4 nhóm.
 
 ## Acceptance Criteria
 
 - **Given** F1 ruộng lv1 `t0=T`, **when** `now=T+90 s`, **then** `pend_tien=24`, `pend_exp=16`, ví chưa đổi.
 - **Given** kho ruộng lv1 có 30 chu kỳ, **when** `now` tăng thêm 1 giờ, **then** `pend_cycles` vẫn 30 và trạng thái `Day`.
 - **Given** `pend_tien=24`, **when** chạm thu, **then** ví +24 tien +16 exp, `pend=0`, 3–12 hạt thóc bay, chu kỳ dở không mất.
-- **Given** công trình có `pend_tien=50` ở lv1, **when** nâng lv2, **then** `pend_tien` vẫn 50 và chạm thu cho đúng 50.
+- **Given** ruộng lúa lv1 có `pend_cycles=8`, `pend_tien=48`, **when** nâng lv2, **then** `pend_cycles` vẫn 8, `pend_tien` vẫn 48 và chạm thu cho đúng 48 tien.
 - **Given** `now < t0`, **when** tính kho, **then** không có lỗi, `pend` không đổi, `t0=now`.
 - **Given** chạm thu hai lần trong cùng khung hình, **then** ví chỉ tăng một lần.
 - **Given** ô trống, **when** chạm, **then** không cộng gì (mở UI chọn công trình do #10 xử lý).

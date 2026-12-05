@@ -1,6 +1,6 @@
 # Cấp và mở ô (System #10)
 
-> **Status**: In Design
+> **Status**: Approved (design-review 2026-12-05, còn câu hỏi mở cho chủ dự án; xem design/reviews/cap-va-mo-o-review.md)
 > **Author**: game-designer (agent) — chờ chủ dự án duyệt
 > **Last Updated**: 2026-12-05
 
@@ -18,8 +18,8 @@ Hệ thống trả lời câu hỏi của brief: "mở khoá có vui không". N�
 
 ### Core Rules
 1. Bắt đầu: `cap = 1`, `exp_cur = 0`. `max_cap` M1 = 15 *(guessed — tuning)*.
-2. Khi #8 cộng exp: `exp_cur += x`. Lặp: nếu `cap < max_cap` và `exp_cur >= exp_to_next(cap)` thì `exp_cur -= exp_to_next(cap)`, `cap += 1`, phát `level_up`, thêm 1 bộ thẻ vào hàng chờ của #12. Phần dư được giữ.
-3. Ở `max_cap`: không còn lên cấp, `exp_cur = 0`; exp vẫn cộng vào `total_exp` (thống kê) nhưng thanh exp hiện "Tối đa".
+2. **Nguồn dữ liệu duy nhất là `exp_total`** (lưu bền, `tien-va-exp.md` quy tắc 1); `cap` suy từ `exp_total` bằng `cum_exp`, và `exp_cur = exp_total - cum_exp(cap)` là giá trị hiển thị trên thanh, không lưu riêng. Khi #8 cộng exp và báo `LevelUp(L_cu, L_moi)` (một sự kiện cho cả lần nhận), #10 phát `L_moi - L_cu` lần `level_up` lần lượt theo từng cấp, mỗi lần thêm 1 bộ thẻ vào hàng chờ của #12. Phần dư được giữ trong `exp_cur`.
+3. Ở `max_cap`: không còn lên cấp; `exp_total` vẫn tăng (thống kê) nhưng thanh exp hiện "Tối đa" (trạng thái `Du_cap` ở #8).
 4. **Thứ tự mở ô** (cố định, đối xứng trái–phải–trước; chỉ mở theo thứ tự, ô k+1 chỉ "Sẵn sàng" khi ô k đã mở):
 
 | k | Ô | unlock_cap | tien | k | Ô | unlock_cap | tien |
@@ -35,13 +35,13 @@ Hệ thống trả lời câu hỏi của brief: "mở khoá có vui không". N�
 5. Ô 1 (L1) tự mở, không tốn `tien`, ngay khi lên cấp 2 và trước khi hiện thẻ (để thẻ đầu có chỗ dựng; khớp "First minute" và E0).
 6. Mở ô k ≥ 2: người chơi chạm cọc dây ở ô "Sẵn sàng", thấy giá, bấm "Mở"; trừ `tien` và đổi trạng thái là một giao dịch nguyên tử. Không đủ `tien`: nút xám, hiện giá, không âm thanh lỗi.
 7. **Luật quyết định (brief, Challenge):** `tien` có hai chỗ tiêu, người chơi tự chọn, không có thứ tự bắt buộc:
-   - *Mở rộng:* mở ô kế + dựng `ruong` lên ô trống để tăng thu nhập (chậm lời, lời lâu dài).
-   - *Xây dựng:* nâng cấp hoặc dựng công trình khác nhóm (tiện ích, đẹp nhà, exp) với giá `cost_tien[lv]` của danh mục.
-   Ràng buộc để không có đáp án thống trị *(guessed — tuning)*: thời gian hoàn vốn của `ruong` mới 3–6 phút, còn nhóm khác không hoàn vốn `tien` nhưng cho exp, tiện ích hoặc thẩm mỹ; không nhóm nào vừa lời vốn nhanh nhất vừa nhiều exp nhất.
+   - *Mở rộng:* mở ô kế (rồi chọn công trình qua thẻ) để tăng số ô sản xuất.
+   - *Xây dựng:* nâng cấp công trình đã có bằng `tien` trực tiếp với giá `cost_tien[lv]` của danh mục (đường dựng trực tiếp lên ô trống bằng `cost_tien[1]` chờ chủ dự án duyệt, Open Questions 2).
+   Ràng buộc để không có đáp án thống trị *(guessed — tuning)*: sau balance-check 2026-12-05, mọi công trình ngoài ruộng lúa có hoàn vốn cấp 1 khoảng 9 phút (`payback_min[1]` = 9, `tien-va-exp.md` F3) và hoàn vốn nâng cấp 16–23 phút; công trình khác nhau ở tỉ lệ `exp`/`tien` và chu kỳ, không nhóm nào vừa hoàn vốn nhanh nhất vừa nhiều exp nhất. (Ràng buộc cũ "ruộng hoàn vốn 3–6 phút, nhóm khác không hoàn vốn" mâu thuẫn bảng danh mục, đã bỏ.)
 8. Thẻ lên cấp (#12) miễn `tien`; đường trả `tien` (nâng cấp trực tiếp) luôn mở song song, để `tien` còn chỗ tiêu khi đã mở hết ô.
 
 ### States and Transitions
-Ô đất (F1 khởi đầu `Occupied`, 11 ô còn lại `Locked`):
+Ô đất (F1 khởi đầu `Occupied`, 11 ô còn lại `Locked`). Ánh xạ tên sang `lo-nha-va-o-dat.md` (tên ở đó là chuẩn): `Locked`=`locked`, `Sẵn sàng`=`unlockable`, `Trống`=`empty`, `Occupied`/`Có công trình`=`built(1..3)`:
 
 | Từ | Đến | Điều kiện | Hiệu ứng |
 |---|---|---|---|
@@ -51,7 +51,7 @@ Hệ thống trả lời câu hỏi của brief: "mở khoá có vui không". N�
 
 Không có bước quay lại (M1 không dỡ công trình, xem Open Questions). `cap` chỉ tăng.
 
-**Khoảnh khắc mở ô** (art bible §2 trạng thái c): vầng sáng ~3500K rọi đúng ô; phần còn lại của lô tối đi ~20% trong 1–2 s; nảy, lấp lánh. Chạm để bỏ qua sau 0,5 s. Trình tự: `level_up` (HUD sáng 0,5 s) → ánh sáng ô (chỉ khi có ô vừa mở) → hiện thẻ (trạng thái d). Khi công trình mọc lên, lặp lại ánh sáng rồi **NPC con giáp bước vào làm**: Sửu cho `ruong`, Thân cho `may_moc`, Hợi cho `cay_coi`. `chuong_trai`: chưa có NPC ở M1 (xem Open Questions).
+**Khoảnh khắc mở ô** (art bible §2 trạng thái c): vầng sáng ~3500K rọi đúng ô; phần còn lại của lô tối đi ~20% trong 1–2 s; nảy, lấp lánh. Chạm để bỏ qua sau 0,5 s. Trình tự: `level_up` (HUD sáng 0,5 s) → ánh sáng ô (chỉ khi có ô vừa mở) → hiện thẻ (trạng thái d). Khi công trình mọc lên, lặp lại ánh sáng rồi **NPC con giáp bước vào làm**: Sửu cho `ruong`, Thân cho `may_moc`, Hợi cho `cay_coi`, Tuất cho `chuong_trai` (D-009).
 
 ### Interactions with Other Systems
 - **#8 Tiền và exp:** vào = exp cộng, `tien` trừ; ra = `cap`, `exp_cur`.
@@ -90,8 +90,8 @@ Exp/s cần của người chơi hoạt động: `r_exp(n) = exp_to_next(n) / (6
 ## Edge Cases
 - **Nhiều cấp cùng lúc (exp lớn, vắng mặt):** lên cấp lần lượt, mỗi cấp phát `level_up` và một bộ thẻ vào hàng chờ; không mất cấp nào. Ánh sáng ô chỉ chiếu cho ô vừa mở, xếp hàng, không chồng.
 - **Lên cấp khi đang xem thẻ/màn vắng mặt:** xếp hàng, hiện sau khi đóng.
-- **Đạt `max_cap`:** exp dư bỏ khỏi thanh, vẫn cộng `total_exp`; thẻ ngừng phát; đường trả `tien` vẫn dùng được.
-- **Đổi hằng số giữa các bản:** giữ `cap`, kẹp `exp_cur < exp_to_next(cap)`; cấp không bao giờ giảm.
+- **Đạt `max_cap`:** thanh hiện "Tối đa", vẫn cộng `exp_total`; thẻ ngừng phát; đường trả `tien` vẫn dùng được.
+- **Đổi hằng số giữa các bản:** `cap` đã lưu không bao giờ giảm (`tien-va-exp.md` Edge Cases): `cap` = max(cap đã lưu, cap tính lại từ `exp_total`); nếu cap đã lưu cao hơn cap tính lại thì `exp_cur` hiển thị bằng 0 cho tới khi `exp_total` bắt kịp `cum_exp(cap)`.
 - **Thoát giữa lúc mở ô:** giao dịch nguyên tử; hoặc đã trừ tiền và ô đã mở, hoặc chưa trừ gì.
 - **Tiền = đúng giá:** mở được, `tien` về 0, không âm.
 - **Số nguyên:** `tien`, `exp` lưu 64-bit; làm tròn half-up chỉ ở F1, F2.
@@ -104,23 +104,23 @@ Exp/s cần của người chơi hoạt động: `r_exp(n) = exp_to_next(n) / (6
 - Phải khớp hai chiều với `tien-va-exp.md`, `san-xuat-idle.md`, `danh-muc-cong-trinh.md`, `the-chon-1-trong-3.md`.
 
 ## Acceptance Criteria
-1. **Given** game mới, **When** gặt đủ 50 exp, **Then** `cap = 2`, phát `level_up`, L1 mở không trừ `tien`, phát `plot_unlocked`, rồi mới hiện thẻ.
-2. **Given** `exp_cur=40`, **When** cộng 30, **Then** `cap=2`, `exp_cur=20`.
+1. **Given** game mới (`E0` = 12), **When** gặt đủ 12 exp (3 lần gặt ruộng lv1), **Then** `cap = 2`, phát `level_up`, L1 mở không trừ `tien`, phát `plot_unlocked`, rồi mới hiện thẻ.
+2. **Given** `cap=1`, `exp_total=8`, **When** cộng 10, **Then** `cap=2`, `exp_cur=6` (18 − 12).
 3. **Given** exp cộng đủ lên 3 cấp, **When** xử lý, **Then** có đúng 3 `level_up` theo thứ tự và 3 bộ thẻ chờ.
 4. **Given** `cap=3`, `tien=59`, **When** chạm cọc R1, **Then** nút "Mở" bị xám và `tien` vẫn 59; **When** `tien=60` và bấm "Mở", **Then** `tien=0`, R1 `Trống`, có `plot_unlocked`.
 5. **Given** `cap=12` và F2…L4 đã mở, **When** xem R4, **Then** giá hiện 1700.
 6. **Given** `cap=15`, **When** cộng exp, **Then** `cap` vẫn 15, không `level_up`.
 7. **Given** ô đang `Locked`, **When** `cap` đủ nhưng ô trước chưa mở, **Then** ô vẫn `Locked`.
 8. **Given** một ô mở, **When** khoảnh khắc chạy, **Then** vầng sáng chiếu ô, phần còn lại tối ~20% trong 1–2 s, chạm sau 0,5 s bỏ qua được, và lô trở về sáng bình thường.
-9. **Given** công trình `may_moc` vừa dựng, **Then** Thân bước vào làm; `ruong` là Sửu; `cay_coi` là Hợi.
+9. **Given** công trình `may_moc` vừa dựng, **Then** Thân bước vào làm; `ruong` là Sửu; `cay_coi` là Hợi; `chuong_trai` là Tuất.
 10. **Given** 5 người chơi thử, **When** chơi 10 phút đầu, **Then** ≥4/5 đạt cấp ≥6 và mỗi người có ≥3 `level_up` và ≥2 `plot_unlocked` (đo bằng analytics; ngưỡng *(guessed — tuning)*).
 11. **Given** bản ghi analytics, **Then** có đủ `level_up`, `plot_unlocked` để tính thời gian giữa hai cấp (so với F3 ±25%).
 
 ## Open Questions
 1. Mở ô theo thứ tự cố định hay cho tự chọn ô (cùng giá theo thứ tự mở)? Mặc định: cố định, vì ô cùng kích thước và đối xứng.
-2. Xác nhận: thẻ miễn `tien`, và nâng cấp trực tiếp bằng `tien` song song? Đây là chỗ tiêu `tien` chính sau khi mở hết ô.
+2. Xác nhận: thẻ BUILD/UPGRADE miễn `tien`, nâng cấp trực tiếp bằng `tien` song song, và có (hay không) đường dựng trực tiếp lên ô trống bằng `cost_tien[1]`? Balance-check mô phỏng thẻ miễn; đổi thì chạy lại. Đây là chỗ tiêu `tien` chính sau khi mở hết ô. (Cùng câu hỏi ở `lo-nha-va-o-dat.md` Q5.)
 3. `max_cap = 15` và nhịp ~1 giờ đủ cho M1 chưa? (chờ playtest)
-4. Nhóm `chuong_trai` chưa có NPC (M1 chỉ Sửu, Thân, Hợi): để vật nuôi tự đứng hay mượn Sửu?
+4. ~~`chuong_trai` chưa có NPC~~: đã giải, Tuất (D-009).
 5. `economy-designer`: thu nhập `tien` có đạt `r_tien` cộng cả chi nâng cấp không?
 6. Kill condition "quay lại hôm sau" cần sự kiện phiên chơi (ví dụ `session_start`), ngoài 4 sự kiện của hợp đồng; #33 quyết tên.
 7. Dỡ công trình (layout-plan luật 5, guessed): ngoài M1; nếu có, hoàn bao nhiêu `tien`?

@@ -1,6 +1,6 @@
 # Tiền và exp
 
-> **Status**: In Design
+> **Status**: Approved (design-review 2026-12-05, còn câu hỏi mở cho chủ dự án; xem design/reviews/tien-va-exp-review.md)
 > **Author**: economy-designer (agent) — chờ chủ dự án duyệt
 > **Last Updated**: 2026-12-05
 > **Implements**: brief core loop ("Quay lại, thu hoạch, tiêu tiền" và "Lên cấp thì chọn 1 trong 3 thẻ")
@@ -27,7 +27,7 @@
 2. **Nguồn vào duy nhất:** (a) chạm thu hoạch một công trình (#9); (b) nhận gói vắng mặt (#13). Chu kỳ xong mà chưa chạm thì chưa vào ví.
 3. **Hố tiêu `tien` (M1):** dựng công trình (`cost_tien[1]`), nâng cấp (`cost_tien[2..3]`), mở ô (giá do #10 giữ; mặc định đề xuất ở Formulas). `exp` không có hố tiêu; chỉ là ngưỡng.
 4. Chi tiêu nguyên tử: đủ `tien` thì trừ và áp dụng cùng một lần ghi; không đủ thì nút xám, hiện còn thiếu bao nhiêu, không chặn, không phạt.
-5. Lên cấp: khi `exp_total >= cum_exp(L+1)` thì cấp tăng; một lần nhận có thể lên nhiều cấp, phát một sự kiện `LevelUp(L_cu, L_moi)` cho #10 và #12 (mỗi cấp mới = một lượt thẻ, #12 quyết).
+5. Lên cấp: khi `exp_total >= cum_exp(L+1)` thì cấp tăng; một lần nhận có thể lên nhiều cấp, #8 phát **một** sự kiện `LevelUp(L_cu, L_moi)` cho #10. #10 tách sự kiện này thành `L_moi - L_cu` lần `level_up` riêng (mỗi cấp một bộ thẻ và một lần mở ô nếu có; `cap-va-mo-o.md` quy tắc 2) và đưa cho #12.
 6. Cấp tối đa `L_max` do `cap-va-mo-o.md` giữ. Ở `L_max`, `exp_total` vẫn tăng nhưng không đổi cấp (thanh đầy, hiện "Đủ cấp").
 7. Hiển thị: dấu chấm ngăn nghìn ở VI, dấu phẩy ở EN (qua #5); từ 1.000.000 trở lên rút gọn "1,2 Tr"/"1.2M"; không emoji, biểu tượng vẽ tay. Tiền thiếu/đủ không đổi màu cảnh báo đỏ gắt, dùng nâu đất dịu.
 8. Mọi lần đổi ví ghi một dòng sổ (nguồn, lượng, thời điểm) để analytics tối thiểu (#33) và để chuyển lên server ở M2.
@@ -69,6 +69,8 @@ Giá trị và `L_max` = 15 lấy theo `cap-va-mo-o.md` F1 (nguồn duy nhất):
 
 Mẫu ruộng lúa (F1): lv1 6 tien/4 exp (0,30 tien/s) · lv2 11/7 (0,55/s) · lv3 19/13 (0,97/s).
 
+F2 chỉ khớp ruộng lúa; các công trình khác lệch (ví dụ `ruong_mau` lv2/lv3 = 34/60, F2 cho 36/65). Bảng Data của `danh-muc-cong-trinh.md` là nguồn chính thức (balance-check 2026-12-05 đã ghi: F2 chỉ khớp gần đúng); F2 chỉ là dạng để chọn số khi thêm công trình.
+
 **F3 — Giá dựng và nâng cấp:** `cost_tien[lv] = round(cost_tien[1] * g_cost^(lv-1))`; `cost_tien[1] = round(rate_ref * payback_min[1] * 60)` với `rate_ref = output_tien[1]/cycle_s[1]`.
 
 | Biến | Ý nghĩa | Khoảng | Mặc định |
@@ -78,13 +80,13 @@ Mẫu ruộng lúa (F1): lv1 6 tien/4 exp (0,30 tien/s) · lv2 11/7 (0,55/s) · 
 
 Hoàn vốn nâng cấp: `payback_min[lv] = cost_tien[lv] / (60 * (rate[lv] - rate[lv-1]))`. Ruộng lúa (dựng sẵn ở F1): lv2 240 → 16 phút; lv3 384 → 16 phút. Các công trình khác: lv2, lv3 khoảng 18–23 phút. Mục tiêu 10–25 phút *(guessed — tuning)*.
 
-**F4 — ~~Giá mở ô đề xuất~~ (thay bằng `cap-va-mo-o.md` F2: `60 × 1,45^(k-2)`, tổng 5345 tien; đề xuất cũ giữ để tham khảo):** `unlock_cost(n) = round(U0 * g_unl^(n-1))`, `U0 = 150`, `g_unl = 1.6` *(guessed — tuning)*. Giá: 150 · 240 · 384 · 614 · 983 · 1.573 · 2.517 · 4.027 · 6.444 · 10.308 · 16.493; tổng 43.733 tien.
+**F4 — ~~Giá mở ô đề xuất~~ (đã thay hoàn toàn bằng `cap-va-mo-o.md` F2: `60 × 1,45^(k-2)`, tổng 5.345 tien; đề xuất cũ `U0=150`, `g_unl=1,6` bỏ, không dùng).**
 
-**Cân đối nguồn–hố (ước tính, không phải mô phỏng):**
-- Hố hữu hạn M1: mở ô 43.733 + dựng/nâng 11 công trình (~7 × `cost_tien[1]` ≈ 1.260 mỗi cái ≈ 13.900) + nâng ruộng F1 1.080 ≈ **59.000 tien** *(guessed — tuning)*.
-- Nguồn: ruộng lv1 0,30 tien/s; cả 12 ô ở lv2 trung bình ≈ 6,6 tien/s lúc tay-liên-tục, thực tế thấp hơn nhiều do kho đầy sau 10 phút và gói vắng mặt (xem #9, #13).
-- Đích: lên đủ cấp (15.518 exp) và hết hố tiền cùng thời điểm ±30% *(guessed — tuning)*; kiểm bằng mô phỏng bảng tính trước khi khoá.
-- **Hố sau khi mua hết: chưa có.** Hết 59.000 tien thì `tien` tích luỹ vô hạn. Chưa cân bằng cho giai đoạn cuối; chờ #22 (M2), #27 (mua lô).
+**Cân đối nguồn–hố (tính lại 2026-12-05 từ các bảng hiện hành, không phải mô phỏng; mô phỏng ở `design/balance/balance-check-m1-economy-2026-12-05.md`):**
+- Hố hữu hạn M1, mỗi loại một bản: mở ô 5.345 + nâng lv2, lv3 của 8 công trình 7.724 = **13.069 tien** nếu thẻ BUILD/UPGRADE miễn `tien`; cộng thêm 1.710 (`cost_tien[1]` của 7 công trình ngoài ruộng lúa) nếu dựng phải trả `tien` (câu hỏi mở thứ ba). Bản sao theo `max_copies` (D-008) làm hố lớn hơn.
+- Nguồn: ruộng lv1 0,30 tien/s; mô phỏng cho thu nhập 15,9 tien/s khi 12 ô đủ cấp 3, nhưng chỉ khi người chơi chạm thu liên tục; thực tế thấp hơn do kho đầy sau 10 phút và gói vắng mặt (xem #9, #13).
+- Đích: lên đủ cấp (10.060 exp) và hết hố tiền cùng thời điểm ±30% *(guessed — tuning)*. Mô phỏng: cấp 15 ở phút 56, mọi công trình cấp 3 ở khoảng phút 60 (đạt).
+- **Hố sau khi mua hết: chưa có** (chủ dự án chấp nhận cho M1, D-011). `tien` tích luỹ vô hạn sau ~60–70 phút; chờ #22 (M2), #27 (mua lô).
 
 ## Edge Cases
 
@@ -99,14 +101,14 @@ Hoàn vốn nâng cấp: `payback_min[lv] = cost_tien[lv] / (60 * (rate[lv] - ra
 
 - Phụ thuộc: #1 Tài khoản/lưu trữ, #3 Danh mục (dữ liệu giá, sản lượng), #9 Sản xuất idle (nguồn vào).
 - Được dùng bởi: #9, #10, #12, #13, #22, #27, #29 HUD, #31, #33.
-- Cần `cap-va-mo-o.md` ghi `L_max`, giá mở ô, và chấp nhận "cấp suy ra từ `exp_total`".
+- `cap-va-mo-o.md` ghi `L_max` (= `max_cap`), giá mở ô, và đã chấp nhận "cấp suy ra từ `exp_total`" (đối chiếu 2026-12-05).
 
 ## Acceptance Criteria
 
 - **Given** ví mới, **when** vào game, **then** `tien`=0 *(guessed — tuning)*, `exp_total`=0, cấp 1, F1 có ruộng lv1.
 - **Given** F1 chín, **when** chạm thu hoạch, **then** ví tăng đúng `output_tien[1]`=6 và `output_exp[1]`=4, thóc bay xong trước khi số trên HUD đổi.
 - **Given** `exp_total`=8, **when** nhận 4 exp, **then** cấp thành 2 và phát đúng một `LevelUp(1,2)`.
-- **Given** nhận 100 exp ở cấp 1, **then** cấp = 4 (`cum_exp(4)`=78 ≤ 100 < 160) và `LevelUp(1,4)` phát một lần.
+- **Given** `exp_total`=0, **when** nhận 100 exp, **then** cấp = 4 (`cum_exp(4)`=60 ≤ 100 < `cum_exp(5)`=105) và #8 phát một `LevelUp(1,4)` (#10 tách thành 3 `level_up`).
 - **Given** `tien`=100, **when** mua thứ giá 150, **then** ví vẫn 100, không lỗi, UI báo thiếu 50.
 - **Given** `tien`=150, **when** chạm "mở ô" hai lần nhanh, **then** chỉ trừ 150 một lần.
 - **Given** cấp = `L_max`, **when** nhận exp, **then** `exp_total` tăng, cấp không đổi, không phát `LevelUp`.

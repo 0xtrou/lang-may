@@ -1,6 +1,6 @@
 # Thu nhập khi vắng mặt
 
-> **Status**: In Design
+> **Status**: Needs Revision (design-review 2026-12-05; xem design/reviews/thu-nhap-vang-mat-review.md)
 > **Author**: economy-designer (agent) — chờ chủ dự án duyệt
 > **Last Updated**: 2026-12-05
 > **Implements**: brief core loop ("kể cả khi vắng mặt"; build order 3 "màn trong lúc bạn đi vắng")
@@ -62,7 +62,7 @@
 | `away_min_s` | vắng tối thiểu để có màn | 30–600 | 60 *(guessed — tuning)* |
 | `eff_off` | tỉ lệ tốc độ sau khi kho đầy | 0–0,5 | 0,10 *(guessed — tuning)* |
 | `rate_tien_i` | tien/s của công trình (F7 #9) | ≥ 0 | ruộng lv1: 0,30 |
-| `store_s_i` | giây kho giữ (F5 #9) | 120–3600 | 600 *(guessed — tuning)* |
+| `store_s_i` | giây kho thực tế của công trình i = `stack_max_i × cycle_s_i` (F5 #9; do làm tròn lên và sàn 3 chu kỳ nên khác `store_s` = 600: `ao_ca` 720, `vuon_chuoi` 630, `gian_muop` 630, ruộng lúa 600) | 120–3600 | 600 cho ruộng lúa *(guessed — tuning)* |
 | `away_s` | `clamp(now - last_seen_ts, 0, T_cap)` | 0–`T_cap` | — |
 
 **Tổng thu vắng mặt** = kho (`pend_*` sau `Settle`, ≤ `store_s` sản xuất, tốc độ 100%) + `offline_pack_tien`.
@@ -83,7 +83,7 @@ Tỉ trọng ước tính (ruộng lv1, người chơi 3 lần ghé/ngày + 1 đ
 - App tắt đột ngột mà không ghi `last_seen_ts` lúc thoát: dùng lần ghi định kỳ (≤ 30 s sai số), người chơi chỉ thiệt thòi tối đa 30 s.
 - Mở app khi đang ở màn `Cho_nhan` (tắt giữa chừng): hiện lại đúng gói đã lưu, không tính gói mới chồng; `last_seen_ts` cập nhật sau khi nhận.
 - Save mới, chưa có `last_seen_ts`: không có màn.
-- Gói bằng 0 và kho rỗng (ví dụ vắng 90 s, kho chưa đủ 1 chu kỳ): không hiện màn; vắng ≥ `away_min_s` nhưng tổng 0 vẫn không hiện.
+- Gói bằng 0 và kho rỗng: không hiện màn. Vắng ≥ `away_min_s` mà tổng vẫn 0 chỉ xảy ra khi không công trình nào hoàn thành được một chu kỳ trong `away_s` (ruộng lúa chu kỳ 20 s nên bình thường không xảy ra; ví dụ thật: danh sách công trình lỗi dữ liệu); khi đó không hiện màn.
 - Cập nhật game đổi thông số trong lúc vắng: tính theo thông số hiện tại lúc nhận.
 - `exp` từ kho đủ để lên cấp: `Credit` chạy bình thường, `LevelUp` hiện sau khi thóc bay xong, không chồng lên màn #31.
 - Danh sách công trình rỗng (chỉ có ruộng F1 bị lỗi dữ liệu): tổng 0, không màn.
@@ -92,6 +92,7 @@ Tỉ trọng ước tính (ruộng lv1, người chơi 3 lần ghé/ngày + 1 đ
 
 - Phụ thuộc: #9 Sản xuất idle, #4 Đồng hồ, #8 Tiền và exp.
 - Được dùng bởi: #31 Màn vắng mặt, #33 Analytics, #1 (lưu `last_seen_ts`, `offline_pack`).
+- Liên quan: #10 Cấp và mở ô (exp từ kho có thể làm lên cấp; `LevelUp` hiện sau màn #31, xem Edge Cases).
 - M2: ADR-0004 phần server cần nhận F8 như hàm thuần, cùng đầu vào (`last_seen`, `now`, snapshot công trình).
 
 ## Acceptance Criteria
@@ -108,6 +109,8 @@ Tỉ trọng ước tính (ruộng lv1, người chơi 3 lần ghé/ngày + 1 đ
 
 ## Open Questions
 
+- Mẫu trên tính `away_s - store_s_i` như thể kho rỗng lúc rời. Nếu người chơi rời khi kho đang đầy dở, kho chỉ cần ít thời gian hơn để đầy nên gói bù bị tính thấp hơn lẽ công bằng (đúng hơn: trừ thời gian còn thiếu để đầy kho). Đổi cách tính là đổi cân bằng, chờ economy-designer và chủ dự án.
+- Mục tiêu tỉ trọng vắng mặt 40–60% (Formulas) nhưng mẫu đang cho ~65% với `eff_off` 0,10; chính doc ghi "nếu cao hơn thì hạ `eff_off`" mà chưa hạ. Chủ dự án: giữ 0,10 hay hạ (theo mẫu trên: 0,06 cho ~56%, 0,04 cho ~49%)? Balance-check ghi NOT ASSESSED.
 - Chống chỉnh giờ trong M1: chấp nhận (đề xuất), hay thêm giới hạn "một gói mỗi 15 phút thực"? Quyết trước khi ADR-0004 khoá M2 (server giờ là nguồn duy nhất).
 - `T_cap` 8 giờ, `eff_off` 0,10: có hợp với thói quen người chơi cozy (ngủ, đi làm)? Đo bằng `away_claimed`.
 - Gói bù không có `exp`: có làm người chơi mới thấy "về mà không lên cấp" thiếu thưởng không? Phương án: `eff_off_exp` nhỏ (0,03).
