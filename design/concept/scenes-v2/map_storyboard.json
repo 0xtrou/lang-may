@@ -1,0 +1,120 @@
+{
+ "out": "part2.mp4",
+ "map": "neighborhood_v2.png",
+ "start_frame": "part1_last.jpg",
+ "zoom_from": 2.6,
+ "home": [
+  790,
+  680
+ ],
+ "drift": [
+  40,
+  -20
+ ],
+ "toast": "Sáng hôm sau · ra xóm chơi",
+ "pins": [
+  {
+   "t": 4.3,
+   "at": [
+    720,
+    560
+   ],
+   "text": "Nhà của bạn",
+   "kind": "home"
+  },
+  {
+   "t": 4.8,
+   "at": [
+    585,
+    410
+   ],
+   "text": "Lô trống · mua sau",
+   "kind": "sale"
+  },
+  {
+   "t": 5.1,
+   "at": [
+    1530,
+    540
+   ],
+   "text": "Lô trống · mua sau",
+   "kind": "sale"
+  },
+  {
+   "t": 5.5,
+   "at": [
+    855,
+    120
+   ],
+   "text": "Đình làng",
+   "kind": "place"
+  },
+  {
+   "t": 5.8,
+   "at": [
+    170,
+    390
+   ],
+   "text": "Chợ",
+   "kind": "place"
+  },
+  {
+   "t": 6.1,
+   "at": [
+    1250,
+    300
+   ],
+   "text": "Ao sen",
+   "kind": "place"
+  },
+  {
+   "t": 6.4,
+   "at": [
+    1560,
+    200
+   ],
+   "text": "Sân bóng",
+   "kind": "place"
+  },
+  {
+   "t": 6.9,
+   "at": [
+    440,
+    330
+   ],
+   "text": "Minh đang online",
+   "kind": "player"
+  },
+  {
+   "t": 7.2,
+   "at": [
+    330,
+    750
+   ],
+   "text": "Lan",
+   "kind": "player"
+  },
+  {
+   "t": 7.5,
+   "at": [
+    1160,
+    640
+   ],
+   "text": "Tú",
+   "kind": "player"
+  },
+  {
+   "t": 7.8,
+   "at": [
+    1460,
+    665
+   ],
+   "text": "Hoa",
+   "kind": "player"
+  }
+ ],
+ "end": {
+  "title": "Làng Mây",
+  "sub": "xóm thế giới mở · animatic từ ảnh AI, chưa phải game 3D"
+ }
+}
