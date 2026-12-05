@@ -41,20 +41,20 @@ def put(text, sfx, ops, rot=True, grp=GB):
 
 # ---- soil plot: one thick soft slab with irregular rounded rim chunks, flat irregular clods, moss, sparse light sprouts (no inner recess line)
 out.append(f'slab = box(1.0, 1.0, {SLAB_Z}, z0=0) | bevel(vertical, 0.04, segs=6) | bevel(top_rim, 0.035, segs=6) | smooth(angle=75) | {mat("dat_m", SOIL, 0.95)} | group("{GB}")')
-ep, er, es = [], [], []
-for i in range(820):
-    t_ = i / 820 * 4; sd = int(t_); u_ = (t_ - sd) * 0.96 - 0.48
-    x_, y_ = ((u_, -0.492), (0.492, u_), (-u_, 0.492), (-0.492, -u_))[sd]
-    ep.append((x_ * 1.004 + 0.008 * (h(i, 26) - 0.5), y_ * 1.004 + 0.008 * (h(i, 27) - 0.5), 0.050 + 0.040 * h(i, 21))); er.append((0, 0, 360 * h(i, 22))); es.append((0.55 + 0.45 * h(i, 23), 0.50 + 0.40 * h(i, 24), 0.80 + 0.60 * h(i, 25)))
-out.append(f'_edge = revolve([(0,0),(0.030,0),(0.034,0.012),(0.028,0.026),(0.016,0.034),(0,0.037)], segs=12) | smooth(angle=65) | {mat("dat_e", (SOIL[0] - 0.07, SOIL[1] - 0.07, SOIL[2] - 0.06), 0.95)}')
-out.append(f'edge = inst(_edge, at={lst(ep)}, rot={lst(er)}, scale={lst(es)}, group="{GB}")')
-pp_, pr_, ps_ = [], [], []
-for i in range(12):
-    t_ = i / 12 * 4 + 0.13; sd = int(t_); u_ = (t_ - sd) * 0.9 - 0.45
+sp_, sr_, ss_ = [], [], []
+for i in range(220):                                  # crumbs flush on the SIDE faces (noise on the side, flat top)
+    sd = i % 4; u_ = -0.47 + 0.94 * h(i, 26)
     x_, y_ = ((u_, -0.5), (0.5, u_), (-u_, 0.5), (-0.5, -u_))[sd]
-    pp_.append((x_, y_, 0.035 + 0.03 * h(i, 31))); pr_.append((0, 0, 360 * h(i, 32))); ps_.append((0.6 + 0.4 * h(i, 33), 0.5 + 0.4 * h(i, 34), 0.5 + 0.3 * h(i, 35)))
+    sp_.append((x_, y_, 0.010 + 0.075 * h(i, 21))); sr_.append((0, 0, 360 * h(i, 22))); ss_.append((0.22 + 0.35 * h(i, 23), 0.22 + 0.30 * h(i, 24), 0.20 + 0.30 * h(i, 25)))
+out.append(f'_edge = revolve([(0,0),(0.030,0),(0.034,0.012),(0.028,0.026),(0.016,0.034),(0,0.037)], segs=12) | smooth(angle=65) | {mat("dat_e", (SOIL[0] - 0.05, SOIL[1] - 0.05, SOIL[2] - 0.04), 0.95)}')
+out.append(f'edge = inst(_edge, at={lst(sp_)}, rot={lst(sr_)}, scale={lst(ss_)}, group="{GB}")')
+fp_, fr_, fs_ = [], [], []
+for i in range(18):                                   # crumbs at the foot
+    sd = i % 4; u_ = -0.46 + 0.92 * h(i + 50, 26)
+    x_, y_ = ((u_, -0.515), (0.515, u_), (-u_, 0.515), (-0.515, -u_))[sd]
+    fp_.append((x_, y_, 0.004)); fr_.append((0, 0, 360 * h(i, 32))); fs_.append((0.5 + 0.5 * h(i, 33), 0.45 + 0.4 * h(i, 34), 0.45 + 0.3 * h(i, 35)))
 out.append(f'_edge2 = revolve([(0,0),(0.030,0),(0.034,0.012),(0.028,0.026),(0.016,0.034),(0,0.037)], segs=12) | smooth(angle=65) | {mat("dat_e2", (SOIL[0] - 0.03, SOIL[1] - 0.03, SOIL[2] - 0.03), 0.95)}')
-out.append(f'peb = inst(_edge2, at={lst(pp_)}, rot={lst(pr_)}, scale={lst(ps_)}, group="{GB}")')
+out.append(f'peb = inst(_edge2, at={lst(fp_)}, rot={lst(fr_)}, scale={lst(fs_)}, group="{GB}")')
 cp, cr, cs = [], [], []
 for i in range(90):
     x = -0.40 + 0.80 * h(i, 1); y = -0.40 + 0.80 * h(i, 2)
@@ -130,11 +130,8 @@ for sg in (FRONT, 1):
     for i in range(n_l):
         x = -0.46 + 0.92 * h(i * 3 + sg + 11, 70)
         u = h(i * 5 + sg + 2, 71)
-        z = ZC - 0.04 - 0.46 * (u ** 3.0)
-        if sg == FRONT and i % 7 == 6:
-            z = SLAB_Z + 0.12 + 0.10 * h(i, 35)                     # a few hang low on the front face
-        elif sg == FRONT and z < SLAB_Z + 0.22:
-            z = SLAB_Z + 0.22 + 0.2 * h(i, 36)
+        z = ZC - 0.03 - 0.40 * (u ** 5.0)
+        z = max(z, SLAB_Z + 0.30)                                   # nothing lies on the soil or the low rail
         if sg == FRONT and (-0.30 < x < -0.02 or 0.06 < x < 0.36) and 0.36 < z < ZC + 0.02:
             continue                                                 # keep the two gourds in the open
         yy = face_y(sg, z) + sg * 0.036
@@ -146,10 +143,22 @@ for sg in (FRONT, 1):
         put(t, f"la{li}", f"rot(0, 0, {rz:.1f}) | rot({tn:.1f}, 0, 0) | move({x:.3f}, {yy:.3f}, {z:.3f})")
         li += 1
 
+for sg in (FRONT, 1):                                           # continuous ridge canopy, left end to right end
+    for i in range(14):
+        x = -0.46 + 0.92 * (i + 0.5 * h(i + sg, 77)) / 14
+        z = ZC - 0.02 - 0.05 * h(i + 3 * sg, 78)
+        if sg == FRONT and (-0.30 < x < -0.02 or 0.06 < x < 0.36):
+            continue                                                 # keep the hanging gourds clear
+        yy = face_y(sg, z) + sg * 0.030
+        tn = (90 - A) * (1 if sg < 0 else -1) - LEAF_UP + 8 * (h(i, 79) - 0.5)
+        t = K.kit_la_muop(0.062 + 0.018 * h(i, 80), 0 if h(i + sg, 81) > 0.5 else 1, seed=li * 13)
+        put(t, f"la{li}", f"rot(0, 0, {360 * h(i + sg, 82):.1f}) | rot({tn:.1f}, 0, 0) | move({x:.3f}, {yy:.3f}, {z:.3f})")
+        li += 1
+
 # ---- flowers (3) on the front face, gourds: two in front under the upper rail, two extra in group ready_overlay
-for fi, (fx, fz) in enumerate(((-0.30, 0.55), (0.30, 0.48), (-0.40, 0.32), (0.10, 0.62))):
+for fi, (fx, fz) in enumerate(((-0.30, 0.68), (0.30, 0.70), (-0.40, 0.36), (0.10, 0.50))):
     yy = face_y(FRONT, fz) + FRONT * 0.050
-    put(K.kit_hoa_muop(1.30), f"hoa{fi}", f"rot(0, 0, 180) | rot(-25, 0, 0) | move({fx}, {yy:.3f}, {fz})")
+    put(K.kit_hoa_muop(1.70), f"hoa{fi}", f"rot(0, 0, 180) | rot(-25, 0, 0) | move({fx}, {yy:.3f}, {fz})")
 RZ = ZC
 for qi, qx in enumerate((-0.16, 0.20)):
     put(K.kit_qua_muop(0.26 + 0.015 * qi, 0.040), f"qua{qi}", f"move({qx}, {FRONT * 0.060}, {RZ + 0.004})")

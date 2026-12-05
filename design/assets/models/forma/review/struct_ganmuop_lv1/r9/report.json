@@ -1,0 +1,234 @@
+{
+  "asset": "struct_ganmuop_lv1",
+  "verdict": "FAIL",
+  "rows": [
+    {
+      "group": "mesh",
+      "check": "triangles (source floor, D-025)",
+      "value": "640,490",
+      "threshold": ">= 500,000",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "mesh",
+      "check": "triangles vs old ceiling",
+      "value": "640,490",
+      "threshold": "info: 100,000",
+      "verdict": "INFO",
+      "note": "D-024: source is not trimmed to a ceiling"
+    },
+    {
+      "group": "mesh",
+      "check": "pivot at ground",
+      "value": "min y 0.0",
+      "threshold": "|min y| <= 0.01 m",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "mesh",
+      "check": "size m (x, y-up, z)",
+      "value": "[1.1948, 0.8648, 1.1519]",
+      "threshold": "[1.195, 0.853, 1.152] \u00b1 10%",
+      "verdict": "PASS",
+      "note": "diff % [-0.0, 1.2, -0.0]"
+    },
+    {
+      "group": "mesh",
+      "check": "materials",
+      "value": 32,
+      "threshold": "info",
+      "verdict": "PASS",
+      "note": "dat_c, dat_e, dat_e2, dat_m, day_m, gan_la, gan_m, hoa_kho, hoa_m, la_duoi, la_m0, la_m1"
+    },
+    {
+      "group": "silhouette",
+      "check": "IoU after box alignment",
+      "value": 0.821,
+      "threshold": ">= 0.8",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "silhouette",
+      "check": "box height / width",
+      "value": "concept 0.852 model 0.843",
+      "threshold": "\u00b1 10%",
+      "verdict": "PASS",
+      "note": "-0.9%"
+    },
+    {
+      "group": "palette",
+      "check": "concept colour #C18853 (27%)",
+      "value": "nearest model dE 6.7",
+      "threshold": "info (dE <= 10 good, > 20 wrong hue)",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "palette",
+      "check": "concept colour #825934 (21%)",
+      "value": "nearest model dE 9.7",
+      "threshold": "info (dE <= 10 good, > 20 wrong hue)",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "palette",
+      "check": "concept colour #9EA145 (17%)",
+      "value": "nearest model dE 11.8",
+      "threshold": "info (dE <= 10 good, > 20 wrong hue)",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "palette",
+      "check": "concept colour #5D6127 (15%)",
+      "value": "nearest model dE 11.7",
+      "threshold": "info (dE <= 10 good, > 20 wrong hue)",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "palette",
+      "check": "concept colour #664D49 (11%)",
+      "value": "nearest model dE 16.7",
+      "threshold": "info (dE <= 10 good, > 20 wrong hue)",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "palette",
+      "check": "concept colour #E5B053 (9%)",
+      "value": "nearest model dE 16.6",
+      "threshold": "info (dE <= 10 good, > 20 wrong hue)",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "colour",
+      "check": "bamboo",
+      "value": "concept #C28A4B model #C98D4C",
+      "threshold": "dE <= 12, |dL| <= 10",
+      "verdict": "PASS",
+      "note": "dE 2.5, dL +1.6, R,G,B % [3.5, 2.4, 1.3]"
+    },
+    {
+      "group": "proportion",
+      "check": "bamboo centre x,y / height / area",
+      "value": "concept [0.558, 0.595, 0.617, 0.202] model [0.499, 0.634, 0.591, 0.273]",
+      "threshold": "\u00b1 0.08 of width",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "colour",
+      "check": "leaf",
+      "value": "concept #727D3D model #566B23",
+      "threshold": "dE <= 12, |dL| <= 10",
+      "verdict": "PASS",
+      "note": "dE 10.0, dL -8.1, R,G,B % [-24.7, -14.5, -41.6]"
+    },
+    {
+      "group": "proportion",
+      "check": "leaf centre x,y / height / area",
+      "value": "concept [0.476, 0.343, 0.393, 0.081] model [0.471, 0.289, 0.451, 0.136]",
+      "threshold": "\u00b1 0.08 of width",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "colour",
+      "check": "soil",
+      "value": "concept #976641 model #8D5C36",
+      "threshold": "dE <= 12, |dL| <= 10",
+      "verdict": "PASS",
+      "note": "dE 4.0, dL -3.9, R,G,B % [-6.6, -9.6, -16.3]"
+    },
+    {
+      "group": "proportion",
+      "check": "soil centre x,y / height / area",
+      "value": "concept [0.497, 0.659, 0.565, 0.208] model [0.513, 0.63, 0.549, 0.223]",
+      "threshold": "\u00b1 0.08 of width",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "colour",
+      "check": "flower",
+      "value": "concept #F7B62A model #FAB133",
+      "threshold": "dE <= 12, |dL| <= 10",
+      "verdict": "INFO",
+      "note": "dE 5.5, dL -0.8, R,G,B % [1.2, -2.8, 21.4] (info only: small area, information only)"
+    },
+    {
+      "group": "proportion",
+      "check": "flower centre x,y / height / area",
+      "value": "concept [0.558, 0.259, 0.189, 0.005] model [0.511, 0.353, 0.412, 0.002]",
+      "threshold": "\u00b1 0.08 of width",
+      "verdict": "FAIL",
+      "note": ""
+    }
+  ],
+  "fixes": [
+    "flower: sits lower by 0.09, taller by 0.22 (fractions of plot width)."
+  ],
+  "glb": {
+    "file": "/home/user/lang-may/design/assets/models/forma/review/struct_ganmuop_lv1/../../struct_ganmuop_lv1_v9.glb",
+    "triangles": 640490,
+    "mesh_nodes": 2558,
+    "instanced_nodes": 0,
+    "meshes": 1455,
+    "materials": [
+      "dat_c",
+      "dat_e",
+      "dat_e2",
+      "dat_m",
+      "day_m",
+      "gan_la",
+      "gan_m",
+      "hoa_kho",
+      "hoa_m",
+      "la_duoi",
+      "la_m0",
+      "la_m1",
+      "lua10a",
+      "lua11a",
+      "lua12a",
+      "lua1a",
+      "lua2a",
+      "lua3a",
+      "lua4a",
+      "lua5a",
+      "lua6a",
+      "lua7a",
+      "lua8a",
+      "lua9a",
+      "nhuy_m",
+      "qua_m",
+      "reu0",
+      "reu1",
+      "reu2",
+      "reu3",
+      "tre_m",
+      "vine_m"
+    ],
+    "extensions_used": [],
+    "bounds_min": [
+      -0.6321,
+      0.0,
+      -0.5899
+    ],
+    "bounds_max": [
+      0.5627,
+      0.8648,
+      0.562
+    ],
+    "size_m": [
+      1.1948,
+      0.8648,
+      1.1519
+    ]
+  }
+}
