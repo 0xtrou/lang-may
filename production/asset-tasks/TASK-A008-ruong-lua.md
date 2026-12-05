@@ -265,3 +265,5 @@ lv2 vượt mức 200k khoảng 12k; lv3 trong mức 230k. Nước mương lv2 d
 **lv1 v7 (2026-12-05):** cổ bùn nâng 3 mm trên mặt nước, lá có mảnh chồng 1,5% để giấu nắp khớp, cọc dày x1,3. 674.972 tam giác, review PASS. Còn: điểm trắng ở mép cổ bùn, dải màu mờ trên lá. File `struct_ruonglua_lv1_v7.forma/.glb`.
 
 **lv2 r4 (2026-12-05):** `kit_dat_bac` (khối đất nền bo tròn cao 0,09 + sống nửa elip 9 điểm, gồm mép trước và phải); mương nâng bed 0,080, nước 0,112; màu cầu (0,80,0,70,0,54). 1.356.176 tam giác. review: IoU 0,865, wall 7,3/9,7, rice 7,8 PASS; cao/rộng -12,7% FAIL. File `struct_ruonglua_lv2_v3.glb`, review r4.
+
+**lv3 r10 (2026-12-05):** lúa 10x10 khóm, cao hơn ~20% (cao/rộng -21,9% -> -16,3%), bỏ thảm rêu (14 cụm), sân đất dưới lều, vùng bỏ khóm rộng hơn. 4.013.718 tam giác. Chưa làm: đống rơm cao bằng lều, bù nhìn theo tỉ lệ, cọc góc, lớp màu lều trong spec.

@@ -49,7 +49,7 @@ if LV == 2:
     K.CLUMPS.update({"a": K._brush(4, 6, 4, 10), "b": K._brush(4, 6, 5, 40), "c": K._brush(4, 6, 4, 70)})   # 14-15 leaves, many drooping
     K.LEAF_COL[:] = [(0.52, 0.64, 0.26), (0.64, 0.80, 0.28), (0.74, 0.86, 0.30), (0.82, 0.90, 0.32), (0.88, 0.94, 0.36)]   # #6FA83A -> #B8D84A, lifted for thin blades
 elif LV == 3:
-    thin_leaves(1.50, 0.0072)       # broader smooth blades, length 0.225, clump ~0.27 tall (D-025: rice height per concept)
+    thin_leaves(1.80, 0.0072)       # broader smooth blades, length 0.225, clump ~0.27 tall (D-025: rice height per concept)
     K.CLUMPS.update({"a": K._brush(3, 5, 4, 10), "b": K._brush(3, 5, 4, 40), "c": K._brush(3, 5, 4, 70)})
     K.LEAF_COL[:] = [(0.60, 0.62, 0.30), (0.85, 0.88, 0.38), (0.90, 0.90, 0.40), (0.95, 0.91, 0.42), (1.0, 0.92, 0.46)]   # #CED870 lower -> #F2E27A upper
     K.LEAF_EMIS = 0.10   # #A8B840 -> #E0C850, lifted for thin blades
@@ -167,13 +167,13 @@ for i in range(100):
     t = 4.0 * (i + 0.5 * h(i, 51)) / 100
     x, y, ang = rsq(t, HW + (h(i, 52) - 0.5) * 0.05, 0.08)
     bp_.append((x, y, WH - 0.004)); r_ = 0.026 + 0.012 * h(i, 53); bs_.append((r_ * 1.2, r_, r_ * 0.9))
-w(f'_bump = revolve([(0,0),(1.0,0.25),(0.8,0.75),(0,1.0)], segs=6) | smooth(angle=85) | {mat("bump", (0.764, 0.767, 0.485), 0.9)}')
+w(f'_bump = revolve([(0,0),(1.0,0.25),(0.8,0.75),(0,1.0)], segs=6) | smooth(angle=85) | {mat("bump", (0.764, 0.767, 0.485) if LV != 3 else (0.70, 0.66, 0.40), 0.9)}')
 keep_ = [i for i in range(len(bp_)) if not in_notch(bp_[i][0], bp_[i][1])]
 bp_ = [bp_[i] for i in keep_]; bs_ = [bs_[i] for i in keep_]
 w(f'bump = inst(_bump, at={lst(bp_)}, scale={lst(bs_)}, group="{GB}")')
 K.MOSS_TONES[:] = [(0.816, 0.809, 0.553), (0.791, 0.788, 0.519), (0.711, 0.728, 0.454), (0.478, 0.558, 0.314)]   # tops #B5CC45 ... base #6E9A2C
 centres = []
-N = 190 if LV == 1 else 120
+N = 190 if LV == 1 else (14 if LV == 3 else 120)
 MN = 5 if LV == 1 else 4
 for i in range(N):
     t = 4.0 * i / N
@@ -193,8 +193,8 @@ for i in range(110):
 w(f'_ilobe = revolve([(0,0),(0.9,0.2),(1.0,0.55),(0.55,0.92),(0,1.0)], segs=6) | smooth(angle=85) | {mat("ilobe", MOSS_BASE, 0.9)}')
 w(f'ilobe = inst(_ilobe, at={lst(ilp)}, scale={lst(ils)}, group="{GB}")')
 ic = []
-for i in range(90 if LV == 1 else 64):
-    t = 4.0 * (i + 0.5 * h(i, 65)) / (90 if LV == 1 else 64)
+for i in range(90 if LV == 1 else (10 if LV == 3 else 64)):
+    t = 4.0 * (i + 0.5 * h(i, 65)) / (90 if LV == 1 else (10 if LV == 3 else 64))
     x, y, ang = rsq(t, WIN + 0.012, 0.075)
     ic.append((x, y, WH - 0.024 - 0.02 * h(i, 66), 0.6))
 for ln in K._tuft_leaves("imoss", GB, ic, 91, n=MN):
@@ -223,7 +223,7 @@ w(f'rl = inst(_rl, at={lst(lp)}, rot={lst(lr_)}, scale={lst(ls_)}, group="{GB}")
 cols = [(-2.5 + i) * 0.12 for i in range(6)] if LV == 1 else [(-3 + i) * 0.10 for i in range(7)]
 rows = [(-3 + j) * 0.105 for j in range(7)] if LV == 1 else [(-3 + j) * 0.09 for j in range(7)]
 if LV == 3:
-    cols = [(-3.5 + i) * 0.105 for i in range(8)]; rows = [(-3.5 + j) * 0.105 for j in range(8)]
+    cols = [(-4.5 + i) * 0.088 for i in range(10)]; rows = [(-4.5 + j) * 0.088 for j in range(10)]
 def xf_text(text, sfx, tx, ty, tz, th, grp):
     th_r = math.radians(th); c, s_ = math.cos(th_r), math.sin(th_r)
     for pn in set(re.findall(r"^(_\w+) = ", text, re.M)):
@@ -250,7 +250,7 @@ def xf_text(text, sfx, tx, ty, tz, th, grp):
 k = 0
 CL = {}
 SC_POS = (-0.14, -0.28)
-hut_zone = lambda x, y: LV == 3 and ((y > 0.14 and x > -0.03) or math.hypot(x - SC_POS[0], y - SC_POS[1]) < 0.13)
+hut_zone = lambda x, y: LV == 3 and ((y > 0.08 and x > -0.12) or math.hypot(x - SC_POS[0], y - SC_POS[1]) < 0.13)
 GRAIN_GREEN = (0.784, 0.816, 0.314)   # #C8D050 young heading ears (lv2)
 GRAIN_GOLD = (0.980, 0.863, 0.353)   # #FADC5A    # #F0C030 intended; lifted so the render reads golden yellow, not orange
 for j, y in enumerate(rows):
@@ -270,7 +270,7 @@ for j, y in enumerate(rows):
         else:
             # lv3 = ripe field: 4-6 slender hook-shaped ears per clump, in the base group so the green frame is golden too
             for e in range(5 + int(h(k, 33) * 2)):
-                w(xf_text(K.kit_bong_lua_chin(GRAIN_GOLD, 1.2, 0, 1.0, True, 0.32, 18), f"ear{k}_{e}", x + (h(k * 3 + e, 41) - 0.5) * 0.04, y + (h(k * 3 + e, 42) - 0.5) * 0.04, 0.140 + 0.150 + 0.03 * h(k * 7 + e, 43), 360 * h(k * 7 + e, 31), G))
+                w(xf_text(K.kit_bong_lua_chin(GRAIN_GOLD, 1.2, 0, 1.0, True, 0.32, 18), f"ear{k}_{e}", x + (h(k * 3 + e, 41) - 0.5) * 0.04, y + (h(k * 3 + e, 42) - 0.5) * 0.04, 0.150 + 0.215 + 0.03 * h(k * 7 + e, 43), 360 * h(k * 7 + e, 31), G))
         k += 1
 
 _cp = [(px_, py_, 0.1515) for pl_ in CL.values() for (px_, py_, pz_, th_) in pl_]
@@ -311,6 +311,7 @@ if LV == 2:
 if LV == 3:
     w(f'_mound = revolve([(0,0),(0.19,0),(0.205,0.012),(0.195,0.040),(0.15,0.062),(0,0.066)], segs=18) | scale(1.0, 0.85, 1.0) | smooth(angle=70) | {mat("go", (0.66, 0.48, 0.30), 0.95)}')
     w(f'mound = _mound | move(0.15, 0.255, 0.108) | group("{GB}")')
+    w(f'clearing = box(0.40, 0.30, 0.040, z0=0.085, at=(0.10, 0.30, 0)) | bevel(all, 0.018, segs=6) | smooth(angle=60) | {mat("dat_san", (0.76, 0.58, 0.42), 0.95)} | group("{GB}")')
     w(xf_text(K.kit_leu_ra(), "leu", 0.21, 0.26, 0.172, 0, GB))
     w(xf_text(K.kit_u_rom(), "urom", -0.005, 0.285, 0.172, 0, GB))
     if os.environ.get("FORMA_PROPS"):      # default: scarecrow comes from Tripo (design/assets/models/forma/tripo/ruong_bunhin_v1.glb), merged by merge_glb.py
