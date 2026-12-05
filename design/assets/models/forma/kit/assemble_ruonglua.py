@@ -65,14 +65,14 @@ for k, (cx, cy, th) in enumerate(((HALF, -HALF, 270), (HALF, HALF, 0), (-HALF, H
 # clumps: 7x7 brush clumps, 3 variants rotated at random
 for i, (x, y) in enumerate(grid):
     v = "abc"[int(K.h(i, 3) * 3) % 3]
-    out.append(place(K.clump(v, f"khom_{v}"), f"k{i}", x + (K.h(i, 1) - 0.5) * 0.012, y + (K.h(i, 2) - 0.5) * 0.012, 0.062, 360 * K.h(i, 4)))
+    out.append(place(K.clump(v, f"khom_{v}"), f"k{i}", x + (K.h(i, 1) - 0.5) * 0.012, y + (K.h(i, 2) - 0.5) * 0.012, 0.100, 360 * K.h(i, 4)))
 # ripe ears on ~55% of clumps (ready_overlay), stake, big-leaf plants
 if MODE != "green":
     for i, (x, y) in enumerate(grid):
         if K.h(i, 30) < 0.28:
-            out.append(place(K.kit_bong_lua_chin(), f"ear{i}", x, y, 0.075 + 0.11, 360 * K.h(i, 31), grp="struct_ruonglua_lv1/ready_overlay"))
+            out.append(place(K.kit_bong_lua_chin(), f"ear{i}", x, y, 0.100 + 0.11, 360 * K.h(i, 31), grp="struct_ruonglua_lv1/ready_overlay"))
 out.append(place(K.kit_coc_tre(), "coc", HALF + 0.14, HALF + 0.14, BASE_Z + 0.05))
-out.append(place(K.kit_cay_la_to(), "lato0", HALF + 0.10, HALF + 0.10, BASE_Z + 0.15))
-out.append(place(K.kit_cay_la_to(), "lato1", -HALF - 0.10, -HALF - 0.10, BASE_Z + 0.15, th=40))
+for k, (px, py, ph) in enumerate(((HALF + 0.09, HALF + 0.09, 0), (-HALF - 0.09, -HALF - 0.09, 40), (-HALF - 0.09, HALF + 0.09, 80), (0.0, HALF + 0.09, 15), (-HALF - 0.09, 0.05, 130))):
+    out.append(place(K.kit_cay_la_to(), f"lato{k}", px, py, BASE_Z + 0.15, ph))
 out.append("")
 print("\n".join(out))
