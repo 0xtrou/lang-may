@@ -93,7 +93,7 @@ for ln in BODY:
 
 # sky-reflection streaks (Fresnel-style, soft light blue, alpha 0.25), running along the screen-horizontal direction
 for i, (sx_, sy_, ln_) in enumerate(((-0.12, 0.18, 0.22), (0.10, 0.05, 0.28), (-0.20, -0.10, 0.20), (0.18, -0.20, 0.24), (0.0, 0.30, 0.18), (-0.02, -0.28, 0.16))):
-    w(f'refl{i} = box({ln_}, 0.010, 0.0015, z0={TZ + 0.070 + 0.0035}) | bevel(vertical, 0.004, segs=2) | rot(0, 0, 45) | move({sx_}, {sy_}, 0) | {mat("refl", (0.75, 0.88, 0.92), 0.05, 0.25)} | group("{GB}")')
+    w(f'refl{i} = box({ln_}, 0.022, 0.0015, z0={TZ + 0.070 + 0.0035}) | bevel(vertical, 0.004, segs=2) | rot(0, 0, 45) | move({sx_}, {sy_}, 0) | {mat("refl", (0.847, 0.933, 0.941), 0.05, 0.45)} | group("{GB}")')
 
 # ---- moss mane: layer 1 = solid mossy mound ring over the wall top spilling over the rim (+ round drooping lobes), layer 2 = dense SHORT tufts
 HW = 0.465
@@ -113,26 +113,37 @@ def rsq(t, half, rad):
     if d < L: return (-half, (half - rad) - d, 270.0)
     a = (d - L) / rad; return (-(half - rad) - rad * math.cos(a), -(half - rad) - rad * math.sin(a), 270.0)
 
-MOSS_BASE = (0.658, 0.688, 0.369)   # #6E9A2C
+MOSS_BASE = (0.658, 0.688, 0.424)   # #6E9A2C
 w(f'_mo = box({2 * O + 0.016}, {2 * O + 0.016}, 0.060, z0={WH - 0.040}) | bevel(vertical, 0.11, segs=4) | bevel(top_rim, 0.028, segs=3)')
 w(f"_mi = loft([{sec(WH - 0.05, WIN + 0.03, 0.07)}, {sec(WH + 0.03, WIN + 0.03, 0.07)}])")
 w(f'mosbase = _mo | cut(_mi) | smooth(angle=85) | {mat("reunen", MOSS_BASE, 0.9)} | group("{GB}")')
-# drooping round lobes hanging over the outer rim (down ~1/3 of the wall)
-lp_, ls__ = [], []
-for i in range(120):
-    t = 4.0 * (i + 0.4 * h(i, 41)) / 120
-    x, y, ang = rsq(t, O + 0.004, 0.10)
-    lp_.append((x, y, WH - 0.020 - 0.022 * h(i, 42))); r_ = 0.016 + 0.010 * h(i, 43); ls__.append((r_ * 1.3, r_, r_ * 1.5))
-w(f'_lobe = revolve([(0,0),(0.9,0.2),(1.0,0.55),(0.55,0.92),(0,1.0)], segs=6) | smooth(angle=85) | {mat("lobe", MOSS_BASE, 0.9)}')
-w(f'lobe = inst(_lobe, at={lst(lp_)}, scale={lst(ls__)}, group="{GB}")')
+# hanging mane fringe over the outer rim: soft pointed blades 0.03-0.05 long curving outward then down (two staggered rows)
+fp2, fr2, fs2 = [], [], []
+for row, (off, zz, nn) in enumerate(((0.000, WH + 0.006, 190), (-0.012, WH + 0.012, 170))):
+    for i in range(nn):
+        t = 4.0 * (i + 0.5 * h(i + row * 300, 71)) / nn
+        x, y, side_ang = rsq(t, O + off, 0.10)
+        # outward azimuth: front side (0) faces -y ... local +y of the blade must point outward
+        sidei = int(t) % 4
+        nx, ny = [(0, -1), (1, 0), (0, 1), (-1, 0)][sidei]
+        if abs(x) > O - 0.09 and abs(y) > O - 0.09:       # corner arc: normal from the centre of the corner circle
+            cxq = (O - 0.10) * (1 if x > 0 else -1); cyq = (O - 0.10) * (1 if y > 0 else -1)
+            ll = math.hypot(x - cxq, y - cyq) or 1; nx, ny = (x - cxq) / ll, (y - cyq) / ll
+        th = math.degrees(math.atan2(-nx, ny)) + (h(i + row * 300, 72) - 0.5) * 24
+        fp2.append((x, y, zz + 0.012 * h(i + row * 300, 73))); fr2.append((0, 0, th)); sc_ = 0.75 + 0.55 * h(i + row * 300, 74); fs2.append((sc_,) * 3)
+w(f'_fr1 = sweep([(0.0095,0),(0,0.005),(-0.0095,0)], bezier([(0,0,0),(0,0.010,0.003),(0,0.020,-0.012),(0,0.024,-0.040)], segs=3), scale_end=0.12) | smooth(angle=85) | {mat("fr1", mul_(K.MOSS_TONES[0]) if False else (0.79, 0.84, 0.41), 0.85)}')
+w(f'_fr2 = sweep([(0.0095,0),(0,0.005),(-0.0095,0)], bezier([(0,0,0),(0,0.010,0.003),(0,0.020,-0.012),(0,0.024,-0.040)], segs=3), scale_end=0.12) | smooth(angle=85) | {mat("fr2", (0.62, 0.72, 0.32), 0.85)}')
+sel1 = [i for i in range(len(fp2)) if i % 3 != 0]; sel2 = [i for i in range(len(fp2)) if i % 3 == 0]
+w(f'fringe1 = inst(_fr1, at={lst([fp2[i] for i in sel1])}, rot={lst([fr2[i] for i in sel1])}, scale={lst([fs2[i] for i in sel1])}, group="{GB}")')
+w(f'fringe2 = inst(_fr2, at={lst([fp2[i] for i in sel2])}, rot={lst([fr2[i] for i in sel2])}, scale={lst([fs2[i] for i in sel2])}, group="{GB}")')
 bp_, bs_ = [], []
 for i in range(100):
     t = 4.0 * (i + 0.5 * h(i, 51)) / 100
     x, y, ang = rsq(t, HW + (h(i, 52) - 0.5) * 0.05, 0.08)
     bp_.append((x, y, WH - 0.004)); r_ = 0.026 + 0.012 * h(i, 53); bs_.append((r_ * 1.2, r_, r_ * 0.9))
-w(f'_bump = revolve([(0,0),(1.0,0.25),(0.8,0.75),(0,1.0)], segs=6) | smooth(angle=85) | {mat("bump", (0.764, 0.767, 0.422), 0.9)}')
+w(f'_bump = revolve([(0,0),(1.0,0.25),(0.8,0.75),(0,1.0)], segs=6) | smooth(angle=85) | {mat("bump", (0.764, 0.767, 0.485), 0.9)}')
 w(f'bump = inst(_bump, at={lst(bp_)}, scale={lst(bs_)}, group="{GB}")')
-K.MOSS_TONES[:] = [(0.816, 0.809, 0.481), (0.791, 0.788, 0.451), (0.711, 0.728, 0.395), (0.478, 0.558, 0.273)]   # tops #B5CC45 ... base #6E9A2C
+K.MOSS_TONES[:] = [(0.816, 0.809, 0.553), (0.791, 0.788, 0.519), (0.711, 0.728, 0.454), (0.478, 0.558, 0.314)]   # tops #B5CC45 ... base #6E9A2C
 centres = []
 N = 190
 for i in range(N):
@@ -140,10 +151,6 @@ for i in range(N):
     for off in (-0.022, 0.012, 0.040):
         x, y, ang = rsq(t, HW + off, 0.08)
         centres.append((x, y, WH + 0.010 - 0.4 * abs(off) * 0.2, 0.55 + 0.15 * h(i * 7 + int(off * 100), 3)))
-for i in range(80):
-    t = 4.0 * (i + 0.5 * h(i, 21)) / 80
-    x, y, ang = rsq(t, O + 0.002, 0.10)
-    centres.append((x, y, WH - 0.010 - 0.030 * h(i, 22), 0.60))
 for ln in K._tuft_leaves("moss", GB, centres, 7, n=5):
     w(ln)
 

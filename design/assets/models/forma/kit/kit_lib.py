@@ -42,7 +42,7 @@ LEAF_VARIANTS = {
     "b": ([(0, 0, 0), (0, 0.002, 0.05), (0, 0.010, 0.10), (0, 0.028, 0.145)], 0.0120),   # medium bend (~35 deg)
     "c": ([(0, 0, 0), (0, 0.004, 0.05), (0, 0.022, 0.10), (0, 0.060, 0.125)], 0.0120), # drooping (~60 deg, tip below apex)
 }
-LEAF_COL = [(0.509, 0.685, 0.334), (0.632, 0.759, 0.39), (0.76, 0.822, 0.442), (0.89, 0.872, 0.52)]   # #6FA83A -> #C2D65A   # #4E8A2A -> #C9DE5E in 5 steps
+LEAF_COL = [(0.470, 0.650, 0.240), (0.600, 0.730, 0.275), (0.740, 0.810, 0.310), (0.860, 0.870, 0.390)]   # warmer olive-fresh, matched to target mean by pixel class
 
 
 def _split(pts, t):
@@ -109,10 +109,10 @@ def _brush(nin, nmid, nout, seed):
 CLUMPS = {"a": _brush(2, 3, 2, 10), "b": _brush(2, 3, 1, 40), "c": _brush(2, 3, 2, 70)}
 
 
-CLUMP_SCALE = 0.68
+CLUMP_SCALE = 0.85
 
 
-CLUMP_SCALE = 0.68
+CLUMP_SCALE = 0.85
 
 
 def clump(v, name=None):
@@ -384,7 +384,7 @@ def kit_mat_nuoc(size=0.64, grid=None):
     o.append(f'uot2 = box({size}, 0.045, 0.006, z0=0.019, at=(0, {hs - 0.0225}, 0)) | {wet} | group("{g}")')
     o.append(f'uot3 = box(0.045, {size - 0.09}, 0.006, z0=0.019, at=({-hs + 0.0225}, 0, 0)) | {wet} | group("{g}")')
     o.append(f'uot4 = box(0.045, {size - 0.09}, 0.006, z0=0.019, at=({hs - 0.0225}, 0, 0)) | {wet} | group("{g}")')
-    o.append(f'nuoc = box({size}, {size}, 0.004, z0=0.070) | {mat("nuoc", (0.66, 0.82, 0.82), 0.05, 0.35)} | group("{g}")')
+    o.append(f'nuoc = box({size}, {size}, 0.004, z0=0.070) | {mat("nuoc", (0.612, 0.784, 0.816), 0.05, 0.50)} | group("{g}")')
     return "\n".join(o)
 
 

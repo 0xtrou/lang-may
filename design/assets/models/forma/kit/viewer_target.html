@@ -12,10 +12,10 @@ const skyScene=new THREE.Scene();
 const skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 p;void main(){float t=clamp(normalize(p).y*0.5+0.5,0.,1.);vec3 a=vec3(0.96,0.91,0.80),b=vec3(0.75,0.89,0.93);gl_FragColor=vec4(mix(a,b,smoothstep(0.35,0.9,t)),1.);}'});
 skyScene.add(new THREE.Mesh(new THREE.SphereGeometry(50,32,16),skyMat));
 const pm=new THREE.PMREMGenerator(r);const ENV=pm.fromScene(skyScene,0.02).texture;sc.environment=ENV;sc.environmentIntensity=0.35;
-sc.add(new THREE.HemisphereLight(0xDDEBFF,0xC9A27A,0.30));
+sc.add(new THREE.HemisphereLight(0xDDEBFF,0x9C8AB0,0.35));
 const d=new THREE.DirectionalLight(0xFFE2B8,4.2);d.position.set(0.5,2.4,1.9);d.castShadow=true;d.shadow.mapSize.set(4096,4096);d.shadow.radius=7;d.shadow.camera.left=-1.2;d.shadow.camera.right=1.2;d.shadow.camera.top=1.2;d.shadow.camera.bottom=-1.2;d.shadow.camera.far=12;d.shadow.bias=-0.0003;sc.add(d);
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.ShadowMaterial({color:0x9C8AB0,opacity:0.40}));floor.rotation.x=-Math.PI/2;floor.position.y=-0.001;floor.receiveShadow=true;sc.add(floor);
 const asp=W/H;const cam=new THREE.OrthographicCamera(-HW,HW,HW/asp,-HW/asp,0.01,50);
-new GLTFLoader().load('model.glb',g=>{g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;const m=o.material;if(m&&m.name==='nuoc'){o.material=new THREE.MeshStandardMaterial({color:0xA8D0D0,transparent:true,opacity:0.35,roughness:0.05,metalness:0,envMapIntensity:2.0,depthWrite:false});o.castShadow=false;o.receiveShadow=false;}}});sc.add(g.scene);
+new GLTFLoader().load('model.glb',g=>{g.scene.traverse(o=>{if(o.isMesh){o.castShadow=!(o.name.startsWith('imoss')||o.name.startsWith('ilobe')||o.name.startsWith('moss'));o.receiveShadow=true;const m=o.material;if(m&&m.name==='nuoc'){o.material=new THREE.MeshStandardMaterial({color:0x9CC8D0,transparent:true,opacity:0.50,roughness:0.05,metalness:0,envMapIntensity:2.0,depthWrite:false});o.castShadow=false;o.receiveShadow=false;}}});sc.add(g.scene);
  const az=Math.PI/4,el=30*Math.PI/180,D=4;cam.position.set(D*Math.cos(el)*Math.sin(az),CY+D*Math.sin(el),D*Math.cos(el)*Math.cos(az));cam.lookAt(0,CY,0);r.render(sc,cam);window.shot=r.domElement.toDataURL('image/png');window.done=true;});
 </script></body></html>
