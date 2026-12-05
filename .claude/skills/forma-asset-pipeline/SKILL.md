@@ -90,6 +90,11 @@ python3 -I .claude/skills/forma-asset-pipeline/scripts/render_asset.py <asset>.g
   - its curves have ≥ 12 segments;
   - it reads as the concept shape at close range.
 - Make extra angles for the log with `--az 135`, `--el 60` or `--el 5`. These never replace the 45°/30° shot.
+- **White speckles are a viewer artefact, not a model fault.** The standard viewer's GTAO pass draws
+  grainy white dots where thin geometry meets the transparent water and along thin blades. Before
+  changing a model for them, render once with a scratch copy of the viewer that has the GTAO pass
+  disabled. If the dots disappear, log them as `viewer GTAO artefact` and do not fix the model. Never
+  change `viewer_standard.html` itself. (Found on rice lv1 v7: the dots at the mud collars vanished with GTAO off.)
 - Exit code 2 means the render failed. Report NOT ASSESSED, not an old image.
 
 ## 5. Automatic review
