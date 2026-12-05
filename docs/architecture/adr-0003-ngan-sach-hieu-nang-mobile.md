@@ -3,6 +3,8 @@
 Accepted (chủ dự án duyệt 2026-12-05 với **60 fps**, D-012; URP chốt)
 ## Amendment 2026-12-05 (D-017)
 Chủ dự án chọn mức C: công trình dựng toàn bằng hình khối (Forma) cho giống concept, không dùng thẻ alpha cho lá cỏ. Công trình 15k/20k/25k tam giác; trần tam giác cảnh M1 400k, M2 600k. Rủi ro: 12 ô lv3 ≈ 300k tam giác có thể không giữ 60 fps trên máy tham chiếu. Biện pháp, theo thứ tự: LOD1 ~35% cho ô xa camera, GPU instancing cho khóm lá lặp, đo ở scene spike giữa M1a. Nếu spike không đạt 60 fps, dừng sản xuất hàng loạt và hỏi chủ dự án: hạ ngân sách, hạ fps (đổi D-012) hay giảm số ô LOD0. Agent không tự chọn.
+## Amendment 2026-12-05 (D-019)
+Thay D-017. Ngân sách tam giác mọi object 3D lấy theo `design/assets/baseline-3d.md` §1 (công trình 30k/40k/50k, nhà 40k/50k/60k, nhân vật và NPC 15k với ≤ 60 xương…). Trần cảnh M1 1,0 triệu, M2 1,5 triệu tam giác *(G)*. SetPass, draw call, texture, vật liệu giữ nguyên. Rủi ro 60 fps cao: scene spike giữa M1a là cổng bắt buộc trước khi sản xuất hàng loạt; nếu không đạt thì hỏi chủ dự án.
 ## Date
 2026-12-05 (Last Verified: 2026-12-05)
 ## Decision Makers
@@ -48,7 +50,7 @@ Android tầm trung ~2021: Snapdragon 6xx/7xx hoặc Helio G, 4 GB RAM, Adreno 6
 |---|---|---|
 | SetPass | ≤ 40 | ≤ 80 |
 | Draw call (gồm bóng) | ≤ 150 | ≤ 250 |
-| Tam giác trên màn | ≤ 400k (D-017; trước: 120k) | ≤ 600k (D-017; trước: 250k; lô khác dùng LOD1) |
+| Tam giác trên màn | ≤ 1,0 triệu (D-019) | ≤ 1,5 triệu (D-019; lô khác LOD1/proxy) |
 | Texture trong bộ nhớ | ≤ 48 MB | ≤ 128 MB |
 | RAM tổng (đỉnh) | ≤ 600 MB | ≤ 850 MB |
 | Tải lần đầu (mobile) | ≤ 120 MB | ≤ 180 MB |
@@ -57,12 +59,12 @@ Tải lần đầu chủ yếu là engine, âm thanh, font; mesh và texture ch�
 ### Ngân sách tài sản *(G)* (tam giác LOD0)
 | Tài sản | Tam giác | Texture | Vật liệu | Xương | LOD |
 |---|---|---|---|---|---|
-| Nhà chính lv1/lv2/lv3 | 6k/8k/10k | 1024 | ≤ 2 | | 3 (100/40/12%) |
-| Lô cố định (sân, lũy tre) | ≤ 8k | 1024 | ≤ 2 | | 2 |
-| Công trình lv1/lv2/lv3 | 15k/20k/25k (D-017; trước: 2,5k/3,5k/5k) | 512 | 1 | | 2 (LOD1 ~35%) |
-| Nhân vật chibi chung | ≤ 4k | 512 | 1 | ≤ 40 | 2 (LOD1 ~1,5k) |
-| NPC con giáp | ≤ 3,5k | 512 | 1 | ≤ 35 | 2 |
-| Vật nuôi (gà, cá) | ≤ 1,2k | 256 | 1 | ≤ 20 | 1 |
+| Nhà chính lv1/lv2/lv3 | 40k/50k/60k (D-019) | 1024 | ≤ 2 | | 3 (100/40/12%) |
+| Lô cố định (sân, lũy tre) | sân 30k, tre 15k/đoạn (D-019) | 1024 | ≤ 2 | | 2 |
+| Công trình lv1/lv2/lv3 | 30k/40k/50k (D-019) | 512 | 1 | | 2 (LOD1 ~35%) |
+| Nhân vật chibi chung | ≤ 15k (D-019) | 512 | 1 | ≤ 60 | 2 (LOD1 ~1,5k) |
+| NPC con giáp | ≤ 15k (D-019) | 512 | 1 | ≤ 60 | 2 |
+| Vật nuôi (gà, cá) | gà 5k, cá 3k (D-019) | 256 | 1 | ≤ 25 | 1 |
 | Đồ nhỏ, trang trí | 150–600 | 256 | 1 | | 1 |
 
 Quy tắc: albedo + AO bake chung một texture, không normal/metallic; skin ≤ 2 xương/đỉnh; tre và lá dùng alpha-clip, **cấm** alpha-blend cho cây cỏ (overdraw); mô hình công trình nằm trong chân ô.

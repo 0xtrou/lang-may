@@ -21,9 +21,9 @@
 
 | Cấp | Bóng dáng (phải đoán ra cấp khi tô đen ở 64 px) | Tam giác LOD0 |
 |---|---|---|
-| lv1 | Tấm phẳng thấp: bờ đất có cỏ, lúa non thẳng hàng, một cọc tre ở góc | ≤ 15.000 (D-017) |
-| lv2 | Bờ cao, rộng hơn; cầu ván tre phẳng qua mương nhỏ; lúa dày; gàu đan tre dựng ở bờ | ≤ 20.000 (D-017) |
-| lv3 | Lúa cao; ụ rơm và chòi canh mái rạ ở một góc; bù nhìn đội nón giữa ruộng | ≤ 25.000 (D-017) |
+| lv1 | Tấm phẳng thấp: bờ đất có cỏ, lúa non thẳng hàng, một cọc tre ở góc | ≤ 30.000 (D-019) |
+| lv2 | Bờ cao, rộng hơn; cầu ván tre phẳng qua mương nhỏ; lúa dày; gàu đan tre dựng ở bờ | ≤ 40.000 (D-019) |
+| lv3 | Lúa cao; ụ rơm và chòi canh mái rạ ở một góc; bù nhìn đội nón giữa ruộng | ≤ 50.000 (D-019) |
 
 ## 3. States (khớp `san-xuat-idle.md`)
 
@@ -99,7 +99,7 @@ Công trình **không có xương** (ADR-0003). Mọi chuyển động là trans
 
 ## 8. Tiêu chí xong (acceptance)
 
-- [ ] Ba cấp có tam giác LOD0 ≤ 15k / 20k / 25k (D-017), LOD1 ≈ 35%.
+- [ ] Ba cấp có tam giác LOD0 ≤ 30k / 40k / 50k (D-019), LOD1 ≈ 35%.
 - [ ] Tô đen ở 64 px, người xem đoán đúng cấp cả 3 lần.
 - [ ] Mỗi cấp 1 vật liệu, texture 512, không normal; SRP Batcher gom chung với công trình khác (Frame Debugger).
 - [ ] Không có alpha-blend; lá và rơm là alpha-clip.
@@ -108,7 +108,7 @@ Công trình **không có xương** (ADR-0003). Mọi chuyển động là trans
 - [ ] Gió lay bằng shader, không tốn Animator.
 - [ ] Khớp màu và hình khối ảnh concept; không có chữ.
 - [ ] CH-ERA trên ảnh chụp model: không lỗi thời đại, không kiểu Trung hay Nhật.
-- [ ] Đặt 12 bản lv3 trong scene spike: vẫn trong ngân sách M1 của ADR-0003 (≤ 40 SetPass, ≤ 150 draw call, ≤ 400k tam giác).
+- [ ] Đặt 12 bản lv3 trong scene spike: vẫn trong ngân sách M1 của ADR-0003 (≤ 40 SetPass, ≤ 150 draw call, ≤ 1,0 triệu tam giác).
 
 ## 9. Phụ thuộc
 
