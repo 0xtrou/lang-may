@@ -64,7 +64,7 @@ Chủ dự án 2026-12-05: "vẫn chưa được. thử 100k poly đi em. lập 
 
 | Nhóm | Object mẫu |
 |---|---|
-| Ruộng | ruộng lúa lv1 |
+| Ruộng | ruộng lúa lv1: **đã duyệt** (D-022, Forma #32, 168k bản nguồn) |
 | Cây cối | giàn mướp lv1 |
 | Máy móc | máy tuốt lv1 |
 | Chuồng trại | chuồng gà lv1 |
