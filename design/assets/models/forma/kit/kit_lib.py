@@ -26,8 +26,10 @@ def _lin(c):
     return tuple(x ** 2.2 for x in c)
 
 
-def mat(name, c, rough=0.85, alpha=None):
+def mat(name, c, rough=0.85, alpha=None, emis=0.0):
     a = f", alpha={alpha}" if alpha is not None else ""
+    if emis:
+        a += f", emissive={rgb(tuple(v * emis for v in _lin(c)))}"
     return f'mat("{name}", color={rgb(_lin(c))}, roughness={rough}{a})'
 
 
@@ -428,7 +430,7 @@ def kit_cay_la_to():
     return "\n".join(o)
 
 
-def kit_bong_lua_chin(grain=(0.886, 0.698, 0.227), gs=1.0, n=12, L=1.0, hook=False):
+def kit_bong_lua_chin(grain=(0.886, 0.698, 0.227), gs=1.0, n=12, L=1.0, hook=False, emis=0.0):
     """Rice ear: one arched drooping stalk with n small oval grains packed on both sides (pivot at the stalk base). grain = grain colour,
     gs = grain scale (1.0 ~ 0.0065 long)."""
     g = "kit_bong_lua_chin"
@@ -444,7 +446,7 @@ def kit_bong_lua_chin(grain=(0.886, 0.698, 0.227), gs=1.0, n=12, L=1.0, hook=Fal
         ang = math.degrees(math.atan2(nt[1] - pt[1], nt[2] - pt[2]))
         side = 1 if i % 2 == 0 else -1
         pos.append((side * 0.0042 * gs, pt[1], pt[2])); rot.append((-ang, 0, 0)); sc.append((1.0, 1.0, 1.0))
-    o.append(f'_hat = revolve([(0,0),(1.0,0.5),(0,1.0)], segs=4) | scale({0.0028 * gs:.4f}, {0.0028 * gs:.4f}, {0.0065 * gs:.4f}) | smooth(angle=85) | {mat("chin", grain, 0.7)}')
+    o.append(f'_hat = revolve([(0,0),(1.0,0.5),(0,1.0)], segs=4) | scale({0.0028 * gs:.4f}, {0.0028 * gs:.4f}, {0.0065 * gs:.4f}) | smooth(angle=85) | {mat("chin", grain, 0.7, emis=emis)}')
     o.append(f'hat = inst(_hat, at={lst(pos)}, rot={lst(rot)}, scale={lst(sc)}, group="{g}")')
     return "\n".join(o)
 
