@@ -39,6 +39,8 @@
 | Đồ vật: phản, bàn thờ, chum vại, quạt | Phản gỗ, bàn thờ gian giữa, chum vại sành, quạt nan, quạt điện cây | — | Bàn thờ gian giữa: https://vjol.info.vn/tcxd/vi/article/download/249466/223061/397053 ; còn lại [unsourced] |
 | Chữ, biển, ký hiệu: tiền | Tiền giấy cotton (gồm 50.000, 100.000 đồng mẫu 1994) | Tiền polymer (từ 17/12/2003), tiền xu (từ 2003) | https://www.numisquare.com/100-000-dong-1994-3472475400.html?lang=fr ; https://nguoiquansat.vn/khong-phai-10-000-hay-200-000-dong-day-moi-la-2-dong-tien-polymer-dau-tien-o-viet-nam-280799.html ; https://baomoi.com/tien-polymer-va-tien-kim-loai-2003-nay-ky-i-c55500355.epi |
 | Chữ, biển, ký hiệu: khẩu hiệu, biển hiệu, lịch | Pano kế hoạch hoá gia đình "1–2 con"; băng rôn vải đỏ chữ vàng [unsourced]; biển quán kẻ tay [unsourced]; lịch bloc treo tường [unsourced] | Biển hiệu hộp đèn, bạt in kỹ thuật số, mã QR | https://en.wikipedia.org/wiki/Vietnamese_two-child_policy |
+| Pháo Tết (khoá) | Tết trong game có pháo nổ, lấy không khí Tết 1993–94 | Pháo thành trò nguy hiểm, nổ vào người | `owner` 2026-12-05 (D-003). Thực tế: CT 406/TTg 8/8/1994 cấm pháo từ Tết 1995 |
+| Hội trâu (khoá) | Hội thi trâu khoẻ, trâu đẹp cho trâu vật nuôi (chuyển thể từ tục miền núi thập niên 60) | Chọi trâu, mổ trâu | `owner` 2026-12-05 (D-002); `design/research/village-events-1990s.md` §3 |
 | Ăn uống, lễ hội | Trung thu: đèn ông sao, mâm cỗ, phá cỗ trông trăng; chợ phiên; Tết: bánh chưng, câu đối, cành đào [unsourced]; đá bóng chân đất [unsourced] | Halloween, Giáng sinh làm sự kiện làng; trà sữa | https://special.nhandan.vn/Tettrungthu_truyenthong_lich_su/index.html ; https://vnexpress.net/cho-non-lang-chuong-4733697.html |
 | Đồ thời bao cấp (chỉ làm đồ cũ) | Tem phiếu bỏ từ quý II/1989; chỉ xuất hiện như kỷ vật trong tủ | Xếp hàng mua theo tem phiếu như đời sống hiện tại | https://tapchicongthuong.vn/ly-luan-ve-gia-thi-truong-trong-nhung-nam-dau-doi-moi-115814.htm |
 
@@ -125,4 +127,5 @@
 Còn mở:
 1. **Trang phục công an xã giữa 90:** chưa tìm được nguồn. Tạm dùng màu be hồng mẫu 1998, hay đồ thường kèm băng đỏ tay, hay chờ tư liệu ảnh?
 2. **Ghế nhựa:** nguồn (tạp chí đời sống) nói ghế đẩu nhựa thấp phổ biến từ đầu 90; có dùng không hay chỉ ghế gỗ, tre?
+4. **Lễ, lao động chung:** chuyển các dòng cần dùng từ `design/research/village-events-1990s.md` vào §2 trước M4 (đỉnh lũ 1996 ở Hà Nội, tuổi nữ trong pháp lệnh 1988, công cụ đắp đê: chưa có nguồn).
 3. **Khẩu hiệu đời sống** (kế hoạch hoá gia đình, an toàn giao thông, "không phơi thóc lấn đường"): có dùng cùng cờ ngày lễ không?

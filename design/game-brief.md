@@ -72,8 +72,9 @@ Từ phút 5–10, tiền và exp để mở công trình kế tiếp tăng dầ
 ## Out of scope
 - Tự đặt tường, phòng tự do; công trình chiếm nhiều ô; dời nhà hay đổi bố cục khu đất
 - Mua thêm đất, mua nhà (để sau, xóm đã chừa lô trống)
-- Tài khoản, thông báo đẩy
-- Sự kiện xóm (cúp điện xem TV, karaoke, phơi thóc giữa đường): để sau
+- Thông báo đẩy
+- ~~Tài khoản~~: đã vào phạm vi, đăng nhập ngay từ M2 (`owner` 2026-12-05, `production/decisions.md` D-004)
+- Sự kiện xóm (cúp điện với đèn dầu, không TV; karaoke; phơi thóc giữa đường): để sau MVP, nằm trong roadmap M3–M4 (`production/roadmap.md`)
 - Đủ 12 con giáp: bản đầu chỉ có 3 con
 - Thanh toán thật, vé mùa, quảng cáo
 

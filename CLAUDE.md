@@ -19,6 +19,8 @@ Cozy idle farming game, stylized 3D diorama, set in a **Vietnamese countryside v
 ## Workflow
 Top-down harness: `.claude/docs/top-down-harness.md` (`/game-research` → `/brainstorm` → `/material-bible` → `/art-bible` → `/story-bible` → `/map-systems`). Scene art and 10 s demos: `.claude/skills/lang-may-scene-video/`.
 
+**Roadmap:** `production/roadmap.md` (milestones M0–M5, each with entry/exit checklists) and `design/gdd/systems-index.md`. Read the roadmap before planning or building. Never drop, cut, defer, reorder or revert a roadmap item on your own: log it in `production/decisions.md` (D-xxx, owner's approval) and, if technical, write or supersede an ADR in `docs/architecture/`.
+
 ## Commits
 Conventional Commits, enforced by commitlint (Husky locally, GitHub Action in CI). Run `pnpm install` once after cloning.
 

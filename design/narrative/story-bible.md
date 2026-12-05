@@ -175,6 +175,7 @@ Không phải game trinh thám nên không có suy luận. Thay vào đó là b�
 
 ## 8. Canon log
 - Người chơi là **người**, chibi, một thiết kế chung; 12 con giáp là NPC (Mão mèo, Mùi dê, Sửu trâu).
+- Tết có pháo nổ (D-003). Không có chọi trâu; thay bằng hội thi trâu khoẻ, trâu đẹp (D-002).
 - Không có phản diện. Công an xã (Dần) hiền và hay giúp.
 - Không con giáp nào chăn chính loài mình; vật nuôi là thú bốn chân, không nói.
 - Cúp điện: không có TV, chỉ đèn dầu, kể chuyện, hát.
