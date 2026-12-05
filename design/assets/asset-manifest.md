@@ -8,7 +8,7 @@
 |-------|--------|-------------|------|----------|
 | 58 | 58 | 0 | 0 | 0 |
 
-(Cột CH-ERA = kết quả cổng CH-ERA-ACCURACY lần 2 (agent `cultural-historian`, 2026-12-05) trên prompt: chỉ asset `OK` được sinh ảnh concept; `CONCERNS` sửa rồi qua cổng lại; `NOT ASSESSED` chờ nguồn. 27 OK, 6 CONCERNS, 25 NOT ASSESSED.)
+(Cột CH-ERA = kết quả cổng CH-ERA-ACCURACY lần 2 (agent `cultural-historian`, 2026-12-05) trên prompt: chỉ asset `OK` được sinh ảnh concept; `CONCERNS` sửa rồi qua cổng lại; `NOT ASSESSED` chờ nguồn. 29 OK, 2 CONCERNS (032, 058: màu áo), 27 NOT ASSESSED (re-gate 2026-12-05).)
 
 (Quy ước đặt tên theo art bible §8 (chữ thường không dấu), không theo mục Naming Conventions của `technical-preferences.md` (dành cho code).)
 
@@ -20,9 +20,9 @@
 | Asset ID | Name | Category | Status | CH-ERA (run 2) | Naming | Spec File |
 |----------|------|----------|--------|----------------|--------|-----------|
 | ASSET-001 | Nhà ba gian lv1 | env | Needed | OK | `env_nhabagian_vang_lv1` | design/assets/specs/m1a-lo-nha-assets.md |
-| ASSET-002 | Nhà ba gian lv2 | env | Needed | CONCERNS | `env_nhabagian_vang_lv2` | design/assets/specs/m1a-lo-nha-assets.md |
-| ASSET-003 | Nhà ba gian lv3 | env | Needed | CONCERNS | `env_nhabagian_vang_lv3` | design/assets/specs/m1a-lo-nha-assets.md |
-| ASSET-004 | Nền lô, sân gạch, lối vào, cổng | env | Needed | CONCERNS | `env_lo_san_01` | design/assets/specs/m1a-lo-nha-assets.md |
+| ASSET-002 | Nhà ba gian lv2 | env | Needed | OK | `env_nhabagian_vang_lv2` | design/assets/specs/m1a-lo-nha-assets.md |
+| ASSET-003 | Nhà ba gian lv3 | env | Needed | OK | `env_nhabagian_vang_lv3` | design/assets/specs/m1a-lo-nha-assets.md |
+| ASSET-004 | Nền lô, sân gạch, lối vào, cổng | env | Needed | NOT ASSESSED | `env_lo_san_01` | design/assets/specs/m1a-lo-nha-assets.md |
 | ASSET-005 | Lũy tre (3 đoạn mô-đun) | env | Needed | NOT ASSESSED | `env_lo_luytre_a/b/c` | design/assets/specs/m1a-lo-nha-assets.md |
 | ASSET-006 | Ô đất khoá | env | Needed | OK | `env_odat_khoa_01` | design/assets/specs/m1a-lo-nha-assets.md |
 | ASSET-007 | Ô đất trống (đã mở) | env | Needed | OK | `env_odat_trong_01` | design/assets/specs/m1a-lo-nha-assets.md |
@@ -81,7 +81,7 @@
 | ASSET-047 | Tranh thẻ: Giàn mướp | ui | Needed | OK | `ui_the_ganmuop` | design/assets/specs/m1a-ui-icon-assets.md |
 | ASSET-048 | Tranh thẻ: Vườn chuối | ui | Needed | OK | `ui_the_vuonchuoi` | design/assets/specs/m1a-ui-icon-assets.md |
 | ASSET-049 | Tranh thẻ: Máy tuốt lúa đạp chân | ui | Needed | NOT ASSESSED | `ui_the_maytuotdapchan` | design/assets/specs/m1a-ui-icon-assets.md |
-| ASSET-050 | Tranh thẻ: Cối xay thóc | ui | Needed | CONCERNS | `ui_the_coixaythoc` | design/assets/specs/m1a-ui-icon-assets.md |
+| ASSET-050 | Tranh thẻ: Cối xay thóc | ui | Needed | NOT ASSESSED | `ui_the_coixaythoc` | design/assets/specs/m1a-ui-icon-assets.md |
 | ASSET-051 | Tranh thẻ: Chuồng gà | ui | Needed | NOT ASSESSED | `ui_the_chuongga` | design/assets/specs/m1a-ui-icon-assets.md |
 | ASSET-052 | Tranh thẻ: Ao cá | ui | Needed | NOT ASSESSED | `ui_the_aoca` | design/assets/specs/m1a-ui-icon-assets.md |
 | ASSET-053 | Icon "Quà lên cấp" | ui | Needed | OK | `ui_icon_quatien` | design/assets/specs/m1a-ui-icon-assets.md |

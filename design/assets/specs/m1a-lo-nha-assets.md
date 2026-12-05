@@ -77,6 +77,7 @@ Cùng nền, cùng trục và **cùng đường bao** (hiên cùng độ rộng;
 **Flags (cần xử lý trước khi chốt):**
 - MB §2 Kiến trúc: sân, cổng, giếng, ao, lũy tre là `[unsourced]`; ảnh kiến trúc chưa có ở MB §6: CH-ERA-ACCURACY ghi NOT ASSESSED cho phần này; cần ảnh/nguồn nhà ba gian (Bảo tàng Dân tộc học) trước khi sinh ảnh trả phí.
 - **Bắt buộc ở M1 (D-013).** Luật nâng nhà ở `design/gdd/nang-cap-nha.md`: cùng nền, cùng 15 điểm đặt; mô hình lv2/lv3 phải khớp toạ độ điểm đặt của lv1.
+- Cây cau ở mép hiên không có dòng nguồn ở MB và không có trong ảnh tham khảo (`[unsourced]`); prompt tả "slender areca palm" để không ra dừa. Bỏ nếu CH-ERA không chấp nhận.
 - Tường vôi vàng `#E9C77E`: MB §5 vôi ve và art bible §6 đều `[unsourced]`; nhà truyền thống hay tường gạch hoặc đất thô. Giữ vàng vôi như lựa chọn thẩm mỹ của art bible; có thể thêm biến thể tường gạch trần sau.
 
 **Generation Prompt:**
@@ -101,7 +102,7 @@ Cùng nền, cùng trục và **cùng đường bao** (hiên cùng độ rộng;
 | Status gate | Needed |
 
 **Visual Description:**
-Cùng nền và trục: gian giữa có mái nâng, bờ nóc **thẳng** đắp vữa đơn giản (nhà dân không có đầu đao; đầu đao chỉ của đình, MB §2), hiên mở có hàng cột gỗ, ngói đều màu hơn, cửa bức bàn gỗ, bàn thờ thấy được qua cửa gian giữa, ăng-ten râu trên cột tre cạnh nhà (nhà có TV đen trắng, MB §2). Giàu chi tiết nhưng vẫn là nhà nông thôn, không biệt thự.
+Cùng nền và trục: gian giữa nâng nhẹ **trên cùng mặt mái, không chồng tầng**, bờ nóc **thẳng** đắp vữa đơn giản (nhà dân không có đầu đao; đầu đao chỉ của đình, MB §2), hiên mở có hàng cột gỗ, ngói đều màu hơn, cửa bức bàn gỗ, bàn thờ thấy được qua cửa gian giữa, ăng-ten râu trên cột tre cạnh nhà (nhà có TV đen trắng, MB §2). Giàu chi tiết nhưng vẫn là nhà nông thôn, không biệt thự.
 
 **Art Bible Anchors:**
 - §1 nguyên tắc 1 (đúng thời trước, dễ thương sau): Bờ nóc thẳng, không đầu đao (đầu đao chỉ là của đình, MB §2; cổng CH-ERA-ACCURACY 2026-12-05), không mái cong vút (MB §3). Mái vẫn lùn và ngói đỏ cam là hue mạnh nhất (art bible §4).
