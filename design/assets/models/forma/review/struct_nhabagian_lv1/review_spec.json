@@ -5,7 +5,7 @@
   "renders": [
     "full.png"
   ],
-  "glb": "../../struct_nhabagian_lv1_v7.glb",
+  "glb": "../../struct_nhabagian_lv1_v8.glb",
   "tri_min": 500000,
   "size_m": [
     2.0738,
@@ -102,5 +102,6 @@
       ]
     }
   },
-  "measurements": []
+  "measurements": [],
+  "texture_gate": true
 }

@@ -29,15 +29,15 @@ EBX, YF2 = 0.55, -0.34      # end bays (single doors) are enclosed rooms whose f
 PLASTER = (0.90, 0.68, 0.28)        # concept lit plaster #F0B54A (probe: front chai #F9B84B median, gable shade #CB9145)
 PLASTER_L = (0.96, 0.82, 0.50)      # soft pale-lime patches, only slightly lighter than the wall (concept patches are low contrast; #F4E4C4 is their brightest core)
 PLASTER_D = (0.86, 0.62, 0.26)
-BRICK = [(0.74, 0.43, 0.28), (0.715, 0.41, 0.265), (0.765, 0.455, 0.295)]   # concept plinth #CB794E median (probe)
+BRICK = [(0.70, 0.405, 0.264), (0.64, 0.365, 0.235), (0.75, 0.445, 0.29)]   # concept plinth #CB794E median (probe)
 MORTAR = (0.77, 0.54, 0.41)
 TILE = [(0.60, 0.29, 0.155), (0.58, 0.28, 0.15), (0.62, 0.31, 0.165), (0.56, 0.27, 0.145)]   # concept roof #CF6234 median (probe); small tone spread
 WOOD = (0.69, 0.38, 0.18)            # pillars: concept #B1612D (probe)
 WOOD_D = (0.50, 0.32, 0.19)
-DOOR = (0.70, 0.44, 0.26)           # door leaves: concept #6B3B22 median is lit wood; raised so the eave shadow does not turn them black
-DOOR_D = (0.62, 0.38, 0.22)          # doors: concept #6B3B22 (probe)
+DOOR = (0.70, 0.52, 0.30)           # door leaves: concept #6B3B22 median is lit wood; raised so the eave shadow does not turn them black
+DOOR_D = (0.62, 0.45, 0.26)          # doors: concept #6B3B22 (probe)
 STONE = (0.74, 0.70, 0.62)
-FLOOR = [(0.75, 0.43, 0.27), (0.73, 0.415, 0.26)]        # concept floor tiles #CF744A (probe)
+FLOOR = [(0.72, 0.41, 0.255), (0.60, 0.33, 0.21), (0.81, 0.465, 0.295), (0.66, 0.37, 0.235)]        # concept floor tiles #CF744A (probe)
 
 
 def bx(name, sx, sy, sz, x, y, z0, colour, rough=0.9, bev=0.003, grp=G, cname=None):
@@ -100,7 +100,7 @@ w(f'_brks = box({BL}, {BD}, {BH}) | bevel(all, 0.0010, segs=3) | smooth(angle=65
 w(f'stfr = inst(_brks, at={lst(sp)}, rot={lst(sr[:len(sp)])}, scale={lst(ss[:len(sp)])}, group="{G}")')
 
 # terrace floor tiles (square, glazed-clay orange) on the plinth top in front of the front wall
-tp, tr, ts, tv = [[], []], [[], []], [[], []], 0
+tp, tr, ts, tv = [[] for _ in range(4)], [[] for _ in range(4)], [[] for _ in range(4)], 0
 TL = 0.0575
 nx = int(1.58 / (TL + 0.004)); ny = int((FY - (-0.485) - 0.004 + 0.0) / 1)  # placeholder
 rows_y = [-PF + 0.5 * TL + j * (TL + 0.004) for j in range(int((PF - 0.30) / (TL + 0.004)))]
@@ -109,9 +109,9 @@ for j, y in enumerate(rows_y):
         x = -0.79 + 0.5 * TL + i * (TL + 0.004)
         if abs(x) > 0.79: continue
         if abs(x) > EBX - 0.02 and y > YF2 - 0.03: continue      # under the end-bay rooms
-        v = int(h(i + j * 50, 31) * 2) % 2
+        v = int(h(i + j * 50, 31) * 4) % 4
         tp[v].append((x, y, PZ + 0.002)); tr[v].append((0, 0, (h(i + j * 50, 32) - 0.5) * 1.0)); ts[v].append((1.0, 1.0, 1.0))
-for v in range(2):
+for v in range(4):
     w(f'_flt{v} = box({TL}, {TL}, 0.004) | bevel(all, 0.0012, segs=2) | smooth(angle=65) | {mat("floor%d" % v, FLOOR[v], 0.8)}')
     w(f'flt{v} = inst(_flt{v}, at={lst(tp[v])}, rot={lst(tr[v])}, scale={lst(ts[v])}, group="{G}")')
 
@@ -223,7 +223,7 @@ for i, px in enumerate(PX):
     w(f'pil{i} = revolve([{",".join("(%.4f,%.4f)" % p for p in prof)}], segs=20) | smooth(angle=60) | move({px}, {PYF}, {z0}) | {mat("wood", WOOD, 0.8)} | group("{G}")')
 # one thin porch beam directly under the eave (concept: a single dark line), and 6 small stepped corbels, symmetric about the centre line:
 # two at the end-bay outer corners, two on the thin posts, two on the big pillars (concept probe: ~30 x 38 px of the 1536 px image = 0.021 x 0.027 of the object width)
-bx("xa", 1.62, 0.030, 0.026, 0.0, PYF, beam_z - 0.004, (0.52, 0.30, 0.16), 0.85, 0.003, cname="woodbeam")
+bx("xa", 1.62, 0.030, 0.026, 0.0, PYF, beam_z - 0.004, (0.60, 0.35, 0.19), 0.85, 0.003, cname="woodbeam")
 CORB_W, CORB_D, CORB_H = 0.050, 0.028, 0.062
 cpoly = f"[(0,0),(-{CORB_D},0),(-{CORB_D},0.012),(-{CORB_D * 0.65:.4f},0.012),(-{CORB_D * 0.65:.4f},0.034),(-{CORB_D * 0.3:.4f},0.034),(-{CORB_D * 0.3:.4f},0.052),(0,{CORB_H})]"
 CORBELS = [(-(XW - 0.045), YF2), ((XW - 0.045), YF2)] + [(sx * 0.53, PYF - 0.020) for sx in (-1, 1)] + [(sx * 0.1833, PYF - 0.025) for sx in (-1, 1)]
@@ -237,7 +237,7 @@ for sgn, nm in ((-1, "rf"), (1, "rb")):
     yy0 = YE if sgn < 0 else (YR + (YR - YE))
     sl_y = (YE + YR) / 2 if sgn < 0 else YR + (YR - YE) / 2
     sl_z = (ZE + ZR) / 2
-    w(f'{nm}deck = box(1.64, {SL + 0.02:.4f}, 0.014, z0=-0.014) | rot({math.degrees(TH) if sgn < 0 else -math.degrees(TH)}, 0, 0) | move(0, {sl_y:.4f}, {sl_z:.4f}) | {mat("deck", (0.60, 0.30, 0.17), 0.9)} | group("{G}")')
+    w(f'{nm}deck = box(1.64, {SL + 0.02:.4f}, 0.014, z0=-0.014) | rot({math.degrees(TH) if sgn < 0 else -math.degrees(TH)}, 0, 0) | move(0, {sl_y:.4f}, {sl_z:.4f}) | {mat("deck", tuple(min(1.0, c * float(os.environ.get("NHA_DECK", "1.0"))) for c in (0.60, 0.30, 0.17)), 0.9)} | group("{G}")')
 
 # tiles
 WT = 0.070
@@ -271,8 +271,8 @@ for sgn in (-1, 1):
         for c in range(NCOL):
             if r % 2 == 0 and c >= 21: continue                                  # even rows: 21 tiles, centred; odd rows: 22 tiles, centred
             cx = (c - 10) * CP if r % 2 == 0 else (c - 10.5) * CP
-            v_ = 0.012 + r * ROWP + (h(r * 40 + c, 5) - 0.5) * 0.002
-            if v_ > SL - 0.040: continue
+            v_ = float(os.environ.get("NHA_V0", "-0.012")) + r * ROWP + (h(r * 40 + c, 5) - 0.5) * 0.002
+            if v_ > SL - float(os.environ.get("NHA_VMAX", "0.060")): continue
             if sgn < 0:
                 y = YE + v_ * math.cos(TH); z = ZE + v_ * math.sin(TH)
             else:
@@ -307,10 +307,10 @@ for si_, side in enumerate(("f", "b")):
         w(f'rim{side}{v} = inst(_rim{side}{v}, at={lst(tp[si_][v])}, rot={lst(tr[si_][v])}, scale={lst(ts[si_][v])}, group="{G}")')
 
 # ridge cap: half-round tiles with a raised lip, along the ridge
-w(f'_ridge = {K.hcyl(0.036, 0.120, "x", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.05, z0=0, at=(0, 0, 0))) | smooth(angle=65) | {mat("ngoi4", TILE[1], 0.75)}')
+w(f'_ridge = {K.hcyl(0.036, 0.120, "x", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.05, z0=0, at=(0, 0, 0))) | smooth(angle=65) | {mat("ridge4", TILE[1], 0.75)}')
 rp = [((i - 6.5) * 0.1155, YR, ZR + 0.004) for i in range(14)]
 w(f'ridge = inst(_ridge, at={lst(rp)}, rot={lst([(0, 0, 0)] * len(rp))}, scale={lst([(1.0, 1.0, 1.0)] * len(rp))}, group="{G}")')
-w(f'_rlip = {K.hcyl(0.041, 0.012, "x", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.06, z0=0, at=(0, 0, 0))) | smooth(angle=65) | {mat("ngoi5", TILE[2], 0.75)}')
+w(f'_rlip = {K.hcyl(0.0385, 0.012, "x", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.06, z0=0, at=(0, 0, 0))) | smooth(angle=65) | {mat("ridge5", TILE[2], 0.75)}')
 lp = [((i - 7) * 0.1155, YR, ZR + 0.004) for i in range(15)]
 w(f'rlip = inst(_rlip, at={lst(lp)}, rot={lst([(0, 0, 0)] * len(lp))}, scale={lst([(1.0, 1.0, 1.0)] * len(lp))}, group="{G}")')
 

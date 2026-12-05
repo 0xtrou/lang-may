@@ -8,7 +8,7 @@ import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
-const q=new URLSearchParams(location.search);const HW=+(q.get('hw')||0.83),CY=+(q.get('cy')||0.04);
+const q=new URLSearchParams(location.search);const HW=+(q.get('hw')||0.83),CY=+(q.get('cy')||0.04),CX=+(q.get('cx')||0),CZ=+(q.get('cz')||0);
 const W=1400,H=1076;const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.outputColorSpace=THREE.SRGBColorSpace;
 r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.0;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(r.domElement);
 const sc=new THREE.Scene();sc.background=new THREE.Color(0xF6E9CC);
@@ -22,7 +22,7 @@ const d=new THREE.DirectionalLight(0xFFE2B8,4.8);d.position.set(0.5,2.4,1.9);d.c
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.ShadowMaterial({color:0x9C8AB0,opacity:0.40}));floor.rotation.x=-Math.PI/2;floor.position.y=-0.001;floor.receiveShadow=true;sc.add(floor);
 const asp=W/H;const cam=new THREE.OrthographicCamera(-HW,HW,HW/asp,-HW/asp,0.01,50);
 new GLTFLoader().load('model.glb',g=>{g.scene.traverse(o=>{if(o.isMesh){o.castShadow=!(o.name.startsWith('imoss')||o.name.startsWith('ilobe')||o.name.startsWith('moss'));o.receiveShadow=true;const m=o.material;if(m&&m.name==='nuoc'){o.material=new THREE.MeshStandardMaterial({color:0x7FA8B0,transparent:true,opacity:0.30,roughness:0.05,metalness:0,envMapIntensity:2.0,depthWrite:false});o.castShadow=false;o.receiveShadow=false;}}});sc.add(g.scene);
- const AZ=+(q.get('az')||0)||45,EL=+(q.get('el')||0)||30;const az=AZ*Math.PI/180,el=EL*Math.PI/180,D=4;cam.position.set(D*Math.cos(el)*Math.sin(az),CY+D*Math.sin(el),D*Math.cos(el)*Math.cos(az));cam.lookAt(0,CY,0);
+ const AZ=+(q.get('az')||0)||45,EL=+(q.get('el')||0)||30;const az=AZ*Math.PI/180,el=EL*Math.PI/180,D=4;cam.position.set(CX+D*Math.cos(el)*Math.sin(az),CY+D*Math.sin(el),CZ+D*Math.cos(el)*Math.cos(az));cam.lookAt(CX,CY,CZ);
  const comp=new EffectComposer(r);comp.setSize(W,H);comp.addPass(new RenderPass(sc,cam));
  try{const ao=new GTAOPass(sc,cam,W,H);ao.output=GTAOPass.OUTPUT.Default;ao.updateGtaoMaterial({radius:0.06,distanceExponent:1.5,thickness:1.2,scale:1.2,samples:12});ao.blendIntensity=0.9;comp.addPass(ao);}catch(e){console.log('ao fail',e.message);}
  const sat=new ShaderPass({uniforms:{tDiffuse:{value:null},sat:{value:1.10},con:{value:1.05}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform sampler2D tDiffuse;uniform float sat;uniform float con;varying vec2 vUv;void main(){vec4 c=texture2D(tDiffuse,vUv);float l=dot(c.rgb,vec3(0.299,0.587,0.114));c.rgb=mix(vec3(l),c.rgb,sat);c.rgb=(c.rgb-0.5)*con+0.5;c.rgb+=vec3(0.015,0.0,0.07)*(1.0-l);gl_FragColor=c;}'});

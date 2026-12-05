@@ -209,6 +209,8 @@ python3 -I .claude/skills/forma-asset-pipeline/scripts/render_asset.py <asset>.g
   - its curves have ≥ 12 segments (blades ≥ 16 along the length);
   - it reads as the concept shape at close range.
 - Make extra angles for the log with `--az 135`, `--el 60` or `--el 5`. These never replace the 45°/30° shot.
+- Close-ups of a corner or one wall: `--cx` and `--cz` move the look-at point on the ground (metres).
+  They change framing only, never the lighting.
 - **Cream background keying.**
   - `--bg cream` replaces only background pixels connected to the image border (flood fill).
   - In a close-up with no visible background it replaces nothing, and the output line says
@@ -217,6 +219,19 @@ python3 -I .claude/skills/forma-asset-pipeline/scripts/render_asset.py <asset>.g
     bright blade creases and pale water in close-ups (rice lv1 v7, lv2).
   - If you see white speckles, first check the render line for the keying note and compare with
     `--bg raw`, before changing the model. Never change `viewer_standard.html`.
+- **Know the render noise floor.** Two renders of the same GLB are not identical: in M1a, 22% of
+  pixels differed, with mean dE about 1.1 and p95 about 4.5. A before/after check finer than that
+  cannot be measured from renders. To prove a refactor changed nothing, compare the GLBs:
+  - each material's baseColorFactor;
+  - the triangles.
+
+  Use renders only as a second check.
+- **Don't name a cause, or withdraw one, without a test that changes only that factor.** On nhà
+  lv1 r1 the reviewer first blamed the gamma bug, then withdrew that because the refactor changed
+  nothing on screen. The withdrawal was the mistake: the refactor deliberately preserved the old,
+  double-converted output, so it could not test the cause. The real test was to re-render the same
+  geometry with the concept's sRGB passed once. That cut dark pixels from 25.6% to 9.5% (concept
+  5.0%), so the gamma bug was the cause. Name or withdraw a cause only after that kind of test.
 - **Render after every export.** The review refuses a render older than its GLB (NOT ASSESSED).
 - Exit code 2 means the render failed. Report NOT ASSESSED, not an old image.
 
@@ -250,6 +265,7 @@ It checks:
 | each colour class | Lab dE ≤ 12 and abs(dL) ≤ 10 |
 | each class's centre, height and area | ± 0.08 of object width |
 | reviewer measurements | each ± `tol_pct`; needs `model_source`, else NOT ASSESSED |
+| surface variation per class (aged look) | std of L in 8 px windows (grain) and across 32 px blocks (mottling), ± `texture_tol_pct` (25%); gated when `texture_gate: true`, which every new asset sets |
 
 It also reports, for writing fixes:
 
@@ -278,6 +294,14 @@ Exit code and verdict:
 
 FAIL outranks NOT ASSESSED, which outranks PASS. NOT ASSESSED is never sent as a pass: supply the
 input and run again.
+
+**Aged surfaces (owner, nhà lv1: "quá trơn").** Forma gives one flat colour per material, so
+plaster, tiles, brick and wood read as plastic.
+- `unwrap()` packs a separate atlas per part, which gives uneven texel density. Instead,
+  `kit/texture_glb.py` writes box-projected UVs and bakes seeded procedural multiplier textures
+  (mean ≈ 1.0, so colour dE holds).
+- Measure both scales. An 8 px metric alone passed plaster whose large lime patches were missing,
+  and missed roof tiles whose dark per-tile smudges read as dirt (coarse +48%).
 
 ## 6. Visual review: measure first
 

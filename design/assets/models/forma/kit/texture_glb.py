@@ -12,7 +12,7 @@ Texture budget (art bible s8: house 1024, structures 512, small props 256): plas
 Materials (by name): plaster -> mottled lime, damp streaks; ngoi*/lip* -> per-tile tone + wear speckle, darker lower edge; brick* -> dark edge + chips + soil;
 floor* -> edge + wear; door*/wood/woodbeam -> grain along the vertical axis, darker recesses.
 """
-import io, json, math, struct, sys
+import io, json, math, os, struct, sys
 import numpy as np
 from PIL import Image
 
@@ -20,7 +20,7 @@ GLOBAL_AMP = float(sys.argv[sys.argv.index('--amp') + 1]) if '--amp' in sys.argv
 PITCH = float(sys.argv[sys.argv.index('--pitch') + 1]) if '--pitch' in sys.argv else 24.0     # roof pitch in degrees (tile UV runs along the slope)
 AMP = GLOBAL_AMP
 # per-family amplitude, tuned so the window std of L (8x8 px) per review class lands within +-25% of the concept (see the r6 report)
-AMPS = {'plaster': 3.0, 'ngoi': 2.1, 'ngoim': 2.1, 'brickm': 1.0, 'lip': 1.3, 'brick': 0.6, 'floor': 0.6, 'door': 1.0, 'doorrail': 1.0, 'doorpanel': 1.0, 'doorframe': 1.0, 'woodbeam': 1.0, 'wood': 1.0}
+AMPS = {'plaster': 3.0, 'ngoi': 2.1, 'ngoim': 2.1, 'ridge': 0.4, 'brickm': 1.0, 'lip': 1.3, 'brick': 0.45, 'floor': 0.45, 'door': 0.88, 'doorrail': 0.88, 'doorpanel': 0.88, 'doorframe': 0.88, 'woodbeam': 0.88, 'wood': 0.88}
 
 
 def fbm(n, octaves, seed, aniso=(1, 1)):
@@ -76,7 +76,7 @@ def tex_tile(n=256, seed=21):
     return np.stack([m, m, m * (1 - AMP * 0.015 * streak)], -1)
 
 
-MOSS_MUL = np.array([0.68, 1.40, 0.62])      # multiplier that turns the orange of tile / brick into olive (concept moss #92721D)
+MOSS_MUL = np.array([0.68, 1.40, 0.62]) if not os.environ.get('NO_MOSS') else np.ones(3)      # multiplier that turns the orange of tile / brick into olive (concept moss #92721D)
 
 
 def moss_streaks(n, seed, vmax):
@@ -126,6 +126,7 @@ FAMILY = [  # (name prefix, generator, tile size in metres along u and v, projec
     ('plaster', lambda: tex_plaster(512), (0.9, 0.9), 'box'),
     ('ngoim', None, (0.075, 0.085), 'tile'),
     ('ngoi', None, (0.075, 0.085), 'tile'),
+    ('ridge', None, (0.075, 0.085), 'tile'),
     ('lip', None, (0.075, 0.09), 'tile'),
     ('brickm', None, (0.058, 0.0205), 'brick'),
     ('brick', None, (0.058, 0.0205), 'brick'),
@@ -185,7 +186,7 @@ def main(src, dst):
         name = m['name']
         global AMP
         AMP = GLOBAL_AMP * AMPS.get(pre, 1.0)
-        if pre in ('ngoi', 'lip', 'ngoim'):
+        if pre in ('ngoi', 'lip', 'ngoim', 'ridge'):
             seed = 21 + (int(name[len(pre):]) if name[len(pre):].isdigit() else 0) * 7
             rgb = tex_tile_moss(256, seed) if pre == 'ngoim' else tex_tile(256, seed)
         elif pre in ('brick', 'brickm'):
