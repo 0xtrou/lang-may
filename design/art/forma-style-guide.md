@@ -200,3 +200,60 @@ Chủ dự án duyệt bản 100k ("được rồi đó"), nhưng bờ phải l�
 | Nước, nền, cọc | | ~3k |
 
 Nếu vượt thì giảm số lá mỗi khóm trước, không giảm số viên đá.
+
+## 10. Khóm lúa và bố cục trong ruộng (chủ dự án 2026-12-05: "agent design lúa sai luôn rồi")
+
+So sánh `preview_kit/compare_concept_green_ready.png` và `kit/preview/kit_khom_lua_xanh_vs_concept.png` với concept.
+
+### Đang sai
+1. **Khóm khép kín thành bó.** Mỗi khóm chỉ có 3–4 bản lá rộng, phẳng, dựng đứng sát nhau như một cột. Đầu lá bị cắt nhọn và gãy góc, trông như lá cờ chứ không phải lúa.
+2. **Không xòe.** Concept có hình chiếc bình hoặc đài phun nước: gốc hẹp, lá tỏa ra, lá ngoài cong xuống. Bản hiện tại thẳng đứng.
+3. **Quá cao và quá dày.** Lúa che kín ruộng, không thấy nước. Thảm cỏ xanh của bờ lấn vào gần hết lòng ruộng.
+4. **Lá phẳng 2 mặt, một màu.** Không có nếp gấp ở gân giữa, không chuyển màu từ gốc lên ngọn.
+
+### Cần làm (`kit_la_lua`)
+- **Lá thon dài:** dài 0,10–0,16, rộng tối đa 0,008–0,012 ở khoảng 1/3 từ gốc, thon dần tới ngọn.
+- **Đầu lá tròn mềm**, không nhọn sắc (luật §2). Dùng sweep với profile thu nhỏ còn khoảng 15% ở đầu, rồi bo tròn.
+- **Nếp gấp chữ V ở gân giữa**, góc khoảng 140°. Profile 3 điểm là đủ để lá có sáng tối hai nửa.
+- **Cong theo đường bezier:** gốc gần thẳng đứng, uốn ra ngoài, ngọn rủ xuống. Có 3 mức cong:
+  - thẳng: lệch ngọn khoảng 10°;
+  - vừa: khoảng 35°;
+  - rủ: khoảng 60°, ngọn chúc xuống thấp hơn điểm cao nhất của lá.
+- Lá hơi xoắn 10–20° dọc chiều dài.
+- **Màu theo vertex colour dọc chiều dài lá:**
+  - gốc `#4E8A2A`;
+  - giữa `#7DBA3A`;
+  - ngọn `#C9DE5E` (vàng chanh nhạt, đúng ánh nắng trong concept).
+- Khoảng 8–14 đoạn dọc lá, khoảng 50–110 tam giác mỗi lá.
+
+### Cần làm (`kit_khom_lua_xanh`, 3 biến thể)
+- **Số lá:** 9–13 lá mỗi khóm.
+  - 2–3 lá giữa thẳng và cao nhất.
+  - 4–5 lá vòng giữa cong vừa.
+  - 3–5 lá ngoài rủ.
+  - Lá xoay đều quanh trục (góc vàng ≈137,5°), lệch ngẫu nhiên ±15°.
+- **Gốc:** chụm hẹp, đường kính 0,015–0,02, cắm **xuống dưới mặt nước khoảng 0,02** (xem `water-reference.md` §2). Ở chỗ thân cắt mặt nước không có đế, không có đĩa.
+- **Hình dáng tổng:**
+  - cao 0,13–0,17 so với mặt nước;
+  - độ xòe ở đỉnh khoảng 0,8 lần chiều cao;
+  - bóng dáng là hình chiếc quạt hay bình hoa, không phải cột.
+- **Ba biến thể khác nhau** về số lá, độ cao và một lá rủ hẳn sang một bên. Khi đặt mỗi khóm xoay ngẫu nhiên và scale 0,9–1,1.
+
+### Bố cục trong ruộng lv1
+- **Lòng ruộng:** nước chiếm khoảng 80% bề rộng. Mặt bờ (rêu, đất) chỉ rộng khoảng 10% mỗi bên. Không phủ thảm xanh vào lòng ruộng.
+- **Lưới khóm:**
+  - 7×7 thẳng hàng theo cạnh ruộng; khoảng cách đều, lệch ngẫu nhiên ±10% để không cứng.
+  - Khoảng cách giữa hai khóm khoảng 1,2–1,4 lần độ xòe của khóm, để **giữa các khóm luôn thấy nước và bùn** (khoảng 50% diện tích lòng ruộng nhìn thấy nước ở góc 45°).
+- **Trên bờ:** chỉ có rêu và 4–6 cây lá tròn to (§9). Không đặt khóm lá nhọn cao kiểu dứa hay dương xỉ ở góc.
+- **Trạng thái chín (`kit_bong_lua_chin`):**
+  - Bông cong trĩu xuống từ giữa khóm; hạt là chuỗi hạt bầu dục nhỏ, màu vàng rơm `#E2B550` → `#C9973A`.
+  - Lá ở trạng thái chín ngả vàng xanh.
+  - Không dùng vòng hạt tròn to như chuỗi hạt cườm.
+
+### Ngân sách
+49 khóm × khoảng 11 lá × khoảng 80 tam giác ≈ 43k, nằm trong mức "Lúa ~45–50k" của §9.
+
+### Kiểm tra trước khi gửi
+1. Chụp riêng một khóm, góc ngang và góc 45°, đặt cạnh crop concept. Phải thấy bóng dáng xòe kiểu bình hoa.
+2. Chụp ruộng ở góc 45°. Giữa các khóm phải thấy nước và bùn; lúa không che kín ruộng.
+3. Chụp cận một gốc lúa để thấy gốc chìm dưới nước.
