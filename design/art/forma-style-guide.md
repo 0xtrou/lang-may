@@ -138,3 +138,65 @@ Chủ dự án: "tách từng object luôn đi em, bờ đất, cây gỗ, từn
    - khóm lúa lặp lại để dạng instance;
    - các part theo TASK (`base`, `rice_green`, `ready_overlay`, `fx_anchor`) vẫn tách riêng.
 6. **Đặt tên và tái dùng:** linh kiện dùng chung cho mọi công trình. Ví dụ `kit_coc_tre` và `kit_doan_tre` dùng lại cho giàn mướp, chuồng gà, hàng rào. Sửa một linh kiện thì mọi công trình dùng nó đổi theo.
+
+## 9. Bờ ruộng "đá ráp" (chủ dự án 2026-12-05)
+
+Chủ dự án duyệt bản 100k ("được rồi đó"), nhưng bờ phải làm "theo dạng đá ráp lại, cho giống ảnh reference" (`design/concept/m1a/struct_ruonglua_lv1.png`).
+
+**Concept có:** thành bờ là một bức tường thấp xếp khan bằng các viên đất đá tròn. Mặt tường thẳng, hơi nghiêng vào trong, không bậc. Viên xếp so le như xây gạch, khe giữa các viên tối. Nóc bờ là đất có rêu phủ thành từng búi, rêu rủ xuống phần trên của tường. Còn thấy mép trên của nhiều viên đá.
+
+**Bản 100k đang sai:**
+1. Cục đất xếp thành 3 vành bậc thang chồng lên nhau, vành dưới loe ra, nhìn như bánh tầng hay ruộng bậc thang.
+2. Mỗi vành là một dải liên tục các mặt lục giác, góc cạnh, cùng cỡ, cùng màu.
+3. Nóc bờ là tấm xanh liền.
+4. Lá quạt nhọn phủ kín bờ, che hết thành.
+
+### Linh kiện `kit_da_rap` (viên đá hoặc cục đất)
+
+- **Dáng:** viên cuội dẹt bo tròn, giống cái gối nhỏ.
+  - Dựng bằng `box` bevel bán kính khoảng 40% cạnh ngắn, `segs ≥ 4`, rồi `smooth(angle=60)`. Hoặc dùng `sphere` scale (1,4 : 1 : 0,75).
+  - Không thấy cạnh lục giác ở góc 45°.
+- **Cỡ:** dài 0,05–0,09 m, cao 0,035–0,05 m, sâu 0,04–0,06 m. 5 biến thể khác tỉ lệ; mỗi viên xoay ngẫu nhiên ±8° và nghiêng ±5°.
+- **Màu** (mỗi viên một tông, ngẫu nhiên):
+  - cam đất `#C98A4E`, `#D49A5A`, `#B97A44`, `#C2824C`;
+  - mặt trên sáng hơn khoảng 12% (`#E0A565`);
+  - không dùng đá xám.
+- **Tam giác:** khoảng 120–180 mỗi viên.
+
+### Cách xếp tường
+
+1. **Lõi tối:** một khối bờ bo tròn màu nâu sẫm `#6B4127` nằm phía sau các viên, để khe giữa các viên đọc thành bóng tối.
+2. **Mặt ngoài:**
+   - 2 hàng viên so le kiểu "chạy mạch": hàng trên lệch nửa viên so với hàng dưới;
+   - khe giữa các viên 3–6 mm;
+   - mặt tường **phẳng thẳng một mặt**, nghiêng vào trong 6–8°, không có bậc, không loe ở chân;
+   - ở góc thêm vài viên nhỏ chêm cho kín.
+3. **Mặt trong (phía nước):** 1 hàng viên nhỏ hơn khoảng 70%, xuống tới mặt nước; chân viên chìm 1 cm dưới nước.
+4. **Góc:** các viên chạy theo cung bo bán kính khoảng 0,08 m, viên ở góc hơi hình nêm. Không có khối vuông ở góc.
+5. **Chân tường:** ngồi trên `kit_nen_banh_dat` mỏng, mép nền thò ra 1–2 cm, không loe thành vành.
+
+### Nóc bờ và rêu
+
+- **Nóc bờ:** đất bo tròn màu `#A86A3C`, rộng khoảng 0,10 m.
+- **Rêu (`kit_reu_tham`):**
+  - búi gồm 12–20 lá nhỏ răng cưa hoặc lá thon xếp quạt;
+  - 3 tông vàng xanh: `#9CC45A`, `#B5D86A`, `#7FA845`.
+- **Rải rêu:**
+  - phủ khoảng 70% chiều dài nóc, thành từng cụm, có chỗ hở thấy đất;
+  - mép ngoài rủ xuống che khoảng 1/3 hàng đá trên, không che hàng dưới;
+  - để lộ mép trên của khoảng 50% số viên hàng trên.
+- **Cây lá to** (`kit_cay_la_to`, lá tròn bản rộng):
+  - 4–6 cây rải ở mép ngoài, nhất là gần góc;
+  - không dùng lá quạt nhọn dài phủ kín.
+- Riêng góc có cọc tre: một búi rêu to hơn quanh chân cọc.
+
+### Ngân sách (bản nguồn ≤ 100k cho cả lv1)
+
+| Phần | Cách tính | Tam giác |
+|---|---|---|
+| Viên đá | khoảng 220 viên × 150 | ~33k |
+| Rêu và lá | | ~15k |
+| Lúa | 49 khóm | ~45–50k |
+| Nước, nền, cọc | | ~3k |
+
+Nếu vượt thì giảm số lá mỗi khóm trước, không giảm số viên đá.
