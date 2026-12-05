@@ -47,7 +47,7 @@ if LV == 1:
 if LV == 2:
     thin_leaves(1.40)       # blade length 0.15 * 1.4 = 0.21
     K.CLUMPS.update({"a": K._brush(4, 6, 4, 10), "b": K._brush(4, 6, 5, 40), "c": K._brush(4, 6, 4, 70)})   # 14-15 leaves, many drooping
-    K.LEAF_COL[:] = [(0.44, 0.58, 0.24), (0.54, 0.76, 0.27), (0.64, 0.82, 0.29), (0.74, 0.88, 0.31), (0.82, 0.93, 0.34)]   # #6FA83A -> #B8D84A, lifted for thin blades
+    K.LEAF_COL[:] = [(0.52, 0.64, 0.26), (0.64, 0.80, 0.28), (0.74, 0.86, 0.30), (0.82, 0.90, 0.32), (0.88, 0.94, 0.36)]   # #6FA83A -> #B8D84A, lifted for thin blades
 elif LV == 3:
     thin_leaves(1.50, 0.0072)       # broader smooth blades, length 0.225, clump ~0.27 tall (D-025: rice height per concept)
     K.CLUMPS.update({"a": K._brush(3, 5, 4, 10), "b": K._brush(3, 5, 4, 40), "c": K._brush(3, 5, 4, 70)})
@@ -282,18 +282,25 @@ for v_, pl_ in CL.items():
 if LV == 2:
     # L-shaped irrigation channel OUTSIDE the wall (right + front), width 0.10, with a low mossy outer bank (~1/2 wall height)
     X0 = -0.30
-    for nm_, bx, by, sx_, sy_ in (("lf", (X0 + 0.67) / 2, -0.585, 0.67 - X0, 0.17), ("lr", 0.585, -0.085, 0.17, 1.17)):
-        w(f'{nm_}slab = box({sx_:.3f}, {sy_:.3f}, 0.040, z0=0) | bevel(all, 0.018, segs=6) | smooth(angle=70) | move({bx:.3f}, {by:.3f}, 0) | {mat("dat_s", (0.80, 0.64, 0.44), 0.95)} | group("{GB}")')
+    SOIL2 = (0.78, 0.58, 0.40)
+    w(f'soilbody = box({0.67 - X0:.3f}, 0.17, 0.05, z0=0, at=({(X0 + 0.67) / 2:.3f}, -0.585, 0)) | bevel(all, 0.020, segs=6) | smooth(angle=60) | {mat("dat_s", SOIL2, 0.95)} | group("{GB}")')
+    w(f'soilbody2 = box(0.17, 1.17, 0.05, z0=0, at=(0.585, -0.085, 0)) | bevel(all, 0.020, segs=6) | smooth(angle=60) | {mat("dat_s", SOIL2, 0.95)} | group("{GB}")')
     for nm_, bx, by, sx_, sy_ in (("lf", (X0 + 0.60) / 2, -0.55, 0.60 - X0, 0.10), ("lr", 0.55, -0.05, 0.10, 1.10)):
         w(f'{nm_}bed = box({sx_:.3f}, {sy_:.3f}, 0.022, z0=0.038) | smooth(angle=70) | move({bx:.3f}, {by:.3f}, 0) | {mat("bun_c", (0.50, 0.36, 0.22), 1.0)} | group("{GB}")')
         w(f'{nm_}water = box({sx_:.3f}, {sy_:.3f}, 0.004, z0=0.066) | move({bx:.3f}, {by:.3f}, 0) | {mat("nuoc", (0.612, 0.784, 0.816), 0.05, 0.50)} | group("{GB}")')
-    for nm_, bx, by, sx_, sy_ in (("bf", (X0 + 0.67) / 2, -0.635, 0.67 - X0, 0.07), ("br", 0.635, -0.085, 0.07, 1.17)):
-        w(f'{nm_} = box({sx_:.3f}, {sy_:.3f}, 0.115, z0=0) | bevel(all, 0.050, segs=12) | smooth(angle=55) | move({bx:.3f}, {by:.3f}, 0) | {mat("dat_b", (0.78, 0.62, 0.42), 0.95)} | group("{GB}")')
+    import math as _m
+    def _semi(r_, hgt):
+        return "[" + ",".join("(%.4f,%.4f)" % (r_ * _m.cos(_m.pi * (1 - t / 8)), hgt * _m.sin(_m.pi * (1 - t / 8))) for t in range(9)) + "]"
+    for nm_, ax, bx, by, ln_ in (("bf", "x", (X0 + 0.67) / 2, -0.640, 0.67 - X0), ("br", "y", 0.640, -0.085, 1.17)):
+        rot_ = "rot(0, 0, 0)" if ax == "x" else "rot(0, 0, 90)"
+        w(f'{nm_} = extrude2d({_semi(0.040, 0.075)} + [(0.0,0.0)], 0, {ln_:.3f}) | rot(90, 0, 0) | rot(0, 0, 0) | move(0, 0, 0) | smooth(angle=70) | {mat("dat_b", (0.74, 0.55, 0.36), 0.95)} | group("{GB}")') if False else None
+        pr = "[(%.4f,%.4f)]" % (0, 0)
+        w(f'{nm_} = box({ln_:.3f}, 0.080, 0.075, z0=0.050, at=(0, 0, 0)) | bevel(all, 0.034, segs=10) | smooth(angle=50) | {rot_} | move({bx:.3f}, {by:.3f}, 0) | {mat("dat_b", (0.74, 0.55, 0.36), 0.95)} | group("{GB}")')
     bc = []
     for i in range(70 if False else 46):
         t = i / 45
-        bc.append((X0 + 0.02 + (0.67 - X0 - 0.04) * t, -0.635 + (h(i, 91) - 0.5) * 0.03, 0.110, 0.9))
-        bc.append((0.635 + (h(i, 92) - 0.5) * 0.03, -0.64 + 1.12 * t, 0.110, 0.9))
+        bc.append((X0 + 0.02 + (0.67 - X0 - 0.04) * t, -0.635 + (h(i, 91) - 0.5) * 0.03, 0.128, 0.9))
+        bc.append((0.635 + (h(i, 92) - 0.5) * 0.03, -0.64 + 1.12 * t, 0.128, 0.9))
     K.MOSS_TONES[:] = K.MOSS_TONES
     for ln in K._tuft_leaves("bmoss", GB, bc, 301, n=9):
         w(ln)
