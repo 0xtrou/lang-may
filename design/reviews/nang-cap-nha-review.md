@@ -26,3 +26,23 @@ F1: 1.200 → 3.000 (1.200 × 2,5) ✓, khoảng `H0` 600–3000 và `g_nha` 1,6
 
 ## Verdict: APPROVED (kèm concerns)
 Quy tắc rõ, không làm đổi sản lượng đã cân bằng, khớp ngân sách ADR-0003 và D-013, D-014. Scope signal: S (producer kiểm lại).
+
+---
+
+## Review độc lập 2026-12-05 (agent `game-designer`, không xem kết luận ở trên)
+Specialists: `game-designer` (không chạy được sim, đọc mã) · **Verdict của agent: NEEDS REVISION** (7 Required, 7 Recommended, 4 Nice-to-have).
+
+| # | Phát hiện | Xử lý |
+|---|---|---|
+| R1 | Nút nâng hứa "mở thêm chỗ đặt đồ" nhưng M1 không có vật (cửa hàng ở M2) | **Chờ chủ dự án:** GDD Open Question 5 (a: tặng vật, b: ẩn gợi ý, c: giữ gợi ý + vật giả trong test). Tạm theo (c) |
+| R2 | "Điểm đã mở không đóng lại" mâu thuẫn với dữ liệu lưu | **Đã sửa:** lưu cờ `open` mỗi điểm, bật trong cùng giao dịch với `house_lv` (#2b 6b, #2 quy tắc 9) |
+| R3 | Sim "mua ngay" thực ra là mua sau, `lastok` mã chết, chưa có chính sách dành tiền | **Đã sửa:** xoá mã chết, thêm `reserve` (cấp 15 ở phút 61,2; lv2 ở phút 12, lv3 ở 32,5), nêu hạn chế |
+| R4 | Cổng cấp gần như không ràng buộc, lý lẽ "nhịp" sai | **Đã sửa lý lẽ** (cổng chỉ là sàn, giá là nhịp); **chờ chủ dự án** có giữ/chỉnh không (Open Question 6) |
+| R5 | Rule 2 (nền không đổi) mâu thuẫn Rule 7 (hiên rộng, cột, cau) | **Đã sửa:** đường bao chung, vùng trống quanh điểm đặt, AC 8b (va chạm, nhìn thấy từ camera); bỏ "hiên rộng" ở lv2 (cả spec ASSET-002) |
+| R6 | Làm tròn chưa chỉ định (sim dùng chẵn) | **Đã sửa:** half-up ở F1 và trong sim |
+| R7 | Header tự mâu thuẫn, "orchestrator xác nhận" thay chủ dự án | **Đã sửa:** Status = In Review; ghi rõ theo D-015 và chờ chủ dự án |
+| 8–14 | AC 13 yếu; thiếu AC (khách, nhảy cấp, hoạt cảnh, lưu); hiển thị mâu thuẫn; 11/13/15 lệch nhóm; bảng nhân đôi; biên giá; edge case thiếu | **Đã sửa:** AC 4b, 14, 15 và viết lại 2–4, 7, 8, 13; thanh tiết kiệm trên biển; #2 là nguồn của bảng; biên giá nêu số; kẹp `house_lv`, server M2. Lệch nhóm đưa vào Open Question 7 |
+| 15–18 | Mốc nhìn thấy sau lv3; lv2 chờ 16 phút | Đưa vào Open Questions 4 và 7 |
+
+### Verdict sau sửa: IN REVIEW
+Còn hai quyết định của chủ dự án (Open Questions 5 và 6). Systems index: #2b `In Review`. Sau khi chủ dự án quyết thì chuyển Approved.

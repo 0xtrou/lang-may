@@ -36,7 +36,7 @@ Người chơi sở hữu một lô. Lô dùng chung khuôn cho mọi người c
 | Trong nhà | `sk_nha_1..4` | 4 | gian giữa, hai chái |
 | Ven lối đi | `sk_loi_1..4` | 4 | hai bên lối vào |
 
-**Điểm đặt mở theo cấp nhà (D-014, *(guessed — tuning)*):** cả 15 id và toạ độ có từ cấp nhà 1 và không bao giờ đổi; mỗi điểm có `unlock_house_lv`. Cấp nhà 1 dùng được 11 điểm (`sk_hien_1`, `sk_nha_1..2`, `sk_san_1..4`, `sk_loi_1..4`); cấp 2 mở thêm `sk_hien_2` và `sk_nha_3` (13 điểm); cấp 3 mở thêm `sk_hien_3` và `sk_nha_4` (15 điểm). Điểm chưa mở không hiện dấu và không lắp được; mở rồi không bao giờ đóng lại. Luật nâng ở `nang-cap-nha.md`.
+**Điểm đặt mở theo cấp nhà (D-014, *(guessed — tuning)*):** cả 15 id và toạ độ có từ cấp nhà 1 và không bao giờ đổi; mỗi điểm có `unlock_house_lv`. Cấp nhà 1 dùng được 11 điểm (`sk_hien_1`, `sk_nha_1..2`, `sk_san_1..4`, `sk_loi_1..4`); cấp 2 mở thêm `sk_hien_2` và `sk_nha_3` (13 điểm); cấp 3 mở thêm `sk_hien_3` và `sk_nha_4` (15 điểm). Điểm chưa mở không hiện dấu và không lắp được; mỗi điểm lưu cờ `open` (bật lúc nâng nhà, không bao giờ tắt, kể cả khi bản sau đổi `unlock_house_lv`). **Bảng này là nguồn chính thức** của số điểm mỗi cấp; luật nâng ở `nang-cap-nha.md`.
 
 10. **Luật điểm đặt:** mỗi điểm giữ tối đa một vật phẩm; vật phẩm của cửa hàng (#22) có `socket_group` và chỉ lắp được vào điểm cùng nhóm; lắp vật mới vào điểm đã có vật thì vật cũ về kho (không mất). Vật mới là mẫu khác cho điểm cũ, không bao giờ cần điểm mới.
 11. **Chỉ chủ lô sửa lô.** Khách (M2) chỉ xem và emote.
