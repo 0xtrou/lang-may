@@ -54,10 +54,10 @@
 | Biến | Ý nghĩa | Khoảng | Mặc định |
 |---|---|---|---|
 | `E0` | exp cần để từ cấp 1 lên 2 | 6–30 | 12 *(guessed — tuning)* |
-| `g_exp` | hệ số tăng mỗi cấp | 1.2–1.5 | 1.30 *(chủ sở hữu: `cap-va-mo-o.md` F1; đối chiếu 2026-12-05)* |
+| `g_exp` | hệ số tăng mỗi cấp | 1.3–1.7 | 1.55 *(chủ sở hữu: `cap-va-mo-o.md` F1; balance-check 2026-12-05)* |
 | `L` | cấp hiện tại | 1–`L_max` | — |
 
-Giá trị và `L_max` = 15 lấy theo `cap-va-mo-o.md` F1 (nguồn duy nhất): 12 · 16 · 20 · 26 · 34 …; tổng tới cấp 15 = 1534 exp. Phút đầu: F1 cho 4 exp mỗi lần gặt, 3 lần gặt = 12 exp = lên cấp 2 (~60 s).
+Giá trị và `L_max` = 15 lấy theo `cap-va-mo-o.md` F1 (nguồn duy nhất): 12 · 19 · 29 · 45 · 69 …; tổng tới cấp 15 = 10.060 exp. Phút đầu: F1 cho 4 exp mỗi lần gặt, 3 lần gặt = 12 exp = lên cấp 2 (~60 s).
 
 **F2 — Sản lượng theo cấp công trình:** `output_tien[lv] = round(output_tien[1] * g_out^(lv-1))`, `output_exp[lv]` tương tự; `cycle_s[lv] = cycle_s[1]` (mặc định không đổi).
 
@@ -73,10 +73,10 @@ Mẫu ruộng lúa (F1): lv1 6 tien/4 exp (0,30 tien/s) · lv2 11/7 (0,55/s) · 
 
 | Biến | Ý nghĩa | Khoảng | Mặc định |
 |---|---|---|---|
-| `g_cost` | hệ số giá mỗi cấp | 1.6–3.0 | 2.0 *(guessed — tuning)* |
-| `payback_min[1]` | phút thu nhập liên tục để hoàn vốn lúc dựng | 6–20 | 10 *(guessed — tuning)* |
+| `g_cost` | hệ số giá mỗi cấp | 1.4–2.0 | 1.6 *(balance-check 2026-12-05: 2.0 làm hoàn vốn nâng cấp 42–107 phút)* |
+| `payback_min[1]` | phút thu nhập liên tục để hoàn vốn lúc dựng | 6–15 | 9 *(balance-check 2026-12-05)* |
 
-Hoàn vốn nâng cấp: `payback_min[lv] = cost_tien[lv] / (60 * (rate[lv] - rate[lv-1]))`. Mẫu ruộng lúa (`cost_tien[1]` danh nghĩa 180; F1 dựng sẵn nên chỉ trả lv2, lv3): lv2 360 → 24 phút; lv3 720 → 29 phút. Mục tiêu 10–30 phút *(guessed — tuning)*.
+Hoàn vốn nâng cấp: `payback_min[lv] = cost_tien[lv] / (60 * (rate[lv] - rate[lv-1]))`. Ruộng lúa (dựng sẵn ở F1): lv2 240 → 16 phút; lv3 384 → 16 phút. Các công trình khác: lv2, lv3 khoảng 18–23 phút. Mục tiêu 10–25 phút *(guessed — tuning)*.
 
 **F4 — ~~Giá mở ô đề xuất~~ (thay bằng `cap-va-mo-o.md` F2: `60 × 1,45^(k-2)`, tổng 5345 tien; đề xuất cũ giữ để tham khảo):** `unlock_cost(n) = round(U0 * g_unl^(n-1))`, `U0 = 150`, `g_unl = 1.6` *(guessed — tuning)*. Giá: 150 · 240 · 384 · 614 · 983 · 1.573 · 2.517 · 4.027 · 6.444 · 10.308 · 16.493; tổng 43.733 tien.
 

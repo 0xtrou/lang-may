@@ -46,16 +46,16 @@ Mỗi ô là `cấp1 / cấp2 / cấp3`. Đơn vị: `tien`, `exp`, giây. *(gue
 
 | id | name_vi / name_en | nhóm | unlock_cap | cost_tien | output_tien | output_exp | cycle_s | NPC |
 |---|---|---|---|---|---|---|---|---|
-| `ruong_lua` | Ruộng lúa / Rice paddy | ruong | 1 (có sẵn F1) | 0 / 120 / 500 | 6 / 11 / 19 | 4 / 7 / 13 | 20 / 20 / 20 | Sửu |
-| `ruong_mau` | Ruộng màu (ngô, khoai) / Field crops | ruong | 3 | 300 / 700 / 1600 | 20 / 34 / 60 | 8 / 13 / 22 | 60 / 60 / 60 | Sửu |
-| `gian_muop` | Giàn mướp / Loofah trellis | cay_coi | 2 | 200 / 450 / 1000 | 12 / 20 / 34 | 5 / 8 / 14 | 45 / 45 / 45 | Hợi |
-| `vuon_chuoi` | Vườn chuối / Banana grove | cay_coi | 4 | 600 / 1300 / 2800 | 40 / 66 / 110 | 14 / 22 / 36 | 90 / 90 / 90 | Hợi |
-| `may_tuot_dap_chan` | Máy tuốt lúa đạp chân / Foot-pedal thresher | may_moc | 3 | 400 / 900 / 2000 | 30 / 50 / 84 | 10 / 16 / 27 | 60 / 60 / 60 | Thân |
-| `coi_xay_thoc` | Cối xay thóc / Rice mill | may_moc | 5 | 900 / 1900 / 4000 | 64 / 104 / 170 | 20 / 32 / 52 | 120 / 120 / 120 | Thân |
-| `chuong_ga` | Chuồng gà / Chicken coop | chuong_trai | 4 | 500 / 1100 / 2400 | 36 / 60 / 100 | 12 / 19 / 32 | 75 / 75 / 75 | Tuất |
-| `ao_ca` | Ao cá / Fish pond | chuong_trai | 6 | 1200 / 2500 / 5200 | 110 / 180 / 290 | 30 / 48 / 78 | 180 / 180 / 180 | Tuất |
+| `ruong_lua` | Ruộng lúa / Rice paddy | ruong | 1 (có sẵn F1) | 0 / 240 / 384 | 6 / 11 / 19 | 4 / 7 / 13 | 20 / 20 / 20 | Sửu |
+| `ruong_mau` | Ruộng màu (ngô, khoai) / Field crops | ruong | 3 | 180 / 290 / 460 | 20 / 34 / 60 | 8 / 13 / 22 | 60 / 60 / 60 | Sửu |
+| `gian_muop` | Giàn mướp / Loofah trellis | cay_coi | 2 | 140 / 220 / 360 | 12 / 20 / 34 | 5 / 8 / 14 | 45 / 45 / 45 | Hợi |
+| `vuon_chuoi` | Vườn chuối / Banana grove | cay_coi | 4 | 240 / 380 / 610 | 40 / 66 / 110 | 14 / 22 / 36 | 90 / 90 / 90 | Hợi |
+| `may_tuot_dap_chan` | Máy tuốt lúa đạp chân / Foot-pedal thresher | may_moc | 3 | 270 / 430 / 690 | 30 / 50 / 84 | 10 / 16 / 27 | 60 / 60 / 60 | Thân |
+| `coi_xay_thoc` | Cối xay thóc / Rice mill | may_moc | 5 | 290 / 460 / 740 | 64 / 104 / 170 | 20 / 32 / 52 | 120 / 120 / 120 | Thân |
+| `chuong_ga` | Chuồng gà / Chicken coop | chuong_trai | 4 | 260 / 420 / 670 | 36 / 60 / 100 | 12 / 19 / 32 | 75 / 75 / 75 | Tuất |
+| `ao_ca` | Ao cá / Fish pond | chuong_trai | 6 | 330 / 530 / 840 | 110 / 180 / 290 | 30 / 48 / 78 | 180 / 180 / 180 | Tuất |
 
-**Mục tiêu cân bằng (căn cứ cho các số trên):** thời gian hoàn vốn cấp 1 = `cost_tien[1] / (output_tien[1] × 60 / cycle_s[1])` phút, nhắm 8–20 phút *(guessed)*; `cycle_s` giữ nguyên qua các cấp, nên nâng cấp tăng sản lượng chứ không tăng nhịp. #9 và economy-designer chỉnh lại khi có công thức. Trần `cap` tối đa do #10 quyết; `unlock_cap` 1–6 là giả định.
+**Mục tiêu cân bằng (căn cứ cho các số trên):** thời gian hoàn vốn cấp 1 = `cost_tien[1] / (output_tien[1] × 60 / cycle_s[1])` phút, nhắm ~9 phút; cột `cost_tien` cân lại theo F3 của `tien-va-exp.md` (`g_cost` 1,6) ở balance-check 2026-12-05, `design/balance/balance-check-m1-economy-2026-12-05.md`; `cycle_s` giữ nguyên qua các cấp, nên nâng cấp tăng sản lượng chứ không tăng nhịp. #9 và economy-designer chỉnh lại khi có công thức. Trần `cap` tối đa do #10 quyết; `unlock_cap` 1–6 là giả định.
 
 **Kiểm tra thời đại (MB §2, §3):**
 
