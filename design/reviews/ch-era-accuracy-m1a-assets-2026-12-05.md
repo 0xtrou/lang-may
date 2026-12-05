@@ -21,7 +21,7 @@ Ngày: 2026-12-05 · Agent: `cultural-historian` (chạy thật, không phải t
 | 11 | header | Negative thiếu máy móc bị cấm | **Đã sửa**: thêm NEG_STRUCT (combine harvester, motorised thresher, transplanter, monobloc chairs) |
 | 12 | 029–031 | Cầu ao có thể ra cầu vườn Nhật/Trung | **Đã sửa**: thêm "no Japanese or Chinese garden bridge" |
 | 13 | 032–036 | "ao canh" không dấu, mô hình vẽ thành áo cổ đứng | **Đã sửa**: tả hình (cổ tròn, khuy thường) và NEG_HUMAN: no mandarin collar, no frog buttons |
-| 14 | 032–036 | Áo cánh làm mặc định cho cả 5 là cách điệu, MB `[unsourced]`; 1993–97 nhiều người mặc sơ mi | **Chờ chủ dự án** (câu hỏi cuối báo cáo) |
+| 14 | 032–036 | Áo cánh làm mặc định cho cả 5 là cách điệu, MB `[unsourced]`; 1993–97 nhiều người mặc sơ mi | **Đã quyết (D-014):** Sửu, Hợi giữ áo cánh; Thân, Tuất sơ mi cộc tay |
 | 15 | 032–036 | Negative thiếu tứ thân/khăn mỏ quạ khi làm việc, giày hàng hiệu, Crocs, áo phản quang | **Đã sửa** (NEG_HUMAN) |
 | 16 | 032 | "Tien Phong" là nhãn, mô hình không biết | **Đã sửa**: dép nhựa đơn sắc |
 | 17 | 034 | "celadon" là men Trung/Hàn | **Đã sửa**: "pale young-rice green" |
