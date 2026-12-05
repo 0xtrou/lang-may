@@ -369,7 +369,7 @@ def kit_mat_nuoc(size=0.64, grid=None):
     stone foot, ONE very thin transparent plane 5 cm above the mud (#5FB8B0, alpha 0.2, preview only). No white rings or streaks."""
     g = "kit_mat_nuoc"
     o = ["# kit_mat_nuoc: day bun nau that, soi, dai bun uot sat bo, mot mat nuoc trong rat mong."]
-    o.append(f'bun = box({size}, {size}, 0.02, z0=0) | bevel(vertical, 0.05, segs=3) | smooth(angle=85) | {mat("bun", (0.773, 0.675, 0.564), 1.0)} | group("{g}")')
+    o.append(f'bun = box({size}, {size}, 0.02, z0=0) | bevel(vertical, 0.05, segs=3) | smooth(angle=85) | {mat("bun", (0.69, 0.54, 0.35), 1.0)} | group("{g}")')
     mp = [((h(i, 1) - 0.5) * size * 0.85, (h(i, 2) - 0.5) * size * 0.85, 0.018) for i in range(18)]
     ms = [(0.06 + 0.05 * h(i, 3), 0.05 + 0.04 * h(i, 4), 0.010 + 0.006 * h(i, 5)) for i in range(18)]
     o.append(f'_mo = revolve([(0,0),(1.0,0.2),(0.8,0.7),(0,1.0)], segs=8) | smooth(angle=85) | {mat("bun2", (0.694, 0.6, 0.434), 1.0)}')
