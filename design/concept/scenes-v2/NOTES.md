@@ -46,3 +46,6 @@ CH-ERA (self-checked, solo): `neighborhood_v2.png` không còn thỏ. Còn trâu
 | File | Nguồn | Ghi chú |
 |---|---|---|
 | `upgraded_v2.png` | `edit` `upgraded.png` + prompt "ONLY CHANGE" (Sửu đứng hai chân, áo cánh nâu, quần sẫm, nón lá, liềm) | Giữ nguyên `upgraded.png` để so sánh. Sửu giờ đứng hai chân, mặc áo; bố cục 12 ô và công trình giữ nguyên. Ảnh vẫn chứa máy tuốt lúa đạp chân (NOT ASSESSED ở CH-ERA, chưa có nguồn): **chưa qua CH-ERA trên ảnh, chưa dùng trong demo hay artifact**. `sunset.png` và video v1/v2 vẫn dựng từ `upgraded.png` cũ (Sửu bốn chân) và chưa dựng lại. |
+
+## Quy tắc không chữ + sửa cảnh (2026-12-05, owner)
+`upgraded_one.png`, `sunset_one.png` sinh lại: bỏ dải đồi chân trời (đồng bằng phẳng), mèo vẽ kiểu hoạt hình như NPC, ăng-ten kiểu "râu" (hai thanh chữ V). Video `lang_may_m1a_10s.mp4` dựng lại. Nhãn chữ trong video là lớp UI của animatic, không nằm trong ảnh asset.

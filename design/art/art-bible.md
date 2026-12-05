@@ -149,6 +149,7 @@ holding its placeholder is incomplete; a later run fills only those.
 - Đặt tên: `[nhóm]_[tên]_[biến thể]_[cấp]`, chữ thường không dấu, ví dụ `env_nhabagian_vang_lv1`, `char_mao_idle`, `prop_xedap_01`. Nhóm: `char`, `npc`, `pet` (vật nuôi), `env`, `struct` (công trình trên ô), `prop`, `deco` (đồ trang trí, IAP), `ui`, `vfx`.
 - **Texture** (`owner` 2026-12-05: chuẩn lý tưởng, texture riêng): nhà chính 1024; công trình, nhân vật 512; đồ nhỏ 256.
 - LOD: nhà 3 mức; công trình, nhân vật 2 mức; đồ nhỏ 1 mức.
+- **Không chữ trong asset** (`owner` 2026-12-05: "ảnh assets thì đừng gen có chữ, chữ là texture riêng"): ảnh concept, model và texture asset không chứa chữ, số, ký hiệu tiền hay chữ ký. Biển gỗ, tờ tiền, bao tải, khung thẻ để trơn. Tên, mệnh giá, khẩu hiệu là texture hoặc decal chữ riêng, có spec riêng (`design/assets/specs/m2-text-textures.md`), đi qua bảng chuỗi VI/EN (ADR-0005). Mọi prompt có "no text, no letters, no numbers, no writing, no signage text, no watermark".
 - Mỗi công trình có đủ các cấp nâng cấp trong cùng kích thước ô (§3; `design/concept/layout-plan.md` luật 3–4).
 
 **Góc nhìn kỹ thuật:**
