@@ -171,7 +171,7 @@ w(f'_bump = revolve([(0,0),(1.0,0.25),(0.8,0.75),(0,1.0)], segs=6) | smooth(angl
 keep_ = [i for i in range(len(bp_)) if not in_notch(bp_[i][0], bp_[i][1])]
 bp_ = [bp_[i] for i in keep_]; bs_ = [bs_[i] for i in keep_]
 w(f'bump = inst(_bump, at={lst(bp_)}, scale={lst(bs_)}, group="{GB}")')
-K.MOSS_TONES[:] = [(0.816, 0.809, 0.553), (0.791, 0.788, 0.519), (0.711, 0.728, 0.454), (0.478, 0.558, 0.314)]   # tops #B5CC45 ... base #6E9A2C
+K.MOSS_TONES[:] = [(0.816, 0.809, 0.553), (0.791, 0.788, 0.519), (0.711, 0.728, 0.454), (0.478, 0.558, 0.314)] if LV != 2 else [(0.856, 0.849, 0.593), (0.831, 0.828, 0.559), (0.751, 0.768, 0.494), (0.518, 0.598, 0.354)]   # tops #B5CC45 ... base #6E9A2C
 centres = []
 N = 190 if LV == 1 else (14 if LV == 3 else 120)
 MN = 5 if LV == 1 else (2 if LV == 3 else 4)
@@ -303,10 +303,10 @@ if LV == 2:
         jz = (h(p_, 71) - 0.5) * 0.004; jr = (h(p_, 72) - 0.5) * 4
         w(f'plank{p_} = box(0.324, 0.0282, 0.013, z0=0.0, at=(0, {(p_ - 2.5) * 0.033:.4f}, {jz:.4f})) | bevel(all, 0.002, segs=2) | smooth(angle=60) | rot(0, -4, {jr:.2f}) | move({BX}, {BY}, {BZ}) | {mat("van_go", (PL[0] - 0.02 * (p_ % 2), PL[1] - 0.02 * (p_ % 2), PL[2] - 0.015 * (p_ % 2)), 0.9)} | group("{GB}")')
     for b_ in (-0.102, 0.102):
-        w(f'batten{0 if b_ < 0 else 1} = box(0.024, 0.211, 0.014, z0=-0.011, at=({b_}, 0, 0)) | bevel(all, 0.002, segs=2) | smooth(angle=60) | rot(0, -4, 0) | move({BX}, {BY}, {BZ}) | {mat("van_go2", (0.70, 0.58, 0.40), 0.9)} | group("{GB}")')
+        w(f'batten{0 if b_ < 0 else 1} = box(0.024, 0.241, 0.014, z0=-0.011, at=({b_}, 0, 0)) | bevel(all, 0.002, segs=2) | smooth(angle=60) | rot(0, -4, 0) | move({BX}, {BY}, {BZ}) | {mat("van_go2", (0.70, 0.58, 0.40), 0.9)} | group("{GB}")')
     for kx in (-0.102, 0.102):
         for ky in (-0.100, 0.100):
-            w(f'knot{int(kx > 0)}{int(ky > 0)} = revolve([(0,0),(0.010,0),(0.012,0.004),(0.009,0.009),(0,0.011)], segs=12) | move({kx}, {ky}, 0.010) | rot(0, -4, 0) | move({BX}, {BY}, {BZ}) | {mat("day_cau", (0.66, 0.54, 0.36), 0.9)} | group("{GB}")')
+            w(f'knot{int(kx > 0)}{int(ky > 0)} = revolve([(0,0),(0.015,0),(0.018,0.006),(0.0135,0.0135),(0,0.0165)], segs=12) | move({kx}, {ky}, 0.010) | rot(0, -4, 0) | move({BX}, {BY}, {BZ}) | {mat("day_cau", (0.54, 0.42, 0.23), 0.9)} | group("{GB}")')
     if os.environ.get("FORMA_PROPS"):      # default: scoop from Tripo (ruong_gau_v1.glb)
         w(xf_text(K.kit_gau_tre(), "gau", -0.43, -0.57, 0.0, 0, GB))
 if LV == 3:

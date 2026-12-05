@@ -1636,7 +1636,7 @@ def kit_dat_bac(x0=-0.30, x1=0.67, y0=-0.640, y1=0.555, xr=0.640, base_h=0.160, 
     # corner dome + end connectors so the ridge turns the corner continuously and runs into the main wall foot (no exposed caps)
     pr = "[" + ",".join("(%.4f,%.4f)" % p for p in [(0, 0)] + [((rw / 2) * math.cos(math.pi / 2 * t_ / 12), rh * math.sin(math.pi / 2 * t_ / 12)) for t_ in range(0, 13)]) + "]"
     o.append(f'bac_dome = revolve({pr}, segs=24) | move({xr:.3f}, {y0:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac", (0.70, 0.72, 0.42), 0.95)} | group("{g}")')
-    o.append(f'bac_dome3 = revolve({pr}, segs=24) | move({xr:.3f}, {y1:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac2", (0.66, 0.68, 0.39), 0.95)} | group("{g}")')
+    o.append(f'bac_dome3 = revolve({pr}, segs=24) | scale(1, 1, 0.55) | move({xr:.3f}, {y1:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac2", (0.66, 0.68, 0.39), 0.95)} | group("{g}")')
     o.append(f'bac_dome2 = revolve({pr}, segs=24) | move({x0 - rw / 2 + rw / 2:.3f}, {y0:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac", (0.70, 0.72, 0.42), 0.95)} | group("{g}")')
     Lc = (-0.50) - y0
     o.append(f'bac_conn = extrude2d({poly}, 0, {Lc + 0.04:.3f}) | rot(0, -90, 0) | rot(0, 0, 90) | move({x0:.3f}, {-0.46:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac", (0.70, 0.72, 0.42), 0.95)} | group("{g}")')
