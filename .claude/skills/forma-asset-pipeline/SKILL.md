@@ -107,6 +107,13 @@ The M1a rice and trellis took 7 to 13 rounds each. Most rounds were not spent on
 - **Find the object's frame in the concept first.** Measure where the object's box is in the
   image, and its width in pixels, before any other number. The trellis frame was misjudged at
   ×1.5 wider and ×1.25 taller than it is, and every proportion built on that guess was wrong.
+- **The viewer is orthographic at el 30° / az 45°, and both are locked.** Under that projection
+  the camera elevation only scales vertical extents: a ratio of two horizontal widths (gable
+  width to front length) does not change with el, so a footprint mismatch is never a camera
+  problem. Fix it in the true geometry (depth, length), not with el, yaw or a stretch. To read
+  the concept's camera, use two ground edges at right angles: the product of their screen
+  slopes is sin²(el), and you can check the method on your own render (it gives 0.25 at 30°).
+  Nhà lv1 r17 tested this one factor at a time and disproved the "el compensation" guess.
 - Measure the concept with `concept_probe.py` (§6) and convert pixels to fractions of the
   object's width. Measure:
   - the height of each band;
