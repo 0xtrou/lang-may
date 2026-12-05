@@ -1177,3 +1177,79 @@ def kit_bu_nhin():
             rots.append((a_, sx_ * (90 - (20 + 5 * h(i, 7))), 0)); scs.append((0.8 + 0.3 * h(i, 9),) * 3)
     o += _straw_strands("hand", g, pts, rots, scs, STR, 0.060, droop=False)
     return "\n".join(o)
+
+
+# ======================================================================= giàn mướp kit (ASSET-014)
+BAM = (0.88, 0.70, 0.38); BAM_D = (0.74, 0.57, 0.30); ROPE_M = (0.78, 0.62, 0.40)
+LEAF_M = [(0.62, 0.72, 0.33), (0.50, 0.62, 0.28)]
+LUFFA_C = (0.58, 0.66, 0.32); LUFFA_D = (0.48, 0.56, 0.26); FLOWER_C = (1.00, 0.80, 0.25); VINE_C = (0.46, 0.54, 0.22)
+
+
+def kit_doan_tre(length=0.5, r=0.018, nodes=(0.30, 0.62), cut_top=True):
+    """Bamboo pole segment along +z from the origin: round pole, swollen node rings at the given fractions of the length, soft bevelled ends."""
+    g = "kit_doan_tre"
+    o = [f"# kit_doan_tre: doan tre {length} m, dot phinh."]
+    o.append(f'cay = cyl({r}, {length}, segs=10, z0=0) | smooth(angle=85) | {mat("tre_m", BAM, 0.7)} | group("{g}")')
+    for q, f in enumerate(nodes):
+        o.append(f'dot{q} = cyl({r * 1.18:.4f}, 0.010, segs=10, z0={length * f:.4f}) | smooth(angle=85) | {mat("tre_dot", BAM_D, 0.7)} | group("{g}")')
+    return "\n".join(o)
+
+
+def kit_khop_buoc(r=0.022, wraps=3):
+    """Rope lashing: a stack of rope rings around an axis along +z at the origin (cross-lashing look: rings alternate slightly in radius)."""
+    g = "kit_khop_buoc"
+    o = ["# kit_khop_buoc: khop buoc day lat, vai vong day."]
+    for q in range(wraps):
+        o.append(f'vong{q} = cyl({r * (1.0 + 0.06 * (q % 2)):.4f}, 0.0065, segs=10, z0={q * 0.0066:.4f}) | smooth(angle=85) | {mat("day_m", ROPE_M, 0.9)} | group("{g}")')
+    return "\n".join(o)
+
+
+def kit_la_muop(size=0.11, tone=0, seed=0):
+    """Loofah leaf: 5-lobed palmate blade (rounded lobes, shallow notches, heart base) in the XY plane, 3 mm thick, with a short petiole to -y. Pivot at the base notch."""
+    g = "kit_la_muop"
+    pts = []
+    n = 40
+    for i in range(n):
+        th = 2 * math.pi * i / n
+        # five rounded lobes pointing +y; notch at the base (-y) for the petiole
+        lobe = 0.70 + 0.30 * math.cos(5 * (th - math.pi / 2))
+        rad = size * lobe * (1.0 - 0.18 * h(seed + i, 5))
+        pts.append((rad * math.cos(th), rad * math.sin(th) + size * 0.55))
+    poly = "[" + ",".join("(%.4f,%.4f)" % p for p in pts) + "]"
+    o = ["# kit_la_muop: la muop 5 thuy tron, cuong ngan."]
+    o.append(f'la = extrude2d({poly}, 0, 0.003) | smooth(angle=80) | {mat("la_m%d" % tone, LEAF_M[tone], 0.85)} | group("{g}")')
+    o.append(f'cuonglm = cyl(0.0022, {size * 0.55:.4f}, segs=6, axis=y, z0=0, at=(0, {size * 0.27:.4f}, 0)) | smooth(angle=85) | {mat("vine_m", VINE_C, 0.8)} | group("{g}")')
+    return "\n".join(o)
+
+
+def kit_qua_muop(length=0.17, r=0.035):
+    """Loofah gourd hanging along -z from its stalk at the origin: long rounded cylinder with a slightly narrower stalk end, 8 faint dark ribs, tiny dried flower tip."""
+    g = "kit_qua_muop"
+    prof = [(0, 0), (r * 0.30, 0.0), (r * 0.62, -length * 0.08), (r * 0.92, -length * 0.25), (r, -length * 0.55), (r * 0.94, -length * 0.82), (r * 0.62, -length * 0.96), (0, -length)]
+    o = ["# kit_qua_muop: qua muop dai, 8 gan toi, dau hoa kho."]
+    o.append(f'qua = revolve([{",".join("(%.4f,%.4f)" % p for p in prof)}], segs=12) | smooth(angle=70) | {mat("qua_m", LUFFA_C, 0.8)} | group("{g}")')
+    for q in range(8):
+        a = 45 * q
+        o.append(f'gan{q} = box(0.0035, 0.0035, {length * 0.78:.4f}, z0={-length * 0.88:.4f}, at=({(r * 0.96) * math.cos(math.radians(a)):.4f}, {(r * 0.96) * math.sin(math.radians(a)):.4f}, 0)) | smooth(angle=70) | {mat("gan_m", LUFFA_D, 0.8)} | group("{g}")')
+    o.append(f'cuong = cyl(0.0035, 0.025, segs=6, z0=0.0) | smooth(angle=85) | {mat("vine_m", VINE_C, 0.8)} | group("{g}")')
+    o.append(f'tip = cone(0.0075, 0.002, 0.012, segs=6, z0={-length - 0.010:.4f}) | smooth(angle=70) | {mat("hoa_kho", (0.62, 0.45, 0.20), 0.9)} | group("{g}")')
+    return "\n".join(o)
+
+
+def kit_hoa_muop(size=1.0):
+    """Loofah flower facing +y: funnel throat + five soft yellow petals fanned around the y axis (diameter ~0.05 * size)."""
+    g = "kit_hoa_muop"
+    o = ["# kit_hoa_muop: hoa muop vang 5 canh."]
+    o.append(f'hong = cone({0.006 * size:.4f}, {0.012 * size:.4f}, {0.016 * size:.4f}, segs=8, z0=0) | rot(-90, 0, 0) | smooth(angle=70) | {mat("hoa_m", FLOWER_C, 0.7)} | group("{g}")')
+    for q in range(5):
+        a = 72 * q
+        pet = f"extrude2d([(0,0),(0.011,0.010),(0.016,0.022),(0,0.030),(-0.016,0.022),(-0.011,0.010)], 0, 0.002)"
+        o.append(f'canh{q} = {pet} | scale({size},{size},{size}) | rot(-70, 0, 0) | rot(0, {a}, 0) | move(0, 0.012, 0) | smooth(angle=70) | {mat("hoa_m", FLOWER_C, 0.7)} | group("{g}")')
+    o.append(f'nhuy = cyl({0.0035 * size:.4f}, {0.012 * size:.4f}, segs=6, axis=y, z0=0) | {mat("nhuy_m", (0.80, 0.55, 0.14), 0.8)} | group("{g}")')
+    return "\n".join(o)
+
+
+def kit_day_leo(pts, r=0.0035):
+    """Climbing vine stem: a thin tube along the given (x, y, z) points."""
+    g = "kit_day_leo"
+    return f'# kit_day_leo: day leo\nday_leo = tube([{",".join("(%.4f,%.4f,%.4f)" % p for p in pts)}], r={r}) | {mat("vine_m", VINE_C, 0.8)} | group("{g}")'

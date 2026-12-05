@@ -1,0 +1,32 @@
+# TASK-A014: Giàn mướp `gan_muop` lv1, model 3D (mẫu nhóm Cây cối)
+
+> Trạng thái: **In progress** (r1) · Ngày: 2026-12-05 · Milestone: M1a · Spec gốc: ASSET-014 (`design/assets/specs/m1a-cong-trinh-assets.md`) · Quy trình: `.claude/skills/forma-asset-pipeline/SKILL.md` (D-023)
+> Mẫu nhóm Cây cối: chủ dự án duyệt trước khi dựng lv2, lv3 và các cây khác.
+
+## 1. Vai trò
+Giàn tre thấp hình chữ A, dây mướp bò lên, vài hoa vàng, hai quả mướp xanh dài. NPC phụ trách: Hợi. Nằm gọn trong chân ô 1,0 × 1,0 (cùng chân ruộng lúa).
+
+## 2. Concept và đo (`design/concept/m1a/struct_ganmuop_lv1.png`, 1254 px)
+Đo theo tỉ lệ bề rộng ô W (cạnh đáy ô trong ảnh ≈ 1168 px):
+
+| Phần | Số đo |
+|---|---|
+| Hộp bao cả vật (kể cả ô đất) | cao/rộng 0,85 (review_asset đo 0,852) |
+| Hai đầu giàn | mỗi đầu hai cọc tre chéo nhau ở đỉnh, đầu cọc cắt phẳng, dây lạt buộc chéo ở chỗ giao |
+| Thanh ngang | 3 thanh mỗi mái, tre vàng nối hai đầu, buộc dây lạt ở mỗi chỗ giao; thanh nóc trên chỗ giao |
+| Quả mướp | 2 quả, dài ≈ 0,15 W, rộng ≈ 0,07 W, treo dưới thanh giữa, đầu cuống có hoa khô |
+| Hoa | 3 hoa vàng 5 cánh, đường kính ≈ 0,05 W |
+| Lá | 5 thuỳ tròn, rộng ≈ 0,10–0,15 W, xanh đậm nhạt xen, dày ở mái trước |
+| Dây leo | thân mảnh xoắn lên cọc, vài tua cuốn xoắn |
+| Ô đất | tấm vuông bo góc, đất nâu, rêu ở mép, vài mầm cỏ non |
+
+Màu mẫu (hex, đo bằng review_asset, vùng lớn): tre `#C28A4B`, lá `#727D3D`, đất `#976641`, hoa `#F7B62A`.
+
+## 3. Linh kiện (kit_lib.py)
+`kit_doan_tre`, `kit_khop_buoc`, `kit_la_muop`, `kit_qua_muop`, `kit_hoa_muop`, `kit_day_leo` (baseline-3d §2). Ráp: `design/assets/models/forma/kit/assemble_ganmuop.py`. Cọc cây chéo 2 đầu, 3 thanh ngang x 2 mái, nóc, dây buộc, 26 lá, 3 hoa, 2 quả, 4 tua cuốn, 6 bụi cỏ non, 48 cụm rêu mép, 38 cục đất.
+
+## 4. Ngân sách
+`tri_max` = 100.000 (baseline-3d §1, công trình lv1 bản nguồn). Thực tế r1: 19.864 tam giác.
+
+## 5. Nhật ký
+- r1 (2026-12-05): dựng khung A (HALF 0,30, cao 0,60), 3 thanh ngang, 26 lá, 3 hoa, 2 quả mướp treo ở mái sau. review_asset: FAIL, IoU 0,672, cao/rộng 0,769 vs 0,852 PASS, màu bamboo dE 21,7, leaf 13,9, soil 19,5. File: `design/assets/models/forma/struct_ganmuop_lv1_v1.forma/.glb`, review `design/assets/models/forma/review/struct_ganmuop_lv1/r1/`.
