@@ -81,3 +81,14 @@ Phạm vi: 4 ảnh sinh lại, agent `cultural-historian` mở xem từng ảnh 
 **Overall gate verdict (Round 6): FAIL** (1 ảnh FAIL, 3 ảnh PASS with stylized flag). Không có lỗi thời đại, lỗi vùng, hay lẫn Trung/Nhật; không có chữ ở bất kỳ ảnh nào. Điều kiện chuyển sang PASS: sinh lại `env_nhabagian_vang_lv3` theo hướng dẫn trên và chạy lại cổng cho riêng ảnh đó; ba ảnh còn lại dùng được với cờ cách điệu (D-016). Concept nội bộ, chưa ship.
 
 NOT ASSESSED còn lại (`[unsourced — stylized]`): hình thức cối xay thóc và máy tuốt, cổng tre, cắt may áo, dáng dép, mái nhà xa.
+
+---
+
+## Round 7 (2026-12-05, regenerated `env_nhabagian_vang_lv3.png` only)
+Agent `cultural-historian` mở xem ảnh ở độ phân giải đầy đủ.
+
+| Ảnh | Verdict | Phát hiện |
+|---|---|---|
+| `m1a/env_nhabagian_vang_lv3.png` | **PASS with stylized flag** | Đạt: một đường nóc liên tục, một mặt mái trước liền, không bậc, không mái hai tầng (khớp quyết định owner). Không đầu đao; hai đầu hồi chỉ có bờ ngói bo nhẹ (không cong vút). Ăng-ten râu chữ V trên cột tre vàng, đúng quyết định owner. Không chữ, số, biển; bàn thờ gian giữa chỉ có lư, lọ hoa, nhang, không hoành phi câu đối. Ngói vảy cá, rêu mép, tường vôi ve vàng, sân gạch, bậc gạch, chum, cửa lim: khớp MB §2 và §5 (phần lớn `[unsourced]`). Cờ `[unsourced — stylized]`: dáng cột có chân tảng đá và đầu cột loe, bờ ngói hồi, cửa lim nhiều ô. Ghi chú nhỏ, không chặn: hai đầu hồi có đường viền ngói hơi cuộn ở mép dưới, giữ ở mức này |
+
+**Overall gate verdict (sau Round 7): PASS with stylized flags.** Bốn ảnh (nhà lv3, thẻ cối xay thóc, `upgraded_one`, `sunset_one`) đều PASS with stylized flag; không còn FAIL. Ghi nhận không chặn, để dành lần sinh lại cảnh kế tiếp: dép đục lỗ của mèo giống Crocs (MB §2 dép) → dép quai ngang trơn hoặc chân đất, thêm "no Crocs, no clogs"; tuỳ chọn đổi giá treo thẻ cối xay sang giá chữ A thấp (owner quyết). Vẫn là concept nội bộ, chưa ship.
