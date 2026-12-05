@@ -12,7 +12,7 @@
 
 - **Engine**: Unity 6000.3.29f1 (6.3 LTS)
 - **Language**: C#
-- **Rendering**: Built-in Render Pipeline
+- **Rendering**: URP 17.3 (`owner` 2026-12-05, D-012; ADR-0003)
 - **Physics**: PhysX (3D)
 
 ## Input & Platform
@@ -21,8 +21,8 @@
 <!-- to scope interaction specs, test helpers, and implementation to the correct input methods. -->
 
 - **Target Platforms**: Web (WebGL, first), later PC (Steam macOS/Windows), Mobile (Google Play, App Store)
-- **Input Methods**: Keyboard/Mouse (legacy Input Manager)
-- **Primary Input**: Mouse click-to-move + hotkeys 1-6
+- **Input Methods**: Touch first (Input System 1.20.1, per VERSION.md); keyboard/mouse later for Steam
+- **Primary Input**: Virtual joystick to walk, tap to harvest/select; landscape (`owner`, game brief Controls)
 - **Gamepad Support**: None for now (Partial once PC release is planned)
 - **Touch Support**: None for now (Full required before the mobile releases)
 - **Platform Notes**: WebGL first: no threads, no blocking I/O, mind build size and memory. Mobile first, landscape (`owner` 2026-12-05). Player-facing text is Vietnamese and English from M1 (international market; ADR-0005 pending). Font: Be Vietnam Pro Regular/Thin (art bible §7).
@@ -62,7 +62,10 @@
 ## Architecture Decisions Log
 
 <!-- Quick reference linking to full ADRs in docs/architecture/ -->
-- [No ADRs yet — use /architecture-decision to create one]
+- ADR-0003 Ngân sách hiệu năng mobile, 60 fps (Accepted)
+- ADR-0004 Lưu cục bộ M1 (Accepted)
+- ADR-0005 Bản địa hoá VI/EN (Accepted)
+- Chưa viết: ADR-0001 backend realtime, ADR-0002 đăng nhập, ADR-0006 nhập GLB
 
 ## Engine Specialists
 
@@ -72,7 +75,7 @@
 
 - **Primary**: unity-specialist
 - **Language/Code Specialist**: unity-specialist (C# review — primary covers it)
-- **Shader Specialist**: unity-shader-specialist (HLSL/Shader Graph; Built-in pipeline, not URP/HDRP)
+- **Shader Specialist**: unity-shader-specialist (HLSL/Shader Graph; URP)
 - **UI Specialist**: unity-ui-specialist (uGUI Canvas, legacy Text; UI Toolkit not used)
 - **Additional Specialists**: unity-dots-specialist (not expected to be needed), unity-addressables-specialist (not in use)
 - **Routing Notes**: Invoke primary for architecture and general C# review. Shader specialist for rendering/VFX. UI specialist for all interface code.

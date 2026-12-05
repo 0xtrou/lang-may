@@ -51,7 +51,7 @@ Checklist:
 
 **Checkpoint vào:**
 - [ ] GDD #2, #3 (danh mục công trình chốt danh sách) đã duyệt
-- [ ] Art bible §8: chủ dự án chấp nhận chuẩn texture; ADR-0003 (ngân sách hiệu năng) ít nhất ở dạng Proposed
+- [x] Art bible §8: chuẩn texture vừa ngân sách; ADR-0003 Accepted (60 fps, D-012)
 
 **Checklist thoát:**
 - [ ] `/asset-spec` cho: nhà ba gian (3 cấp nếu có), lô đất và sân, lũy tre, 8 công trình × 3 cấp, nhân vật chibi chung, Sửu, Thân, Hợi, Tuất, vật nuôi (gà, cá), icon thẻ, icon tiền và exp, khung UI

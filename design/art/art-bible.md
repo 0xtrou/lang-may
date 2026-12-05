@@ -3,7 +3,7 @@
 > **Status**: Draft
 > **Owned By**: art-director
 > **Last Updated**: 2026-12-05
-> **Art Director Sign-Off (AD-ART-BIBLE)**: CONCERNS (accepted) 2026-12-05 — chạy trong phiên (solo, không spawn agent). Đã sửa: §3 khung UI theo §7; §4/§5 thẻ tên đổi từ lam sang nâu gỗ vì giữ tường xanh lơ (§6); §7 chốt màn hình ngang. Còn mở: §5 nhân vật chính: đã chốt là người chibi tại `/story-bible`; §8 NOT ASSESSED — chưa có ngân sách hiệu năng (`performance.*` trống) nên chưa kiểm được chuẩn texture riêng có vừa mobile không.
+> **Art Director Sign-Off (AD-ART-BIBLE)**: CONCERNS (accepted) 2026-12-05 — chạy trong phiên (solo, không spawn agent). Đã sửa: §3 khung UI theo §7; §4/§5 thẻ tên đổi từ lam sang nâu gỗ vì giữ tường xanh lơ (§6); §7 chốt màn hình ngang. Còn mở: §5 nhân vật chính: đã chốt là người chibi tại `/story-bible`; §8: đã có ngân sách ở ADR-0003 (Accepted 2026-12-05, 60 fps); texture 1024/512/256 vừa ngân sách, cần đo lại ở spike giữa M1a.
 > **Canon:** `design/material/material-bible.md` (MB). Mọi luật về màu, trang phục, kiến trúc dẫn MB và không trái dòng `owner`. Ảnh concept chuẩn: `design/concept/scenes-v2/base.png`, `neighborhood_v2.png`.
 
 `/art-bible` writes these nine sections in this order and replaces each
