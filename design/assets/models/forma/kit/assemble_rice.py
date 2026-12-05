@@ -42,11 +42,11 @@ def thin_leaves(scale, half_width=0.0042):
 if LV == 2:
     thin_leaves(1.40)       # blade length 0.15 * 1.4 = 0.21
     K.CLUMPS.update({"a": K._brush(4, 6, 4, 10), "b": K._brush(4, 6, 5, 40), "c": K._brush(4, 6, 4, 70)})   # 14-15 leaves, many drooping
-    K.LEAF_COL[:] = [(0.50, 0.74, 0.25), (0.60, 0.80, 0.27), (0.70, 0.86, 0.29), (0.78, 0.92, 0.32)]   # #6FA83A -> #B8D84A, lifted for thin blades
+    K.LEAF_COL[:] = [(0.40, 0.52, 0.22), (0.50, 0.74, 0.25), (0.60, 0.80, 0.27), (0.70, 0.86, 0.29), (0.78, 0.92, 0.32)]   # #6FA83A -> #B8D84A, lifted for thin blades
 elif LV == 3:
     thin_leaves(1.50, 0.0072)       # broader smooth blades, length 0.225, clump ~0.27 tall (D-025: rice height per concept)
     K.CLUMPS.update({"a": K._brush(3, 5, 4, 10), "b": K._brush(3, 5, 4, 40), "c": K._brush(3, 5, 4, 70)})
-    K.LEAF_COL[:] = [(0.85, 0.88, 0.38), (0.90, 0.90, 0.40), (0.95, 0.91, 0.42), (1.0, 0.92, 0.46)]   # #CED870 lower -> #F2E27A upper
+    K.LEAF_COL[:] = [(0.60, 0.62, 0.30), (0.85, 0.88, 0.38), (0.90, 0.90, 0.40), (0.95, 0.91, 0.42), (1.0, 0.92, 0.46)]   # #CED870 lower -> #F2E27A upper
     K.LEAF_EMIS = 0.10   # #A8B840 -> #E0C850, lifted for thin blades
 NOTCH = (0.14, 0.30)     # lv2: irrigation inlet cut through the front wall
 def in_notch(x, y):
@@ -113,9 +113,7 @@ for ln in BODY:
         ln = ln.replace(" | mat(", f" | move(0, 0, {TZ}) | mat(", 1)
     w(ln)
 
-# sky-reflection streaks (Fresnel-style, soft light blue, alpha 0.25), running along the screen-horizontal direction
-for i, (sx_, sy_, ln_) in enumerate(((-0.12, 0.18, 0.22), (0.10, 0.05, 0.28), (-0.20, -0.10, 0.20), (0.18, -0.20, 0.24), (0.0, 0.30, 0.18), (-0.02, -0.28, 0.16))):
-    w(f'refl{i} = box({ln_}, 0.022, 0.0015, z0={TZ + 0.070 + 0.0035}) | bevel(vertical, 0.004, segs=2) | rot(0, 0, 45) | move({sx_}, {sy_}, 0) | {mat("refl", (0.847, 0.933, 0.941), 0.05, 0.45)} | group("{GB}")')
+# (reflection streaks removed: hard white rectangles, the URP water shader reflects in game)
 
 # ---- moss mane: layer 1 = solid mossy mound ring over the wall top spilling over the rim (+ round drooping lobes), layer 2 = dense SHORT tufts
 HW = 0.465
@@ -207,7 +205,7 @@ for k, (x, y) in enumerate(fern_pos):
 lines = K.leaf_parts("c", "_fern")
 for ln in lines:
     w(ln.replace("lua", "fern"))
-for q in (1, 2, 3, 4):
+for q in range(1, K.NP + 1):
     w(f'fern{q} = inst(_fern{q}, at={lst(fp)}, rot={lst(fr)}, scale={lst(fs)}, group="{GB}")')
 lp, lr_, ls_ = [], [], []
 for k, (x, y, az) in enumerate(((0.08, -0.50, 0), (-0.30, -0.50, 0), (0.50, 0.05, 90), (-0.50, -0.05, 270))):
@@ -259,7 +257,7 @@ for j, y in enumerate(rows):
         if LV == 1:
             if MODE != "green" and h(k, 30) < 0.30:
                 for e in range(2):
-                    w(xf_text(K.kit_bong_lua_chin(), f"ear{k}_{e}", x, y, 0.190, 360 * h(k * 7 + e, 31), G + "/ready_overlay"))
+                    w(xf_text(K.kit_bong_lua_chin((0.98, 0.86, 0.35)), f"ear{k}_{e}", x, y, 0.190, 360 * h(k * 7 + e, 31), G + "/ready_overlay"))
         elif LV == 2:
             for e in range(2 + (1 if h(k, 33) > 0.6 else 0)):     # 2-3 young green-yellow ears per clump (part of the green state)
                 w(xf_text(K.kit_bong_lua_chin(GRAIN_GREEN, 1.0, 0, 0.72, False, 0.0, 9), f"ear{k}_{e}", x, y, 0.140 + 0.12, 360 * h(k * 7 + e, 31), G))

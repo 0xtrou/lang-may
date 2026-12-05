@@ -251,3 +251,5 @@ lv2 vượt mức 200k khoảng 12k; lv3 trong mức 230k. Nước mương lv2 d
 **lv1 dựng lại cho D-025 (2026-12-05):** 504.828 tam giác bằng cách làm mượt lá (tiết diện 8 điểm, 12 đoạn mỗi phần màu), giữ nguyên bố cục, màu, tỉ lệ của bản đã duyệt #32. review_asset lv1: PASS toàn bộ, IoU 0,924. File `struct_ruonglua_lv1_v3.forma/.glb`, review `design/assets/models/forma/review/struct_ruonglua_lv1/r1/`.
 
 **r7 lv3 (2026-12-05):** bông chụm vòng cung ngắn (cuống ngắn, hạt phủ 62% đoạn cong, 18 trạm, hạt x1,2), lv3 2.855.490 tam giác (rất cao so với sàn 500k, cần LOD runtime). rice dE 8,2 PASS, IoU 0,870. Còn FAIL: cao/rộng, chưa có nhánh phụ ở gốc bông, lá chưa thêm cong ngoài/xoắn.
+
+**lv1 v4 (2026-12-05, sau duyệt cận cảnh):** lá lại thành dải phẳng mỏng gập V (sửa lá ống), màu gradient 12 bước, ngọn nhọn, bông chín vàng ear v2, bỏ vệt nước trắng, bùn tròn mềm; 597.852 tam giác từ đá và rêu mượt hơn. review_asset PASS, rice dE 9,2. Còn: gốc khóm vẫn thấy gốc xanh xám dưới nước. File `struct_ruonglua_lv1_v4.forma/.glb`, review `design/assets/models/forma/review/struct_ruonglua_lv1/r2/`.

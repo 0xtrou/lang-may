@@ -45,7 +45,7 @@ LEAF_VARIANTS = {
     "c": ([(0, 0, 0), (0, 0.004, 0.05), (0, 0.022, 0.10), (0, 0.060, 0.125)], 0.0120), # drooping (~60 deg, tip below apex)
 }
 LEAF_EMIS = 0.0
-LEAF_COL = [(0.470, 0.650, 0.240), (0.600, 0.730, 0.275), (0.740, 0.810, 0.310), (0.784, 0.878, 0.376)]   # R as #29, tip #C8E060
+LEAF_COL = [(0.52, 0.64, 0.28), (0.62, 0.82, 0.30), (0.70, 0.88, 0.32), (0.78, 0.92, 0.35), (0.84, 0.95, 0.40)]   # R as #29, tip #C8E060
 
 
 def _split(pts, t):
@@ -61,25 +61,34 @@ def _bz(pts, segs):
     return "bezier([" + ",".join("(%s,%s,%s)" % tuple(f(c) for c in p) for p in pts) + f"], segs={segs})"
 
 
-def leaf_parts(v, name, segs=12):
-    """Slender leaf with a V (chevron) fold, widest at ~1/3, round soft tip; 5 graded colour parts along the length (#4E8A2A -> #C9DE5E).
-    Returns 5 proto lines named {name}1..{name}5 (~100 tris per leaf)."""
+NP = 12      # colour parts along a blade (smooth gradient: <= 3 % lightness step between neighbours)
+
+
+def _leaf_col(k):
+    """Colour of part k (0..NP-1): piecewise-linear interpolation of LEAF_COL (sRGB) along the blade."""
+    t = (k + 0.5) / NP * (len(LEAF_COL) - 1)
+    i = min(int(t), len(LEAF_COL) - 2); f = t - i
+    return tuple(LEAF_COL[i][c] + (LEAF_COL[i + 1][c] - LEAF_COL[i][c]) * f for c in range(3))
+
+
+def leaf_parts(v, name, segs=2):
+    """Thin flat rice blade with a shallow V fold along the midrib (open ribbon, 0.0008 thick, 6-point profile), widest at ~1/3, tapering to a clean point,
+    NP colour parts (smooth gradient). Pieces are sweeps of a split bezier; no twist (twist per piece made hooks). Returns NP proto lines {name}1..{name}NP."""
     pts, hw = LEAF_VARIANTS[v]
-    cuts = [0.0, 0.25, 0.50, 0.75, 1.0]
-    prof = lambda w_: f"[({w_:.4f},0),({0.75 * w_:.4f},{0.20 * hw:.4f}),({0.40 * w_:.4f},{0.40 * hw:.4f}),(0,{0.48 * hw:.4f}),(-{0.40 * w_:.4f},{0.40 * hw:.4f}),(-{0.75 * w_:.4f},{0.20 * hw:.4f}),(-{w_:.4f},0),(0,{0.14 * hw:.4f})]"
-    # width profile along the leaf: widest at ~1/3, tapering to a rounded tip
-    wd = lambda t: hw * (0.62 + 0.38 * (t / 0.34) if t < 0.34 else (1.0 - 0.80 * ((t - 0.34) / 0.66) ** 1.4))
+    wd = lambda t: hw * (0.62 + 0.38 * (t / 0.34) if t < 0.34 else (1.0 - 0.97 * ((t - 0.34) / 0.66) ** 1.25))
+    th = 0.0008
+    def prof(w_):
+        f = 0.30 * w_
+        return f"[({-w_:.5f},{f:.5f}),(0,0),({w_:.5f},{f:.5f}),({w_:.5f},{f + th:.5f}),(0,{th:.5f}),({-w_:.5f},{f + th:.5f})]"
     lines = []
-    rest = pts
-    t0 = 0.0
-    segpts = []
     cur = [tuple(p) for p in pts]
-    for k in range(4):
-        t1 = cuts[k + 1]
+    t0 = 0.0
+    for k in range(NP):
+        t1 = (k + 1) / NP
         u = (t1 - t0) / (1.0 - t0)
-        part, cur = _split(cur, u) if k < 3 else (cur, None)
-        w0, w1 = wd(t0), max(wd(t1), hw * 0.14)
-        lines.append(f'{name}{k + 1} = sweep({prof(w0)}, {_bz(part, segs)}, scale_end={w1 / w0:.3f}, twist=4) | smooth(angle=85) | {mat("lua%d%s" % (k + 1, v), LEAF_COL[k], 0.8, emis=LEAF_EMIS)}')
+        part, cur = _split(cur, u) if k < NP - 1 else (cur, None)
+        w0 = max(wd(t0), 1e-4); w1 = max(wd(t1), hw * 0.02)
+        lines.append(f'{name}{k + 1} = sweep({prof(w0)}, {_bz(part, segs)}, scale_end={w1 / w0:.3f}) | smooth(angle=85) | {mat("lua%d%s" % (k + 1, v), _leaf_col(k), 0.8, emis=LEAF_EMIS)}')
         t0 = t1
     return lines
 
@@ -132,7 +141,7 @@ def clump(v, name=None):
         sc = [(CLUMP_SCALE * s_[3] * (0.95 + 0.1 * h(i + len(name), 3)),) * 3 for i, s_ in rows]
         lines = leaf_parts(pv, f"_{name}_p{pv}")
         out += lines
-        for k in (1, 2, 3, 4):
+        for k in range(1, NP + 1):
             out.append(f'{name}_{pv}{k} = inst(_{name}_p{pv}{k}, at={lst(pos)}, rot={lst(rot)}, scale={lst(sc)}, group="kit_khom_lua_xanh/{name}")')
     return "\n".join(out)
 
@@ -174,7 +183,7 @@ def _spray(name, group, cx, cy, cz, n, seed, scale=1.0):
 
 FUR_COL = [(0.612, 0.769, 0.353), (0.710, 0.847, 0.416), (0.498, 0.659, 0.271)]
 MOSS_TONES = [(0.612, 0.761, 0.227), (0.710, 0.839, 0.353), (0.788, 0.871, 0.369), (0.369, 0.557, 0.165)]   # #9CC23A, #B5D65A, #C9DE5E, core #5E8E2A
-MOSS_LEAF = "sweep([(0.0085,0),(0,0.006),(-0.0085,0)], bezier([(0,0,0),(0,0.004,0.016),(0,0.012,0.030),(0,0.024,0.034)], segs=1), scale_end=0.15) | smooth(angle=85)"
+MOSS_LEAF = "sweep([(0.0085,0),(0.0050,0.0025),(0,0.0045),(-0.0050,0.0025),(-0.0085,0),(0,-0.0008)], bezier([(0,0,0),(0,0.004,0.016),(0,0.012,0.030),(0,0.024,0.034)], segs=4), scale_end=0.10) | smooth(angle=85)"
 
 
 def _tuft_leaves(name, g, centres, seed, n=10):
@@ -249,7 +258,7 @@ def _cobbles(g, rows, L, seed0):
 STONE_TONES = [((0.788, 0.541, 0.306), "da1"), ((0.831, 0.604, 0.353), "da2"), ((0.725, 0.478, 0.267), "da3"), ((0.761, 0.510, 0.298), "da4")]
 CORE = (0.420, 0.255, 0.153)
 CROWN = (0.659, 0.416, 0.235)
-PEBBLE = "revolve([(0,0),(0.60,0.04),(0.90,0.14),(1.0,0.40),(0.95,0.70),(0.70,0.92),(0.30,0.99),(0,1.0)], segs=7) | smooth(angle=60)"
+PEBBLE = "revolve([(0,0),(0.40,0.012),(0.70,0.05),(0.88,0.12),(0.97,0.24),(1.0,0.40),(0.98,0.56),(0.90,0.72),(0.74,0.86),(0.50,0.95),(0.24,0.99),(0,1.0)], segs=20) | smooth(angle=60)"
 # 5 variants (length, height, depth) in metres, section 9
 DA_VAR = [(0.072, 0.030, 0.045), (0.080, 0.034, 0.050), (0.064, 0.028, 0.040), (0.090, 0.036, 0.056), (0.058, 0.026, 0.036)]
 
@@ -375,11 +384,11 @@ def kit_mat_nuoc(size=0.64, grid=None):
     o.append(f'bun = box({size}, {size}, 0.02, z0=0) | bevel(vertical, 0.05, segs=3) | smooth(angle=85) | {mat("bun", (0.69, 0.54, 0.35), 1.0)} | group("{g}")')
     mp = [((h(i, 1) - 0.5) * size * 0.85, (h(i, 2) - 0.5) * size * 0.85, 0.018) for i in range(18)]
     ms = [(0.06 + 0.05 * h(i, 3), 0.05 + 0.04 * h(i, 4), 0.010 + 0.006 * h(i, 5)) for i in range(18)]
-    o.append(f'_mo = revolve([(0,0),(1.0,0.2),(0.8,0.7),(0,1.0)], segs=8) | smooth(angle=85) | {mat("bun2", (0.694, 0.6, 0.434), 1.0)}')
+    o.append(f'_mo = revolve([(0,0),(1.0,0.2),(0.8,0.7),(0,1.0)], segs=24) | smooth(angle=85) | {mat("bun2", (0.694, 0.6, 0.434), 1.0)}')
     o.append(f'mo = inst(_mo, at={lst(mp)}, scale={lst(ms)}, group="{g}")')
     sp = [((h(i, 31) - 0.5) * size * 0.9, (h(i, 32) - 0.5) * size * 0.9, 0.019) for i in range(48)]
     ss = [(0.010 + 0.008 * h(i, 33),) * 2 + (0.007 + 0.006 * h(i, 34),) for i in range(48)]
-    o.append(f'_sj = revolve([(0,0),(0.9,0.2),(1.0,0.6),(0.5,0.95),(0,1.0)], segs=7) | smooth(angle=60) | {mat("soi", (0.780, 0.640, 0.440), 0.9)}')
+    o.append(f'_sj = revolve([(0,0),(0.9,0.2),(1.0,0.6),(0.5,0.95),(0,1.0)], segs=16) | smooth(angle=60) | {mat("soi", (0.780, 0.640, 0.440), 0.9)}')
     o.append(f'soi = inst(_sj, at={lst(sp)}, scale={lst(ss)}, group="{g}")')
     hs = size / 2
     wet = f"{mat('bunuot', (0.420, 0.270, 0.176), 1.0)}"
@@ -431,7 +440,7 @@ def kit_cay_la_to():
     return "\n".join(o)
 
 
-def kit_bong_lua_chin(grain=(0.886, 0.698, 0.227), gs=1.0, n=12, L=1.0, hook=False, emis=0.0):
+def kit_bong_lua_chin(grain=(0.93, 0.76, 0.30), gs=1.0, n=12, L=1.0, hook=False, emis=0.0):
     """Rice ear: one arched drooping stalk with n small oval grains packed on both sides (pivot at the stalk base). grain = grain colour,
     gs = grain scale (1.0 ~ 0.0065 long)."""
     g = "kit_bong_lua_chin"
@@ -1520,7 +1529,7 @@ def kit_hoa_muop(size=1.0):
 
 
 # ======================================================================= rice ear v2 (owner flagged ripe grains: facets, kinked stalks, sparse beads)
-def kit_bong_lua_chin(grain=(0.886, 0.698, 0.227), gs=1.0, n=12, L=1.0, hook=False, emis=0.0, ns=9):
+def kit_bong_lua_chin(grain=(0.93, 0.76, 0.30), gs=1.0, n=12, L=1.0, hook=False, emis=0.0, ns=9):
     """Rice ear v2 (pivot at the stalk base): round 8-sided rachis along a smooth bezier (16 segments) that droops in one arc; a dense chain of ns stations x 4 rows
     (+0/90/180/270 degrees with jitter) of smooth spindle grains (9-point profile, 12 sides, 2.5 : 1), spacing about 0.8 x grain length so neighbours overlap,
     size tapering 1.0 -> 0.65 toward the tip, each grain tilted 20-30 degrees outward and pointing toward the tip. gs scales the grain, n is ignored."""
