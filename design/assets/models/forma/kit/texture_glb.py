@@ -17,9 +17,10 @@ import numpy as np
 from PIL import Image
 
 GLOBAL_AMP = float(sys.argv[sys.argv.index('--amp') + 1]) if '--amp' in sys.argv else 1.0
+PITCH = float(sys.argv[sys.argv.index('--pitch') + 1]) if '--pitch' in sys.argv else 24.0     # roof pitch in degrees (tile UV runs along the slope)
 AMP = GLOBAL_AMP
 # per-family amplitude, tuned so the window std of L (8x8 px) per review class lands within +-25% of the concept (see the r6 report)
-AMPS = {'plaster': 3.0, 'ngoi': 2.1, 'lip': 1.3, 'brick': 0.0, 'floor': 0.0, 'door': 1.0, 'doorrail': 1.0, 'doorpanel': 1.0, 'doorframe': 1.0, 'woodbeam': 1.0, 'wood': 1.0}
+AMPS = {'plaster': 3.0, 'ngoi': 2.1, 'ngoim': 2.1, 'brickm': 1.0, 'lip': 1.3, 'brick': 0.6, 'floor': 0.6, 'door': 1.0, 'doorrail': 1.0, 'doorpanel': 1.0, 'doorframe': 1.0, 'woodbeam': 1.0, 'wood': 1.0}
 
 
 def fbm(n, octaves, seed, aniso=(1, 1)):
@@ -56,20 +57,45 @@ def tex_plaster(n=512):
     streak = fbm(n, 5, 12, aniso=(1.0, 0.18))              # vertical damp streaks: stretched along v
     stain = np.clip(fbm(n, 3, 13), 0, None)
     fine = fbm(n, 8, 15)
-    m = 1.0 + AMP * (0.045 * mott + 0.035 * streak - 0.025 * stain + 0.030 * fine)
+    patch = np.clip((fbm(n, 3, 16) - 0.55) * 2.2, 0, 1)        # irregular pale-lime patches with soft edges (concept: lighter than the wall, #F4E4C4 core)
+    m = 1.0 + AMP * (0.045 * mott + 0.035 * streak - 0.025 * stain + 0.075 * fine) + 0.10 * patch
     # warm / cool drift (lime vs damp ochre): a small per-channel tilt
     tint = fbm(n, 3, 14)
-    rgb = np.stack([m * (1 + AMP * 0.012 * tint), m, m * (1 - AMP * 0.030 * tint)], -1)
+    rgb = np.stack([m * (1 + AMP * 0.012 * tint), m * (1 + 0.04 * patch), m * (1 - AMP * 0.030 * tint) * (1 + 0.45 * patch)], -1)
     return rgb
 
 
 def tex_tile(n=256, seed=21):
-    rng_n = fbm(n, 5, seed)
+    streak = fbm(n, 5, seed, aniso=(1.0, 0.18))              # worn stripes along the tile length (v), as in the concept's tile faces
+    fine = fbm(n, 7, seed + 3)
     v = np.linspace(0, 1, n)[:, None] * np.ones((1, n))     # v = 0 is the free (lower) end of the tile
-    edge = np.exp(-v / 0.10)                                # darker lower edge / lip shadow
+    edge = np.exp(-v / 0.08)                                # darker lower edge / lip shadow
+    top = np.clip((v - 0.75) / 0.25, 0, 1) * 0.10           # slightly lighter worn top
     wear = speckle(n, seed + 1, 0.02, 2)
-    m = 1.0 + AMP * (0.14 * rng_n - 0.16 * edge - 0.10 * wear + 0.04 * np.clip(fbm(n, 2, seed + 2), 0, None))
-    return np.stack([m, m, m * (1 - AMP * 0.02 * rng_n)], -1)
+    m = 1.0 + AMP * (0.13 * streak + 0.035 * fine - 0.14 * edge - 0.10 * wear) + top
+    return np.stack([m, m, m * (1 - AMP * 0.015 * streak)], -1)
+
+
+MOSS_MUL = np.array([0.68, 1.40, 0.62])      # multiplier that turns the orange of tile / brick into olive (concept moss #92721D)
+
+
+def moss_streaks(n, seed, vmax):
+    v = np.linspace(0, 1, n)[:, None] * np.ones((1, n))
+    streak = np.clip(fbm(n, 5, seed, aniso=(1.0, 0.22)) * 0.55 + 0.25, 0, 1)      # hanging streaks (long along v)
+    w = np.clip(1 - v / vmax, 0, 1) ** 1.1
+    return np.clip(streak * w * 1.8, 0, 1)
+
+
+def tex_tile_moss(n=256, seed=21):
+    base = tex_tile(n, seed)
+    mm = moss_streaks(n, seed + 9, 0.55)[..., None]
+    return base * (1 - 0.92 * mm) + base * MOSS_MUL * 0.92 * mm
+
+
+def tex_brick_moss(n=256, seed=31):
+    base = tex_brick(n, seed)
+    mm = moss_streaks(n, seed + 9, 0.55)[..., None]
+    return base * (1 - 0.92 * mm) + base * MOSS_MUL * 0.92 * mm
 
 
 def tex_brick(n=256, seed=31):
@@ -98,8 +124,10 @@ def tex_wood(n=256, seed=51):
 
 FAMILY = [  # (name prefix, generator, tile size in metres along u and v, projection)
     ('plaster', lambda: tex_plaster(512), (0.9, 0.9), 'box'),
-    ('ngoi', None, (0.075, 0.09), 'tile'),
+    ('ngoim', None, (0.075, 0.085), 'tile'),
+    ('ngoi', None, (0.075, 0.085), 'tile'),
     ('lip', None, (0.075, 0.09), 'tile'),
+    ('brickm', None, (0.058, 0.0205), 'brick'),
     ('brick', None, (0.058, 0.0205), 'brick'),
     ('floor', lambda: tex_floor(256), (0.0575, 0.0575), 'box'),
     ('doorpanel', lambda: tex_wood(256, 52), (0.12, 0.30), 'box'),
@@ -157,12 +185,12 @@ def main(src, dst):
         name = m['name']
         global AMP
         AMP = GLOBAL_AMP * AMPS.get(pre, 1.0)
-        if pre in ('ngoi', 'lip'):
+        if pre in ('ngoi', 'lip', 'ngoim'):
             seed = 21 + (int(name[len(pre):]) if name[len(pre):].isdigit() else 0) * 7
-            rgb = tex_tile(256, seed)
-        elif pre == 'brick':
-            seed = 31 + int(name[len(pre):]) * 5
-            rgb = tex_brick(256, seed)
+            rgb = tex_tile_moss(256, seed) if pre == 'ngoim' else tex_tile(256, seed)
+        elif pre in ('brick', 'brickm'):
+            seed = 31 + (int(name[len(pre):]) if name[len(pre):].isdigit() else 1) * 5
+            rgb = tex_brick_moss(256, seed) if pre == 'brickm' else tex_brick(256, seed)
         else:
             if (pre, AMP) not in cache: cache[(pre, AMP)] = gen()
             rgb = cache[(pre, AMP)]
@@ -191,8 +219,14 @@ def main(src, dst):
             ax = np.abs(nor).argmax(1)
             u = np.where(ax == 0, pos[:, 2], pos[:, 0]); v = np.where(ax == 1, pos[:, 2], pos[:, 1])
             if proj == 'tile':
-                u = pos[:, 0] + 0.0375; v = pos[:, 2] if False else np.where(ax == 1, pos[:, 2], pos[:, 1]) + 0.0
-            uv = np.stack([u / size[0] + 0.5, v / size[1] + 0.5], 1).astype('<f4')
+                th = math.radians(PITCH); s_, c_ = math.sin(th), math.cos(th)
+                cand = [np.array([0, s_, -c_]), np.array([0, s_, c_])]
+                proj_ = [pos @ a for a in cand]
+                k = int(np.argmax([p.std() for p in proj_])); vv = proj_[k]
+                if vv.mean() < 0: vv = -vv
+                uv = np.stack([pos[:, 0] / size[0] + 0.5, vv / size[1]], 1).astype('<f4')
+            else:
+                uv = np.stack([u / size[0] + 0.5, v / size[1] + 0.5], 1).astype('<f4')
             bvi = add_buf(uv.tobytes(), 34962)
             js['accessors'].append({'bufferView': bvi, 'componentType': 5126, 'count': len(uv), 'type': 'VEC2'})
             pr['attributes']['TEXCOORD_0'] = len(js['accessors']) - 1
@@ -207,5 +241,6 @@ def main(src, dst):
 
 
 if __name__ == '__main__':
-    args = [a for a in sys.argv[1:] if not a.startswith('--') and a != str(AMP)]
+    skip = {str(AMP), str(PITCH), sys.argv[sys.argv.index('--pitch') + 1] if '--pitch' in sys.argv else ''}
+    args = [a for a in sys.argv[1:] if not a.startswith('--') and a not in skip]
     main(args[0], args[1])
