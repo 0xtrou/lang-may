@@ -47,7 +47,7 @@ if LV == 1:
 if LV == 2:
     thin_leaves(1.40)       # blade length 0.15 * 1.4 = 0.21
     K.CLUMPS.update({"a": K._brush(4, 6, 4, 10), "b": K._brush(4, 6, 5, 40), "c": K._brush(4, 6, 4, 70)})   # 14-15 leaves, many drooping
-    K.LEAF_COL[:] = [(0.40, 0.52, 0.22), (0.50, 0.74, 0.25), (0.60, 0.80, 0.27), (0.70, 0.86, 0.29), (0.78, 0.92, 0.32)]   # #6FA83A -> #B8D84A, lifted for thin blades
+    K.LEAF_COL[:] = [(0.44, 0.58, 0.24), (0.54, 0.76, 0.27), (0.64, 0.82, 0.29), (0.74, 0.88, 0.31), (0.82, 0.93, 0.34)]   # #6FA83A -> #B8D84A, lifted for thin blades
 elif LV == 3:
     thin_leaves(1.50, 0.0072)       # broader smooth blades, length 0.225, clump ~0.27 tall (D-025: rice height per concept)
     K.CLUMPS.update({"a": K._brush(3, 5, 4, 10), "b": K._brush(3, 5, 4, 40), "c": K._brush(3, 5, 4, 70)})
@@ -297,11 +297,16 @@ if LV == 2:
     K.MOSS_TONES[:] = K.MOSS_TONES
     for ln in K._tuft_leaves("bmoss", GB, bc, 301, n=9):
         w(ln)
-    PL = (0.78, 0.60, 0.36)
+    PL = (0.80, 0.68, 0.48)       # light tan (desaturated: sun + saturation 1.10 push it orange)
+    BX, BY, BZ = 0.585, -0.20, 0.157
     for p_ in range(6):
-        w(f'plank{p_} = box(0.205, 0.0215, 0.011, z0=0.0, at=(0, {(p_ - 2.5) * 0.0235:.4f}, 0)) | bevel(all, 0.002, segs=2) | smooth(angle=60) | rot(0, -4, 0) | move(0.585, -0.20, 0.157) | rot(0, 0, 0) | {mat("van_go", (PL[0] - 0.02 * (p_ % 2), PL[1] - 0.02 * (p_ % 2), PL[2] - 0.015 * (p_ % 2)), 0.9)} | group("{GB}")')
-    for b_ in (-0.065, 0.065):
-        w(f'batten{0 if b_ < 0 else 1} = box(0.020, 0.150, 0.012, z0=-0.011, at=({b_}, 0, 0)) | bevel(all, 0.002, segs=2) | smooth(angle=60) | rot(0, -4, 0) | move(0.585, -0.20, 0.157) | {mat("van_go2", (0.66, 0.50, 0.30), 0.9)} | group("{GB}")')
+        jz = (h(p_, 71) - 0.5) * 0.004; jr = (h(p_, 72) - 0.5) * 4
+        w(f'plank{p_} = box(0.270, 0.0235, 0.011, z0=0.0, at=(0, {(p_ - 2.5) * 0.0275:.4f}, {jz:.4f})) | bevel(all, 0.002, segs=2) | smooth(angle=60) | rot(0, -4, {jr:.2f}) | move({BX}, {BY}, {BZ}) | {mat("van_go", (PL[0] - 0.02 * (p_ % 2), PL[1] - 0.02 * (p_ % 2), PL[2] - 0.015 * (p_ % 2)), 0.9)} | group("{GB}")')
+    for b_ in (-0.085, 0.085):
+        w(f'batten{0 if b_ < 0 else 1} = box(0.020, 0.176, 0.012, z0=-0.011, at=({b_}, 0, 0)) | bevel(all, 0.002, segs=2) | smooth(angle=60) | rot(0, -4, 0) | move({BX}, {BY}, {BZ}) | {mat("van_go2", (0.70, 0.58, 0.40), 0.9)} | group("{GB}")')
+    for kx in (-0.085, 0.085):
+        for ky in (-0.083, 0.083):
+            w(f'knot{int(kx > 0)}{int(ky > 0)} = revolve([(0,0),(0.010,0),(0.012,0.004),(0.009,0.009),(0,0.011)], segs=12) | move({kx}, {ky}, 0.010) | rot(0, -4, 0) | move({BX}, {BY}, {BZ}) | {mat("day_cau", (0.66, 0.54, 0.36), 0.9)} | group("{GB}")')
     if os.environ.get("FORMA_PROPS"):      # default: scoop from Tripo (ruong_gau_v1.glb)
         w(xf_text(K.kit_gau_tre(), "gau", -0.43, -0.57, 0.0, 0, GB))
 if LV == 3:

@@ -1,0 +1,113 @@
+{
+  "_comment": "lv3 ripe paddy. Classes copied from lv1 with rice hue widened to golden. Candidate #41 accepted by owner (\"on roi\").",
+  "asset": "struct_ruonglua_lv2",
+  "concept": "../../../../../concept/m1a/struct_ruonglua_lv2.png",
+  "renders": [
+    "full.png"
+  ],
+  "glb": "../../struct_ruonglua_lv2_v3.glb",
+  "tri_max": 400000,
+  "size_m": [
+    1.21,
+    0.38,
+    1.22
+  ],
+  "size_tol_pct": 10,
+  "silhouette_iou_min": 0.8,
+  "aspect_tol_pct": 10,
+  "de_max": 12,
+  "dl_max": 10,
+  "geom_tol": 0.08,
+  "classes": {
+    "wall_lit": {
+      "hsv": {
+        "h": [
+          0.0,
+          0.11
+        ],
+        "s": [
+          0.3,
+          1
+        ]
+      },
+      "exclude_region": [
+        0.25,
+        0.25,
+        0.75,
+        0.75
+      ],
+      "split": "lit"
+    },
+    "wall_dark": {
+      "hsv": {
+        "h": [
+          0.0,
+          0.11
+        ],
+        "s": [
+          0.3,
+          1
+        ]
+      },
+      "exclude_region": [
+        0.25,
+        0.25,
+        0.75,
+        0.75
+      ],
+      "split": "dark"
+    },
+    "moss_rim": {
+      "hsv": {
+        "h": [
+          0.13,
+          0.4
+        ],
+        "s": [
+          0.3,
+          1
+        ]
+      },
+      "exclude_region": [
+        0.25,
+        0.25,
+        0.75,
+        0.75
+      ]
+    },
+    "rice": {
+      "hsv": {
+        "h": [
+          0.12,
+          0.4
+        ],
+        "s": [
+          0.3,
+          1
+        ]
+      },
+      "region": [
+        0.25,
+        0.25,
+        0.75,
+        0.75
+      ]
+    },
+    "water": {
+      "hsv": {
+        "s": [
+          0.0,
+          0.45
+        ]
+      },
+      "region": [
+        0.25,
+        0.25,
+        0.75,
+        0.75
+      ],
+      "gate": false,
+      "why": "water is a URP shader in game (D-022)"
+    }
+  }
+}

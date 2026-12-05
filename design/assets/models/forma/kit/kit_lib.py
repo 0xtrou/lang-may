@@ -61,6 +61,7 @@ def _bz(pts, segs):
     return "bezier([" + ",".join("(%s,%s,%s)" % tuple(f(c) for c in p) for p in pts) + f"], segs={segs})"
 
 
+LEAF_THICK = 0.0008
 NP = 12      # colour parts along a blade (smooth gradient: <= 3 % lightness step between neighbours)
 
 
@@ -76,7 +77,7 @@ def leaf_parts(v, name, segs=3):
     NP colour parts (smooth gradient). Pieces are sweeps of a split bezier; no twist (twist per piece made hooks). Returns NP proto lines {name}1..{name}NP."""
     pts, hw = LEAF_VARIANTS[v]
     wd = lambda t: hw * (0.62 + 0.38 * (t / 0.34) if t < 0.34 else (1.0 - 0.97 * ((t - 0.34) / 0.66) ** 1.25))
-    th = 0.0008
+    th = LEAF_THICK
     def prof(w_):
         f = 0.30 * w_
         return f"[({-w_:.5f},{f:.5f}),(0,0),({w_:.5f},{f:.5f}),({w_:.5f},{f + th:.5f}),(0,{th:.5f}),({-w_:.5f},{f + th:.5f})]"
