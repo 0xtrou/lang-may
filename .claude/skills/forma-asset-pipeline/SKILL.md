@@ -77,6 +77,14 @@ npx forma-3d eval --scene --strict --out <asset>.glb <asset>.forma
 python3 -I .claude/skills/forma-asset-pipeline/scripts/render_asset.py <asset>.glb full.png --hw 0.86 --cy 0.15
 ```
 
+- **Mandatory close-up:** render with `--hw 0.25` centred on the densest detail (rice ears, leaves,
+  thatch). Paste it next to a concept crop at the same scale. At 45° the full view hides
+  primitive shapes: the ripe rice grains were 4-sided diamonds (`revolve(..., segs=4)`) and looked
+  like cubes up close, but passed every full-view check. Check every repeated small part:
+  - its cross-section has ≥ 8 sides;
+  - its profile has ≥ 7 points;
+  - its curves have ≥ 12 segments;
+  - it reads as the concept shape at close range.
 - Make extra angles for the log with `--az 135`, `--el 60` or `--el 5`. These never replace the 45°/30° shot.
 - Exit code 2 means the render failed. Report NOT ASSESSED, not an old image.
 
