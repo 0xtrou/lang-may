@@ -8,7 +8,7 @@ import tile_lib as T
 
 TH = math.radians(float(os.environ.get('NHA_PITCH', '26')))
 PITCH_DEG = 90 - math.degrees(TH)
-CP, ROWP = float(os.environ.get('NHA_CP', '0.0700')), float(os.environ.get('NHA_ROWP', '0.060'))
+CP, ROWP = float(os.environ.get('NHA_CP', '0.0700')), float(os.environ.get('NHA_ROWP', '0.076'))
 TILE0 = (0.60, 0.29, 0.155)
 out = []
 w = out.append
