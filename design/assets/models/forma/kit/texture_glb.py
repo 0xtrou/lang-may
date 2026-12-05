@@ -20,7 +20,7 @@ GLOBAL_AMP = float(sys.argv[sys.argv.index('--amp') + 1]) if '--amp' in sys.argv
 PITCH = float(sys.argv[sys.argv.index('--pitch') + 1]) if '--pitch' in sys.argv else 24.0     # roof pitch in degrees (tile UV runs along the slope)
 AMP = GLOBAL_AMP
 # per-family amplitude, tuned so the window std of L (8x8 px) per review class lands within +-25% of the concept (see the r6 report)
-AMPS = {'plaster': 4.0, 'ngoi': 2.8, 'ngoim': 2.8, 'ridge': 0.4, 'brickm': 1.0, 'lip': 1.3, 'brick': 0.30, 'floor': 0.30, 'door': 2.7, 'doorrail': 2.7, 'doorpanel': 2.7, 'doorframe': 2.7, 'woodbeam': 0.9, 'wood': 0.9}
+AMPS = {'plaster': 4.0, 'ngoi': 2.8, 'ngoim': 2.8, 'ridge': 0.4, 'brickm': 1.0, 'lip': 1.3, 'brick': 0.20, 'floor': 0.15, 'door': 2.7, 'doorrail': 2.7, 'doorpanel': 2.7, 'doorframe': 2.7, 'woodbeam': 0.9, 'wood': 0.9}
 
 
 def fbm(n, octaves, seed, aniso=(1, 1)):
@@ -87,7 +87,7 @@ def tex_tile(n=256, seed=21):
     edge = np.exp(-v / 0.08)                                # darker lower edge / lip shadow
     top = np.clip((v - 0.60) / 0.40, 0, 1) * 0.12           # slightly lighter worn top
     wear = speckle(n, seed + 1, 0.02, 2)
-    m = 1.0 + AMP * (0.12 * streak + 0.06 * fbm(n, 6, seed + 5, aniso=(1.0, 0.12)) + 0.030 * fine - 0.16 * edge - 0.05 * wear) + top
+    m = 1.0 + AMP * (0.06 * streak + 0.05 * fbm(n, 6, seed + 5, aniso=(1.0, 0.12)) + 0.045 * fbm(n, 3, seed + 9) + 0.030 * fine - 0.16 * edge - 0.05 * wear) + top
     return np.stack([m, m, m * (1 - AMP * 0.015 * streak)], -1)
 
 
@@ -133,7 +133,8 @@ def tex_wood(n=256, seed=51):
     grain = fbm(n, 5, seed, aniso=(1.0, 0.07))              # long along v (the vertical axis)
     ring = np.sin((np.mgrid[0:n, 0:n][1] / n) * 2 * math.pi * 7 + 2.0 * fbm(n, 3, seed + 1)) * 0.5
     knots = np.clip(fbm(n, 2, seed + 2) - 1.2, 0, None)
-    m = 1.0 + AMP * (0.13 * grain + 0.06 * ring - 0.25 * knots)
+    fine_g = fbm(n, 8, seed + 7, aniso=(1.0, 0.04))                  # fine grain along the planks (8 px scale in door close-ups)
+    m = 1.0 + AMP * (0.13 * grain + 0.06 * ring + 0.15 * fine_g - 0.25 * knots)
     return np.stack([m, m * (1 + AMP * 0.01 * grain), m * (1 - AMP * 0.03 * grain)], -1)
 
 

@@ -1,0 +1,303 @@
+{
+  "asset": "struct_nhabagian_lv1",
+  "verdict": "FAIL",
+  "rows": [
+    {
+      "group": "mesh",
+      "check": "triangles (source floor, D-025)",
+      "value": "1,836,786",
+      "threshold": ">= 500,000",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "mesh",
+      "check": "pivot at ground",
+      "value": "min y -0.0014",
+      "threshold": "|min y| <= 0.01 m",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "mesh",
+      "check": "size m (x, y-up, z)",
+      "value": "[2.1145, 1.1692, 2.7931]",
+      "threshold": "[2.1145, 1.1692, 2.7931] \u00b1 10%",
+      "verdict": "PASS",
+      "note": "diff % [0.0, 0.0, 0.0]"
+    },
+    {
+      "group": "mesh",
+      "check": "materials",
+      "value": 35,
+      "threshold": "info",
+      "verdict": "PASS",
+      "note": "brick0, brick1, brick2, brickm1, deck, door, doorframe, doorpanel, doorrail, floor0, floor1, floor2"
+    },
+    {
+      "group": "silhouette",
+      "check": "IoU after box alignment",
+      "value": 0.817,
+      "threshold": ">= 0.8",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "silhouette",
+      "check": "mismatch by side (share of box)",
+      "value": "concept-only: top 8%, bottom 7%, left 5%, right 5% | model-only: none",
+      "threshold": "info",
+      "verdict": "INFO",
+      "note": "concept-only = model is missing shape there; model-only = model has extra shape there"
+    },
+    {
+      "group": "silhouette",
+      "check": "box height / width",
+      "value": "concept 0.542 model 0.592",
+      "threshold": "\u00b1 10%",
+      "verdict": "PASS",
+      "note": "+5.0%"
+    },
+    {
+      "group": "palette",
+      "check": "concept colour #E67640 (24%)",
+      "value": "nearest model dE 3.3",
+      "threshold": "info (dE <= 10 good, > 20 wrong hue)",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "palette",
+      "check": "concept colour #B65D35 (19%)",
+      "value": "nearest model dE 6.6",
+      "threshold": "info (dE <= 10 good, > 20 wrong hue)",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "palette",
+      "check": "concept colour #8D552B (17%)",
+      "value": "nearest model dE 14.7",
+      "threshold": "info (dE <= 10 good, > 20 wrong hue)",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "palette",
+      "check": "concept colour #613822 (16%)",
+      "value": "nearest model dE 15.1",
+      "threshold": "info (dE <= 10 good, > 20 wrong hue)",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "palette",
+      "check": "concept colour #DB9F49 (16%)",
+      "value": "nearest model dE 9.4",
+      "threshold": "info (dE <= 10 good, > 20 wrong hue)",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "palette",
+      "check": "concept colour #C39972 (8%)",
+      "value": "nearest model dE 20.0",
+      "threshold": "info (dE <= 10 good, > 20 wrong hue)",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "colour",
+      "check": "roof",
+      "value": "concept #C66234 model #D66335",
+      "threshold": "dE <= 12, |dL| <= 10",
+      "verdict": "PASS",
+      "note": "dE 6.7, dL +2.6, dC +5.8, dh -2 deg (more saturated), R,G,B % [7.8, 1.2, 1.7]"
+    },
+    {
+      "group": "texture",
+      "check": "roof fine 8px",
+      "value": "concept 4.15 model 3.45 (L std)",
+      "threshold": "\u00b1 25%",
+      "verdict": "PASS",
+      "note": "-16.8%"
+    },
+    {
+      "group": "texture",
+      "check": "roof coarse 32px",
+      "value": "concept 2.37 model 2.69 (L std)",
+      "threshold": "\u00b1 25%",
+      "verdict": "PASS",
+      "note": "+13.3%"
+    },
+    {
+      "group": "proportion",
+      "check": "roof centre x,y / height / area",
+      "value": "concept [0.546, 0.213, 0.161, 0.239] model [0.59, 0.243, 0.156, 0.223]",
+      "threshold": "\u00b1 0.08 of width",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "colour",
+      "check": "plaster",
+      "value": "concept #D79E48 model #D2A64D",
+      "threshold": "dE <= 12, |dL| <= 10",
+      "verdict": "PASS",
+      "note": "dE 6.2, dL +1.7, dC -1.9, dh +6 deg (hue toward yellow/green), R,G,B % [-2.0, 5.3, 7.6]"
+    },
+    {
+      "group": "texture",
+      "check": "plaster fine 8px",
+      "value": "concept 1.17 model 1.12 (L std)",
+      "threshold": "\u00b1 25%",
+      "verdict": "PASS",
+      "note": "-4.8%"
+    },
+    {
+      "group": "texture",
+      "check": "plaster coarse 32px",
+      "value": "concept 8.61 model 7.28 (L std)",
+      "threshold": "\u00b1 25%",
+      "verdict": "PASS",
+      "note": "-15.5%"
+    },
+    {
+      "group": "proportion",
+      "check": "plaster centre x,y / height / area",
+      "value": "concept [0.441, 0.563, 0.255, 0.119] model [0.395, 0.63, 0.203, 0.079]",
+      "threshold": "\u00b1 0.08 of width",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "colour",
+      "check": "brick_floor",
+      "value": "concept #C16C43 model #BE6138",
+      "threshold": "dE <= 12, |dL| <= 10",
+      "verdict": "PASS",
+      "note": "dE 5.7, dL -2.8, dC +4.8, dh -1 deg (close), R,G,B % [-1.3, -9.8, -17.4]"
+    },
+    {
+      "group": "texture",
+      "check": "brick_floor fine 8px",
+      "value": "concept 2.59 model 3.76 (L std)",
+      "threshold": "\u00b1 25%",
+      "verdict": "FAIL",
+      "note": "+45.6%"
+    },
+    {
+      "group": "texture",
+      "check": "brick_floor coarse 32px",
+      "value": "concept 5.91 model 3.58 (L std)",
+      "threshold": "\u00b1 25%",
+      "verdict": "FAIL",
+      "note": "-39.5%"
+    },
+    {
+      "group": "proportion",
+      "check": "brick_floor centre x,y / height / area",
+      "value": "concept [0.549, 0.807, 0.156, 0.148] model [0.499, 0.802, 0.158, 0.134]",
+      "threshold": "\u00b1 0.08 of width",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "colour",
+      "check": "door_wood",
+      "value": "concept #5B331D model #54221A",
+      "threshold": "dE <= 12, |dL| <= 10",
+      "verdict": "PASS",
+      "note": "dE 9.5, dL -5.3, dC +1.7, dh -16 deg (darker, hue toward red/orange), R,G,B % [-7.6, -32.4, -12.6]"
+    },
+    {
+      "group": "texture",
+      "check": "door_wood fine 8px",
+      "value": "concept 3.06 model 2.47 (L std)",
+      "threshold": "\u00b1 25%",
+      "verdict": "PASS",
+      "note": "-19.2%"
+    },
+    {
+      "group": "texture",
+      "check": "door_wood coarse 32px",
+      "value": "windows concept 23 model 0",
+      "threshold": ">= 10",
+      "verdict": "NOT ASSESSED",
+      "note": "too few windows inside the class mask: render a close-up of this surface"
+    },
+    {
+      "group": "proportion",
+      "check": "door_wood centre x,y / height / area",
+      "value": "concept [0.571, 0.55, 0.179, 0.083] model [0.567, 0.603, 0.183, 0.07]",
+      "threshold": "\u00b1 0.08 of width",
+      "verdict": "PASS",
+      "note": ""
+    }
+  ],
+  "fixes": [
+    "Silhouette by side: model is missing shape at the top, bottom (the concept is bigger or taller there).",
+    "brick_floor: fine 8px surface variation +45.6% vs concept (too busy).",
+    "brick_floor: coarse 32px surface variation -39.5% vs concept (too smooth)."
+  ],
+  "glb": {
+    "file": "/home/user/lang-may/design/assets/models/forma/review/struct_nhabagian_lv1/../../struct_nhabagian_lv1_v19.glb",
+    "triangles": 1836786,
+    "mesh_nodes": 2634,
+    "instanced_nodes": 0,
+    "meshes": 71,
+    "materials": [
+      "brick0",
+      "brick1",
+      "brick2",
+      "brickm1",
+      "deck",
+      "door",
+      "doorframe",
+      "doorpanel",
+      "doorrail",
+      "floor0",
+      "floor1",
+      "floor2",
+      "floor3",
+      "footmoss",
+      "metal",
+      "mortar",
+      "ngoi0",
+      "ngoi1",
+      "ngoi2",
+      "ngoi3",
+      "ngoim0",
+      "ngoim1",
+      "ngoim2",
+      "ngoim3",
+      "plaster",
+      "reu0",
+      "reu1",
+      "reu2",
+      "ridge4",
+      "ridge5",
+      "stepb0",
+      "stepb1",
+      "stone",
+      "wood",
+      "woodbeam"
+    ],
+    "extensions_used": [],
+    "bounds_min": [
+      -1.2129,
+      -0.0014,
+      -1.4658
+    ],
+    "bounds_max": [
+      0.9016,
+      1.1678,
+      1.3272
+    ],
+    "size_m": [
+      2.1145,
+      1.1692,
+      2.7931
+    ]
+  }
+}

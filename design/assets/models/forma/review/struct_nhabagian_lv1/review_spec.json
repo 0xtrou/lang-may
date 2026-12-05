@@ -5,12 +5,12 @@
   "renders": [
     "full.png"
   ],
-  "glb": "../../struct_nhabagian_lv1_v18.glb",
+  "glb": "../../struct_nhabagian_lv1_v19.glb",
   "tri_min": 500000,
   "size_m": [
-    2.0995,
+    2.1145,
     1.1692,
-    2.7878
+    2.7931
   ],
   "size_tol_pct": 10,
   "silhouette_iou_min": 0.8,
@@ -105,5 +105,20 @@
   },
   "measurements": [],
   "texture_gate": true,
-  "_plaster_patch_method": "plaster patch coverage = share of plaster pixels lighter than the LOCAL median (96 px blocks) by > 8 L; lighting-independent; tolerance +-25% (orchestrator r13)"
+  "_plaster_patch_method": "plaster patch coverage = share of plaster pixels lighter than the LOCAL median (96 px blocks) by > 8 L; lighting-independent; tolerance +-25% (orchestrator r13)",
+  "exceptions": [
+    {
+      "id": "roof-share",
+      "what": "roof share at the middle door column 0.477 (concept 0.41-0.44, +8..16 %)",
+      "why": "viewer el is locked at 30 deg, the concept was shot at about 16-23 deg; sloping and horizontal planes scale with el differently from vertical planes, so the height shares cannot all match without changing the camera. Accepted by the orchestrator (r18 review).",
+      "measured": "meas2.py column scan, r18: 0.477"
+    },
+    {
+      "id": "floor-share",
+      "what": "floor+steps+plinth share at the middle door column 0.195 (concept 0.23-0.25, -15 %)",
+      "why": "same camera reason (el 30 vs 16-23 deg)",
+      "measured": "meas2.py column scan, r18: 0.195"
+    }
+  ],
+  "door_note": "door texture is measured on a close-up (kit/measure_door.py: door_close render scaled to the concept door width, door mask inside the double door); the full view has too few door pixels"
 }

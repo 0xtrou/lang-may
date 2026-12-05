@@ -50,8 +50,17 @@ def prism_stmt(name="_tprism"):
     return f"{name} = extrude2d({_txt(rpath(WT / 2, RC, -0.002, LEN))}, -0.03, 0.03) | rot(90, 0, 0)"
 
 
-def body_stmt(name, mat_str, pitch_deg, rz, prism="_tprism"):
-    return (f"{name} = sweep([{profile_txt()}], {TILE_PATH}) | smooth(angle=70) | rot(0, 0, -90) | intersect({prism}) | smooth(angle=70)"
+CHIPS = [[(-0.021, 0.011, 0.006), (0.016, 0.007, 0.005)], [(0.024, 0.012, 0.005), (-0.012, 0.008, 0.004), None]]   # (x across, width, depth along the slope) of the notches in the free end
+
+
+def body_stmt(name, mat_str, pitch_deg, rz, prism="_tprism", chips=None):
+    cut = ""
+    if chips is not None:
+        for c in CHIPS[chips]:
+            if c is None: continue
+            x, wd, dp = c
+            cut += f" | cut(box({wd}, 0.05, {dp * 2}, z0=-0.004, at=({x}, 0, 0)))"
+    return (f"{name} = sweep([{profile_txt()}], {TILE_PATH}) | smooth(angle=70) | rot(0, 0, -90) | intersect({prism}) | smooth(angle=70){cut}"
             f" | rot({-pitch_deg:.3f}, 0, 0) | rot(0, 0, {rz}) | {mat_str}")
 
 

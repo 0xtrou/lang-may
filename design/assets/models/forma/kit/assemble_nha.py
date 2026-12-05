@@ -30,15 +30,16 @@ EBX, YF2 = 0.55 * SX, -0.32      # end bays (single doors) are enclosed rooms wh
 PLASTER = (0.90, 0.68, 0.28)        # concept lit plaster #F0B54A (probe: front chai #F9B84B median, gable shade #CB9145)
 PLASTER_L = (0.96, 0.82, 0.50)      # soft pale-lime patches, only slightly lighter than the wall (concept patches are low contrast; #F4E4C4 is their brightest core)
 PLASTER_D = (0.86, 0.62, 0.26)
-BRICK = [(0.70, 0.405, 0.264), (0.64, 0.365, 0.235), (0.75, 0.445, 0.29)]   # concept plinth #CB794E median (probe)
+BRICK = [(0.68, 0.395, 0.258), (0.63, 0.355, 0.232), (0.74, 0.43, 0.285)]   # concept plinth #CB794E median (probe)
 MORTAR = (0.77, 0.54, 0.41)
-TILE = [(0.60, 0.29, 0.155), (0.58, 0.28, 0.15), (0.62, 0.31, 0.165), (0.56, 0.27, 0.145)]   # concept roof #CF6234 median (probe); small tone spread
+TILE = [tuple(min(1.0, c * f) for c in (0.60, 0.29, 0.155)) for f in (0.90, 0.97, 1.04, 1.12)]   # concept roof #CF6234 median (probe); small tone spread
 WOOD = (0.62, 0.355, 0.19)            # pillars: concept #B1612D (probe)
 WOOD_D = (0.50, 0.32, 0.19)
 DOOR = (0.50, 0.30, 0.165)           # door leaves: concept #6B3B22 median is lit wood; raised so the eave shadow does not turn them black
 DOOR_D = (0.44, 0.26, 0.14)          # doors: concept #6B3B22 (probe)
 STONE = (0.58, 0.55, 0.48)
-FLOOR = [(0.73, 0.415, 0.26), (0.69, 0.385, 0.245), (0.73, 0.415, 0.26), (0.69, 0.385, 0.245)]        # concept floor tiles #CF744A (probe)
+_FB = (0.73, 0.415, 0.26)
+FLOOR = [tuple(min(1.0, c * f) for c in _FB) for f in (0.86, 0.96, 1.05, 1.14)]        # concept floor tiles #CF744A (probe)
 
 
 def bx(name, sx, sy, sz, x, y, z0, colour, rough=0.9, bev=0.003, grp=G, cname=None):
@@ -55,7 +56,8 @@ n_ = 0
 
 
 def brick(side_pos, rz, k, jit=0.0):
-    v = int(h(k, 7) * 3) % 3
+    smooth_ = 0.5 + 0.5 * math.sin(2.1 * side_pos[0] + 1.3 * math.sin(3.0 * side_pos[1] + 1.0) + 2.4 * side_pos[1])
+    v = min(2, int((0.35 * h(k, 7) + 0.65 * smooth_) * 3))
     c0 = int(side_pos[2] / (PZ / NC))
     if (c0 == 0 and h(k, 17) > 0.40) or (c0 == 1 and h(k, 17) > 0.80): v = 3      # moss variant on the foot courses (texture 'brickm')
     side_pos = (side_pos[0] + (h(k, 13) - 0.5) * 0.0006, side_pos[1] + (h(k, 14) - 0.5) * 0.0006, side_pos[2])
@@ -109,24 +111,25 @@ w(f'stfr = inst(_brks, at={lst(sp)}, rot={lst(sr)}, scale={lst(ss)}, group="{G}"
 tp, tr, ts, tv = [[] for _ in range(4)], [[] for _ in range(4)], [[] for _ in range(4)], 0
 NROW = 2
 PITCH_T = (PF - 0.25 + 0.0025) / NROW
-TLY = PITCH_T - 0.003
-TLX = 0.072
+TLY = PITCH_T - 0.005
+TLX = 0.070
 FLX = PLX - 0.03
-nx = int(2 * FLX / (TLX + 0.003))
+nx = int(2 * FLX / (TLX + 0.005))
 rows_y = [-0.25 - 0.5 * PITCH_T - j * PITCH_T for j in range(NROW)]
 for j, y in enumerate(rows_y):
     for i in range(nx):
-        x = -FLX + 0.5 * TLX + i * (TLX + 0.003)
+        x = -FLX + 0.5 * TLX + i * (TLX + 0.005)
         if abs(x) > FLX: continue
         if abs(x) > EBX - 0.02 and y > YF2 - 0.03: continue      # under the end-bay rooms
-        v = int(h(i + j * 50, 31) * 2) % 2
+        smooth_ = 0.5 + 0.5 * math.sin(0.55 * i + 1.7 * math.sin(0.35 * j + 0.8) + 0.9 * j)      # tone clusters over 3-6 tiles (coarse variation)
+        v = min(3, int((0.30 * h(i + j * 50, 31) + 0.70 * smooth_) * 4))
         tp[v].append((x, y, PZ + 0.0)); tr[v].append((0, 0, 0)); ts[v].append((1.0, 1.0, 1.0))
 for i in range(int(2 * PLX / (NSL_W + 0.003))):
     x = -PLX + 0.5 * NSL_W + i * (NSL_W + 0.003)
     if x > PLX - 0.5 * NSL_W + 0.002: continue
     bx(f"nose{i}", NSL_W, NOSE, 0.006, x, -(PF + 0.0375) + 0.5 * NOSE, PZ, FLOOR[(i + 1) % 2], 0.85, 0.001, cname=f"floor{(i + 1) % 2}")
-for v in range(2):
-    w(f'_flt{v} = box({TLX}, {TLY:.4f}, 0.006) | bevel(all, 0.0008, segs=1) | smooth(angle=65) | {mat("floor%d" % v, FLOOR[v], 0.8)}')
+for v in range(4):
+    w(f'_flt{v} = box({TLX}, {TLY:.4f}, 0.006) | bevel(all, 0.0010, segs=1) | smooth(angle=65) | {mat("floor%d" % v, FLOOR[v], 0.8)}')
     w(f'flt{v} = inst(_flt{v}, at={lst(tp[v])}, rot={lst(tr[v])}, scale={lst(ts[v])}, group="{G}")')
 
 # ------------------------------------------------------------------ walls (lime plaster) with door recesses
@@ -185,11 +188,11 @@ for c in range(BC):
             if y > BY - 0.5 * BL: continue
             wbrick((xx, y, z), 90)
 HB = BC * BH2
-w(f'wmorl = box(0.004, {BY - FY - 0.02:.3f}, {HB:.4f}, z0={PZ}, at=({-XW - 0.002:.4f}, {(BY + FY) / 2:.4f}, 0)) | {mat("mortar", MORTAR, 0.95)} | group("{G}")')
-w(f'wmorr = box(0.004, {BY - FY - 0.02:.3f}, {HB:.4f}, z0={PZ}, at=({XW + 0.002:.4f}, {(BY + FY) / 2:.4f}, 0)) | {mat("mortar", MORTAR, 0.95)} | group("{G}")')
-w(f'wmorb = box({2 * XW - 0.02:.3f}, 0.004, {HB:.4f}, z0={PZ}, at=(0, {BY + 0.002:.4f}, 0)) | {mat("mortar", MORTAR, 0.95)} | group("{G}")')
+w(f'wmorl = box(0.004, {BY - FY - 0.02:.3f}, {HB:.4f}, z0={PZ}, at=({-XW - 0.001:.4f}, {(BY + FY) / 2:.4f}, 0)) | {mat("mortar", MORTAR, 0.95)} | group("{G}")')
+w(f'wmorr = box(0.004, {BY - FY - 0.02:.3f}, {HB:.4f}, z0={PZ}, at=({XW + 0.001:.4f}, {(BY + FY) / 2:.4f}, 0)) | {mat("mortar", MORTAR, 0.95)} | group("{G}")')
+w(f'wmorb = box({2 * XW - 0.02:.3f}, 0.004, {HB:.4f}, z0={PZ}, at=(0, {BY + 0.001:.4f}, 0)) | {mat("mortar", MORTAR, 0.95)} | group("{G}")')
 for k_, (xa_, xb_, yy_) in enumerate(((-XW, -EBX, YF2), (EBX, XW, YF2), (-EBX, BAYX[0] - DW / 2, FY), (BAYX[0] + DW / 2, BAYX[1] - DW / 2, FY), (BAYX[1] + DW / 2, BAYX[2] - DW / 2, FY), (BAYX[2] + DW / 2, EBX, FY))):
-    w(f'wmorf{k_} = box({xb_ - xa_ - 0.01:.3f}, 0.004, {HB:.4f}, z0={PZ}, at=({(xa_ + xb_) / 2:.4f}, {yy_ - 0.002:.4f}, 0)) | {mat("mortar", MORTAR, 0.95)} | group("{G}")')
+    w(f'wmorf{k_} = box({xb_ - xa_ - 0.01:.3f}, 0.004, {HB:.4f}, z0={PZ}, at=({(xa_ + xb_) / 2:.4f}, {yy_ - 0.001:.4f}, 0)) | {mat("mortar", MORTAR, 0.95)} | group("{G}")')
 for v in range(3):
     w(f'_brkw{v} = box({BL}, {BD}, {BH}) | bevel(all, 0.0010, segs=3) | smooth(angle=65) | {mat("brick%d" % v, BRICK[v], 0.9)}')
     w(f'wbk{v} = inst(_brkw{v}, at={lst(wp[v])}, rot={lst(wr[v])}, scale={lst(wsc[v])}, group="{G}")')
@@ -204,6 +207,7 @@ def door(tag, xc, width, double, yf=FY):
     bx(f"{tag}jl", 0.014, 0.034, DH + 0.012, xc - width / 2 - 0.004, yf - 0.002, z0 - 0.002, DOOR_D, 0.85, 0.002, cname="doorframe")
     bx(f"{tag}jr", 0.014, 0.034, DH + 0.012, xc + width / 2 + 0.004, yf - 0.002, z0 - 0.002, DOOR_D, 0.85, 0.002, cname="doorframe")
     bx(f"{tag}lt", width + 0.032, 0.034, 0.016, xc, yf - 0.002, z0 + DH - 0.004, DOOR_D, 0.85, 0.002, cname="doorframe")
+    bx(f"{tag}th", width + 0.030, 0.062, 0.012, xc, yf + 0.020, PZ, DOOR_D, 0.85, 0.002, cname="doorframe")
     nl = 2 if double else 1
     lw = (width - 0.004) / nl
     for l in range(nl):
@@ -308,13 +312,16 @@ PITCH_DEG = 90 - math.degrees(TH)
 w(TL.prism_stmt())
 for v in range(4):
     for side, rz in (("f", 0), ("b", 180)):
+        for ch_ in (0, 1):
+            w(TL.body_stmt(f"_tilec{ch_}{side}{v}", mat("ngoi%d" % v, TILE[v], 0.75), PITCH_DEG, rz, chips=ch_))
         w(TL.body_stmt(f"_tilem{side}{v}", mat("ngoim%d" % v, TILE[v], 0.75), PITCH_DEG, rz))
         w(TL.body_stmt(f"_tile{side}{v}", mat("ngoi%d" % v, TILE[v], 0.75), PITCH_DEG, rz))
 tp = [[[] for _ in range(4)] for _ in range(2)]; tr = [[[] for _ in range(4)] for _ in range(2)]; ts = [[[] for _ in range(4)] for _ in range(2)]
 tpm = [[[] for _ in range(4)] for _ in range(2)]; trm = [[[] for _ in range(4)] for _ in range(2)]; tsm = [[[] for _ in range(4)] for _ in range(2)]      # moss tiles (texture 'ngoim')
+tpc = [[[[] for _ in range(4)] for _ in range(2)] for _ in range(2)]; trc = [[[[] for _ in range(4)] for _ in range(2)] for _ in range(2)]; tsc = [[[[] for _ in range(4)] for _ in range(2)] for _ in range(2)]
 tpn = [[[] for _ in range(4)] for _ in range(2)]; trn = [[[] for _ in range(4)] for _ in range(2)]; tsn = [[[] for _ in range(4)] for _ in range(2)]
-NR, NCOL = 14, int(2 * (XW + 0.11) / 0.07) + 2
-ROWP = 0.076        # concept: exposed length ~0.75 of the tile width
+NR, NCOL = int(SL / 0.062) + 2, int(2 * (XW + 0.11) / 0.07) + 2
+ROWP = 0.062        # concept: exposed length ~0.75 of the tile width
 mossc = []
 for sgn in (-1, 1):
     for r in range(NR):
@@ -335,7 +342,12 @@ for sgn in (-1, 1):
             pos_ = (cx + (h(kk_, 63) - 0.5) * 0.003, y, z); rot_ = (0, 0, (h(kk_, 62) - 0.5) * 1.5); sc_ = (1.0 + (h(kk_, 64) - 0.5) * 0.02, 1.0, 1.0)
             tp[si_][ci].append(pos_); tr[si_][ci].append(rot_); ts[si_][ci].append(sc_)            # every tile has a rim
             mflag = r <= 2 and h(kk_, 69) > (0.30 + 0.12 * r)                                   # moss texture on the lowest three rows, mostly the front slope
-            (tpm if mflag else tpn)[si_][ci].append(pos_); (trm if mflag else trn)[si_][ci].append(rot_); (tsm if mflag else tsn)[si_][ci].append(sc_)
+            chip_ = (not mflag) and h(kk_, 66) < 0.30
+            if chip_:
+                c_ = 1 if h(kk_, 67) > 0.5 else 0
+                tpc[c_][si_][ci].append(pos_); trc[c_][si_][ci].append(rot_); tsc[c_][si_][ci].append(sc_)
+            else:
+                (tpm if mflag else tpn)[si_][ci].append(pos_); (trm if mflag else trn)[si_][ci].append(rot_); (tsm if mflag else tsn)[si_][ci].append(sc_)
             if (r <= 1 and h(kk_, 65) > 0.45) or (r <= 4 and h(kk_, 65) > 0.80):
                 mossc.append((cx, y - 0.003 * sgn, z + 0.004, 0.40))
 # rolled lip: tube along the rounded lower edge (tile_lib), one proto per colour and slope side
@@ -346,11 +358,25 @@ for v in range(4):
 for si_, side in enumerate(("f", "b")):
     for v in range(4):
         if tpn[si_][v]: w(f'tile{side}{v} = inst(_tile{side}{v}, at={lst(tpn[si_][v])}, rot={lst(trn[si_][v])}, scale={lst(tsn[si_][v])}, group="{G}")')
+        for c_ in (0, 1):
+            if tpc[c_][si_][v]: w(f'tilec{c_}{side}{v} = inst(_tilec{c_}{side}{v}, at={lst(tpc[c_][si_][v])}, rot={lst(trc[c_][si_][v])}, scale={lst(tsc[c_][si_][v])}, group="{G}")')
         if tpm[si_][v]: w(f'tilem{side}{v} = inst(_tilem{side}{v}, at={lst(tpm[si_][v])}, rot={lst(trm[si_][v])}, scale={lst(tsm[si_][v])}, group="{G}")')
         if os.environ.get('NHA_RIM', '0') == '1': w(f'rim{side}{v} = inst(_rim{side}{v}, at={lst(tp[si_][v])}, rot={lst(tr[si_][v])}, scale={lst(ts[si_][v])}, group="{G}")')
 
 # ridge cap: half-round tiles with a raised lip, along the ridge
 w(f'_ridge = {K.hcyl(0.036, 0.120, "x", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.05, z0=0, at=(0, 0, 0))) | smooth(angle=65) | {mat("ridge4", TILE[1], 0.75)}')
+for sgn_, side_ in ((-1, 'f'), (1, 'b')):
+    ang = math.degrees(TH) if sgn_ < 0 else -math.degrees(TH)
+    w(f'_rake{side_} = {K.hcyl(0.034, 0.118, "y", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.05, z0=0, at=(0, 0, 0))) | smooth(angle=65) | rot({ang:.3f}, 0, 0) | {mat("ridge4", TILE[1], 0.75)}')
+    nseg = int(math.ceil(SL / 0.1155))
+    pos_r = []
+    for sx_ in (-1, 1):
+        for i_ in range(nseg):
+            v_ = 0.059 + i_ * 0.1155 - 0.0
+            if v_ > SL + 0.02: continue
+            yy_ = (YE + v_ * math.cos(TH)) if sgn_ < 0 else ((YR + (YR - YE)) - v_ * math.cos(TH))
+            pos_r.append((sx_ * (XW + 0.075), yy_, ZE + v_ * math.sin(TH) + 0.004))
+    w(f'rake{side_} = inst(_rake{side_}, at={lst(pos_r)}, rot={lst([(0, 0, 0)] * len(pos_r))}, scale={lst([(1.0, 1.0, 1.0)] * len(pos_r))}, group="{G}")')
 NRP = int(math.ceil(2 * (XW + 0.11) / 0.1155))
 rp = [((i - (NRP - 1) / 2) * 0.1155, YR, ZR + 0.004) for i in range(NRP)]
 w(f'ridge = inst(_ridge, at={lst(rp)}, rot={lst([(0, 0, 0)] * len(rp))}, scale={lst([(1.0, 1.0, 1.0)] * len(rp))}, group="{G}")')
