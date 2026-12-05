@@ -163,13 +163,14 @@ def clump_multi(v, placements, name=None):
         if not rows:
             continue
         pos, rot, sc = [], [], []
-        for pi, (tx, ty, tz, th) in enumerate(placements):
+        for pi, pl_ in enumerate(placements):
+            tx, ty, tz, th = pl_[:4]; fz_ = pl_[4] if len(pl_) > 4 else 1.0
             c_, s2 = math.cos(math.radians(th)), math.sin(math.radians(th))
             for i, s_ in rows:
                 px_, py_ = 0.004 * math.cos(math.radians(s_[1])), 0.004 * math.sin(math.radians(s_[1]))
                 pos.append((px_ * c_ - py_ * s2 + tx, px_ * s2 + py_ * c_ + ty, tz))
                 rot.append((-s_[2], 0, s_[1] + 90 + th))
-                sc.append((CLUMP_SCALE * s_[3] * (0.95 + 0.1 * h(i + pi * 7 + len(name), 3)),) * 3)
+                sc.append((CLUMP_SCALE * fz_ * s_[3] * (0.95 + 0.1 * h(i + pi * 7 + len(name), 3)),) * 3)
         out += leaf_parts(pv, f"_{name}_p{pv}")
         for k in range(1, NP + 1):
             out.append(f'{name}_{pv}{k} = inst(_{name}_p{pv}{k}, at={lst(pos)}, rot={lst(rot)}, scale={lst(sc)}, group="base")')
@@ -626,17 +627,17 @@ def kit_leu_ra():
             poly = "[" + ",".join("(%.4f,%.4f)" % p for p in pts) + "]"
             col = THATCH_A if k % 2 == 0 else THATCH_B
             rotx = -ang if sg > 0 else ang
-            o.append(f'mai{side}{k} = extrude2d({poly}, 0, 0.010) | rot({rotx}, 0, 0) | move(0, {yy:.4f}, {zz:.4f}) | {mat("mairom", col, 0.95)} | group("{g}")')
+            o.append(f'mai{side}{k} = extrude2d({poly}, 0, 0.018) | rot({rotx}, 0, 0) | move(0, {yy:.4f}, {zz:.4f}) | {mat("mairom", col, 0.95)} | group("{g}")')
     for side, sg in (("a", -1), ("b", 1)):
         k = NL - 1
         s_ = -0.0153 + k * 0.0185
         off = (NL - 1 - k) * 0.004 + 0.006
         ye = sg * (s_ * ca + sa * off) + sg * 0.040 * ca; ze = rz - s_ * sa + ca * off - 0.040 * sa
         pts, rots, scs = [], [], []
-        for i in range(56):
-            pts.append((-0.144 + 0.288 * (i + 0.5 * h(i, 61)) / 56, ye, ze - 0.004))
+        for i in range(130):
+            pts.append((-0.144 + 0.288 * (i + 0.5 * h(i, 61)) / 130, ye, ze - 0.004))
             rots.append((0, 0, 0 if sg > 0 else 180)); scs.append((0.9 + 0.6 * h(i + 7 * (1 if sg > 0 else 2), 62),) * 3)
-        o += _straw_strands("eave" + side, g, pts, rots, scs, THATCH_A if side == "a" else THATCH_B, 0.040)
+        o += _straw_strands("eave" + side, g, pts, rots, scs, THATCH_A if side == "a" else THATCH_B, 0.058)
     for side, sg in (("a", -1), ("b", 1)):
         for gx in (-0.150, 0.150):
             s_m = 0.070; offg = 0.026
@@ -719,6 +720,38 @@ def kit_u_rom():
         rots.append((-(12 + 18 * h(i, 3)), 0, a + 90)); scs.append((1.5,) * 3)
     o += _straw_strands("tuft", g, pts, rots, scs, HL, 0.050, droop=False)
     o.append(f'buoc = cyl(0.022, 0.009, segs=12, z0={zt + 0.004:.3f}) | smooth(angle=70) | {mat("day", ROPE, 0.9)} | group("{g}")')
+    return "\n".join(o)
+
+
+def kit_dong_rom():
+    """Tall layered haystack ~0.34 tall (about the hut ridge height), base width ~0.52 x height: 4 stepped tiers, each a tapering cone with a double
+    drooping straw fringe over its lower edge, a tied rope band on the shoulder and a top knot of upright straw. Pivot at the ground."""
+    g = "kit_dong_rom"
+    o = ["# kit_dong_rom: dong rom cao 4 tang bac thang, tua rom rui moi tang, day buoc vai, nut buoc tren dinh."]
+    o.append(f'coc = cyl(0.013, 0.36, segs=8, z0=0) | smooth(angle=85) | {mat("tre", POST_C, 0.7)} | group("{g}")')
+    HL, HD = (0.90, 0.74, 0.42), (0.88, 0.72, 0.42)
+    o.append(f'core = revolve([(0,-0.040),(0.082,-0.040),(0.084,0),(0.086,0.070),(0.074,0.150),(0.052,0.230),(0.030,0.290),(0.016,0.318),(0,0.318)], segs=16) | smooth(angle=70) | {mat("romcore", (0.80, 0.64, 0.34), 0.95)} | group("{g}")')
+    bounds = [(0.000, 0.082), (0.075, 0.094), (0.150, 0.084), (0.225, 0.062), (0.290, 0.030)]
+    for t in range(4):
+        (z0_, r0), (z1_, r1) = bounds[t], bounds[t + 1]
+        o.append(f'tang{t} = cone({r0}, {r1}, {z1_ - z0_:.3f}, segs=14, z0={z0_:.3f}) | smooth(angle=70) | {mat("romtang", HD if t % 2 else HL, 0.95)} | group("{g}")')
+        for layer in range(2):
+            pts, rots, scs = [], [], []
+            n = 52 - 6 * t
+            for i in range(n):
+                a = 360 * (i + 0.5 * h(t * 80 + layer * 40 + i, 1)) / n
+                rr_ = r1 + 0.004 + layer * 0.004
+                pts.append((rr_ * math.cos(math.radians(a)), rr_ * math.sin(math.radians(a)), z1_ - layer * 0.016))
+                rots.append((0, 0, a - 90)); scs.append((0.65 + 0.45 * h(t * 80 + layer * 40 + i, 2),) * 3)
+            o += _straw_strands(f"str{t}{layer}", g, pts, rots, scs, HL if (t + layer) % 2 == 0 else HD, 0.100 - 0.012 * t)
+    zt = 0.300
+    pts, rots, scs = [], [], []
+    for i in range(20):
+        a = 360 * i / 20
+        pts.append((0.004 * math.cos(math.radians(a)), 0.004 * math.sin(math.radians(a)), zt))
+        rots.append((-(10 + 20 * h(i, 3)), 0, a + 90)); scs.append((1.7,) * 3)
+    o += _straw_strands("tuft", g, pts, rots, scs, HL, 0.050, droop=False)
+    o.append(f'buoc = cyl(0.023, 0.010, segs=12, z0={zt + 0.004:.3f}) | smooth(angle=70) | {mat("day", ROPE, 0.9)} | group("{g}")')
     return "\n".join(o)
 
 

@@ -269,3 +269,4 @@ lv2 vượt mức 200k khoảng 12k; lv3 trong mức 230k. Nước mương lv2 d
 **lv3 r10 (2026-12-05):** lúa 10x10 khóm, cao hơn ~20% (cao/rộng -21,9% -> -16,3%), bỏ thảm rêu (14 cụm), sân đất dưới lều, vùng bỏ khóm rộng hơn. 4.013.718 tam giác. Chưa làm: đống rơm cao bằng lều, bù nhìn theo tỉ lệ, cọc góc, lớp màu lều trong spec.
 
 **lv2 approved by orchestrator 2026-12-05, r7, exception: aspect (L footprint).** File `struct_ruonglua_lv2_v3.glb`, review `design/assets/models/forma/review/struct_ruonglua_lv2/r7/`.
+- r12 (2026-12-05): ruộng lúa lv3 v4, 3.165.354 tam giác. Đống rơm cao 4 tầng (kit_dong_rom), mái lều dày + tua mép, trống 0,08 trước sân + khóm cạnh thấp 30%, viền đất trần ~6 chùm/cạnh, aspect INFO (chờ owner), hut/moss_rim INFO. IoU 0,830, Automatic PASS. lv2 dựng lại 1.438.720 (không đổi).

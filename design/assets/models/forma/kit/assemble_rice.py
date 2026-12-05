@@ -141,7 +141,7 @@ def rsq(t, half, rad):
 MOSS_BASE = (0.658, 0.688, 0.424)   # #6E9A2C
 w(f'_mo = box({2 * O + 0.016}, {2 * O + 0.016}, 0.060, z0={WH - 0.040}) | bevel(vertical, 0.11, segs=4) | bevel(top_rim, 0.028, segs=3)')
 w(f"_mi = loft([{sec(WH - 0.05, WIN + 0.03, 0.07)}, {sec(WH + 0.03, WIN + 0.03, 0.07)}])")
-w(f'mosbase = _mo | cut(_mi) | smooth(angle=85) | {mat("reunen", MOSS_BASE, 0.9)} | group("{GB}")')
+w(f'mosbase = _mo | cut(_mi) | smooth(angle=85) | {mat("reunen", (0.74, 0.60, 0.46) if LV == 3 else MOSS_BASE, 0.9)} | group("{GB}")')
 # hanging mane fringe over the outer rim: soft pointed blades 0.03-0.05 long curving outward then down (two staggered rows)
 fp2, fr2, fs2 = [], [], []
 for row, (off, zz, nn) in enumerate(((0.000, WH + 0.006, 190), (-0.012, WH + 0.012, 170))):
@@ -160,20 +160,21 @@ w(f'_fr1 = sweep([(0.0095,0),(0,0.005),(-0.0095,0)], bezier([(0,0,0),(0,0.010,0.
 w(f'_fr2 = sweep([(0.0095,0),(0,0.005),(-0.0095,0)], bezier([(0,0,0),(0,0.010,0.003),(0,0.020,-0.012),(0,0.024,-0.040)], segs=3), scale_end=0.12) | smooth(angle=85) | {mat("fr2", (0.62, 0.72, 0.32), 0.85)}')
 sel1 = [i for i in range(len(fp2)) if i % 3 != 0]; sel2 = [i for i in range(len(fp2)) if i % 3 == 0]
 sel1 = [i for i in sel1 if not in_notch(fp2[i][0], fp2[i][1])]; sel2 = [i for i in sel2 if not in_notch(fp2[i][0], fp2[i][1])]
-w(f'fringe1 = inst(_fr1, at={lst([fp2[i] for i in sel1])}, rot={lst([fr2[i] for i in sel1])}, scale={lst([fs2[i] for i in sel1])}, group="{GB}")')
-w(f'fringe2 = inst(_fr2, at={lst([fp2[i] for i in sel2])}, rot={lst([fr2[i] for i in sel2])}, scale={lst([fs2[i] for i in sel2])}, group="{GB}")')
+if LV != 3:      # lv3: bare soil rim (no draping moss fringe)
+    w(f'fringe1 = inst(_fr1, at={lst([fp2[i] for i in sel1])}, rot={lst([fr2[i] for i in sel1])}, scale={lst([fs2[i] for i in sel1])}, group="{GB}")')
+    w(f'fringe2 = inst(_fr2, at={lst([fp2[i] for i in sel2])}, rot={lst([fr2[i] for i in sel2])}, scale={lst([fs2[i] for i in sel2])}, group="{GB}")')
 bp_, bs_ = [], []
 for i in range(100):
     t = 4.0 * (i + 0.5 * h(i, 51)) / 100
     x, y, ang = rsq(t, HW + (h(i, 52) - 0.5) * 0.05, 0.08)
     bp_.append((x, y, WH - 0.004)); r_ = 0.026 + 0.012 * h(i, 53); bs_.append((r_ * 1.2, r_, r_ * 0.9))
-w(f'_bump = revolve([(0,0),(1.0,0.25),(0.8,0.75),(0,1.0)], segs=6) | smooth(angle=85) | {mat("bump", (0.764, 0.767, 0.485) if LV != 3 else (0.70, 0.66, 0.40), 0.9)}')
+w(f'_bump = revolve([(0,0),(1.0,0.25),(0.8,0.75),(0,1.0)], segs=6) | smooth(angle=85) | {mat("bump", (0.764, 0.767, 0.485) if LV != 3 else (0.72, 0.57, 0.42), 0.9)}')
 keep_ = [i for i in range(len(bp_)) if not in_notch(bp_[i][0], bp_[i][1])]
 bp_ = [bp_[i] for i in keep_]; bs_ = [bs_[i] for i in keep_]
 w(f'bump = inst(_bump, at={lst(bp_)}, scale={lst(bs_)}, group="{GB}")')
 K.MOSS_TONES[:] = [(0.816, 0.809, 0.553), (0.791, 0.788, 0.519), (0.711, 0.728, 0.454), (0.478, 0.558, 0.314)] if LV != 2 else [(0.856, 0.849, 0.593), (0.831, 0.828, 0.559), (0.751, 0.768, 0.494), (0.518, 0.598, 0.354)]   # tops #B5CC45 ... base #6E9A2C
 centres = []
-N = 190 if LV == 1 else (14 if LV == 3 else 120)
+N = 190 if LV == 1 else (8 if LV == 3 else 120)
 MN = 5 if LV == 1 else (2 if LV == 3 else 4)
 for i in range(N):
     t = 4.0 * i / N
@@ -251,7 +252,8 @@ def xf_text(text, sfx, tx, ty, tz, th, grp):
 k = 0
 CL = {}
 SC_POS = (-0.14, -0.28)
-hut_zone = lambda x, y: LV == 3 and ((y > 0.06 and x > -0.24) or math.hypot(x - SC_POS[0], y - SC_POS[1]) < 0.13)
+hut_zone = lambda x, y: LV == 3 and ((y > 0.02 and x > -0.24) or math.hypot(x - SC_POS[0], y - SC_POS[1]) < 0.13)
+near_zone = lambda x, y: LV == 3 and (y > -0.07 and x > -0.33) and not hut_zone(x, y)   # next to the pad: 30 % lower
 GRAIN_GREEN = (0.784, 0.816, 0.314)   # #C8D050 young heading ears (lv2)
 GRAIN_GOLD = (0.980, 0.863, 0.353)   # #FADC5A    # #F0C030 intended; lifted so the render reads golden yellow, not orange
 for j, y in enumerate(rows):
@@ -260,7 +262,8 @@ for j, y in enumerate(rows):
             k += 1
             continue
         v = "abc"[int(h(k, 3) * 3) % 3]
-        CL.setdefault(v, []).append((x + (h(k, 1) - 0.5) * 0.012, y + (h(k, 2) - 0.5) * 0.012, 0.150, 360 * h(k, 4)))
+        fz_ = 0.70 if near_zone(x, y) else 1.0
+        CL.setdefault(v, []).append((x + (h(k, 1) - 0.5) * 0.012, y + (h(k, 2) - 0.5) * 0.012, 0.150, 360 * h(k, 4), fz_))
         if LV == 1:
             if MODE != "green" and h(k, 30) < 0.30:
                 for e in range(2):
@@ -271,10 +274,10 @@ for j, y in enumerate(rows):
         else:
             # lv3 = ripe field: 4-6 slender hook-shaped ears per clump, in the base group so the green frame is golden too
             for e in range(5 + int(h(k, 33) * 2)):
-                w(xf_text(K.kit_bong_lua_chin(GRAIN_GOLD, 1.2, 0, 1.0, True, 0.32, 18), f"ear{k}_{e}", x + (h(k * 3 + e, 41) - 0.5) * 0.04, y + (h(k * 3 + e, 42) - 0.5) * 0.04, 0.150 + 0.215 + 0.03 * h(k * 7 + e, 43), 360 * h(k * 7 + e, 31), G))
+                w(xf_text(K.kit_bong_lua_chin(GRAIN_GOLD, 1.2, 0, 1.0, True, 0.32, 18), f"ear{k}_{e}", x + (h(k * 3 + e, 41) - 0.5) * 0.04, y + (h(k * 3 + e, 42) - 0.5) * 0.04, 0.150 + 0.215 * fz_ + 0.03 * h(k * 7 + e, 43), 360 * h(k * 7 + e, 31), G))
         k += 1
 
-_cp = [(px_, py_, 0.1515) for pl_ in CL.values() for (px_, py_, pz_, th_) in pl_]
+_cp = [(px_, py_, 0.1515) for pl_ in CL.values() for (px_, py_, pz_, th_, *_f) in pl_]
 w(f'_collar = revolve([(0,0),(0.020,0),(0.017,0.004),(0.012,0.009),(0.008,0.0105),(0,0.0105)], segs=16) | smooth(angle=70) | {mat("bun_collar", (0.66, 0.54, 0.38), 1.0)}')
 w(f'collar = inst(_collar, at={lst(_cp)}, group="{G}")')
 for v_, pl_ in CL.items():
@@ -314,7 +317,7 @@ if LV == 3:
     w(f'mound = _mound | move(0.15, 0.255, 0.108) | group("{GB}")')
     w(f'clearing = box(0.62, 0.40, 0.050, z0=0.085, at=(0.08, 0.30, 0)) | bevel(all, 0.018, segs=6) | smooth(angle=60) | {mat("dat_san", (0.76, 0.58, 0.42), 0.95)} | group("{GB}")')
     w(xf_text(K.kit_leu_ra(), "leu", 0.21, 0.26, 0.172, 0, GB))
-    w(xf_text(K.kit_u_rom(), "urom", -0.12, 0.30, 0.135, 0, GB))
+    w(xf_text(K.kit_dong_rom(), "urom", -0.07, 0.31, 0.135, 0, GB))
     if os.environ.get("FORMA_PROPS"):      # default: scarecrow comes from Tripo (design/assets/models/forma/tripo/ruong_bunhin_v1.glb), merged by merge_glb.py
         w(xf_text(K.kit_bu_nhin(), "bunhin", SC_POS[0], SC_POS[1], 0.108, 20, GB))
     for q, (px, py) in enumerate(()):    # lv3: no tall corner plants (bare soil rim)

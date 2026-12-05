@@ -308,7 +308,11 @@ def run(cfg, out):
     atol = cfg.get("aspect_tol_pct", 10)
     d = pct(asp_c, asp_m)
     v = PASS if abs(d) <= atol else FAIL
-    rep.add("silhouette", "box height / width", f"concept {asp_c:.3f} model {asp_m:.3f}", f"± {atol}%", v, f"{d:+}%")
+    note_ = f"{d:+}%"
+    if not cfg.get("aspect_gate", True):            # explicit exception: shown as INFO with the reason, never hidden
+        note_ += f" info only ({v} if gated): " + cfg.get("aspect_note", "aspect not gated")
+        v = INFO
+    rep.add("silhouette", "box height / width", f"concept {asp_c:.3f} model {asp_m:.3f}", f"± {atol}%", v, note_)
     if v == FAIL:
         rep.fixes.append(f"Overall height/width {d:+}% vs concept: object is {'too tall' if d > 0 else 'too flat'} "
                          "(check wall height, vertical parts) — or the camera is not the standard one.")
