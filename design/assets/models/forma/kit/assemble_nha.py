@@ -31,7 +31,7 @@ PLASTER = (0.90, 0.68, 0.28)        # concept lit plaster #F0B54A (probe: front 
 PLASTER_L = (0.96, 0.82, 0.50)      # soft pale-lime patches, only slightly lighter than the wall (concept patches are low contrast; #F4E4C4 is their brightest core)
 PLASTER_D = (0.86, 0.62, 0.26)
 BRICK = [(0.68, 0.395, 0.258), (0.63, 0.355, 0.232), (0.74, 0.43, 0.285)]   # concept plinth #CB794E median (probe)
-MORTAR = (0.77, 0.54, 0.41)
+MORTAR = (0.50, 0.26, 0.16)       # joints: darker red-brown than the bricks (orchestrator r19: bright grout was the source of fine contrast)
 TILE = [tuple(min(1.0, c * f) for c in (0.60, 0.29, 0.155)) for f in (0.90, 0.97, 1.04, 1.12)]   # concept roof #CF6234 median (probe); small tone spread
 WOOD = (0.62, 0.355, 0.19)            # pillars: concept #B1612D (probe)
 WOOD_D = (0.50, 0.32, 0.19)
@@ -59,9 +59,9 @@ def brick(side_pos, rz, k, jit=0.0):
     smooth_ = 0.5 + 0.5 * math.sin(2.1 * side_pos[0] + 1.3 * math.sin(3.0 * side_pos[1] + 1.0) + 2.4 * side_pos[1])
     v = min(2, int((0.35 * h(k, 7) + 0.65 * smooth_) * 3))
     c0 = int(side_pos[2] / (PZ / NC))
-    if (c0 == 0 and h(k, 17) > 0.40) or (c0 == 1 and h(k, 17) > 0.80): v = 3      # moss variant on the foot courses (texture 'brickm')
-    side_pos = (side_pos[0] + (h(k, 13) - 0.5) * 0.0006, side_pos[1] + (h(k, 14) - 0.5) * 0.0006, side_pos[2])
-    bpos[v].append(side_pos); brot[v].append((0, 0, rz + (h(k, 8) - 0.5) * 0.3)); bsc[v].append((0.985 + h(k, 9) * 0.03, 1.0, 0.985 + h(k, 10) * 0.03))
+    if c0 == 0 and h(k, 18) > 0.30: v = 1
+    if (c0 == 0 and h(k, 17) > 0.35) or (c0 == 1 and h(k, 17) > 0.65) or (c0 == 2 and h(k, 17) > 0.90): v = 3      # moss variant on the foot courses (texture 'brickm')
+    bpos[v].append(side_pos); brot[v].append((0, 0, rz)); bsc[v].append((1.0, 1.0, 1.0))
 
 
 k = 0
@@ -93,7 +93,7 @@ SW, SD = PLX, 0.065          # steps: half the plinth width (concept 0.50)
 YF0 = -(PF + 0.0375)                                              # plinth front face
 STEPS = ((YF0 - SD, YF0, 0.0735, 2), (YF0 - 2 * SD, YF0 - SD, 0.0380, 1))      # (y far, y near, top z, courses)
 for si, (y0, y1, top, nco) in enumerate(STEPS):
-    bx(f"stepcore{si}", SW, (y1 - y0), top - 0.008, 0.0, (y0 + y1) / 2, 0.0, BRICK[si], 0.9, 0.003, cname=f"stepb{si}")
+    bx(f"stepcore{si}", SW, (y1 - y0), top - 0.008, 0.0, (y0 + y1) / 2, 0.0, MORTAR, 0.95, 0.001, cname="mortar")
     nsl = int(SW / (NSL_W + 0.004))
     for i in range(nsl):
         bx(f"steptile{si}_{i}", SW / nsl - 0.004, (y1 - y0) - 0.002, 0.008, -SW / 2 + (i + 0.5) * SW / nsl, (y0 + y1) / 2, top - 0.008, FLOOR[i % 2], 0.85, 0.001, cname=f"floor{i % 2}")
@@ -103,7 +103,7 @@ for si, (y0, y1, top, nco) in enumerate(STEPS):
         for i in range(int(SW / (BL + 0.004)) + 1):
             x = -SW / 2 + 0.5 * BL + i * (BL + 0.004) + 0.5 * (BL + 0.004) * (c % 2)
             if abs(x) > SW / 2 - 0.5 * BL + 0.002: continue
-            sp.append((x, y0 - 0.002, (c + 0.5) * (top - 0.008) / nco)); sr.append((0, 0, 0)); ss.append((1.0, 0.8, (top - 0.008) / nco / BH * 0.96))
+            sp.append((x, y0 + 0.0085, (c + 0.5) * (top - 0.008) / nco)); sr.append((0, 0, 0)); ss.append((1.0, 1.0, (top - 0.008) / nco / BH * 0.96))
 w(f'_brks = box({BL}, {BD}, {BH}) | bevel(all, 0.0010, segs=3) | smooth(angle=65) | {mat("brick0", BRICK[0], 0.9)}')
 w(f'stfr = inst(_brks, at={lst(sp)}, rot={lst(sr)}, scale={lst(ss)}, group="{G}")')
 
@@ -111,14 +111,14 @@ w(f'stfr = inst(_brks, at={lst(sp)}, rot={lst(sr)}, scale={lst(ss)}, group="{G}"
 tp, tr, ts, tv = [[] for _ in range(4)], [[] for _ in range(4)], [[] for _ in range(4)], 0
 NROW = 2
 PITCH_T = (PF - 0.25 + 0.0025) / NROW
-TLY = PITCH_T - 0.005
-TLX = 0.070
+TLY = PITCH_T - 0.0025
+TLX = 0.0715
 FLX = PLX - 0.03
-nx = int(2 * FLX / (TLX + 0.005))
+nx = int(2 * FLX / (TLX + 0.0025))
 rows_y = [-0.25 - 0.5 * PITCH_T - j * PITCH_T for j in range(NROW)]
 for j, y in enumerate(rows_y):
     for i in range(nx):
-        x = -FLX + 0.5 * TLX + i * (TLX + 0.005)
+        x = -FLX + 0.5 * TLX + i * (TLX + 0.0025)
         if abs(x) > FLX: continue
         if abs(x) > EBX - 0.02 and y > YF2 - 0.03: continue      # under the end-bay rooms
         smooth_ = 0.5 + 0.5 * math.sin(0.55 * i + 1.7 * math.sin(0.35 * j + 0.8) + 0.9 * j)      # tone clusters over 3-6 tiles (coarse variation)
@@ -218,6 +218,10 @@ def door(tag, xc, width, double, yf=FY):
             bx(f"{tag}L{l}s{sx + 1}", 0.014, 0.0060, hh - 0.01, lx + sx * (lw / 2 - 0.009), ym - 0.0106, z0 + 0.005, DOOR_D, 0.8, 0.0022, cname="doorrail")
         for ri, rz in enumerate((0.006, 0.45, 0.88)):
             bx(f"{tag}L{l}r{ri}", lw - 0.012, 0.0060, 0.013, lx, ym - 0.0106, z0 + rz * hh - (0.0 if ri < 2 else 0.013), DOOR_D, 0.8, 0.0022, cname="doorrail")
+        # plank grooves: 2-3 vertical planks per leaf (thin dark strips proud of the panel plane by 0.3 mm; the concept leaf is planked)
+        for gi in range(2):
+            gx = lx + (-0.5 + (gi + 1) / 3.0) * (lw - 0.04) * 0.96
+            bx(f"{tag}L{l}g{gi}", 0.0026, 0.0012, hh * 0.86, gx, ym - 0.0130, z0 + hh * 0.07, (0.20, 0.11, 0.06), 0.9, 0.0004, cname="doorgroove")
         # panels: 2 columns x 3 rows
         for ci in range(2):
             for pi_, (pz0, ph) in enumerate(((0.045, 0.34), (0.48, 0.18), (0.69, 0.17))):
@@ -364,25 +368,25 @@ for si_, side in enumerate(("f", "b")):
         if os.environ.get('NHA_RIM', '0') == '1': w(f'rim{side}{v} = inst(_rim{side}{v}, at={lst(tp[si_][v])}, rot={lst(tr[si_][v])}, scale={lst(ts[si_][v])}, group="{G}")')
 
 # ridge cap: half-round tiles with a raised lip, along the ridge
-w(f'_ridge = {K.hcyl(0.036, 0.120, "x", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.05, z0=0, at=(0, 0, 0))) | smooth(angle=65) | {mat("ridge4", TILE[1], 0.75)}')
+w(f'_ridge = {K.hcyl(0.032, 0.084, "x", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.05, z0=0, at=(0, 0, 0))) | smooth(angle=65) | {mat("ridge4", TILE[1], 0.75)}')
 for sgn_, side_ in ((-1, 'f'), (1, 'b')):
     ang = math.degrees(TH) if sgn_ < 0 else -math.degrees(TH)
-    w(f'_rake{side_} = {K.hcyl(0.034, 0.118, "y", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.05, z0=0, at=(0, 0, 0))) | smooth(angle=65) | rot({ang:.3f}, 0, 0) | {mat("ridge4", TILE[1], 0.75)}')
-    nseg = int(math.ceil(SL / 0.1155))
+    w(f'_rake{side_} = {K.hcyl(0.029, 0.084, "y", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.05, z0=0, at=(0, 0, 0))) | smooth(angle=65) | rot({ang:.3f}, 0, 0) | {mat("ridge4", TILE[1], 0.75)}')
+    nseg = int(math.ceil(SL / 0.0745))
     pos_r = []
     for sx_ in (-1, 1):
         for i_ in range(nseg):
-            v_ = 0.059 + i_ * 0.1155 - 0.0
+            v_ = 0.042 + i_ * 0.0745
             if v_ > SL + 0.02: continue
             yy_ = (YE + v_ * math.cos(TH)) if sgn_ < 0 else ((YR + (YR - YE)) - v_ * math.cos(TH))
             pos_r.append((sx_ * (XW + 0.075), yy_, ZE + v_ * math.sin(TH) + 0.004))
     w(f'rake{side_} = inst(_rake{side_}, at={lst(pos_r)}, rot={lst([(0, 0, 0)] * len(pos_r))}, scale={lst([(1.0, 1.0, 1.0)] * len(pos_r))}, group="{G}")')
-NRP = int(math.ceil(2 * (XW + 0.11) / 0.1155))
-rp = [((i - (NRP - 1) / 2) * 0.1155, YR, ZR + 0.004) for i in range(NRP)]
+NRP = int(math.ceil(2 * (XW + 0.075) / 0.0745)) + 1
+rp = [((i - (NRP - 1) / 2) * 0.0745, YR, ZR + 0.004) for i in range(NRP)]
 w(f'ridge = inst(_ridge, at={lst(rp)}, rot={lst([(0, 0, 0)] * len(rp))}, scale={lst([(1.0, 1.0, 1.0)] * len(rp))}, group="{G}")')
-w(f'_rlip = {K.hcyl(0.0385, 0.012, "x", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.06, z0=0, at=(0, 0, 0))) | smooth(angle=65) | {mat("ridge5", TILE[2], 0.75)}')
-lp = [((i - NRP / 2) * 0.1155, YR, ZR + 0.004) for i in range(NRP + 1)]
-w(f'rlip = inst(_rlip, at={lst(lp)}, rot={lst([(0, 0, 0)] * len(lp))}, scale={lst([(1.0, 1.0, 1.0)] * len(lp))}, group="{G}")')
+if False: w(f'_rlip = {K.hcyl(0.0385, 0.012, "x", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.06, z0=0, at=(0, 0, 0))) | smooth(angle=65) | {mat("ridge5", TILE[2], 0.75)}')
+lp = []
+if False: w(f'rlip = inst(_rlip, at={lst(lp)}, rot={lst([(0, 0, 0)] * len(lp))}, scale={lst([(1.0, 1.0, 1.0)] * len(lp))}, group="{G}")')
 
 # moss: tufts at the lower tile rows and on the brick feet
 K.MOSS_TONES[:] = [(0.57, 0.45, 0.12), (0.52, 0.44, 0.16), (0.62, 0.55, 0.20), (0.45, 0.38, 0.12)]   # probe: roof moss #92721D, plinth moss #856B2D

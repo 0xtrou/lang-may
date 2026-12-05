@@ -43,7 +43,8 @@ if __name__ == '__main__':
     base = os.path.dirname(os.path.abspath(sys.argv[1]))
     c = np.array(Image.open(cpath if os.path.isabs(cpath) else os.path.join(base, cpath)).convert('RGB'))
     m = np.array(Image.open(mpath if os.path.isabs(mpath) else os.path.join(base, mpath)).convert('RGB'))
-    cls = sp['classes']['plaster']
+    cls = json.loads(json.dumps(sp['classes']['plaster']))
+    cls.setdefault('hsv', {})['s'] = [0.12, 1.0]          # pale lime patches are low-saturation: the review class (s >= 0.45) would drop exactly the pixels being counted
     bgthr = sp.get('bg_threshold', 60)
     cm = ra.class_mask(c, ra.fg_mask(c, bgthr), cls); mm = ra.class_mask(m, ra.fg_mask(m, bgthr), cls)
     print('concept  : lighter %.1f%%  darker %.1f%%  px %d (200 px local median)' % cover(c, cm))

@@ -65,8 +65,8 @@ def tex_plaster(n=512):
     return rgb
 
 
-PATCH_THR = float(os.environ.get('NHA_PATCH_THR', '0.72'))
-LIME_SRGB = (0.90, 0.77, 0.50)          # concept pale lime patch core (#F4E4C4 region), lighter than the ochre wall by ~+20 L
+PATCH_THR = float(os.environ.get('NHA_PATCH_THR', '1.05'))
+LIME_SRGB = (0.95, 0.86, 0.62)          # concept pale lime patch core (#F4E4C4 region), lighter than the ochre wall by ~+20 L
 
 
 def plaster_patch(n=512):
@@ -87,8 +87,11 @@ def tex_tile(n=256, seed=21):
     edge = np.exp(-v / 0.08)                                # darker lower edge / lip shadow
     top = np.clip((v - 0.60) / 0.40, 0, 1) * 0.12           # slightly lighter worn top
     wear = speckle(n, seed + 1, 0.02, 2)
-    m = 1.0 + AMP * (0.06 * streak + 0.05 * fbm(n, 6, seed + 5, aniso=(1.0, 0.12)) + 0.045 * fbm(n, 3, seed + 9) + 0.030 * fine - 0.16 * edge - 0.05 * wear) + top
-    return np.stack([m, m, m * (1 - AMP * 0.015 * streak)], -1)
+    m = 1.0 + AMP * (0.06 * streak + 0.05 * fbm(n, 6, seed + 5, aniso=(1.0, 0.12)) + 0.045 * fbm(n, 3, seed + 9) + 0.10 * fine - 0.035 * edge) + top
+    g = np.random.default_rng(seed + 77).normal(0, 1, (n, n)); g = (g + np.roll(g, 1, 0) + np.roll(g, 1, 1) + np.roll(np.roll(g, 1, 0), 1, 1)) / 2.0     # clay grain at the 8 px scale
+    m = m + 0.034 * AMP * g + 0.14 * AMP * fbm(n, 5, seed + 11) * np.clip(1.0 - 0.0 * g, 0, 1)
+    m = np.clip(m, 0.78, 1.20)                               # clean fired clay: gentle mottling only, no near-black patches (orchestrator r19)
+    return np.stack([m, m, m * (1 - 0.04 * np.clip(streak, -1, 1))], -1)
 
 
 MOSS_MUL = np.array([0.68, 1.40, 0.62]) if not os.environ.get('NO_MOSS') else np.ones(3)      # multiplier that turns the orange of tile / brick into olive (concept moss #92721D)

@@ -25,5 +25,5 @@ cx0, cx1, cy0, cy1 = bbox_core(cm); mx0, mx1, my0, my1 = bbox_core(mm)
 sc = (cx1 - cx0) / max(1, (mx1 - mx0)); print('concept door px %d x %d, model door px %d x %d, scale %.3f' % (cx1 - cx0, cy1 - cy0, mx1 - mx0, my1 - my0, sc))
 m2 = np.array(Image.fromarray(m).resize((int(m.shape[1] * sc), int(m.shape[0] * sc)), Image.LANCZOS)); mm2 = door_mask(m2)
 for nm, arr, mask in (('concept', c, cm), ('model', m2, mm2)):
-    f, nf, co, nc = ra.texture_scales(arr, mask)
+    f, nf, co, nc = ra.texture_scales(arr, mask, coarse=16)
     print('%-8s fine %s (%d windows)  coarse %s (%d windows)' % (nm, None if f is None else round(f, 2), nf, None if co is None else round(co, 2), nc))
