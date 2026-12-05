@@ -50,7 +50,7 @@ Checklist:
 **Mục tiêu:** có đủ hình ảnh và model cho M1 trước khi viết code.
 
 **Checkpoint vào:**
-- [x] GDD #2, #3 (danh mục công trình chốt danh sách) đã duyệt (`/design-review` 2026-12-05: APPROVED kèm concerns, `design/reviews/`; chờ chủ dự án xác nhận `unlock_cap` máy tuốt = 2)
+- [x] GDD #2, #3 (danh mục công trình chốt danh sách) đã duyệt (`/design-review` 2026-12-05: APPROVED kèm concerns, `design/reviews/`; `unlock_cap` máy tuốt = 2 đã chốt, D-028)
 - [x] Art bible §8: chuẩn texture vừa ngân sách; ADR-0003 Accepted (60 fps, D-012)
 
 **Checklist thoát:**
@@ -60,7 +60,7 @@ Checklist:
   - *Ghi chú 2026-12-05:* đã viết 57 spec ở `design/assets/specs/` (manifest `design/assets/asset-manifest.md`); chưa tích mục `/asset-spec` ở trên vì CH-ERA-ACCURACY chưa chạy và chủ dự án chưa duyệt spec.
 - [ ] Sprite 2D, icon, UI xuất đúng chuẩn art bible §7, §8
 - [ ] Model 3D: **hỏi chủ dự án trước mỗi đợt dùng credit Tripo**; rig và animation cho nhân vật và 4 NPC
-- [ ] Import thử vào Unity (cần ADR-0006 nếu dùng GLB và glTFast)
+- [ ] Import thử vào Unity (ADR-0006 Accepted, D-029: glTFast, chưa thêm meshopt)
 - [x] Sửa ảnh `upgraded.png`: Sửu đi hai chân, mặc áo
   - *Cập nhật (D-016):* đã dựng lại cảnh hoàng hôn và video 10 s (`design/concept/video/lang_may_m1a_10s.mp4`, animatic từ ảnh AI) từ `upgraded_one.png`/`sunset_one.png` đã qua CH-ERA. (`design/concept/scenes-v2/upgraded_v2.png`, 2026-12-05; chưa qua CH-ERA trên ảnh, `sunset.png` và video chưa dựng lại)
 

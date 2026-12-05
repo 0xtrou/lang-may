@@ -60,6 +60,8 @@ Mỗi ô là `cấp1 / cấp2 / cấp3`. Đơn vị: `tien`, `exp`, giây. *(gue
 
 **Đối chiếu 2026-12-05 (design-review):** `may_tuot_dap_chan.unlock_cap` hạ 3 → 2. Lý do: `the-chon-1-trong-3.md` quy tắc 11 và kịch bản E0 (story bible: Thân dựng máy đầu tiên) đòi bộ thẻ đầu ở `cap` 2 có 3 nhóm khác nhau gồm `may_moc`; với 3, ở `cap` 2 chỉ có `ruong_lua` (bản thứ hai) và `gian_muop`, không có `may_moc`. Chạy lại `sim_m1_economy.py` với đúng một thay đổi này: cấp 7 ở phút 8,0 (trước 7,0; mục tiêu 9,9), cấp 10 ở 17,0 (không đổi), cấp 15 ở 53 (trước 56; mục tiêu 59), đủ 12 ô ở 31,5 (trước 33). Mọi cấp 2–15 nằm trong −25% so với mục tiêu F3 (trước đổi: cấp 5 lệch −26% và cấp 7 lệch −29%, ngoài AC 11 của `cap-va-mo-o.md`; sau đổi lệch lớn nhất −22%). Không đổi `g_e`, `g_cost`, `cost_tien`, `output_*`. Chủ dự án xác nhận hoặc hoàn lại (câu hỏi 1 trong báo cáo review).
 
+**Chốt 2026-12-05 (D-028):** `may_tuot_dap_chan.unlock_cap` = 2 đã được chủ dự án duyệt (qua uỷ quyền). Các `unlock_cap` khác vẫn là giả định.
+
 **Kiểm tra thời đại (MB §2, §3):**
 
 | id | Ghi chú | Kết quả |
