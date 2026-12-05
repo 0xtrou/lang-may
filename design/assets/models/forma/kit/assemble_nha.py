@@ -44,8 +44,9 @@ def bx(name, sx, sy, sz, x, y, z0, colour, rough=0.9, bev=0.003, grp=G, cname=No
     w(f'{name} = box({sx:.4f}, {sy:.4f}, {sz:.4f}, z0={z0:.4f}, at=({x:.4f}, {y:.4f}, 0)) | bevel(all, {bev}, segs=2) | smooth(angle=70) | {mat(cname or name, colour, rough)} | group("{grp}")')
 
 
+PLX = XW                       # plinth outer half-width = wall outer face (concept: brick base flush with the plaster)
 # ------------------------------------------------------------------ plinth: mortar core + 5 courses of bricks + steps
-w(f'plcore = box(1.55, {PBK + PF:.3f}, {PZ}, z0=0, at=(0, {(PBK - PF) / 2:.4f}, 0)) | smooth(angle=70) | {mat("mortar", MORTAR, 0.95)} | group("{G}")')
+w(f'plcore = box({2 * (PLX - 0.025):.3f}, {PBK + PF:.3f}, {PZ}, z0=0, at=(0, {(PBK - PF) / 2:.4f}, 0)) | smooth(angle=70) | {mat("mortar", MORTAR, 0.95)} | group("{G}")')
 bpos = [[], [], [], []]; brot = [[], [], [], []]; bsc = [[], [], [], []]
 BL, BH, BD = 0.058, 0.0205, 0.025
 NC = 5
@@ -66,12 +67,12 @@ for c in range(NC):
     off = 0.5 * (BL + 0.004) * (c % 2)
     # front (y = -0.485) and back (y = +0.425): bricks along x
     for yy in (-(PF + 0.025), PBK + 0.025):
-        nx = int(1.60 / (BL + 0.004))
+        nx = int(2 * PLX / (BL + 0.004))
         for i in range(nx):
-            x = -0.80 + 0.5 * BL + i * (BL + 0.004) + off
-            if x > 0.80 - 0.5 * BL + 0.002: continue
+            x = -PLX + 0.5 * BL + i * (BL + 0.004) + off
+            if x > PLX - 0.5 * BL + 0.002: continue
             brick((x, yy, z), 0, k); k += 1
-    for xx in (-0.8125, 0.8125):
+    for xx in (-(PLX - 0.0125), PLX - 0.0125):
         ny = int((PBK + PF + 0.075) / (BL + 0.004))
         for i in range(ny):
             y = -(PF + 0.0375) + 0.5 * BL + i * (BL + 0.004) + off
@@ -87,12 +88,12 @@ for v in range(4):
 # steps (two treads, centred on the front, half the plinth width as in the concept): brick cores + brick-top slabs + front courses
 SW, SD = 0.80, 0.065
 YF0 = -(PF + 0.0375)                                              # plinth front face
-STEPS = ((YF0 - SD, YF0, 0.0735, 4), (YF0 - 2 * SD, YF0 - SD, 0.0380, 2))      # (y far, y near, top z, courses)
+STEPS = ((YF0 - SD, YF0, 0.0735, 2), (YF0 - 2 * SD, YF0 - SD, 0.0380, 1))      # (y far, y near, top z, courses)
 for si, (y0, y1, top, nco) in enumerate(STEPS):
     bx(f"stepcore{si}", SW, (y1 - y0), top - 0.008, 0.0, (y0 + y1) / 2, 0.0, BRICK[si], 0.9, 0.003, cname=f"stepb{si}")
     nsl = int(SW / (NSL_W + 0.004))
     for i in range(nsl):
-        bx(f"steptile{si}_{i}", SW / nsl - 0.004, (y1 - y0) - 0.002, 0.012, -SW / 2 + (i + 0.5) * SW / nsl, (y0 + y1) / 2, top - 0.012, FLOOR[i % 2], 0.85, 0.004, cname=f"floor{i % 2}")
+        bx(f"steptile{si}_{i}", SW / nsl - 0.004, (y1 - y0) - 0.002, 0.008, -SW / 2 + (i + 0.5) * SW / nsl, (y0 + y1) / 2, top - 0.008, FLOOR[i % 2], 0.85, 0.001, cname=f"floor{i % 2}")
 sp, sr, ss = [], [], []
 for si, (y0, y1, top, nco) in enumerate(STEPS):
     for c in range(nco):
@@ -109,21 +110,22 @@ NROW = 2
 PITCH_T = (PF - 0.25 + 0.0025) / NROW
 TLY = PITCH_T - 0.003
 TLX = 0.072
-nx = int(1.58 / (TLX + 0.003))
+FLX = PLX - 0.03
+nx = int(2 * FLX / (TLX + 0.003))
 rows_y = [-0.25 - 0.5 * PITCH_T - j * PITCH_T for j in range(NROW)]
 for j, y in enumerate(rows_y):
     for i in range(nx):
-        x = -0.79 + 0.5 * TLX + i * (TLX + 0.003)
-        if abs(x) > 0.79: continue
+        x = -FLX + 0.5 * TLX + i * (TLX + 0.003)
+        if abs(x) > FLX: continue
         if abs(x) > EBX - 0.02 and y > YF2 - 0.03: continue      # under the end-bay rooms
         v = int(h(i + j * 50, 31) * 2) % 2
         tp[v].append((x, y, PZ + 0.0)); tr[v].append((0, 0, 0)); ts[v].append((1.0, 1.0, 1.0))
-for i in range(int(1.65 / (NSL_W + 0.004))):
-    x = -0.825 + 0.5 * NSL_W + i * (NSL_W + 0.004)
-    if x > 0.825 - 0.5 * NSL_W + 0.002: continue
-    bx(f"nose{i}", NSL_W, NOSE, 0.013, x, -(PF + 0.0375) + 0.5 * NOSE, PZ, FLOOR[i % 2], 0.85, 0.004, cname=f"floor{i % 2}")
+for i in range(int(2 * PLX / (NSL_W + 0.003))):
+    x = -PLX + 0.5 * NSL_W + i * (NSL_W + 0.003)
+    if x > PLX - 0.5 * NSL_W + 0.002: continue
+    bx(f"nose{i}", NSL_W, NOSE, 0.006, x, -(PF + 0.0375) + 0.5 * NOSE, PZ, FLOOR[(i + 1) % 2], 0.85, 0.001, cname=f"floor{(i + 1) % 2}")
 for v in range(2):
-    w(f'_flt{v} = box({TLX}, {TLY:.4f}, 0.006) | bevel(all, 0.0012, segs=2) | smooth(angle=65) | {mat("floor%d" % v, FLOOR[v], 0.8)}')
+    w(f'_flt{v} = box({TLX}, {TLY:.4f}, 0.006) | bevel(all, 0.0008, segs=1) | smooth(angle=65) | {mat("floor%d" % v, FLOOR[v], 0.8)}')
     w(f'flt{v} = inst(_flt{v}, at={lst(tp[v])}, rot={lst(tr[v])}, scale={lst(ts[v])}, group="{G}")')
 
 # ------------------------------------------------------------------ walls (lime plaster) with door recesses
@@ -250,11 +252,11 @@ for sgn, nm in ((-1, "rf"), (1, "rb")):
     yy0 = YE if sgn < 0 else (YR + (YR - YE))
     sl_y = (YE + YR) / 2 if sgn < 0 else YR + (YR - YE) / 2
     sl_z = (ZE + ZR) / 2
-    w(f'{nm}deck = box(1.64, {SL + 0.02:.4f}, 0.014, z0=-0.014) | rot({math.degrees(TH) if sgn < 0 else -math.degrees(TH)}, 0, 0) | move(0, {sl_y:.4f}, {sl_z:.4f}) | {mat("deck", tuple(min(1.0, c * float(os.environ.get("NHA_DECK", "0.55"))) for c in (0.60, 0.30, 0.17)), 0.9)} | group("{G}")')
+    w(f'{nm}deck = box(1.64, {SL + 0.02:.4f}, 0.014, z0=-0.014) | rot({math.degrees(TH) if sgn < 0 else -math.degrees(TH)}, 0, 0) | move(0, {sl_y:.4f}, {sl_z:.4f}) | {mat("deck", tuple(min(1.0, c * float(os.environ.get("NHA_DECK", "0.70"))) for c in (0.60, 0.30, 0.17)), 0.9)} | group("{G}")')
 
 # tiles
-WT = 0.070
-CP = 0.074      # column pitch (concept: ~21 tiles across the slope, width : exposed length ~1.5 : 1)
+WT = 0.072
+CP = 0.0735      # column pitch (concept: ~21 tiles across the slope, width : exposed length ~1.5 : 1)
 n_arc = 32
 top = [(-WT / 2 + WT * i / n_arc, 0.0045 * (2 * i / n_arc - 1) ** 2) for i in range(n_arc + 1)]
 bot = [(x, y - 0.0042) for x, y in reversed(top)]
@@ -287,7 +289,7 @@ tp = [[[] for _ in range(4)] for _ in range(2)]; tr = [[[] for _ in range(4)] fo
 tpm = [[[] for _ in range(4)] for _ in range(2)]; trm = [[[] for _ in range(4)] for _ in range(2)]; tsm = [[[] for _ in range(4)] for _ in range(2)]      # moss tiles (texture 'ngoim')
 tpn = [[[] for _ in range(4)] for _ in range(2)]; trn = [[[] for _ in range(4)] for _ in range(2)]; tsn = [[[] for _ in range(4)] for _ in range(2)]
 NR, NCOL = 14, 22
-ROWP = 0.050        # concept: exposed length ~0.75 of the tile width
+ROWP = 0.060        # concept: exposed length ~0.75 of the tile width
 mossc = []
 for sgn in (-1, 1):
     for r in range(NR):
@@ -337,10 +339,10 @@ bm = []
 for i in range(130):
     sd = int(h(i, 71) * 4)
     t = h(i, 72)
-    if sd == 0: bm.append((-0.80 + 1.60 * t, -(PF + 0.032), 0.034 + 0.02 * h(i, 73), 0.5))
-    elif sd == 1: bm.append((0.82, -PF + (PBK + PF) * t, 0.034 + 0.02 * h(i, 73), 0.5))
-    elif sd == 2: bm.append((-0.82, -PF + (PBK + PF) * t, 0.034 + 0.02 * h(i, 73), 0.5))
-    else: bm.append((-0.80 + 1.60 * t, PBK + 0.03, 0.034 + 0.02 * h(i, 73), 0.5))
+    if sd == 0: bm.append((-PLX + 2 * PLX * t, -(PF + 0.040), 0.034 + 0.02 * h(i, 73), 0.5))
+    elif sd == 1: bm.append((PLX + 0.002, -PF + (PBK + PF) * t, 0.034 + 0.02 * h(i, 73), 0.5))
+    elif sd == 2: bm.append((-PLX - 0.002, -PF + (PBK + PF) * t, 0.034 + 0.02 * h(i, 73), 0.5))
+    else: bm.append((-PLX + 2 * PLX * t, PBK + 0.03, 0.034 + 0.02 * h(i, 73), 0.5))
 for ln in K._tuft_leaves("mossb", G, bm, 11, n=3):
     w(ln)
 for ln in K._tuft_leaves("mosst", G, mossc, 21, n=3):
