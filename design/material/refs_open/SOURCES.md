@@ -1,0 +1,23 @@
+# refs_open: ảnh tham khảo có giấy phép mở (2026-12-05)
+
+**Chỉ dùng nội bộ để tham khảo hình khối.** Không đưa vào game, không đăng; không đưa làm ảnh đầu vào cho sinh ảnh (art bible §9, CLAUDE.md luật 1). Mọi ảnh từ Wikimedia Commons; giấy phép và tác giả lấy từ API Commons (`imageinfo/extmetadata`) và đã đối chiếu tay ngày 2026-12-05. Ảnh đã được người viết mở xem trực tiếp (không chỉ đọc metadata). Bản tải là thumbnail 1280 px.
+
+**Không ảnh nào chụp trong 1993–97** (đều 2010–2022 trừ hiện vật bảo tàng); chỉ làm chứng cứ hình khối (mái, tường, sân, trang phục), không làm chứng cứ niên đại.
+
+| File | Ảnh gì | Trang nguồn | Giấy phép, tác giả | Dùng để trả lời |
+|---|---|---|---|---|
+| `ref_01_bike_carrying_fishtraps_used_from_1982_1.jpg` | Xe đạp chở đó (nơm) cá, hiện vật Bảo tàng Dân tộc học VN, nhãn ghi dùng 1982–1997 ở đồng bằng sông Hồng. Nền gạch lát trong phòng triển lãm. | <https://commons.wikimedia.org/wiki/File:Bike_carrying_fishtraps,_used_from_1982-1997_in_Red_River_delta_-_Vietnam_Museum_of_Ethnology_-_Hanoi,_Vietnam_-_DSC02593.JPG> | CC0; Daderot; 2014-08-03 | Đúng vùng và đúng thời theo nhãn bảo tàng (xe đạp tải đồ nông thôn 1982–97). Không trả lời câu hỏi nhà, áo. |
+| `ref_02_conglangduonglam_jpg.jpg` | Cổng làng cổ Đường Lâm (Sơn Tây, Hà Nội) ở xa, ao với bèo ở mép phải, đường nhựa; biển và xe máy hiện đại (2010). | <https://commons.wikimedia.org/wiki/File:CongLangDuongLam.jpg> | CC BY 3.0; Ngokhong; 2010-04-17 | Hạn chế: ảnh 2010 có biển hiện đại; chỉ dùng cho nhịp cổng làng và ao ven làng. |
+| `ref_03_cng_vo_lng_c_ng_lm_jpg.jpg` | Cổng làng Đường Lâm: hai trụ gạch, mái ngói dốc nhẹ, tường gạch thấp dọc đường; bên trái nhà tường vôi vàng và trắng, mái ngói đơn giản; gốc đa lớn (2013). | <https://commons.wikimedia.org/wiki/File:Cổng_vào_làng_cổ_Đường_Lâm.jpg> | CC BY-SA 3.0; <a href="//commons.wikimedia.org/wiki/User:B%C3%B9i_Th%E1%BB%A5y_%C4%90%C3%A0o_N; 2013-05-26 | Mái nhà dân và cổng **không có đầu đao**, bờ nóc thẳng. Có tường vôi vàng và trắng loang bên cạnh tường gạch. Hạn chế: 2013, làng cổ di sản. |
+| `ref_04_ferme_traditionnelle_du_delta_du_fleuve.jpg` | Nhà nông thôn đồng bằng sông Hồng bên sân: tường trát xám loang, khung cửa sơn vàng, chân tường vạch xanh lam, bậc thềm gạch, mái ngói chân mái đơn giản, rơm trên đất, xe đạp cũ, nhà phụ mái ngói rêu cửa gỗ (2010). | <https://commons.wikimedia.org/wiki/File:Ferme_traditionnelle_du_delta_du_fleuve_rouge_(4378063637).jpg> | CC BY 2.0; Jean-Pierre Dalbéra from P; 2010-01-29 | Mái thẳng, **không đầu đao**. Màu tường thực tế là xám loang kèm mảng vàng; vàng vôi ve `#E9C77E` là lựa chọn thẩm mỹ, nên thêm biến thể xám loang. Sân xi măng ở ảnh này; sân gạch xem ref_09. Hạn chế: 2010. |
+| `ref_09_nh_ng_lm_jpg.jpg` | Sân gạch đỏ lát ô, mép rêu, nhà gỗ mái ngói thấp mái đua rộng, chum sành, chậu nhựa (hiện đại) (2022, Đường Lâm). | <https://commons.wikimedia.org/wiki/File:Nhà_đường_lâm.jpg> | CC BY-SA 4.0; <a href="//commons.wikimedia.org/w/index.php?title=User:Bluehz&action=edit&redli; 2022-09-03 | Xác nhận **sân gạch đỏ** và mái ngói thấp, rêu mép. Hạn chế: nhà cổ (không đại diện nhà dân thường thập niên 90); chậu nhựa là đồ hiện đại, không dùng. |
+| `ref_10_repiquage_du_riz_dans_le_delta_du_fleuve.jpg` | Người cấy lúa: áo cánh nâu đen rộng, quần ống rộng xắn gấu, nón lá trắng ngà (2010, đồng bằng sông Hồng). | <https://commons.wikimedia.org/wiki/File:Repiquage_du_riz_dans_le_delta_du_fleuve_rouge_(4375829567).jpg> | CC BY 2.0; dalbera from Paris, France; 2010-01-29 | Áo cánh làm đồng thực tế **tối màu (nâu đen)**, rộng, quần ống rộng xắn. Hạn chế: 2010, không phải sơ mi; không trả lời câu hỏi sơ mi cộc tay. |
+
+## Đã loại sau khi xem ảnh
+- Bốn ảnh "Kiến trúc Đường Lâm tại Sơn Tây (3), (6), (8), (12)" (public domain): trông như một khu nghỉ dưỡng/du lịch mới dựng (tường đá ong ốp, biển "Xóm Nhỏ", cổng mới, hoa dâm bụt trồng cảnh), không phải làng ở thật; **không dùng**, kể cả làm cổng ngõ.
+- `Đường làng.jpg` (CC BY-SA 4.0): không tải được qua thumbnail.
+- Cối xay thóc Củ Chi (Nam Bộ), máy đập lúa Hồ Chí Minh (Nam Bộ), phơi thóc Ba Bể (miền núi, dân tộc thiểu số, MB §7): sai vùng.
+- Ảnh Edwin Moïse (miền Bắc 1986, 1989): chỉ "xin phép mới được tái bản", không có giấy phép mở. Có thể xin phép sau.
+
+## Còn thiếu (NOT FOUND: không tìm được nguồn có giấy phép dùng được)
+Ao làng, cầu ao, bờ gạch ao đồng bằng Bắc Bộ · cổng ngõ nhà (khác cổng làng) · máy tuốt lúa đạp chân · cối xay thóc kiểu Bắc Bộ (cần đẩy kéo hay tay quay) · gàu, nong, nia, giần sàng · sơ mi cộc tay và áo cánh ảnh tư liệu thập niên 90 · bù nhìn, chòi canh. Cách xử lý: xin ảnh từ Bảo tàng Dân tộc học VN hoặc Bảo tàng Hà Nội; xin phép tác giả (Moïse); hoặc chủ dự án cung cấp ảnh. Đến lúc đó các mục này vẫn là NOT ASSESSED ở cổng CH-ERA-ACCURACY.

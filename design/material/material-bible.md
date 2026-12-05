@@ -106,6 +106,7 @@
 | `objects_xe_dap.jpg` | Trẻ con với xe đạp | vnexpress.net (xem §2) | reference only |
 
 - Contact sheets passed to image generation: `refs_official/sheet_costume.jpg`, `refs_official/sheet_objects.jpg`.
+- **Đã thêm 2026-12-05:** `design/material/refs_open/` (6 ảnh Wikimedia Commons có giấy phép mở, kèm `SOURCES.md`: nhà nông thôn, sân gạch, cổng làng, người cấy lúa, xe đạp VME). Vẫn **thiếu** (xem `refs_open/SOURCES.md`): ao, cổng ngõ, nông cụ, sơ mi 90.
 - **Thiếu:** chưa có ảnh kiến trúc (nhà ba gian, đình, sân, cổng, giếng), xe máy giữa 90, loa truyền thanh, trang phục làm đồng thường ngày, công an xã. Các mục này chưa có ảnh tham khảo để đưa vào prompt.
 
 ## 7. Sensitivities
