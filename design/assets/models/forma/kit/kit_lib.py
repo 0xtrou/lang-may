@@ -206,8 +206,8 @@ def _spray(name, group, cx, cy, cz, n, seed, scale=1.0):
         a = 360 * (b + 0.5 * h(seed + b, 5)) / n
         pos.append((cx, cy, cz)); rot.append((-4 + 14 * h(seed + b, 6), 0, a))
         s = scale * (0.8 + 0.5 * h(seed + b, 7)); sc.append((s, s, s))
-    path = "bezier([(0,0,0),(0,0.025,0.04),(0,0.075,0.062),(0,0.140,0.045)], segs=5)"
-    return [f'_{name} = sweep([(0.030,0),(0,0.009),(-0.030,0),(0,-0.003)], {path}, scale_end=0.15) | smooth(angle=85) | {mat("frond", FROND, 0.85)}',
+    path = "bezier([(0,0,0),(0,0.025,0.04),(0,0.075,0.062),(0,0.140,0.045)], segs=12)"
+    return [f'_{name} = sweep([(0.030,0),(0.015,0.0075),(0,0.009),(-0.015,0.0075),(-0.030,0),(0,-0.003)], {path}, scale_end=0.15) | smooth(angle=85) | {mat("frond", FROND, 0.85)}',
             f'{name} = inst(_{name}, at={lst(pos)}, rot={lst(rot)}, scale={lst(sc)}, group="{group}")']
 
 
@@ -447,7 +447,7 @@ def kit_bui_co():
     for b in range(7):
         a = 360 * (b + 0.4 * h(b, 5)) / 7
         pos.append((0, 0, 0)); rot.append((10 + 22 * h(b, 6), 0, a)); sc.append(((0.75 + 0.5 * h(b, 7)),) * 3)
-    o.append(f'_bl = sweep([(0.016,0),(0,0.007),(-0.016,0),(0,-0.003)], bezier([(0,0,0),(0,0.006,0.035),(0,0.025,0.065),(0,0.060,0.075)], segs=4), scale_end=0.22) | smooth(angle=85) | {mat("co", (0.50, 0.76, 0.26), 0.85)}')
+    o.append(f'_bl = sweep([(0.016,0),(0.008,0.0056),(0,0.007),(-0.008,0.0056),(-0.016,0),(0,-0.003)], bezier([(0,0,0),(0,0.006,0.035),(0,0.025,0.065),(0,0.060,0.075)], segs=10), scale_end=0.22) | smooth(angle=85) | {mat("co", (0.50, 0.76, 0.26), 0.85)}')
     o.append(f'bl = inst(_bl, at={lst(pos)}, rot={lst(rot)}, scale={lst(sc)}, group="{g}")')
     return "\n".join(o)
 
@@ -461,11 +461,11 @@ def kit_cay_la_to():
         a = 360 * (b + 0.35 * h(b, 15)) / 4
         pos.append((0, 0, 0.022)); rot.append((-(40 + 14 * h(b, 16)), 0, a)); sc.append(((0.85 + 0.3 * h(b, 17)),) * 3)
     # stems
-    o.append(f'_st = sweep([(0.004,0),(0,0.004),(-0.004,0),(0,-0.004)], bezier([(0,0,0),(0,0.002,0.015),(0,0.008,0.030),(0,0.016,0.040)], segs=2), scale_end=0.9) | smooth(angle=85) | {mat("cuong", (0.360, 0.560, 0.200), 0.85)}')
+    o.append(f'_st = sweep([(0.004,0),(0.0028,0.0028),(0,0.004),(-0.0028,0.0028),(-0.004,0),(-0.0028,-0.0028),(0,-0.004),(0.0028,-0.0028)], bezier([(0,0,0),(0,0.002,0.015),(0,0.008,0.030),(0,0.016,0.040)], segs=8), scale_end=0.9) | smooth(angle=85) | {mat("cuong", (0.360, 0.560, 0.200), 0.85)}')
     o.append(f'st = inst(_st, at={lst([(0, 0, 0)] * 4)}, rot={lst([(-(40 + 14 * h(b, 16)) * 0.0, 0, 360 * (b + 0.35 * h(b, 15)) / 4) for b in range(4)])}, group="{g}")')
     # oval leaf with a V fold (vein): wide in the middle, round ends
-    path = "bezier([(0,0,0),(0,0.006,0.026),(0,0.026,0.052),(0,0.062,0.060)], segs=5)"
-    o.append(f'_lt1 = sweep([(0.012,0),(0,0.005),(-0.012,0),(0,0.002)], {path}, scale_end=2.4) | smooth(angle=85) | {mat("lato", (0.420, 0.690, 0.230), 0.85)}')
+    path = "bezier([(0,0,0),(0,0.006,0.026),(0,0.026,0.052),(0,0.062,0.060)], segs=12)"
+    o.append(f'_lt1 = sweep([(0.012,0),(0.006,0.004),(0,0.005),(-0.006,0.004),(-0.012,0),(0,0.002)], {path}, scale_end=2.4) | smooth(angle=85) | {mat("lato", (0.420, 0.690, 0.230), 0.85)}')
     o.append(f'lt = inst(_lt1, at={lst([(p[0], p[1], 0.036) for p in pos])}, rot={lst(rot)}, scale={lst(sc)}, group="{g}")')
     return "\n".join(o)
 
@@ -500,9 +500,9 @@ ROM_C = (0.910, 0.761, 0.416); ROM_D = (0.780, 0.620, 0.320)
 
 def _straw_strands(name, g, pts, rots, scs, col=ROM_C, length=0.05, droop=True):
     """Instanced straw strands (soft pointed blades), drooping outward and down when droop else upright."""
-    path = (f"bezier([(0,0,0),(0,0.008,0.002),(0,0.016,-0.012),(0,0.020,-{length:.3f})], segs=3)" if droop
-            else f"bezier([(0,0,0),(0,0.002,{length * 0.4:.3f}),(0,0.006,{length * 0.8:.3f}),(0,0.012,{length:.3f})], segs=3)")
-    return [f'_{name} = sweep([(0.0075,0),(0,0.0045),(-0.0075,0)], {path}, scale_end=0.15) | smooth(angle=85) | {mat("rom", col, 0.9)}',
+    path = (f"bezier([(0,0,0),(0,0.008,0.002),(0,0.016,-0.012),(0,0.020,-{length:.3f})], segs=8)" if droop
+            else f"bezier([(0,0,0),(0,0.002,{length * 0.4:.3f}),(0,0.006,{length * 0.8:.3f}),(0,0.012,{length:.3f})], segs=8)")
+    return [f'_{name} = sweep([(0.0075,0),(0.0038,0.0036),(0,0.0045),(-0.0038,0.0036),(-0.0075,0),(0,-0.0010)], {path}, scale_end=0.15) | smooth(angle=85) | {mat("rom", col, 0.9)}',
             f'{name} = inst(_{name}, at={lst(pts)}, rot={lst(rots)}, scale={lst(scs)}, group="{g}")']
 
 
