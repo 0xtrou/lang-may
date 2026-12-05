@@ -144,3 +144,4 @@ Công trình **không có xương** (ADR-0003). Mọi chuyển động là trans
   6. LOD1 ≈ 35%;
   7. xuất FBX;
   8. import Unity.
+- 2026-12-05: chủ dự án chê model Tripo xấu ("model 3d này xấu quá") và chọn dựng model bằng code với Forma (https://github.com/wrong-nebula/forma, npm `forma-3d`, công cụ ngoài, không phải package Unity). Bản nháp đầu: `design/assets/models/forma/struct_ruonglua_lv1.forma` (nền đất bo tròn, bờ cỏ, bùn, mặt nước, 150 lá lúa instanced, cọc tre có đốt). Việc dựng tiếp giao cho phiên cloud thiết kế Forma, orchestrator quản lý.
