@@ -217,6 +217,16 @@ python3 -I .claude/skills/forma-asset-pipeline/scripts/render_asset.py <asset>.g
     bright blade creases and pale water in close-ups (rice lv1 v7, lv2).
   - If you see white speckles, first check the render line for the keying note and compare with
     `--bg raw`, before changing the model. Never change `viewer_standard.html`.
+- **Know the render noise floor.** Two renders of the same GLB are not identical: in M1a, 22% of
+  pixels differed, with mean dE about 1.1 and p95 about 4.5. A before/after check finer than that
+  cannot be measured from renders. To prove a refactor changed nothing, compare the GLBs:
+  - each material's baseColorFactor;
+  - the triangles.
+
+  Use renders only as a second check.
+- **Don't name a cause you have not tested.** "Too dark because of the gamma bug" was wrong: the
+  colour literals had been tuned against the bug, so removing it changed nothing on screen. State
+  the measured difference; name a cause only after changing it and re-measuring.
 - **Render after every export.** The review refuses a render older than its GLB (NOT ASSESSED).
 - Exit code 2 means the render failed. Report NOT ASSESSED, not an old image.
 
