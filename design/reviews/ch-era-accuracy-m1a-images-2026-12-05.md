@@ -18,3 +18,19 @@ Hàng rào tre, tường rào gạch, trụ cổng có mũ, cổng tre (MB `[uns
 
 ## Điều kiện
 Ảnh concept chỉ để tham khảo nội bộ; chưa được ship hay đăng. Chạy lại cổng trên ảnh mới nếu sinh lại bất kỳ ảnh nào.
+
+---
+
+## Vòng 2 (orchestrator, cùng ngày): 12 ảnh sinh lại, agent `cultural-historian` xem thật
+Verdict: **CONCERNS (phong cách/spec và cắt may áo; không lỗi thời đại, không lẫn Trung/Nhật)**. OK: struct_ruongmau_lv1, struct_ganmuop_lv1 và lv2, struct_vuonchuoi_lv1–3, ui_icon_tien (xấp giấy trơn buộc lạt, không mệnh giá, chân dung, chữ, sao, hoa văn, lá). Công trình đứng riêng, không kèm nhà hay tường: đạt.
+
+| Ảnh | Phát hiện | Xử lý |
+|---|---|---|
+| struct_ruonglua_lv1 | bờ ruộng giống tường đá | **Sinh lại** (bờ đất cỏ, một cọc tre góc); tự xem: đạt |
+| env_odat_trong_01 | dấu "+" nổi như thập tự, cọc cao như võ đài, đất đỏ laterite | **Sinh lại** (luống song song, dấu "+" chìm nông, cọc thấp); tự xem: dấu "+" vẫn đọc như chữ thập và cọc vẫn cao, **chấp nhận vì art bible §4 đòi dấu "+"**; đề xuất đổi sang vạch ô vuông nếu thấy phân vân; đất đỏ vs phù sa nâu xám `[unsourced]` |
+| struct_ruongmau_lv2 | có hàng rào tre buộc lạt (trái "no fence panels") | Giữ: cọc giàn cho khoai; chủ dự án quyết |
+| struct_ganmuop_lv1 | quả mướp hơi ngắn giống bí | Ghi nhận; spec yêu cầu quả dài mảnh |
+| char_nguoichoi_nam, _nu | nút vải tròn (không phải khuy cài kiểu Tàu) ✔, cổ tròn thấp ✔, tay dài ✔; **viền nẹp, xẻ tà và dép quai khoét chữ H gợi đường phục/dép hiệu**; áo nam nâu đất chìm trên đất đỏ và gần Sửu; áo nữ hơi tím | **Sinh lại cả hai**: cổ tròn trơn không viền, nút bọc phẳng, không xẻ tà, dép quai ngang trơn, áo nam nâu vàng sáng hơn, áo nữ xanh xám (không tím), quần nữ nâu đen. Tự xem: đạt (áo nam giờ giống henley ba nút; cắt may vẫn `[unsourced]`) |
+
+**NOT ASSESSED**: cắt may áo cánh trẻ 1993–97 và khuy vải (MB `[unsourced]`, `ref_10` là áo làm đồng 2010); dáng dép Tiền Phong; đất đỏ vs phù sa; hình mướp; ao và bờ ruộng đồng bằng.
+Các ảnh sinh lại ở vòng này chưa qua lần agent thứ hai (chỉ tự xem).
