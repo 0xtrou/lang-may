@@ -13,10 +13,10 @@ G = "base"
 w = out.append
 
 PZ = 0.095                  # plinth top
-ZW = PZ + float(os.environ.get('NHA_WALL', '0.44'))   # wall top
-TH = math.radians(float(os.environ.get('NHA_PITCH', '28')))     # roof pitch
+ZW = PZ + float(os.environ.get('NHA_WALL', '0.38'))   # wall top
+TH = math.radians(float(os.environ.get('NHA_PITCH', '24')))     # roof pitch
 ZE = ZW + 0.010             # eave z
-FY, BY = -0.25, float(os.environ.get('NHA_BY', '0.40'))        # front / back wall outer planes (deeper house: the concept gable is ~17% of the object width)
+FY, BY = -0.25, float(os.environ.get('NHA_BY', '0.62'))        # front / back wall outer planes (deeper house: the concept gable is ~17% of the object width)
 PBK = BY + 0.05             # plinth back edge
 YE = float(os.environ.get('NHA_YE', '-0.34'))   # front eave y (a short overhang keeps the facade out of the eave shadow)
 YR = (YE + BY + 0.10) / 2   # ridge y (back eave 0.10 beyond the back wall)
@@ -112,7 +112,7 @@ for v in range(2):
     w(f'flt{v} = inst(_flt{v}, at={lst(tp[v])}, rot={lst(tr[v])}, scale={lst(ts[v])}, group="{G}")')
 
 # ------------------------------------------------------------------ walls (lime plaster) with door recesses
-DW, DH = 0.170, 0.380     # concept: double door ~0.52 of the bay pitch, door height ~94% of the wall height
+DW, DH = float(os.environ.get('NHA_DW', '0.140')), 0.380     # concept: double door ~0.52 of the bay pitch, door height ~94% of the wall height
 BAYX = (-0.3667, 0.0, 0.3667)
 SDX = (-0.66, 0.66)
 SDW = 0.100
@@ -252,11 +252,14 @@ for i, px in enumerate(PX):
     z0 = PZ + hb
     prof = [(0, 0), (r0 * 1.05, 0), (r0 * 1.04, 0.004), (r0, 0.012), (r1 * 1.02, beam_z - z0 - 0.020), (r1 * 1.12, beam_z - z0 - 0.012), (r1 * 1.12, beam_z - z0 - 0.006), (0, beam_z - z0 - 0.006)]
     w(f'pil{i} = revolve([{",".join("(%.4f,%.4f)" % p for p in prof)}], segs=20) | smooth(angle=60) | move({px}, {PYF}, {z0}) | {mat("wood", WOOD, 0.8)} | group("{G}")')
-bx("xa", 1.62, 0.040, 0.034, 0.0, PYF, beam_z - 0.006, (0.52, 0.30, 0.16), 0.85, 0.004, cname="woodbeam")
-bx("xb", 1.62, 0.030, 0.026, 0.0, PYF - 0.032, ZW - 0.012, WOOD_D, 0.85, 0.003, cname="woodbeam")
-cpoly = "[(0,0),(-0.085,0),(-0.085,0.018),(-0.050,0.026),(-0.020,0.046),(0,0.050)]"
-for i, px in enumerate(PX):
-    w(f'corb{i} = extrude2d({cpoly}, 0, 0.022) | rot(90, 0, 0) | rot(0, 0, 90) | move({px - 0.011}, {PYF - 0.020}, {beam_z - 0.050}) | {mat("woodbeam", WOOD_D, 0.85)} | group("{G}")')
+# one thin porch beam directly under the eave (concept: a single dark line), and 6 small stepped corbels, symmetric about the centre line:
+# two at the end-bay outer corners, two on the thin posts, two on the big pillars (concept probe: ~30 x 38 px of the 1536 px image = 0.021 x 0.027 of the object width)
+bx("xa", 1.62, 0.030, 0.026, 0.0, PYF, beam_z - 0.004, (0.52, 0.30, 0.16), 0.85, 0.003, cname="woodbeam")
+CORB_W, CORB_D, CORB_H = 0.050, 0.028, 0.062
+cpoly = f"[(0,0),(-{CORB_D},0),(-{CORB_D},0.012),(-{CORB_D * 0.65:.4f},0.012),(-{CORB_D * 0.65:.4f},0.034),(-{CORB_D * 0.3:.4f},0.034),(-{CORB_D * 0.3:.4f},0.052),(0,{CORB_H})]"
+CORBELS = [(-(XW - 0.045), YF2), ((XW - 0.045), YF2)] + [(sx * 0.53, PYF - 0.020) for sx in (-1, 1)] + [(sx * 0.1833, PYF - 0.025) for sx in (-1, 1)]
+for i, (cx_, cy_) in enumerate(CORBELS):
+    w(f'corb{i} = extrude2d({cpoly}, -{CORB_W / 2}, {CORB_W / 2}) | rot(90, 0, 0) | rot(0, 0, 90) | move({cx_:.4f}, {cy_:.4f}, {beam_z - 0.004 - CORB_H + 0.0:.4f}) | {mat("woodbeam", WOOD_D, 0.85)} | group("{G}")')
 
 # ------------------------------------------------------------------ roof: deck, rafter ends, fascia, tiles (4 colours), ridge cap, moss
 SL = (ZR - ZE) / math.sin(TH)        # slope length from the eave edge to the ridge
@@ -265,7 +268,7 @@ for sgn, nm in ((-1, "rf"), (1, "rb")):
     yy0 = YE if sgn < 0 else (YR + (YR - YE))
     sl_y = (YE + YR) / 2 if sgn < 0 else YR + (YR - YE) / 2
     sl_z = (ZE + ZR) / 2
-    w(f'{nm}deck = box(1.60, {SL + 0.02:.4f}, 0.014, z0=-0.014) | rot({math.degrees(TH) if sgn < 0 else -math.degrees(TH)}, 0, 0) | move(0, {sl_y:.4f}, {sl_z:.4f}) | {mat("deck", (0.60, 0.30, 0.17), 0.9)} | group("{G}")')
+    w(f'{nm}deck = box(1.64, {SL + 0.02:.4f}, 0.014, z0=-0.014) | rot({math.degrees(TH) if sgn < 0 else -math.degrees(TH)}, 0, 0) | move(0, {sl_y:.4f}, {sl_z:.4f}) | {mat("deck", (0.60, 0.30, 0.17), 0.9)} | group("{G}")')
 
 # tiles
 WT = 0.070
@@ -295,8 +298,8 @@ mpad = []     # moss cushions on the tile lips of the low rows
 for sgn in (-1, 1):
     for r in range(NR):
         for c in range(NCOL):
-            cx = -0.80 + CP / 2 + c * CP + (CP / 2 if r % 2 else 0.0)
-            if cx > 0.80 - CP / 2 + 1e-6: continue
+            if r % 2 == 0 and c >= 21: continue                                  # even rows: 21 tiles, centred; odd rows: 22 tiles, centred
+            cx = (c - 10) * CP if r % 2 == 0 else (c - 10.5) * CP
             v_ = 0.012 + r * ROWP + (h(r * 40 + c, 5) - 0.5) * 0.002
             if v_ > SL - 0.040: continue
             if sgn < 0:
@@ -335,10 +338,10 @@ for si_, side in enumerate(("f", "b")):
 
 # ridge cap: half-round tiles with a raised lip, along the ridge
 w(f'_ridge = {K.hcyl(0.036, 0.120, "x", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.05, z0=0, at=(0, 0, 0))) | smooth(angle=65) | {mat("ngoi4", TILE[1], 0.75)}')
-rp = [(-0.80 + 0.062 + i * 0.1155, YR, ZR + 0.004) for i in range(14)]
+rp = [((i - 6.5) * 0.1155, YR, ZR + 0.004) for i in range(14)]
 w(f'ridge = inst(_ridge, at={lst(rp)}, rot={lst([(0, 0, 0)] * len(rp))}, scale={lst([(1.0, 1.0, 1.0)] * len(rp))}, group="{G}")')
 w(f'_rlip = {K.hcyl(0.041, 0.012, "x", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.06, z0=0, at=(0, 0, 0))) | smooth(angle=65) | {mat("ngoi5", TILE[2], 0.75)}')
-lp = [(-0.80 + 0.004 + i * 0.1155, YR, ZR + 0.004) for i in range(15)]
+lp = [((i - 7) * 0.1155, YR, ZR + 0.004) for i in range(15)]
 w(f'rlip = inst(_rlip, at={lst(lp)}, rot={lst([(0, 0, 0)] * len(lp))}, scale={lst([(1.0, 1.0, 1.0)] * len(lp))}, group="{G}")')
 
 # moss: tufts at the lower tile rows and on the brick feet
