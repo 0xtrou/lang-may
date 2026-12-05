@@ -176,6 +176,49 @@ class Report:
         return max((r["verdict"] for r in self.rows), key=RANK.get)
 
 
+def lch_words(la, lb):
+    """Lightness, chroma and hue difference of model (lb) against concept (la), plus plain words.
+
+    Warm materials under the standard sun read more orange than their sRGB value
+    suggests; these words say which way the model is off so the fix goes the right way.
+    """
+    ca, cb = float(np.hypot(*la[1:])), float(np.hypot(*lb[1:]))
+    ha = float(np.degrees(np.arctan2(la[2], la[1])))
+    hb = float(np.degrees(np.arctan2(lb[2], lb[1])))
+    dh = (hb - ha + 180) % 360 - 180          # + = toward yellow/green, - = toward red/orange (for warm hues)
+    dL = float(lb[0] - la[0])
+    w = []
+    if abs(dL) >= 4:
+        w.append("lighter" if dL > 0 else "darker")
+    if abs(cb - ca) >= 5:
+        w.append("more saturated" if cb > ca else "duller")
+    if abs(dh) >= 6 and min(ca, cb) >= 8:
+        w.append("hue toward yellow/green" if dh > 0 else "hue toward red/orange")
+    return {"dC": cb - ca, "dh": dh, "words": ", ".join(w) or "close"}
+
+
+def silhouette_sides(cm, mm, min_share=0.03):
+    """Share of concept-only and model-only pixels in each outer third of the box."""
+    h, w = cm.shape
+    total = max((cm | mm).sum(), 1)
+    sides = {"top": (slice(0, h // 3), slice(None)), "bottom": (slice(2 * h // 3, h), slice(None)),
+             "left": (slice(None), slice(0, w // 3)), "right": (slice(None), slice(2 * w // 3, w))}
+    miss, extra = {}, {}
+    for k, s in sides.items():
+        miss[k] = float((cm[s] & ~mm[s]).sum()) / total
+        extra[k] = float((mm[s] & ~cm[s]).sum()) / total
+    fmt = lambda d: ", ".join(f"{k} {v * 100:.0f}%" for k, v in sorted(d.items(), key=lambda kv: -kv[1]) if v >= min_share) or "none"
+    text = f"concept-only: {fmt(miss)} | model-only: {fmt(extra)}"
+    big_miss = [k for k, v in miss.items() if v >= 2 * min_share]
+    big_extra = [k for k, v in extra.items() if v >= 2 * min_share]
+    hint = ""
+    if big_miss:
+        hint += f"model is missing shape at the {', '.join(big_miss)} (the concept is bigger or taller there). "
+    if big_extra:
+        hint += f"model has extra shape at the {', '.join(big_extra)}."
+    return {"text": text, "hint": hint.strip()}
+
+
 def pct(a, b):
     return round(100.0 * (b - a) / max(a, 1.0), 1)
 
@@ -303,6 +346,12 @@ def run(cfg, out):
     if v == FAIL:
         rep.fixes.append(f"Silhouette IoU {iou:.2f}: see silhouette.png; red = concept only (missing in model), "
                          "blue = model only (extra in model).")
+    # where the mismatch sits, in words, so nobody has to guess "too big" vs "too small" from the picture
+    where = silhouette_sides(cm, mm)
+    rep.add("silhouette", "mismatch by side (share of box)", where["text"], "info", INFO,
+            "concept-only = model is missing shape there; model-only = model has extra shape there")
+    if where["hint"]:
+        rep.fixes.append("Silhouette by side: " + where["hint"])
     asp_c = ch / cw
     asp_m = (mb[3] - mb[1]) / (mb[2] - mb[0])
     atol = cfg.get("aspect_tol_pct", 10)
@@ -362,14 +411,15 @@ def run(cfg, out):
         v = (PASS if ok else FAIL) if gate else INFO
         hexa = "#" + "".join(f"{int(c):02X}" for c in ta)
         hexb = "#" + "".join(f"{int(c):02X}" for c in tb)
+        lch = lch_words(la, lb)
         rep.add("colour", name, f"concept {hexa} model {hexb}", f"dE <= {de_max}, |dL| <= {dl_max}", v,
-                f"dE {dE:.1f}, dL {dL:+.1f}, R,G,B % {diffs}" + ("" if gate else " (info only: " + spec.get("why", "not gated") + ")"))
+                f"dE {dE:.1f}, dL {dL:+.1f}, dC {lch['dC']:+.1f}, dh {lch['dh']:+.0f} deg ({lch['words']}), "
+                f"R,G,B % {diffs}" + ("" if gate else " (info only: " + spec.get("why", "not gated") + ")"))
         if v == FAIL:
             if abs(dL) > dl_max:
-                hint = f"make it {'brighter' if dL < 0 else 'darker'} (dL {dL:+.1f})"
+                hint = f"make it {'brighter' if dL < 0 else 'darker'} (dL {dL:+.1f}); model reads {lch['words']}"
             else:
-                ca_, cb_ = np.hypot(*la[1:]), np.hypot(*lb[1:])
-                hint = f"fix hue/saturation (chroma concept {ca_:.0f}, model {cb_:.0f})"
+                hint = f"model reads {lch['words']}: fix hue/saturation (dC {lch['dC']:+.1f}, dh {lch['dh']:+.0f} deg)"
             rep.fixes.append(f"{name}: model {hexb} vs concept {hexa}: {hint}. Edit the sRGB value in kit_lib "
                              "(mat() converts to linear), never the viewer.")
         # where the class sits and how big it is, in foreground-box units
