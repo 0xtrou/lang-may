@@ -18,7 +18,7 @@ TH = math.radians(float(os.environ.get('NHA_PITCH', '26')))     # roof pitch
 ZE = ZW + 0.010             # eave z
 FY, BY = -0.25, float(os.environ.get('NHA_BY', '0.45'))        # front / back wall outer planes (deeper house: the concept gable is ~17% of the object width)
 PBK = BY + 0.05             # plinth back edge
-EXT = float(os.environ.get('NHA_EXT', '0.0'))   # deeper terrace in front: the concept's floor + steps band below the doors is 0.40 of the object height (model r6: 0.28)
+EXT = float(os.environ.get('NHA_EXT', '0.07'))   # deeper terrace in front: the concept's floor + steps band below the doors is 0.40 of the object height (model r6: 0.28)
 PF = 0.46 + EXT             # plinth front distance from y = 0
 YE = float(os.environ.get('NHA_YE', '-0.34'))   # front eave y (a short overhang keeps the facade out of the eave shadow)
 YR = (YE + BY + 0.10) / 2   # ridge y (back eave 0.10 beyond the back wall)
@@ -56,8 +56,8 @@ def brick(side_pos, rz, k, jit=0.0):
     v = int(h(k, 7) * 3) % 3
     c0 = int(side_pos[2] / (PZ / NC))
     if (c0 == 0 and h(k, 17) > 0.40) or (c0 == 1 and h(k, 17) > 0.80): v = 3      # moss variant on the foot courses (texture 'brickm')
-    side_pos = (side_pos[0] + (h(k, 13) - 0.5) * 0.0015, side_pos[1] + (h(k, 14) - 0.5) * 0.0015, side_pos[2] + (h(k, 15) - 0.5) * 0.0008)
-    bpos[v].append(side_pos); brot[v].append((0, 0, rz + (h(k, 8) - 0.5) * 1.2)); bsc[v].append((0.97 + h(k, 9) * 0.06, 0.95 + 0.1 * h(k, 16), 0.96 + (h(k, 10)) * 0.06))
+    side_pos = (side_pos[0] + (h(k, 13) - 0.5) * 0.0006, side_pos[1] + (h(k, 14) - 0.5) * 0.0006, side_pos[2])
+    bpos[v].append(side_pos); brot[v].append((0, 0, rz + (h(k, 8) - 0.5) * 0.3)); bsc[v].append((0.985 + h(k, 9) * 0.03, 1.0, 0.985 + h(k, 10) * 0.03))
 
 
 k = 0
@@ -72,46 +72,56 @@ for c in range(NC):
             if x > 0.80 - 0.5 * BL + 0.002: continue
             brick((x, yy, z), 0, k); k += 1
     for xx in (-0.8125, 0.8125):
-        ny = int((PBK + PF) / (BL + 0.004))
+        ny = int((PBK + PF + 0.075) / (BL + 0.004))
         for i in range(ny):
-            y = -PF + 0.5 * BL + i * (BL + 0.004) + off
-            if y > PBK - 0.5 * BL: continue
+            y = -(PF + 0.0375) + 0.5 * BL + i * (BL + 0.004) + off
+            if y > PBK + 0.0375 - 0.5 * BL: continue
             brick((xx, y, z), 90, k); k += 1
+# porch nosing: a row of flat bricks along the front edge of the terrace (concept: thick bull-nose border)
+NOSE = 0.035
+for i in range(int(1.65 / (BL + 0.004))):
+    x = -0.825 + 0.5 * BL + i * (BL + 0.004)
+    if x > 0.825 - 0.5 * BL + 0.002: continue
+    v = int(h(i, 41) * 3) % 3
+    bpos[v].append((x, -(PF + 0.0375) + 0.5 * NOSE, PZ + 0.0065)); brot[v].append((0, 0, 0)); bsc[v].append((1.0, NOSE / BD, 0.62))
 for v in range(4):
     w(f'_brk{v} = box({BL}, {BD}, {BH}) | bevel(all, 0.0010, segs=3) | smooth(angle=65) | {mat("brick%d" % v if v < 3 else "brickm1", BRICK[min(v, 2) if v < 3 else 1], 0.9)}')
     w(f'brk{v} = inst(_brk{v}, at={lst(bpos[v])}, rot={lst(brot[v])}, scale={lst(bsc[v])}, group="{G}")')
 
-# steps (two treads, centred on the front, width 0.52): brick cores + tile slabs
-for si, (y0, y1, top) in enumerate(((-(PF + 0.085), -(PF + 0.025), 0.0735), (-(PF + 0.145), -(PF + 0.085), 0.0420))):
-    bx(f"stepcore{si}", 0.52, y0 - y1 if False else (y1 - y0), top - 0.008, 0.0, (y0 + y1) / 2, 0.0, BRICK[si], 0.9, 0.003, cname=f"stepb{si}")
-    nsl = 8
+# steps (two treads, centred on the front, half the plinth width as in the concept): brick cores + brick-top slabs + front courses
+SW, SD = 0.80, 0.065
+YF0 = -(PF + 0.0375)                                              # plinth front face
+STEPS = ((YF0 - SD, YF0, 0.0735, 4), (YF0 - 2 * SD, YF0 - SD, 0.0380, 2))      # (y far, y near, top z, courses)
+for si, (y0, y1, top, nco) in enumerate(STEPS):
+    bx(f"stepcore{si}", SW, (y1 - y0), top - 0.008, 0.0, (y0 + y1) / 2, 0.0, BRICK[si], 0.9, 0.003, cname=f"stepb{si}")
+    nsl = int(SW / (BL + 0.004))
     for i in range(nsl):
-        bx(f"steptile{si}_{i}", 0.52 / nsl - 0.004, (y1 - y0) - 0.004, 0.008, -0.26 + (i + 0.5) * 0.52 / nsl, (y0 + y1) / 2, top - 0.008, FLOOR[i % 2], 0.85, 0.0018, cname=f"floor{i % 2}")
-# step front courses
+        bx(f"steptile{si}_{i}", SW / nsl - 0.004, (y1 - y0) - 0.004, 0.008, -SW / 2 + (i + 0.5) * SW / nsl, (y0 + y1) / 2, top - 0.008, FLOOR[i % 2], 0.85, 0.0018, cname=f"floor{i % 2}")
 sp, sr, ss = [], [], []
-for si, (yf, top) in enumerate(((-(PF + 0.145), 0.0420), (-(PF + 0.085), 0.0735))):
-    nco = 2 if si == 1 else 3
+for si, (y0, y1, top, nco) in enumerate(STEPS):
     for c in range(nco):
-        for i in range(9):
-            sp.append((-0.26 + 0.5 * BL + i * (BL + 0.004) + 0.5 * (BL + 0.004) * (c % 2) - (BL + 0.004) * (1 if c % 2 else 0) * 0, yf - 0.002, (c + 0.5) * (top - 0.008) / nco))
-            sr.append((0, 0, (h(c * 9 + i + si * 40, 21) - 0.5) * 1.2)); ss.append((1.0, 0.8, (top - 0.008) / nco / BH * 0.96))
-sp = [p for p in sp if abs(p[0]) < 0.26]
+        for i in range(int(SW / (BL + 0.004)) + 1):
+            x = -SW / 2 + 0.5 * BL + i * (BL + 0.004) + 0.5 * (BL + 0.004) * (c % 2)
+            if abs(x) > SW / 2 - 0.5 * BL + 0.002: continue
+            sp.append((x, y0 - 0.002, (c + 0.5) * (top - 0.008) / nco)); sr.append((0, 0, 0)); ss.append((1.0, 0.8, (top - 0.008) / nco / BH * 0.96))
 w(f'_brks = box({BL}, {BD}, {BH}) | bevel(all, 0.0010, segs=3) | smooth(angle=65) | {mat("brick0", BRICK[0], 0.9)}')
-w(f'stfr = inst(_brks, at={lst(sp)}, rot={lst(sr[:len(sp)])}, scale={lst(ss[:len(sp)])}, group="{G}")')
+w(f'stfr = inst(_brks, at={lst(sp)}, rot={lst(sr)}, scale={lst(ss)}, group="{G}")')
 
-# terrace floor tiles (square, glazed-clay orange) on the plinth top in front of the front wall
+# terrace floor: square tiles in 4 rows from the front wall to the nosing (no bare strip under the doors)
 tp, tr, ts, tv = [[] for _ in range(4)], [[] for _ in range(4)], [[] for _ in range(4)], 0
-TL = 0.0575
-nx = int(1.58 / (TL + 0.004)); ny = int((FY - (-0.485) - 0.004 + 0.0) / 1)  # placeholder
-rows_y = [-PF + 0.5 * TL + j * (TL + 0.004) for j in range(int((PF - 0.30) / (TL + 0.004)))]
+NROW = 4
+PITCH_T = (PF - 0.25 + 0.0025) / NROW
+TL = PITCH_T - 0.004
+nx = int(1.58 / (TL + 0.004))
+rows_y = [-0.25 - 0.5 * PITCH_T - j * PITCH_T for j in range(NROW)]
 for j, y in enumerate(rows_y):
     for i in range(nx):
         x = -0.79 + 0.5 * TL + i * (TL + 0.004)
         if abs(x) > 0.79: continue
         if abs(x) > EBX - 0.02 and y > YF2 - 0.03: continue      # under the end-bay rooms
-        v = int(h(i + j * 50, 31) * 4) % 4
-        tp[v].append((x, y, PZ + 0.002)); tr[v].append((0, 0, (h(i + j * 50, 32) - 0.5) * 1.0)); ts[v].append((1.0, 1.0, 1.0))
-for v in range(4):
+        v = int(h(i + j * 50, 31) * 2) % 2
+        tp[v].append((x, y, PZ + 0.002)); tr[v].append((0, 0, 0)); ts[v].append((1.0, 1.0, 1.0))
+for v in range(2):
     w(f'_flt{v} = box({TL}, {TL}, 0.004) | bevel(all, 0.0012, segs=2) | smooth(angle=65) | {mat("floor%d" % v, FLOOR[v], 0.8)}')
     w(f'flt{v} = inst(_flt{v}, at={lst(tp[v])}, rot={lst(tr[v])}, scale={lst(ts[v])}, group="{G}")')
 
