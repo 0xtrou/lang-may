@@ -42,9 +42,9 @@
 
 - **Target Framerate**: 60 fps khi chơi (`owner`, D-012); 30 fps khi không chạm 30 s, ở màn thẻ, menu, vắng mặt, và khi bật "Tiết kiệm pin". Mục tiêu đo: trung bình ≥ 55 fps ở phút 15–20 của soak 20 phút.
 - **Frame Budget**: p95 frame ≤ 16,7 ms; CPU main thread trung bình ≤ 10 ms, GPU ≤ 12 ms *(G)*. Cạnh ngắn tối đa 1080 px; `renderScale` 1,0 ở lô, 0,85 ở xóm, tự hạ về 0,7 nếu frame time vượt.
-- **Draw Calls**: M1 một lô: SetPass ≤ 40, draw call (gồm bóng) ≤ 150, tam giác trên màn ≤ 120k. M2 xóm (≤ 8 người, 4 lô đủ chi tiết): SetPass ≤ 80, draw call ≤ 250, tam giác ≤ 250k *(G)*.
+- **Draw Calls**: M1 một lô: SetPass ≤ 40, draw call (gồm bóng) ≤ 150, tam giác trên màn ≤ 400k (D-017). M2 xóm (≤ 8 người, 4 lô đủ chi tiết): SetPass ≤ 80, draw call ≤ 250, tam giác ≤ 600k (D-017) *(G)*.
 - **Memory Ceiling**: M1: texture trong bộ nhớ ≤ 48 MB, RAM đỉnh ≤ 600 MB, tải lần đầu ≤ 120 MB. M2: texture ≤ 128 MB, RAM đỉnh ≤ 850 MB, tải lần đầu ≤ 180 MB. WebGL (sau): ≤ 40 MB nén lần đầu, unverified *(G)*.
-- **Asset Budgets** (tam giác LOD0 / texture / vật liệu / xương): nhà chính lv1–3 6k/8k/10k, 1024, ≤ 2, LOD 3 mức · lô cố định ≤ 8k, 1024, ≤ 2, LOD 2 · công trình lv1–3 2,5k/3,5k/5k, 512, 1, LOD 2 · nhân vật chibi ≤ 4k, 512, 1, ≤ 40 xương · NPC ≤ 3,5k, 512, 1, ≤ 35 xương · vật nuôi ≤ 1,2k, 256, 1, ≤ 20 xương · đồ nhỏ 150–600, 256, 1. Không normal/metallic; cây cỏ alpha-clip, cấm alpha-blend.
+- **Asset Budgets** (tam giác LOD0 / texture / vật liệu / xương): nhà chính lv1–3 6k/8k/10k, 1024, ≤ 2, LOD 3 mức · lô cố định ≤ 8k, 1024, ≤ 2, LOD 2 · công trình lv1–3 15k/20k/25k (D-017), 512, 1, LOD 2 · nhân vật chibi ≤ 4k, 512, 1, ≤ 40 xương · NPC ≤ 3,5k, 512, 1, ≤ 35 xương · vật nuôi ≤ 1,2k, 256, 1, ≤ 20 xương · đồ nhỏ 150–600, 256, 1. Không normal/metallic; cây cỏ alpha-clip, cấm alpha-blend.
 - **Render (URP, Medium)**: Forward; bóng chỉ đèn mặt trời, 1 cascade, bản đồ 1024; không SSAO (AO bake); bloom tắt; MSAA 2x; tối đa 3 đèn thật trong khung nhìn (4 ở xóm).
 
 ## Testing

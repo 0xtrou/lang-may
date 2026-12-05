@@ -21,7 +21,7 @@
 | Field | Value |
 |-------|-------|
 | Category | 3D, struct (công trình trên ô) |
-| Dimensions | LOD0 ≤ 2500 tam giác (ADR-0003 công trình lv1), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,5 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
+| Dimensions | LOD0 ≤ 15000 tam giác (ADR-0003 công trình lv1, D-017), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,5 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
 | Format | FBX (GLB chỉ sau ADR-0006) |
 | Naming | `struct_ruonglua_lv1` (+ `_LOD1`) |
 | Texture Res | 512 (Art Bible §8 / ADR-0003: công trình); albedo + AO bake chung, không normal, không metallic |
@@ -56,7 +56,7 @@ Một thửa ruộng vuông nhỏ trong bờ đất đắp thấp; lúa non xanh
 | Field | Value |
 |-------|-------|
 | Category | 3D, struct (công trình trên ô) |
-| Dimensions | LOD0 ≤ 3500 tam giác (ADR-0003 công trình lv2), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,7 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
+| Dimensions | LOD0 ≤ 20000 tam giác (ADR-0003 công trình lv2, D-017), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,7 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
 | Format | FBX (GLB chỉ sau ADR-0006) |
 | Naming | `struct_ruonglua_lv2` (+ `_LOD1`) |
 | Texture Res | 512 (Art Bible §8 / ADR-0003: công trình); albedo + AO bake chung, không normal, không metallic |
@@ -91,7 +91,7 @@ Cùng chân ô: bờ cao và rộng hơn có cỏ, một cầu ván tre bắc qu
 | Field | Value |
 |-------|-------|
 | Category | 3D, struct (công trình trên ô) |
-| Dimensions | LOD0 ≤ 5000 tam giác (ADR-0003 công trình lv3), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,9 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
+| Dimensions | LOD0 ≤ 25000 tam giác (ADR-0003 công trình lv3, D-017), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,9 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
 | Format | FBX (GLB chỉ sau ADR-0006) |
 | Naming | `struct_ruonglua_lv3` (+ `_LOD1`) |
 | Texture Res | 512 (Art Bible §8 / ADR-0003: công trình); albedo + AO bake chung, không normal, không metallic |
@@ -126,7 +126,7 @@ Cùng chân ô: lúa dày cao, một ụ rơm nhỏ và một chòi canh nhỏ m
 | Field | Value |
 |-------|-------|
 | Category | 3D, struct (công trình trên ô) |
-| Dimensions | LOD0 ≤ 2500 tam giác (ADR-0003 công trình lv1), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,5 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
+| Dimensions | LOD0 ≤ 15000 tam giác (ADR-0003 công trình lv1, D-017), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,5 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
 | Format | FBX (GLB chỉ sau ADR-0006) |
 | Naming | `struct_ruongmau_lv1` (+ `_LOD1`) |
 | Texture Res | 512 (Art Bible §8 / ADR-0003: công trình); albedo + AO bake chung, không normal, không metallic |
@@ -161,7 +161,7 @@ Hai luống đất nâu có hàng ngô non và dây khoai lang bò thấp. Bóng
 | Field | Value |
 |-------|-------|
 | Category | 3D, struct (công trình trên ô) |
-| Dimensions | LOD0 ≤ 3500 tam giác (ADR-0003 công trình lv2), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,7 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
+| Dimensions | LOD0 ≤ 20000 tam giác (ADR-0003 công trình lv2, D-017), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,7 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
 | Format | FBX (GLB chỉ sau ADR-0006) |
 | Naming | `struct_ruongmau_lv2` (+ `_LOD1`) |
 | Texture Res | 512 (Art Bible §8 / ADR-0003: công trình); albedo + AO bake chung, không normal, không metallic |
@@ -195,7 +195,7 @@ Ngô cao ngang gối có bắp non, thêm cọc tre dẫn dây khoai, một cái
 | Field | Value |
 |-------|-------|
 | Category | 3D, struct (công trình trên ô) |
-| Dimensions | LOD0 ≤ 5000 tam giác (ADR-0003 công trình lv3), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,9 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
+| Dimensions | LOD0 ≤ 25000 tam giác (ADR-0003 công trình lv3, D-017), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,9 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
 | Format | FBX (GLB chỉ sau ADR-0006) |
 | Naming | `struct_ruongmau_lv3` (+ `_LOD1`) |
 | Texture Res | 512 (Art Bible §8 / ADR-0003: công trình); albedo + AO bake chung, không normal, không metallic |
@@ -230,7 +230,7 @@ Ngô cao có bắp vàng, dây khoai phủ kín, một nong ngô bắp phơi và
 | Field | Value |
 |-------|-------|
 | Category | 3D, struct (công trình trên ô) |
-| Dimensions | LOD0 ≤ 2500 tam giác (ADR-0003 công trình lv1), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,5 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
+| Dimensions | LOD0 ≤ 15000 tam giác (ADR-0003 công trình lv1, D-017), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,5 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
 | Format | FBX (GLB chỉ sau ADR-0006) |
 | Naming | `struct_ganmuop_lv1` (+ `_LOD1`) |
 | Texture Res | 512 (Art Bible §8 / ADR-0003: công trình); albedo + AO bake chung, không normal, không metallic |
@@ -265,7 +265,7 @@ Một giàn tre thấp hình chữ A với dây mướp bò lên, vài hoa vàng
 | Field | Value |
 |-------|-------|
 | Category | 3D, struct (công trình trên ô) |
-| Dimensions | LOD0 ≤ 3500 tam giác (ADR-0003 công trình lv2), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,7 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
+| Dimensions | LOD0 ≤ 20000 tam giác (ADR-0003 công trình lv2, D-017), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,7 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
 | Format | FBX (GLB chỉ sau ADR-0006) |
 | Naming | `struct_ganmuop_lv2` (+ `_LOD1`) |
 | Texture Res | 512 (Art Bible §8 / ADR-0003: công trình); albedo + AO bake chung, không normal, không metallic |
@@ -299,7 +299,7 @@ Giàn rộng hai hàng, lá dày hơn, nhiều hoa vàng, vài quả mướp l�
 | Field | Value |
 |-------|-------|
 | Category | 3D, struct (công trình trên ô) |
-| Dimensions | LOD0 ≤ 5000 tam giác (ADR-0003 công trình lv3), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,9 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
+| Dimensions | LOD0 ≤ 25000 tam giác (ADR-0003 công trình lv3, D-017), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,9 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
 | Format | FBX (GLB chỉ sau ADR-0006) |
 | Naming | `struct_ganmuop_lv3` (+ `_LOD1`) |
 | Texture Res | 512 (Art Bible §8 / ADR-0003: công trình); albedo + AO bake chung, không normal, không metallic |
@@ -334,7 +334,7 @@ Giàn mái vòm tre cao phủ lá thành bóng râm, nhiều quả mướp lủn
 | Field | Value |
 |-------|-------|
 | Category | 3D, struct (công trình trên ô) |
-| Dimensions | LOD0 ≤ 2500 tam giác (ADR-0003 công trình lv1), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,5 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
+| Dimensions | LOD0 ≤ 15000 tam giác (ADR-0003 công trình lv1, D-017), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,5 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
 | Format | FBX (GLB chỉ sau ADR-0006) |
 | Naming | `struct_vuonchuoi_lv1` (+ `_LOD1`) |
 | Texture Res | 512 (Art Bible §8 / ADR-0003: công trình); albedo + AO bake chung, không normal, không metallic |
@@ -369,7 +369,7 @@ Hai cây chuối con trên đất nâu, lá còn cuộn. Bóng dáng: bụi th�
 | Field | Value |
 |-------|-------|
 | Category | 3D, struct (công trình trên ô) |
-| Dimensions | LOD0 ≤ 3500 tam giác (ADR-0003 công trình lv2), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,7 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
+| Dimensions | LOD0 ≤ 20000 tam giác (ADR-0003 công trình lv2, D-017), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,7 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
 | Format | FBX (GLB chỉ sau ADR-0006) |
 | Naming | `struct_vuonchuoi_lv2` (+ `_LOD1`) |
 | Texture Res | 512 (Art Bible §8 / ADR-0003: công trình); albedo + AO bake chung, không normal, không metallic |
@@ -403,7 +403,7 @@ Bốn cây chuối, lá xoè rộng, rách mép nhẹ, một buồng chuối xan
 | Field | Value |
 |-------|-------|
 | Category | 3D, struct (công trình trên ô) |
-| Dimensions | LOD0 ≤ 5000 tam giác (ADR-0003 công trình lv3), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,9 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
+| Dimensions | LOD0 ≤ 25000 tam giác (ADR-0003 công trình lv3, D-017), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,9 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
 | Format | FBX (GLB chỉ sau ADR-0006) |
 | Naming | `struct_vuonchuoi_lv3` (+ `_LOD1`) |
 | Texture Res | 512 (Art Bible §8 / ADR-0003: công trình); albedo + AO bake chung, không normal, không metallic |
@@ -437,7 +437,7 @@ Bụi chuối đầy đặn cao nhất ô, lá rách mép tự nhiên (cũ mà �
 | Field | Value |
 |-------|-------|
 | Category | 3D, struct (công trình trên ô) |
-| Dimensions | LOD0 ≤ 2500 tam giác (ADR-0003 công trình lv1), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,5 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
+| Dimensions | LOD0 ≤ 15000 tam giác (ADR-0003 công trình lv1, D-017), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,5 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
 | Format | FBX (GLB chỉ sau ADR-0006) |
 | Naming | `struct_maytuotdapchan_lv1` (+ `_LOD1`) |
 | Texture Res | 512 (Art Bible §8 / ADR-0003: công trình); albedo + AO bake chung, không normal, không metallic |
@@ -474,7 +474,7 @@ Máy tuốt đạp chân: khung gỗ, trống tuốt có răng sắt cong quay b
 | Field | Value |
 |-------|-------|
 | Category | 3D, struct (công trình trên ô) |
-| Dimensions | LOD0 ≤ 3500 tam giác (ADR-0003 công trình lv2), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,7 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
+| Dimensions | LOD0 ≤ 20000 tam giác (ADR-0003 công trình lv2, D-017), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,7 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
 | Format | FBX (GLB chỉ sau ADR-0006) |
 | Naming | `struct_maytuotdapchan_lv2` (+ `_LOD1`) |
 | Texture Res | 512 (Art Bible §8 / ADR-0003: công trình); albedo + AO bake chung, không normal, không metallic |
@@ -509,7 +509,7 @@ Thêm tấm che bằng phên tre chắn thóc bắn, rổ hứng thóc, bàn đ�
 | Field | Value |
 |-------|-------|
 | Category | 3D, struct (công trình trên ô) |
-| Dimensions | LOD0 ≤ 5000 tam giác (ADR-0003 công trình lv3), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,9 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
+| Dimensions | LOD0 ≤ 25000 tam giác (ADR-0003 công trình lv3, D-017), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,9 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
 | Format | FBX (GLB chỉ sau ADR-0006) |
 | Naming | `struct_maytuotdapchan_lv3` (+ `_LOD1`) |
 | Texture Res | 512 (Art Bible §8 / ADR-0003: công trình); albedo + AO bake chung, không normal, không metallic |
@@ -544,7 +544,7 @@ Thêm mái rạ nhỏ che máy trên bốn cột tre, một nong thóc phơi bê
 | Field | Value |
 |-------|-------|
 | Category | 3D, struct (công trình trên ô) |
-| Dimensions | LOD0 ≤ 2500 tam giác (ADR-0003 công trình lv1), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,5 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
+| Dimensions | LOD0 ≤ 15000 tam giác (ADR-0003 công trình lv1, D-017), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,5 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
 | Format | FBX (GLB chỉ sau ADR-0006) |
 | Naming | `struct_coixaythoc_lv1` (+ `_LOD1`) |
 | Texture Res | 512 (Art Bible §8 / ADR-0003: công trình); albedo + AO bake chung, không normal, không metallic |
@@ -581,7 +581,7 @@ Cối xay thóc quay tay: hai tảng cối gỗ trát đất sét trên giá g�
 | Field | Value |
 |-------|-------|
 | Category | 3D, struct (công trình trên ô) |
-| Dimensions | LOD0 ≤ 3500 tam giác (ADR-0003 công trình lv2), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,7 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
+| Dimensions | LOD0 ≤ 20000 tam giác (ADR-0003 công trình lv2, D-017), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,7 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
 | Format | FBX (GLB chỉ sau ADR-0006) |
 | Naming | `struct_coixaythoc_lv2` (+ `_LOD1`) |
 | Texture Res | 512 (Art Bible §8 / ADR-0003: công trình); albedo + AO bake chung, không normal, không metallic |
@@ -616,7 +616,7 @@ Giá gỗ cao hơn có sàn đứng, cần đẩy kéo dài cho hai người, th
 | Field | Value |
 |-------|-------|
 | Category | 3D, struct (công trình trên ô) |
-| Dimensions | LOD0 ≤ 5000 tam giác (ADR-0003 công trình lv3), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,9 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
+| Dimensions | LOD0 ≤ 25000 tam giác (ADR-0003 công trình lv3, D-017), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,9 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
 | Format | FBX (GLB chỉ sau ADR-0006) |
 | Naming | `struct_coixaythoc_lv3` (+ `_LOD1`) |
 | Texture Res | 512 (Art Bible §8 / ADR-0003: công trình); albedo + AO bake chung, không normal, không metallic |
@@ -651,7 +651,7 @@ Cối đặt dưới rạp mái rạ bốn cột, thêm sàng, giần và bao t�
 | Field | Value |
 |-------|-------|
 | Category | 3D, struct (công trình trên ô) |
-| Dimensions | LOD0 ≤ 2500 tam giác (ADR-0003 công trình lv1), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,5 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
+| Dimensions | LOD0 ≤ 15000 tam giác (ADR-0003 công trình lv1, D-017), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,5 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
 | Format | FBX (GLB chỉ sau ADR-0006) |
 | Naming | `struct_chuongga_lv1` (+ `_LOD1`) |
 | Texture Res | 512 (Art Bible §8 / ADR-0003: công trình); albedo + AO bake chung, không normal, không metallic |
@@ -687,7 +687,7 @@ Chuồng gà nhỏ bằng tre đan, mái rạ, một thang tre nhỏ, một mán
 | Field | Value |
 |-------|-------|
 | Category | 3D, struct (công trình trên ô) |
-| Dimensions | LOD0 ≤ 3500 tam giác (ADR-0003 công trình lv2), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,7 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
+| Dimensions | LOD0 ≤ 20000 tam giác (ADR-0003 công trình lv2, D-017), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,7 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
 | Format | FBX (GLB chỉ sau ADR-0006) |
 | Naming | `struct_chuongga_lv2` (+ `_LOD1`) |
 | Texture Res | 512 (Art Bible §8 / ADR-0003: công trình); albedo + AO bake chung, không normal, không metallic |
@@ -722,7 +722,7 @@ Chuồng lớn hơn hai ngăn, thang tre dài hơn, ổ rơm, sân nhỏ quây p
 | Field | Value |
 |-------|-------|
 | Category | 3D, struct (công trình trên ô) |
-| Dimensions | LOD0 ≤ 5000 tam giác (ADR-0003 công trình lv3), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,9 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
+| Dimensions | LOD0 ≤ 25000 tam giác (ADR-0003 công trình lv3, D-017), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,9 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
 | Format | FBX (GLB chỉ sau ADR-0006) |
 | Naming | `struct_chuongga_lv3` (+ `_LOD1`) |
 | Texture Res | 512 (Art Bible §8 / ADR-0003: công trình); albedo + AO bake chung, không normal, không metallic |
@@ -757,7 +757,7 @@ Chuồng mái ngói thấp trên chân gạch, sân quây phên tre rộng, già
 | Field | Value |
 |-------|-------|
 | Category | 3D, struct (công trình trên ô) |
-| Dimensions | LOD0 ≤ 2500 tam giác (ADR-0003 công trình lv1), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,5 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
+| Dimensions | LOD0 ≤ 15000 tam giác (ADR-0003 công trình lv1, D-017), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,5 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
 | Format | FBX (GLB chỉ sau ADR-0006) |
 | Naming | `struct_aoca_lv1` (+ `_LOD1`) |
 | Texture Res | 512 (Art Bible §8 / ADR-0003: công trình); albedo + AO bake chung, không normal, không metallic |
@@ -794,7 +794,7 @@ Ao vuông nhỏ bờ đất, vài bậc gạch xuống nước, một đám bèo
 | Field | Value |
 |-------|-------|
 | Category | 3D, struct (công trình trên ô) |
-| Dimensions | LOD0 ≤ 3500 tam giác (ADR-0003 công trình lv2), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,7 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
+| Dimensions | LOD0 ≤ 20000 tam giác (ADR-0003 công trình lv2, D-017), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,7 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
 | Format | FBX (GLB chỉ sau ADR-0006) |
 | Naming | `struct_aoca_lv2` (+ `_LOD1`) |
 | Texture Res | 512 (Art Bible §8 / ADR-0003: công trình); albedo + AO bake chung, không normal, không metallic |
@@ -829,7 +829,7 @@ Bờ ao lát gạch, cầu ao bằng ván tre và gạch, cây chuối con ở b
 | Field | Value |
 |-------|-------|
 | Category | 3D, struct (công trình trên ô) |
-| Dimensions | LOD0 ≤ 5000 tam giác (ADR-0003 công trình lv3), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,9 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
+| Dimensions | LOD0 ≤ 25000 tam giác (ADR-0003 công trình lv3, D-017), đã gồm mọi bộ phận con; **nằm gọn trong chân ô**: bao ≤ 0,9 W × 0,9 W (W = cạnh ô, đặt ở spike), cao ≤ 0,9 W *(provisional, chỉnh ở spike)*; pivot ở tâm chân ô, mặt chính hướng +Z (về phía camera mặc định) |
 | Format | FBX (GLB chỉ sau ADR-0006) |
 | Naming | `struct_aoca_lv3` (+ `_LOD1`) |
 | Texture Res | 512 (Art Bible §8 / ADR-0003: công trình); albedo + AO bake chung, không normal, không metallic |

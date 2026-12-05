@@ -1,6 +1,8 @@
 # ADR-0003: Ngân sách hiệu năng mobile và cài đặt URP
 ## Status
 Accepted (chủ dự án duyệt 2026-12-05 với **60 fps**, D-012; URP chốt)
+## Amendment 2026-12-05 (D-017)
+Chủ dự án chọn mức C: công trình dựng toàn bằng hình khối (Forma) cho giống concept, không dùng thẻ alpha cho lá cỏ. Công trình 15k/20k/25k tam giác; trần tam giác cảnh M1 400k, M2 600k. Rủi ro: 12 ô lv3 ≈ 300k tam giác có thể không giữ 60 fps trên máy tham chiếu. Biện pháp, theo thứ tự: LOD1 ~35% cho ô xa camera, GPU instancing cho khóm lá lặp, đo ở scene spike giữa M1a. Nếu spike không đạt 60 fps, dừng sản xuất hàng loạt và hỏi chủ dự án: hạ ngân sách, hạ fps (đổi D-012) hay giảm số ô LOD0. Agent không tự chọn.
 ## Date
 2026-12-05 (Last Verified: 2026-12-05)
 ## Decision Makers
@@ -46,7 +48,7 @@ Android tầm trung ~2021: Snapdragon 6xx/7xx hoặc Helio G, 4 GB RAM, Adreno 6
 |---|---|---|
 | SetPass | ≤ 40 | ≤ 80 |
 | Draw call (gồm bóng) | ≤ 150 | ≤ 250 |
-| Tam giác trên màn | ≤ 120k | ≤ 250k |
+| Tam giác trên màn | ≤ 400k (D-017; trước: 120k) | ≤ 600k (D-017; trước: 250k; lô khác dùng LOD1) |
 | Texture trong bộ nhớ | ≤ 48 MB | ≤ 128 MB |
 | RAM tổng (đỉnh) | ≤ 600 MB | ≤ 850 MB |
 | Tải lần đầu (mobile) | ≤ 120 MB | ≤ 180 MB |
@@ -57,7 +59,7 @@ Tải lần đầu chủ yếu là engine, âm thanh, font; mesh và texture ch�
 |---|---|---|---|---|---|
 | Nhà chính lv1/lv2/lv3 | 6k/8k/10k | 1024 | ≤ 2 | | 3 (100/40/12%) |
 | Lô cố định (sân, lũy tre) | ≤ 8k | 1024 | ≤ 2 | | 2 |
-| Công trình lv1/lv2/lv3 | 2,5k/3,5k/5k | 512 | 1 | | 2 (LOD1 ~35%) |
+| Công trình lv1/lv2/lv3 | 15k/20k/25k (D-017; trước: 2,5k/3,5k/5k) | 512 | 1 | | 2 (LOD1 ~35%) |
 | Nhân vật chibi chung | ≤ 4k | 512 | 1 | ≤ 40 | 2 (LOD1 ~1,5k) |
 | NPC con giáp | ≤ 3,5k | 512 | 1 | ≤ 35 | 2 |
 | Vật nuôi (gà, cá) | ≤ 1,2k | 256 | 1 | ≤ 20 | 1 |

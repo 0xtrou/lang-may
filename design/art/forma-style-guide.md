@@ -72,13 +72,17 @@ Cozy, đồ chơi gỗ sơn hoặc đất nặn, mượt, tươi sáng, ấm. Nh
   - Cắm hơi nghiêng 3–5°; dây buộc là torus màu rơm.
 - **Đá, đất vụn (nếu có):** sphere dẹt `smooth`, nhóm 2–3 viên.
 
-## 5. Ngân sách và kỹ thuật
+## 5. Ngân sách và kỹ thuật (D-017)
 
-- Theo ADR-0003: công trình lv1, lv2, lv3 tối đa 2.500 / 3.500 / 5.000 tam giác. Để mượt mà vẫn trong ngân sách:
-  - dồn tam giác vào **bóng dáng**: viền bờ, đỉnh khóm, đầu cọc;
-  - mặt phẳng lớn như đáy và mặt nước dùng ít đỉnh;
-  - dùng normal mượt (`smooth`) thay cho tăng số đoạn.
+- **Chỉ dùng hình khối thật.** Lá lúa, cỏ, bông chín, cục đất, rêu đều là mesh, không dùng thẻ alpha. Chủ dự án đã từ chối hướng lai, 2026-12-05.
+- Ngân sách công trình lv1, lv2, lv3: tối đa **15.000 / 20.000 / 25.000 tam giác** (ADR-0003 sửa theo D-017). Dùng đủ ngân sách để giống concept:
+  - lá cong mảnh có ngọn tròn (loft hoặc revolve đủ cạnh);
+  - bờ rậm cỏ, thành đất có cục đất và đá tròn;
+  - mặt nước có gợn nhẹ;
+  - 25–36 khóm như concept.
+- Dùng `inst()` cho khóm lặp lại để GPU instancing. Đạt độ giống concept trước, sau đó mới tối ưu.
 - Đo tam giác sau khi export GLB bằng `npx gltf-transform inspect`, không dùng số F của Forma.
+- LOD1 khoảng 35% cho ô xa camera.
 - Pivot ở tâm chân ô, z = 0. Tách part theo TASK của từng asset.
 
 ## 6. Cách chụp xem trước (để đánh giá đúng)
