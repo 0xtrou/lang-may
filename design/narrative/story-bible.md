@@ -39,7 +39,7 @@ Xem `design/material/material-bible.md` §1: làng hư cấu, đồng bằng sô
 | Tuất (chó) | Bảo vệ kho thóc hợp tác xã, tuần đêm; chỉ việc chuồng trại *(guessed)* | Muốn: không mất một hạt thóc. Cần: nhận người mới là người nhà | MB §2 Trang phục: dân làng; đèn bão theo MB §2 Đồ vật, nội thất | Cảnh giác rồi mừng rỡ: "Ai đấy? À, nhà mới! Vào đi, vào đi!" |
 | **Hợi (lợn)** ★MVP | Đầu bếp nấu cỗ, giữ vườn rau | Muốn: mâm nào cũng đủ người. Cần: kéo người mới vào mâm | MB §2 Trang phục: dân làng; MB §5 Nhôm, gang, đồng (mâm, nồi) | Hồn hậu, giục ăn: "Ngồi xuống đã, đói thì sao mà làm." |
 
-- **Vì sao 3 con MVP** (brief: 3 NPC trong MVP): mỗi con chỉ việc một nhóm công trình trong lô. Sửu lo ruộng (F1 có sẵn), Thân lo máy móc, Hợi lo cây cối và vườn. Cả ba làm việc ngay trong lô người chơi, nên MVP kể được chuyện khi chưa có bản đồ xóm.
+- **MVP thêm Tuất** (chuồng trại, D-009, 2026-12-05). **Vì sao 3 con MVP ban đầu** (brief: 3 NPC trong MVP): mỗi con chỉ việc một nhóm công trình trong lô. Sửu lo ruộng (F1 có sẵn), Thân lo máy móc, Hợi lo cây cối và vườn. Cả ba làm việc ngay trong lô người chơi, nên MVP kể được chuyện khi chưa có bản đồ xóm.
 - **Không con giáp nào chăn chính loài mình.** Hợi không nuôi lợn, Dậu không nuôi gà, nên chuồng trại do Tuất chỉ việc *(guessed)*.
 - **Trẻ con:** chỉ là NPC nền (con giáp nhỏ), không có tên riêng trong bible này.
 
@@ -182,5 +182,5 @@ Không phải game trinh thám nên không có suy luận. Thay vào đó là b�
 - Tết: se lạnh, mưa phùn. Cờ chỉ do hệ thống treo, trang trọng.
 - Mốc thuộc về là **vòng chúc Tết**; không bán được bằng tiền.
 - Giờ, thời tiết, lễ là chung cả xóm; nhịp truyện là riêng từng người.
-- MVP có 3 NPC: Sửu (ruộng), Thân (máy), Hợi (cây, vườn).
+- MVP có 4 NPC: Sửu (ruộng), Thân (máy), Hợi (cây, vườn), Tuất (chuồng trại; D-009).
 - Đồng phục công an chưa được vẽ cho tới khi MB §8 câu 1 có nguồn. Chưa dùng ảnh trả phí cho Dần.

@@ -41,7 +41,7 @@ Tên hệ thống ở đây là tên làm việc. Tên khẩu hiệu thời 90 (
 | 11 | Mạng realtime trong xóm | Core | MVP (M2) | Not Started (chặn: ADR backend) | — | Tài khoản, Nhân vật |
 | 12 | Thẻ chọn 1 trong 3 | Progression | MVP (M1) | In Design | design/gdd/the-chon-1-trong-3.md | Cấp và mở ô, Danh mục |
 | 13 | Thu nhập khi vắng mặt | Economy | MVP (M1) | In Design | design/gdd/thu-nhap-vang-mat.md | Sản xuất idle, Đồng hồ |
-| 14 | NPC con giáp (3 con: Sửu, Thân, Hợi) | Gameplay | MVP (M1) | Not Started | — | Danh mục, Lô nhà |
+| 14 | NPC con giáp (4 con: Sửu, Thân, Hợi, Tuất; D-009) | Gameplay | MVP (M1) | Not Started | — | Danh mục, Lô nhà |
 | 15 | Thăm nhà, emote, nhà vắng chủ | Gameplay | MVP (M2) | Not Started | — | Mạng realtime, Lô nhà |
 | 16 | Tình làng nghĩa xóm (thân thiết) | Progression | Vertical Slice | Not Started | — | Tài khoản, NPC, Thăm nhà |
 | 17 | Nhờ việc, việc vặt | Gameplay | Vertical Slice | Not Started | — | NPC, Tình làng nghĩa xóm |
@@ -121,7 +121,7 @@ Analytics.
 | 7 | Đồng hồ (ngày–đêm cục bộ) | MVP M1 | Foundation | systems-designer | S |
 | 8 | Thu nhập khi vắng mặt và màn vắng mặt | MVP M1 | Feature | economy-designer, ux-designer | S |
 | 9 | Camera sa bàn, nhân vật và joystick | MVP M1 | Core | game-designer, ux-designer | M |
-| 10 | NPC con giáp (3 con), thoại và onboarding E0 | MVP M1 | Feature | game-designer, writer | M |
+| 10 | NPC con giáp (4 con), thoại và onboarding E0 | MVP M1 | Feature | game-designer, writer | M |
 | 11 | HUD mỏng và menu | MVP M1 | Presentation | ux-designer | S |
 | 12 | Bản địa hoá (bảng chuỗi) | MVP M1 | Foundation | localization-lead | S |
 | 13 | Tài khoản và lưu trữ server | MVP M2 | Foundation | technical-director, security-engineer | L |

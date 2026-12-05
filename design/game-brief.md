@@ -47,7 +47,7 @@ Từ phút 5–10, tiền và exp để mở công trình kế tiếp tăng dầ
 - [ ] Ruộng lúa idle: thu hoạch ra tiền và exp, có thu nhập khi vắng mặt
 - [ ] 12 ô đất cố định (`design/concept/layout-plan.md`): mở ô bằng cấp (exp) và tiền, rồi chọn công trình đặt lên ô (máy móc, cây cối, chuồng trại...)
 - [ ] Thẻ chọn 1 trong 3 khi lên cấp
-- [ ] Hàng xóm con giáp làm việc ở công trình: 3 con trong bản đầu (thin stand-in)
+- [ ] Hàng xóm con giáp làm việc ở công trình: 4 con trong bản đầu: Sửu, Thân, Hợi, Tuất (thin stand-in; D-009)
 - [ ] Xóm thế giới mở: đi bộ giữa các lô, thấy người chơi khác realtime; chỉ sửa được lô của mình
 - [ ] Cửa hàng đồ trang trí, chưa có thanh toán thật (thin stand-in)
 
@@ -75,7 +75,7 @@ Từ phút 5–10, tiền và exp để mở công trình kế tiếp tăng dầ
 - Thông báo đẩy
 - ~~Tài khoản~~: đã vào phạm vi, đăng nhập ngay từ M2 (`owner` 2026-12-05, `production/decisions.md` D-004)
 - Sự kiện xóm (cúp điện với đèn dầu, không TV; karaoke; phơi thóc giữa đường): để sau MVP, nằm trong roadmap M3–M4 (`production/roadmap.md`)
-- Đủ 12 con giáp: bản đầu chỉ có 3 con
+- Đủ 12 con giáp: bản đầu chỉ có 4 con (D-009)
 - Thanh toán thật, vé mùa, quảng cáo
 
 ## Build order

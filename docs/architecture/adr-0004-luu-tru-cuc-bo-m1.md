@@ -1,7 +1,7 @@
 # ADR-0004: Lưu trữ cục bộ ở M1, đường chuyển lên server ở M2
 
 ## Status
-Proposed (chủ dự án phải Accepted; agent không tự đổi trường này)
+Accepted (chủ dự án duyệt 2026-12-05, `production/decisions.md` D-010)
 ## Date
 2026-12-05
 ## Last Verified

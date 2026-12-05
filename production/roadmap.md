@@ -54,21 +54,21 @@ Checklist:
 - [ ] Art bible §8: chủ dự án chấp nhận chuẩn texture; ADR-0003 (ngân sách hiệu năng) ít nhất ở dạng Proposed
 
 **Checklist thoát:**
-- [ ] `/asset-spec` cho: nhà ba gian (3 cấp nếu có), lô đất và sân, lũy tre, 8 công trình × 3 cấp, nhân vật chibi chung, Sửu, Thân, Hợi, vật nuôi (gà, cá), icon thẻ, icon tiền và exp, khung UI
+- [ ] `/asset-spec` cho: nhà ba gian (3 cấp nếu có), lô đất và sân, lũy tre, 8 công trình × 3 cấp, nhân vật chibi chung, Sửu, Thân, Hợi, Tuất, vật nuôi (gà, cá), icon thẻ, icon tiền và exp, khung UI
 - [ ] Ảnh concept từng tài sản (pipeline `lang-may-scene-video`, gen.py); mỗi ảnh qua CH-ERA-ACCURACY
 - [ ] Sprite 2D, icon, UI xuất đúng chuẩn art bible §7, §8
-- [ ] Model 3D: **hỏi chủ dự án trước mỗi đợt dùng credit Tripo**; rig và animation cho nhân vật và 3 NPC
+- [ ] Model 3D: **hỏi chủ dự án trước mỗi đợt dùng credit Tripo**; rig và animation cho nhân vật và 4 NPC
 - [ ] Import thử vào Unity (cần ADR-0006 nếu dùng GLB và glTFast)
 - [ ] Sửa ảnh `upgraded.png`: Sửu đi hai chân, mặc áo
 
 ## M1b. MVP-1 code: chơi một mình ("mở khoá có vui không")
 **Mục tiêu:** trả lời câu hỏi của brief: mở khoá công trình bằng exp và tiền có đủ vui để quay lại hôm sau không. Build order 1–4. Không mạng, lưu cục bộ.
 
-Hệ thống (#systems-index): 2 Lô nhà, 3 Danh mục, 4 Đồng hồ (cục bộ), 5 Bản địa hoá (bảng chuỗi), 6 Camera, 7 Nhân vật, 8 Tiền và exp, 9 Sản xuất idle, 10 Cấp và mở ô, 12 Thẻ 1 trong 3, 13 Thu nhập vắng mặt, 14 NPC (Sửu, Thân, Hợi), 25 Onboarding E0, 29 HUD, 31 Màn vắng mặt, 33 Analytics tối thiểu (sự kiện cục bộ).
+Hệ thống (#systems-index): 2 Lô nhà, 3 Danh mục, 4 Đồng hồ (cục bộ), 5 Bản địa hoá (bảng chuỗi), 6 Camera, 7 Nhân vật, 8 Tiền và exp, 9 Sản xuất idle, 10 Cấp và mở ô, 12 Thẻ 1 trong 3, 13 Thu nhập vắng mặt, 14 NPC (Sửu, Thân, Hợi, Tuất), 25 Onboarding E0, 29 HUD, 31 Màn vắng mặt, 33 Analytics tối thiểu (sự kiện cục bộ).
 
 **Checkpoint vào:**
 - [ ] M0 thoát; M1a thoát
-- [ ] ADR-0004 (lưu cục bộ), ADR-0005 (chuỗi, font) đã Accepted
+- [x] ADR-0004 (lưu cục bộ), ADR-0005 (chuỗi, font) đã Accepted (D-010)
 - [ ] GDD đã duyệt (`/design-review`) cho #2, #3, #8, #9, #10, #12, #13
 
 **Checklist thoát:**
@@ -78,7 +78,7 @@ Hệ thống (#systems-index): 2 Lô nhà, 3 Danh mục, 4 Đồng hồ (cục b
 - [ ] Lên cấp thì hiện 3 thẻ; chọn 1 thì đúng **một** công trình mọc lên (sửa lỗi của demo: một thẻ làm hiện ba công trình)
 - [ ] Ít nhất 5 công trình, mỗi cái 3 cấp, nâng cấp nằm gọn trong ô
 - [ ] Ra khỏi game rồi quay lại thì có màn "trong lúc bạn đi vắng" với thu nhập đúng công thức GDD, có trần
-- [ ] 3 NPC làm việc ở công trình đúng nhóm: Sửu (ruộng), Thân (máy), Hợi (cây, vườn). Sửu đi hai chân, mặc áo (MB §2 Vật nuôi)
+- [ ] 4 NPC làm việc ở công trình đúng nhóm: Sửu (ruộng), Thân (máy), Hợi (cây, vườn), Tuất (chuồng trại, D-009). Sửu đi hai chân, mặc áo (MB §2 Vật nuôi)
 - [ ] Onboarding E0 chạy từ đầu đến "bữa cơm ra mắt"
 - [ ] Đi bộ bằng joystick, màn hình ngang, camera sa bàn xoay và thu phóng
 - [ ] Chuỗi VI/EN đổi được trong cài đặt

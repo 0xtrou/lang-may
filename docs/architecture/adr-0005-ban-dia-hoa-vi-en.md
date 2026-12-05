@@ -1,7 +1,7 @@
 # ADR-0005: Bản địa hoá VI/EN từ M1 (bảng chuỗi tự viết, font Be Vietnam Pro)
 
 ## Status
-Proposed (chủ dự án phải Accepted; agent không tự đổi trường này)
+Accepted (chủ dự án duyệt 2026-12-05, `production/decisions.md` D-010)
 ## Date
 2026-12-05
 ## Last Verified

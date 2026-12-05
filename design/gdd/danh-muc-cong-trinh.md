@@ -24,8 +24,8 @@ Danh mục là bảng dữ liệu các công trình đặt lên ô đất: 4 nh�
 3. **`cost_tien[1]`** là giá dựng lên ô `empty`; `cost_tien[2..3]` là giá nâng cấp lên cấp đó. Phí mở ô là của #10, không nằm ở đây.
 4. **Chỉ số tăng theo cấp** (`output_*[lv]` không giảm; `cycle_s` không tăng theo cấp).
 5. **`unlock_cap`:** công trình chỉ vào kho thẻ (#12) khi `cap` ≥ `unlock_cap`. `ruong_lua` là ngoại lệ: có sẵn ở F1.
-6. **Một id có thể dựng trên nhiều ô, tối đa `max_copies` bản** (mặc định: `ruong` 4, nhóm khác 2 *(guessed — tuning)*) *(đối chiếu 2026-12-05: cho phép nhiều ô cùng loại công trình; luật layout là "một công trình chiếm đúng một ô", không phải "mỗi loại một ô"; brief muốn mở rộng ruộng. Chờ chủ dự án xác nhận)*. Mỗi thẻ build chọn tạo đúng một công trình.
-7. **Người phụ trách (`supervisor`):** Sửu = `ruong`, Thân = `may_moc`, Hợi = `cay_coi`. `chuong_trai` thuộc Tuất *(guessed, story-bible §3)* nhưng Tuất không có ở M1: công trình `chuong_trai` dựng được, chạy bình thường, **không có con giáp đứng** cho tới khi Tuất vào game.
+6. **Một id có thể dựng trên nhiều ô, tối đa `max_copies` bản** (mặc định: `ruong` 4, nhóm khác 2 *(guessed — tuning)*) *(đối chiếu 2026-12-05: cho phép nhiều ô cùng loại công trình; luật layout là "một công trình chiếm đúng một ô", không phải "mỗi loại một ô"; brief muốn mở rộng ruộng. Chủ dự án xác nhận 2026-12-05, D-008)*. Mỗi thẻ build chọn tạo đúng một công trình.
+7. **Người phụ trách (`supervisor`):** Sửu = `ruong`, Thân = `may_moc`, Hợi = `cay_coi`. `chuong_trai` = Tuất (có ở M1, `owner` D-009).
 8. **Vật nuôi** hiện trong `chuong_trai` đi bốn chân hoặc là thú không áo, không nói; không dùng hình con giáp cư dân cho vật nuôi. Gà trong chuồng là vật nuôi, khác hẳn Dậu (cư dân hai chân, mặc áo).
 9. **Vật phẩm trang trí (khung):** `item_id`, `name_vi`, `name_en`, `socket_group` ∈ {`hien`, `san`, `nha`, `loi`}, `unlock_cap`, `price_tien`. Cửa hàng #22 bán; lắp vào điểm đặt `sk_*` cùng nhóm (`lo-nha-va-o-dat.md`). Mỗi vật phải đi qua bảng MB §2 Đồ vật trước khi thêm. Ví dụ hợp thời *(chưa vào bảng M1)*: chum vại sành, ghế đẩu gỗ, đèn bão, phản gỗ, quạt nan, lịch bloc.
 
@@ -52,8 +52,8 @@ Mỗi ô là `cấp1 / cấp2 / cấp3`. Đơn vị: `tien`, `exp`, giây. *(gue
 | `vuon_chuoi` | Vườn chuối / Banana grove | cay_coi | 4 | 600 / 1300 / 2800 | 40 / 66 / 110 | 14 / 22 / 36 | 90 / 90 / 90 | Hợi |
 | `may_tuot_dap_chan` | Máy tuốt lúa đạp chân / Foot-pedal thresher | may_moc | 3 | 400 / 900 / 2000 | 30 / 50 / 84 | 10 / 16 / 27 | 60 / 60 / 60 | Thân |
 | `coi_xay_thoc` | Cối xay thóc / Rice mill | may_moc | 5 | 900 / 1900 / 4000 | 64 / 104 / 170 | 20 / 32 / 52 | 120 / 120 / 120 | Thân |
-| `chuong_ga` | Chuồng gà / Chicken coop | chuong_trai | 4 | 500 / 1100 / 2400 | 36 / 60 / 100 | 12 / 19 / 32 | 75 / 75 / 75 | Tuất (chưa có M1) |
-| `ao_ca` | Ao cá / Fish pond | chuong_trai | 6 | 1200 / 2500 / 5200 | 110 / 180 / 290 | 30 / 48 / 78 | 180 / 180 / 180 | Tuất (chưa có M1) |
+| `chuong_ga` | Chuồng gà / Chicken coop | chuong_trai | 4 | 500 / 1100 / 2400 | 36 / 60 / 100 | 12 / 19 / 32 | 75 / 75 / 75 | Tuất |
+| `ao_ca` | Ao cá / Fish pond | chuong_trai | 6 | 1200 / 2500 / 5200 | 110 / 180 / 290 | 30 / 48 / 78 | 180 / 180 / 180 | Tuất |
 
 **Mục tiêu cân bằng (căn cứ cho các số trên):** thời gian hoàn vốn cấp 1 = `cost_tien[1] / (output_tien[1] × 60 / cycle_s[1])` phút, nhắm 8–20 phút *(guessed)*; `cycle_s` giữ nguyên qua các cấp, nên nâng cấp tăng sản lượng chứ không tăng nhịp. #9 và economy-designer chỉnh lại khi có công thức. Trần `cap` tối đa do #10 quyết; `unlock_cap` 1–6 là giả định.
 
@@ -78,7 +78,6 @@ Không công trình dùng mái tôn, LED, smartphone, xe máy đời sau; không
 - Kho thẻ build có ít hơn 3 công trình hợp lệ: thẻ hiện số có (1–2); không điền thẻ trùng hay thẻ rỗng. Không có thẻ nào: bỏ qua lượt (không lỗi).
 - Chọn thẻ build: tạo đúng một công trình; nhấn đúp hay chạm lại không tạo bản thứ hai.
 - Không đủ `tien` cho `cost_tien[lv]`: thẻ vẫn chọn được nhưng nút xác nhận bị khoá và giữ lượt chọn tới khi đủ tiền *(guessed, #12 quyết cuối)*.
-- Công trình `chuong_trai` khi Tuất chưa có: sản xuất bình thường, vị trí NPC để trống; khi Tuất vào bản sau thì NPC xuất hiện, không đổi dữ liệu.
 - Danh mục thiếu một id đã lưu (bản cập nhật bỏ dòng): giữ dữ liệu cũ, hiện công trình bằng mô hình thay thế, không xoá ô.
 - Hai bản ghi cùng `id`: chỉ lấy bản ghi đầu; báo lỗi dữ liệu khi build.
 
@@ -97,7 +96,7 @@ Không công trình dùng mái tôn, LED, smartphone, xe máy đời sau; không
 2. **Given** mỗi công trình, **when** kiểm tra, **then** `output_tien`, `output_exp`, `cost_tien` không giảm theo cấp và `cycle_s` > 0.
 3. **Given** `cap` = 1, **when** mở thẻ build, **then** chỉ công trình có `unlock_cap` ≤ 1 xuất hiện (và `ruong_lua` không xuất hiện vì đã dựng ở F1).
 4. **Given** người chơi chọn một thẻ build, **when** xác nhận, **then** đúng một công trình được dựng.
-5. **Given** `chuong_ga` đã dựng và M1 không có Tuất, **when** vào game, **then** chuồng sản xuất và không có con giáp nào được sinh.
+5. **Given** `chuong_ga` đã dựng, **when** vào game, **then** chuồng sản xuất và Tuất làm việc ở đó.
 6. **Given** vật phẩm `socket_group=san`, **when** lắp vào `sk_hien_1`, **then** từ chối.
 7. **Given** mọi mô hình công trình, **when** art review, **then** không có đồ trong danh sách negatives của MB §3.
 

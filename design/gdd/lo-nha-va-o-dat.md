@@ -24,7 +24,7 @@ Người chơi sở hữu một lô. Lô dùng chung khuôn cho mọi người c
 3. **Một ô chứa tối đa một công trình; một công trình chiếm đúng một ô.** Không công trình hai ô.
 4. **Mỗi ô lưu:** `plot_id`, `state`, `structure_id` (rỗng nếu chưa có), `level` (0 nếu chưa có, 1–3 khi có).
 5. **Khởi tạo lô mới:** `F1 = built(ruong_lua, 1)`; `F2–F4, L1–L4, R1–R4 = locked`.
-6. **Cùng một `structure_id` được dựng trên nhiều ô** (mỗi bản là một công trình riêng, mỗi bản đúng một ô) *(đối chiếu 2026-12-05: cho phép nhiều ô cùng loại công trình; luật layout là "một công trình chiếm đúng một ô", không phải "mỗi loại một ô"; brief muốn mở rộng ruộng. Chờ chủ dự án xác nhận)*. Mỗi loại có thể có trần số bản `max_copies` trong danh mục.
+6. **Cùng một `structure_id` được dựng trên nhiều ô** (mỗi bản là một công trình riêng, mỗi bản đúng một ô) *(đối chiếu 2026-12-05: cho phép nhiều ô cùng loại công trình; luật layout là "một công trình chiếm đúng một ô", không phải "mỗi loại một ô"; brief muốn mở rộng ruộng. Chủ dự án xác nhận 2026-12-05, D-008)*. Mỗi loại có thể có trần số bản `max_copies` trong danh mục.
 7. **Nâng cấp tại chỗ:** `level` 1→2→3 trong cùng ô; hình dựng lớn hơn nhưng nằm trong chân ô. Không có cấp 4 ở M1.
 8. **Đặt công trình lên ô trống** chỉ qua thẻ chọn 1 trong 3 (#12); mỗi thẻ được chọn tạo đúng **một** công trình trên đúng **một** ô (sửa lỗi demo). Mở ô và chọn công trình là hai bước riêng.
 9. **Điểm đặt trang trí (cố định, 15 điểm *(guessed — tuning)*):**
@@ -102,5 +102,5 @@ Không có chuyển ngược `empty → locked`. `cap` không giảm nên `unloc
 
 1. **Dỡ công trình (layout-plan luật 5, guessed):** đề xuất cho dỡ công trình để đặt cái khác; hoàn 50% tổng `tien` đã chi *(guessed — tuning)*, mất cấp, có hộp xác nhận, không dỡ được lúc đang có tiền chưa thu. Chủ dự án duyệt hay bỏ?
 2. Thứ tự mở ô cố định (F2 trước…) hay tự chọn ô? Thuộc `cap-va-mo-o.md`, cần thống nhất.
-3. ~~8 công trình cho 12 ô~~: đã giải bằng quy tắc 6 mới (cho nhiều bản). Chủ dự án xác nhận.
+3. ~~8 công trình cho 12 ô~~: đã giải bằng quy tắc 6 mới (cho nhiều bản). Chủ dự án xác nhận (D-008).
 4. Số điểm đặt trang trí 3/4/4/4 có đủ cho cửa hàng M2 không?
