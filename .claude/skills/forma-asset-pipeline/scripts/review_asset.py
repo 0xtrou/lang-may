@@ -219,6 +219,32 @@ def silhouette_sides(cm, mm, min_share=0.03):
     return {"text": text, "hint": hint.strip()}
 
 
+
+def texture_scales(arr, mask, fine=8, coarse=32, cover=0.8):
+    """Surface variation of a class at two scales, in Lab L units.
+
+    fine:   median std of L inside fine x fine windows fully in the mask (grain, speckle, joints).
+    coarse: std of the mean L of coarse x coarse blocks that are >= cover inside the mask
+            (mottling, stains, patches). An 8 px metric alone misses large lime patches.
+    Returns (fine, n_fine, coarse, n_coarse); a value is None when fewer than 10 windows fit.
+    """
+    L = rgb_to_lab(arr.reshape(-1, 3).astype(float)).reshape(arr.shape[:2] + (3,))[..., 0]
+    h, w = mask.shape
+    f = []
+    for y in range(0, h - fine + 1, fine):
+        for x in range(0, w - fine + 1, fine):
+            if mask[y:y + fine, x:x + fine].all():
+                f.append(L[y:y + fine, x:x + fine].std())
+    c = []
+    for y in range(0, h - coarse + 1, coarse):
+        for x in range(0, w - coarse + 1, coarse):
+            m = mask[y:y + coarse, x:x + coarse]
+            if m.mean() >= cover:
+                c.append(L[y:y + coarse, x:x + coarse][m].mean())
+    fv = float(np.median(f)) if len(f) >= 10 else None
+    cv = float(np.std(c)) if len(c) >= 10 else None
+    return fv, len(f), cv, len(c)
+
 def pct(a, b):
     return round(100.0 * (b - a) / max(a, 1.0), 1)
 
@@ -421,7 +447,26 @@ def run(cfg, out):
             else:
                 hint = f"model reads {lch['words']}: fix hue/saturation (dC {lch['dC']:+.1f}, dh {lch['dh']:+.0f} deg)"
             rep.fixes.append(f"{name}: model {hexb} vs concept {hexa}: {hint}. Edit the sRGB value in kit_lib "
-                             "(mat() converts to linear), never the viewer.")
+                             "(Forma converts sRGB to linear once), never the viewer.")
+        # surface variation (aged look): fine grain and coarse mottling, concept vs model
+        if spec.get("texture", True):
+            tol = cfg.get("texture_tol_pct", 25)
+            tgate = cfg.get("texture_gate", False) and gate
+            ca, cb = texture_scales(carr, a), texture_scales(marr, b)
+            for label, i, n in (("fine 8px", 0, 1), ("coarse 32px", 2, 3)):
+                if ca[i] is None or cb[i] is None:
+                    rep.add("texture", f"{name} {label}", f"windows concept {ca[n]} model {cb[n]}", ">= 10", NA,
+                            "too few windows inside the class mask: render a close-up of this surface")
+                    continue
+                d = pct(ca[i], cb[i])
+                tv = (PASS if abs(d) <= tol else FAIL) if tgate else INFO
+                note = f"{d:+}%" + ("" if tgate else
+                                    f" info only ({'PASS' if abs(d) <= tol else 'FAIL'} if gated): set texture_gate true")
+                rep.add("texture", f"{name} {label}", f"concept {ca[i]:.2f} model {cb[i]:.2f} (L std)",
+                        f"± {tol}%", tv, note)
+                if tv == FAIL:
+                    rep.fixes.append(f"{name}: {label} surface variation {d:+}% vs concept "
+                                     f"({'too smooth' if d < 0 else 'too busy'}).")
         # where the class sits and how big it is, in foreground-box units
         if spec.get("geometry", spec.get("split") is None):
             def g(m):

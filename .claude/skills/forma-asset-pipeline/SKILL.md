@@ -209,6 +209,8 @@ python3 -I .claude/skills/forma-asset-pipeline/scripts/render_asset.py <asset>.g
   - its curves have ≥ 12 segments (blades ≥ 16 along the length);
   - it reads as the concept shape at close range.
 - Make extra angles for the log with `--az 135`, `--el 60` or `--el 5`. These never replace the 45°/30° shot.
+- Close-ups of a corner or one wall: `--cx` and `--cz` move the look-at point on the ground (metres).
+  They change framing only, never the lighting.
 - **Cream background keying.**
   - `--bg cream` replaces only background pixels connected to the image border (flood fill).
   - In a close-up with no visible background it replaces nothing, and the output line says
@@ -263,6 +265,7 @@ It checks:
 | each colour class | Lab dE ≤ 12 and abs(dL) ≤ 10 |
 | each class's centre, height and area | ± 0.08 of object width |
 | reviewer measurements | each ± `tol_pct`; needs `model_source`, else NOT ASSESSED |
+| surface variation per class (aged look) | std of L in 8 px windows (grain) and across 32 px blocks (mottling), ± `texture_tol_pct` (25%); gated when `texture_gate: true`, which every new asset sets |
 
 It also reports, for writing fixes:
 
@@ -291,6 +294,14 @@ Exit code and verdict:
 
 FAIL outranks NOT ASSESSED, which outranks PASS. NOT ASSESSED is never sent as a pass: supply the
 input and run again.
+
+**Aged surfaces (owner, nhà lv1: "quá trơn").** Forma gives one flat colour per material, so
+plaster, tiles, brick and wood read as plastic.
+- `unwrap()` packs a separate atlas per part, which gives uneven texel density. Instead,
+  `kit/texture_glb.py` writes box-projected UVs and bakes seeded procedural multiplier textures
+  (mean ≈ 1.0, so colour dE holds).
+- Measure both scales. An 8 px metric alone passed plaster whose large lime patches were missing,
+  and missed roof tiles whose dark per-tile smudges read as dirt (coarse +48%).
 
 ## 6. Visual review: measure first
 

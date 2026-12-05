@@ -10,7 +10,8 @@ camera 45° azimuth / 30° down, ACES exposure 1.0, sun #FFE2B8 4.8, hemisphere
 contrast 1.05, water material "nuoc" -> #7FA8B0 opacity 0.30.
 NEVER change those to make an asset look right: fix the materials instead.
 Only framing may change: --hw (half width of the view in metres; larger object ->
-larger hw) and --cy (look-at height). Record both in the task log.
+larger hw), --cy (look-at height) and --cx/--cz (look-at offset on the ground, for
+close-ups of a corner). Record both in the task log.
 
 --bg cream replaces the flat background with the concept cream (246,233,204) so
 the comparison sheet reads evenly; the shadow on the floor is kept. Only pixels
@@ -50,6 +51,8 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--hw", type=float, default=0.86)
     ap.add_argument("--cy", type=float, default=0.15)
+    ap.add_argument("--cx", type=float, default=0.0)
+    ap.add_argument("--cz", type=float, default=0.0)
     ap.add_argument("--az", type=float, default=45)
     ap.add_argument("--el", type=float, default=30)
     ap.add_argument("--bg", choices=["cream", "raw"], default="cream")
@@ -66,7 +69,7 @@ def main():
         env = dict(os.environ)
         groot = subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()
         env["NODE_PATH"] = groot
-        q = f"hw={a.hw}&cy={a.cy}&az={a.az}&el={a.el}"
+        q = f"hw={a.hw}&cy={a.cy}&cx={a.cx}&cz={a.cz}&az={a.az}&el={a.el}"
         r = subprocess.run(["node", os.path.join(HERE, "shot.cjs"), work, q, out], env=env)
         if r.returncode or not os.path.exists(out):
             sys.exit(2)
