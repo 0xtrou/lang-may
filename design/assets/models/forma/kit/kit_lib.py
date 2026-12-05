@@ -1373,3 +1373,147 @@ def kit_day_leo(pts, r=0.0035):
     """Climbing vine stem: a thin tube along the given (x, y, z) points."""
     g = "kit_day_leo"
     return f'# kit_day_leo: day leo\nday_leo = tube([{",".join("(%.4f,%.4f,%.4f)" % p for p in pts)}], r={r}) | {mat("vine_m", VINE_C, 0.8)} | group("{g}")'
+
+
+# ======================================================================= giàn mướp kit v3 (D-025: every triangle buys visible shape fidelity)
+LEAF_M = [(0.72, 0.78, 0.44), (0.62, 0.68, 0.36)]          # olive top tones (concept mean #727D3D)
+LEAF_UNDER = (0.72, 0.78, 0.46)                             # underside, lighter (#9AA85A)
+VEIN_C = (0.72, 0.78, 0.40)
+BAM = (0.80, 0.70, 0.50); BAM_D = (0.70, 0.62, 0.42); ROPE_M = (0.72, 0.60, 0.42)
+
+
+def kit_doan_tre(length=0.5, r=0.018, nodes=(0.30, 0.62), cut_top=True):
+    """Bamboo pole along +z: 32-sided revolve, ~2 cm profile sampling, smooth swollen node rings (+20 %) with a soft shoulder, faint fibre wobble between nodes,
+    softly rounded cut ends."""
+    g = "kit_doan_tre"
+    prof = [(0, 0), (r * 0.80, 0), (r * 0.95, 0.0025), (r * 0.99, 0.005)]
+    zs = sorted(length * f for f in nodes)
+    z_prev = 0.006
+    for zn in zs:
+        z = z_prev
+        while z < zn - 0.022:
+            prof.append((r * (1.0 - 0.012 * math.sin(z * 190) - 0.02 * math.sin(math.pi * (z - z_prev) / max(zn - z_prev, 0.05))), z))
+            z += 0.020
+        for dz, k in ((-0.020, 1.00), (-0.014, 1.05), (-0.008, 1.12), (-0.003, 1.18), (0.0, 1.20), (0.003, 1.18), (0.008, 1.12), (0.014, 1.05), (0.020, 1.00)):
+            prof.append((r * k, zn + dz))
+        z_prev = zn + 0.022
+    z = z_prev
+    while z < length - 0.008:
+        prof.append((r * (1.0 - 0.012 * math.sin(z * 190)), z))
+        z += 0.020
+    prof += [(r * 0.99, length - 0.005), (r * 0.95, length - 0.0025), (r * 0.80, length), (0, length)]
+    o = [f"# kit_doan_tre v3: doan tre {length} m, 32 canh, dot phinh mem, soi tre."]
+    o.append(f'cay = revolve([{",".join("(%.4f,%.4f)" % p for p in prof)}], segs=32) | smooth(angle=60) | {mat("tre_m", BAM, 0.7)} | group("{g}")')
+    return "\n".join(o)
+
+
+def _rope(pts, r_strand, twist_turns, tw_r):
+    """Three twisted strands along the polyline pts (list of (x,y,z)); returns list of point lists."""
+    n = len(pts)
+    strands = []
+    for s in range(3):
+        sp = []
+        for i, p in enumerate(pts):
+            j = min(i + 1, n - 1); k = max(i - 1, 0)
+            tx, ty, tz = pts[j][0] - pts[k][0], pts[j][1] - pts[k][1], pts[j][2] - pts[k][2]
+            L = math.sqrt(tx * tx + ty * ty + tz * tz) or 1.0
+            tx, ty, tz = tx / L, ty / L, tz / L
+            ax, ay, az = (0.0, 0.0, 1.0) if abs(tz) < 0.9 else (1.0, 0.0, 0.0)
+            nx, ny, nz = ty * az - tz * ay, tz * ax - tx * az, tx * ay - ty * ax
+            nl = math.sqrt(nx * nx + ny * ny + nz * nz) or 1.0
+            nx, ny, nz = nx / nl, ny / nl, nz / nl
+            bx, by, bz = ty * nz - tz * ny, tz * nx - tx * nz, tx * ny - ty * nx
+            ang = 2 * math.pi * (s / 3 + twist_turns * i / max(n - 1, 1))
+            sp.append((p[0] + tw_r * (math.cos(ang) * nx + math.sin(ang) * bx), p[1] + tw_r * (math.cos(ang) * ny + math.sin(ang) * by), p[2] + tw_r * (math.cos(ang) * nz + math.sin(ang) * bz)))
+        strands.append(sp)
+    return strands
+
+
+def kit_khop_buoc(r=0.022, wraps=3):
+    """Rope lashing: two crossing helical turns (up and back) of a real 3-strand twisted rope around +z at the origin, plus a knot lump."""
+    g = "kit_khop_buoc"
+    zt = 0.0066 * wraps
+    o = ["# kit_khop_buoc v3: day lat ba soi xoan, hai luot cheo nhau, nut."]
+    for pas, (rr, z0, z1, ph) in enumerate(((r, 0.0, zt, 0.0), (r * 1.07, zt, 0.0, 0.6))):
+        base = helix_pts(rr, z0, z1, wraps, 12, ph)
+        for s, sp in enumerate(_rope(base, 0.0016, wraps * 5, 0.0017)):
+            o.append(f'rope{pas}{s} = tube([{",".join("(%.4f,%.4f,%.4f)" % p for p in sp)}], r=0.0017) | {mat("day_m", ROPE_M, 0.9)} | group("{g}")')
+    o.append(f'nut = revolve([(0,0),(0.0050,0),(0.0066,0.003),(0.0070,0.006),(0.0050,0.0095),(0.0025,0.011),(0,0.011)], segs=16) | move({r + 0.002:.4f}, 0, {zt * 0.5 - 0.0055:.4f}) | smooth(angle=70) | {mat("day_m", ROPE_M, 0.9)} | group("{g}")')
+    return "\n".join(o)
+
+
+def _palmate2(R, seed=0, n=140):
+    pts = []
+    for i in range(n):
+        th = 2 * math.pi * i / n
+        phi = th - math.pi / 2
+        lobe = 0.80 + 0.20 * math.cos(5 * phi)                     # 5 broad rounded lobes, shallow sinuses
+        wavy = 1.0 + 0.030 * math.cos(17 * phi + 1.3 * h(seed, 3)) + 0.015 * math.cos(31 * phi)   # soft wavy / faintly serrated edge
+        notch = 1.0 - 0.36 * math.exp(-((th - 3 * math.pi / 2) ** 2) / 0.16)                         # heart-shaped base toward -y
+        rad = R * lobe * wavy * notch * (1.0 - 0.05 * h(seed + i // 5, 5))
+        pts.append((rad * math.cos(th), rad * math.sin(th)))
+    return pts
+
+
+def kit_la_muop(size=0.075, tone=0, seed=0):
+    """Loofah leaf v3: broad 5-lobe blade, domed shell (centre raised, edges curled down, 3.2 mm), wavy rounded outline (140 points), lighter underside skin,
+    5 main + 10 lateral raised veins, curved drooping petiole. Pivot at the PETIOLE END (origin); leaf blade lies beyond +y, axis +z is the upper surface normal."""
+    g = "kit_la_muop"
+    R = size
+    zo = lambda r_: 0.036 * R / 0.075 * (1.0 - (r_ / (1.06 * R)) ** 1.6) + 0.001
+    th = 0.0032
+    fr = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.06]
+    outer = [(f * R, zo(f * R)) for f in fr]
+    top = outer + [(p[0], p[1] - th) for p in reversed(outer)]
+    under = [(p[0], p[1] - th) for p in outer] + [(p[0], p[1] - th - 0.0014) for p in reversed(outer)]
+    poly = "[" + ",".join("(%.4f,%.4f)" % p for p in _palmate2(R, seed)) + "]"
+    lift = f"move(0, {1.25 * R:.4f}, 0)"
+    o = ["# kit_la_muop v3: la muop vom cong, vien luon song mem, mat duoi sang, 15 gan noi, cuong rui."]
+    o.append(f'la = revolve([{",".join("(%.4f,%.4f)" % p for p in top)}], segs=48) | intersect(extrude2d({poly}, -0.05, 0.05)) | smooth(angle=75) | {lift} | {mat("la_m%d" % tone, LEAF_M[tone], 0.85)} | group("{g}")')
+    o.append(f'dui = revolve([{",".join("(%.4f,%.4f)" % p for p in under)}], segs=32) | intersect(extrude2d({poly}, -0.05, 0.05)) | smooth(angle=75) | {lift} | {mat("la_duoi", LEAF_UNDER, 0.85)} | group("{g}")')
+    vi = 0
+    for ang, ext, w in ((90, 0.90, 1.0), (18, 0.84, 1.0), (162, 0.84, 1.0), (54, 0.86, 1.0), (126, 0.86, 1.0)):
+        a = math.radians(ang)
+        pts = [((f * ext * R) * math.cos(a), (f * ext * R) * math.sin(a) + 1.25 * R, zo(f * ext * R) + 0.0016) for f in (0.06, 0.16, 0.28, 0.40, 0.52, 0.64, 0.76, 0.88, 1.0)]
+        o.append(f'gn{vi} = tube([{",".join("(%.4f,%.4f,%.4f)" % p for p in pts)}], r=0.0015) | {mat("gan_la", VEIN_C, 0.8)} | group("{g}")')
+        vi += 1
+        for side in (-1, 1):
+            for fb in (0.40, 0.65):
+                b = (fb * ext * R) * math.cos(a), (fb * ext * R) * math.sin(a)
+                aa = a + side * math.radians(48)
+                pp = [(b[0] + (j * 0.22 * R) * math.cos(aa), b[1] + (j * 0.22 * R) * math.sin(aa) + 1.25 * R, zo(math.hypot(b[0] + (j * 0.22 * R) * math.cos(aa), b[1] + (j * 0.22 * R) * math.sin(aa))) + 0.0014) for j in (0.0, 0.3, 0.6, 1.0)]
+                o.append(f'gl{vi} = tube([{",".join("(%.4f,%.4f,%.4f)" % p for p in pp)}], r=0.0010) | {mat("gan_la", VEIN_C, 0.8)} | group("{g}")')
+                vi += 1
+    pp = [(0, 0.0, 0.0), (0, 0.18 * R, -0.004), (0, 0.42 * R, -0.008), (0, 0.72 * R, -0.006), (0, 1.0 * R, -0.001), (0, 1.25 * R, 0.003)]
+    o.append(f'cuonglm = tube([{",".join("(%.4f,%.4f,%.4f)" % p for p in pp)}], r=0.0026) | {mat("vine_m", VINE_C, 0.8)} | group("{g}")')
+    return "\n".join(o)
+
+
+def kit_qua_muop(length=0.17, r=0.036):
+    """Loofah gourd v3 hanging along -z from its stalk at the origin: 64-sided body (30 profile rings), 10 raised ribs with fine rings, long curved stalk, withered
+    yellow-brown blossom tip."""
+    g = "kit_qua_muop"
+    fr = [0.0, 0.03, 0.06, 0.10, 0.15, 0.21, 0.28, 0.36, 0.45, 0.54, 0.63, 0.72, 0.80, 0.87, 0.92, 0.96, 0.985, 1.0]
+    rr = [0.26, 0.34, 0.44, 0.58, 0.72, 0.84, 0.92, 0.97, 1.0, 1.0, 0.99, 0.96, 0.90, 0.80, 0.68, 0.50, 0.32, 0.20]
+    prof = [(0, 0)] + [(r * a, -length * f) for f, a in zip(fr, rr)] + [(0, -length * 1.004)]
+    o = ["# kit_qua_muop v3: qua muop 64 canh, 10 gan noi, cuong cong, dau hoa kho."]
+    o.append(f'qua = revolve([{",".join("(%.4f,%.4f)" % p for p in prof)}], segs=64) | smooth(angle=70) | {mat("qua_m", LUFFA_C, 0.8)} | group("{g}")')
+    for q in range(10):
+        a = 36 * q + 6 * math.sin(q)
+        pts = [((r * k_ * 1.010) * math.cos(math.radians(a + 5 * f_)), (r * k_ * 1.010) * math.sin(math.radians(a + 5 * f_)), -length * f_) for f_, k_ in zip(fr[3:-2], rr[3:-2])]
+        o.append(f'gan{q} = tube([{",".join("(%.4f,%.4f,%.4f)" % p for p in pts)}], r=0.0019) | {mat("gan_m", LUFFA_D, 0.8)} | group("{g}")')
+    o.append(f'cuong = tube([(0.012,0.004,0.070),(0.010,0.002,0.050),(0.006,0,0.032),(0.002,0,0.016),(0,0,0.004),(0,0,-0.003)], r=0.0040) | {mat("vine_m", VINE_C, 0.8)} | group("{g}")')
+    o.append(f'tip = revolve([(0,0),(0.0040,0.0),(0.0068,-0.0035),(0.0075,-0.0070),(0.0050,-0.0115),(0.0024,-0.0150),(0,-0.016)], segs=16) | move(0, 0, {-length - 0.002:.4f}) | smooth(angle=70) | {mat("hoa_kho", (0.64, 0.50, 0.24), 0.9)} | group("{g}")')
+    return "\n".join(o)
+
+
+def kit_hoa_muop(size=1.0):
+    """Loofah flower v3 facing +y: funnel throat, five broad rounded petals with a slight cup and wavy tips (sweeps, 12 segments), orange centre. d about 0.05 * size."""
+    g = "kit_hoa_muop"
+    o = ["# kit_hoa_muop v3: hoa muop 5 canh tron rong, tam cam."]
+    o.append(f'hong = revolve([(0,0),(0.0050,0),(0.0085,0.008),(0.0105,0.016),(0.0090,0.019),(0.0045,0.011),(0,0.004)], segs=20) | scale({size},{size},{size}) | rot(-90, 0, 0) | smooth(angle=70) | {mat("hoa_m", FLOWER_C, 0.7)} | group("{g}")')
+    for q in range(5):
+        a = 72 * q
+        o.append(f'canh{q} = sweep([(0.0130,0),(0.0170,0.0015),(0.0170,0.0035),(0,0.0050),(-0.0170,0.0035),(-0.0170,0.0015),(-0.0130,0),(0,-0.0010)], bezier([(0,0,0),(0,0.006,0.010),(0,0.014,0.020),(0,0.024,0.021)], segs=12), scale_end=0.45) | scale({size},{size},{size}) | rot(-80, 0, 0) | rot(0, {a}, 0) | move(0, 0.014 * {size}, 0) | smooth(angle=70) | {mat("hoa_m", FLOWER_C, 0.7)} | group("{g}")')
+    o.append(f'nhuy = cyl({0.0045 * size:.4f}, {0.012 * size:.4f}, segs=12, axis=y, z0=0, at=(0,0,0)) | smooth(angle=70) | {mat("nhuy_m", (0.95, 0.50, 0.12), 0.8)} | group("{g}")')
+    return "\n".join(o)
