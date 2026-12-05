@@ -30,3 +30,4 @@ Màu mẫu (hex, đo bằng review_asset, vùng lớn): tre `#C28A4B`, lá `#727
 
 ## 5. Nhật ký
 - r1 (2026-12-05): dựng khung A (HALF 0,30, cao 0,60), 3 thanh ngang, 26 lá, 3 hoa, 2 quả mướp treo ở mái sau. review_asset: FAIL, IoU 0,672, cao/rộng 0,769 vs 0,852 PASS, màu bamboo dE 21,7, leaf 13,9, soil 19,5. File: `design/assets/models/forma/struct_ganmuop_lv1_v1.forma/.glb`, review `design/assets/models/forma/review/struct_ganmuop_lv1/r1/`.
+- r2 (2026-12-05, D-024): triangles 201.508 (sàn 100k đạt). Quay khung 90 độ, tre có đốt phình, dây buộc xoắn thật, lá cong có gân nổi, quả mướp 10 gân, hoa 5 cánh cong, tua cuốn xoắn, đất bo tròn có sỏi và rêu. review_asset: FAIL (IoU 0,728, cao/rộng -11,8%, soil dE 12,4; bamboo 11,8 và leaf 9,6 PASS). File: `struct_ganmuop_lv1_v2.forma/.glb`, review `design/assets/models/forma/review/struct_ganmuop_lv1/r2/`.

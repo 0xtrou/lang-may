@@ -1,10 +1,10 @@
 {
-  "_comment": "Copy to design/assets/models/forma/review/<asset>/review_spec.json. Paths are relative to this file. Values below are the owner-approved rice paddy lv1 (D-022); every new asset sets its own. Classes use HSV (0-1) and regions in fractions of the object's bounding box (x0, y0, x1, y1). 'split': lit|dark halves the class by brightness. 'gate': false = information only, with 'why'. Missing tri_max or size_m is NOT ASSESSED, never PASS.",
+  "_comment": "Copy to design/assets/models/forma/review/<asset>/review_spec.json. Paths are relative to this file. Values below are the owner-approved rice paddy lv1 (D-022); every new asset sets its own. Classes use HSV (0-1) and regions in fractions of the object's bounding box (x0, y0, x1, y1). 'split': lit|dark halves the class by brightness. 'gate': false = information only, with 'why'. tri_min defaults to 100000 (D-024: floor, never trimmed). Missing size_m is NOT ASSESSED, never PASS.",
   "asset": "struct_ruonglua_lv1",
   "concept": "../../../../../concept/m1a/struct_ruonglua_lv1.png",
   "renders": ["full.png", "green.png"],
   "glb": "../../struct_ruonglua_lv1_v2.glb",
-  "tri_max": 175000,
+  "tri_min": 100000,
   "size_m": [1.07, 0.38, 1.07],
   "size_tol_pct": 10,
   "silhouette_iou_min": 0.80,

@@ -988,7 +988,7 @@ def kit_leu_ra():
             yy = sg * s_ * ca + sg * sa * off
             zz = rz - s_ * sa + ca * off
             # strip polygon (x along ridge, y downhill): straight top edge, rounded scalloped lower edge (no sharp points)
-            L_ = 0.292; Dn = 0.030; tw = 0.0078; nt = int(L_ / tw)
+            L_ = 0.292; Dn = 0.030; tw = 0.0046; nt = int(L_ / tw)
             pts = [(-L_ / 2, 0.0)]
             for i_ in range(nt):
                 x0 = -L_ / 2 + i_ * tw
@@ -1008,8 +1008,8 @@ def kit_leu_ra():
         off = (NL - 1 - k) * 0.004 + 0.006
         ye = sg * (s_ * ca + sa * off) + sg * 0.040 * ca; ze = rz - s_ * sa + ca * off - 0.040 * sa
         pts, rots, scs = [], [], []
-        for i in range(40):
-            pts.append((-0.144 + 0.288 * (i + 0.5 * h(i, 61)) / 40, ye, ze - 0.004))
+        for i in range(56):
+            pts.append((-0.144 + 0.288 * (i + 0.5 * h(i, 61)) / 56, ye, ze - 0.004))
             rots.append((0, 0, 0 if sg > 0 else 180)); scs.append((0.9 + 0.6 * h(i + 7 * (1 if sg > 0 else 2), 62),) * 3)
         o += _straw_strands("eave" + side, g, pts, rots, scs, THATCH_A if side == "a" else THATCH_B, 0.040)
     for side, sg in (("a", -1), ("b", 1)):
@@ -1117,7 +1117,7 @@ def kit_u_rom():
         o.append(f'tang{t} = cone({r0}, {r1}, {z1_ - z0_:.3f}, segs=14, z0={z0_:.3f}) | smooth(angle=70) | {mat("romtang", HD if t % 2 else HL, 0.95)} | group("{g}")')
         for layer in range(2):
             pts, rots, scs = [], [], []
-            n = 32 - 4 * t
+            n = 44 - 5 * t
             for i in range(n):
                 a = 360 * (i + 0.5 * h(t * 80 + layer * 40 + i, 1)) / n
                 rr_ = r1 + 0.004 + layer * 0.004
@@ -1246,6 +1246,126 @@ def kit_hoa_muop(size=1.0):
         pet = f"extrude2d([(0,0),(0.011,0.010),(0.016,0.022),(0,0.030),(-0.016,0.022),(-0.011,0.010)], 0, 0.002)"
         o.append(f'canh{q} = {pet} | scale({size},{size},{size}) | rot(-70, 0, 0) | rot(0, {a}, 0) | move(0, 0.012, 0) | smooth(angle=70) | {mat("hoa_m", FLOWER_C, 0.7)} | group("{g}")')
     o.append(f'nhuy = cyl({0.0035 * size:.4f}, {0.012 * size:.4f}, segs=6, axis=y, z0=0) | {mat("nhuy_m", (0.80, 0.55, 0.14), 0.8)} | group("{g}")')
+    return "\n".join(o)
+
+
+def kit_day_leo(pts, r=0.0035):
+    """Climbing vine stem: a thin tube along the given (x, y, z) points."""
+    g = "kit_day_leo"
+    return f'# kit_day_leo: day leo\nday_leo = tube([{",".join("(%.4f,%.4f,%.4f)" % p for p in pts)}], r={r}) | {mat("vine_m", VINE_C, 0.8)} | group("{g}")'
+
+
+# ======================================================================= giàn mướp kit v2 (D-024: real 3D shape, no flat cards)
+LEAF_M = [(0.74, 0.80, 0.48), (0.60, 0.66, 0.38)]      # muted: concept leaf mean #727D3D
+VEIN_C = (0.78, 0.84, 0.52)
+BAM = (0.78, 0.66, 0.46); BAM_D = (0.66, 0.54, 0.36); ROPE_M = (0.72, 0.60, 0.42)
+
+
+def helix_pts(r, z0, z1, turns, n_per_turn=14, phase=0.0, taper=0.0):
+    """Points of a helix around +z (radius r, from z0 to z1)."""
+    n = max(4, int(turns * n_per_turn))
+    return [((r - taper * i / n) * math.cos(phase + 2 * math.pi * turns * i / n), (r - taper * i / n) * math.sin(phase + 2 * math.pi * turns * i / n), z0 + (z1 - z0) * i / n) for i in range(n + 1)]
+
+
+def kit_doan_tre(length=0.5, r=0.018, nodes=(0.30, 0.62), cut_top=True):
+    """Bamboo pole segment along +z from the origin: revolve profile with swollen node bulges (+18 %) and slight fibre-like taper between nodes,
+    flat cut ends, 16 sides."""
+    g = "kit_doan_tre"
+    prof = [(0, 0), (r * 0.96, 0)]
+    pts_z = [0.0]
+    segs = sorted(nodes)
+    zs = []
+    for f in segs:
+        zn = length * f
+        zs.append(zn)
+    z_prev = 0.0
+    for zn in zs:
+        for t in (0.25, 0.5, 0.75):
+            z = z_prev + (zn - 0.014 - z_prev) * t
+            prof.append((r * (1.0 - 0.025 * math.sin(math.pi * t)), z))
+        prof += [(r * 1.00, zn - 0.014), (r * 1.15, zn - 0.006), (r * 1.20, zn), (r * 1.15, zn + 0.006), (r * 1.00, zn + 0.014)]
+        z_prev = zn + 0.014
+    for t in (0.25, 0.5, 0.75):
+        z = z_prev + (length - z_prev) * t
+        prof.append((r * (1.0 - 0.025 * math.sin(math.pi * t)), z))
+    prof += [(r * 0.96, length), (0, length)]
+    o = [f"# kit_doan_tre v2: doan tre {length} m co dot phinh."]
+    o.append(f'cay = revolve([{",".join("(%.4f,%.4f)" % p for p in prof)}], segs=16) | smooth(angle=60) | {mat("tre_m", BAM, 0.7)} | group("{g}")')
+    return "\n".join(o)
+
+
+def kit_khop_buoc(r=0.022, wraps=3):
+    """Rope lashing as real wraps: two crossing helical rope tubes (up and back down, opposite handedness) around +z at the origin, plus a knot lump."""
+    g = "kit_khop_buoc"
+    o = ["# kit_khop_buoc v2: day lat quan that su, hai luot cheo nhau."]
+    zt = 0.0066 * wraps
+    o.append(f'quanA = tube([{",".join("(%.4f,%.4f,%.4f)" % p for p in helix_pts(r, 0.0, zt, wraps, 14, 0.0))}], r=0.0032) | {mat("day_m", ROPE_M, 0.9)} | group("{g}")')
+    o.append(f'quanB = tube([{",".join("(%.4f,%.4f,%.4f)" % p for p in helix_pts(r * 1.06, zt, 0.0, wraps, 14, 0.6))}], r=0.0030) | {mat("day_m", ROPE_M, 0.9)} | group("{g}")')
+    o.append(f'nut = revolve([(0,0),(0.0055,0),(0.0065,0.004),(0.005,0.008),(0,0.008)], segs=8) | move({r + 0.002:.4f}, 0, {zt * 0.5 - 0.004:.4f}) | smooth(angle=70) | {mat("day_m", ROPE_M, 0.9)} | group("{g}")')
+    return "\n".join(o)
+
+
+def _palmate(R, seed=0, n=64):
+    pts = []
+    for i in range(n):
+        th = 2 * math.pi * i / n
+        phi = th - math.pi / 2
+        lobe = 0.80 + 0.20 * math.cos(5 * phi)
+        notch = 1.0 - 0.38 * math.exp(-((th - 3 * math.pi / 2) ** 2) / 0.18)      # heart-shaped base notch toward -y
+        rad = R * lobe * notch * (1.0 - 0.06 * h(seed + i, 5))
+        pts.append((rad * math.cos(th), rad * math.sin(th)))
+    return pts
+
+
+def kit_la_muop(size=0.075, tone=0, seed=0):
+    """Loofah leaf (real 3D): broad rounded 5-lobe palmate blade as a thin DOME shell (centre raised, edges curled down, 3.5 mm thick) intersected with the
+    lobed outline, 7 raised light veins following the dome, curved petiole to -y. Leaf axis +z is the surface normal; pivot at the leaf centre."""
+    g = "kit_la_muop"
+    R = size
+    zo = lambda r_: 0.034 * R / 0.075 * (1.0 - (r_ / (1.06 * R)) ** 1.6) + 0.001
+    th = 0.0035
+    outer = [(f * R, zo(f * R)) for f in (0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.06)]
+    prof = outer + [(p[0], p[1] - th) for p in reversed(outer)][:-1]
+    prof = outer + [(p[0], p[1] - th) for p in reversed(outer)]
+    poly = "[" + ",".join("(%.4f,%.4f)" % p for p in _palmate(R, seed)) + "]"
+    o = ["# kit_la_muop v2: la muop 5 thuy tron, vom cong, gan noi, cuong cong."]
+    o.append(f'la = revolve([{",".join("(%.4f,%.4f)" % p for p in prof)}], segs=24) | intersect(extrude2d({poly}, -0.05, 0.05)) | smooth(angle=75) | {mat("la_m%d" % tone, LEAF_M[tone], 0.85)} | group("{g}")')
+    for j, ang in enumerate((90, 18, 162, 54, 126, 0, 180)):
+        a = math.radians(ang)
+        ext = 0.86 if j < 5 else 0.55
+        pts = [((f * ext * R) * math.cos(a), (f * ext * R) * math.sin(a), zo(f * ext * R) + 0.0014) for f in (0.08, 0.3, 0.55, 0.8, 1.0)]
+        o.append(f'gn{j} = tube([{",".join("(%.4f,%.4f,%.4f)" % p for p in pts)}], r=0.0014) | {mat("gan_la", VEIN_C, 0.8)} | group("{g}")')
+    pp = [(0, -0.30 * R, 0.002), (0, -0.62 * R, -0.004), (0, -0.92 * R, -0.012), (0, -1.25 * R, -0.014)]
+    o.append(f'cuonglm = tube([{",".join("(%.4f,%.4f,%.4f)" % p for p in pp)}], r=0.0026) | {mat("vine_m", VINE_C, 0.8)} | group("{g}")')
+    return "\n".join(o)
+
+
+def kit_qua_muop(length=0.17, r=0.036):
+    """Loofah gourd hanging along -z from its stalk at the origin: 24-sided body, 10 raised lengthwise ribs (tubes), narrower stalk end, dried yellow-brown blossom tip."""
+    g = "kit_qua_muop"
+    fr = [0.0, 0.05, 0.12, 0.22, 0.34, 0.5, 0.66, 0.8, 0.9, 0.96, 1.0]
+    rr = [0.28, 0.45, 0.66, 0.86, 0.96, 1.0, 0.98, 0.90, 0.74, 0.50, 0.18]
+    prof = [(0, 0)] + [(r * a, -length * f) for f, a in zip(fr, rr)] + [(0, -length * 1.004)]
+    o = ["# kit_qua_muop v2: qua muop 24 canh, 10 gan noi, dau hoa kho."]
+    o.append(f'qua = revolve([{",".join("(%.4f,%.4f)" % p for p in prof)}], segs=24) | smooth(angle=70) | {mat("qua_m", LUFFA_C, 0.8)} | group("{g}")')
+    for q in range(10):
+        a = 36 * q
+        pts = [((r * k_ * 1.012) * math.cos(math.radians(a)), (r * k_ * 1.012) * math.sin(math.radians(a)), -length * f_) for f_, k_ in zip(fr[2:-1], rr[2:-1])]
+        o.append(f'gan{q} = tube([{",".join("(%.4f,%.4f,%.4f)" % p for p in pts)}], r=0.0020) | {mat("gan_m", LUFFA_D, 0.8)} | group("{g}")')
+    o.append(f'cuong = tube([(0,0,0.034),(0.004,0,0.020),(0,0,0.006),(0,0,-0.003)], r=0.0042) | {mat("vine_m", VINE_C, 0.8)} | group("{g}")')
+    o.append(f'tip = revolve([(0,0),(0.0050,0.0),(0.0075,-0.004),(0.0040,-0.012),(0,-0.014)], segs=8) | move(0, 0, {-length - 0.002:.4f}) | smooth(angle=70) | {mat("hoa_kho", (0.64, 0.50, 0.24), 0.9)} | group("{g}")')
+    return "\n".join(o)
+
+
+def kit_hoa_muop(size=1.0):
+    """Loofah flower facing +y: funnel throat, five curved rounded petals (sweeps that cup outward), a short stamen column. Diameter ~0.05 * size."""
+    g = "kit_hoa_muop"
+    o = ["# kit_hoa_muop v2: hoa muop 5 canh cong, hong phễu."]
+    o.append(f'hong = revolve([(0,0),(0.0050,0),(0.0085,0.008),(0.0105,0.016),(0.0085,0.018),(0.0040,0.010),(0,0.004)], segs=10) | scale({size},{size},{size}) | rot(-90, 0, 0) | smooth(angle=70) | {mat("hoa_m", FLOWER_C, 0.7)} | group("{g}")')
+    for q in range(5):
+        a = 72 * q
+        o.append(f'canh{q} = sweep([(0.0075,0),(0.0105,0.0012),(0,0.0030),(-0.0105,0.0012),(-0.0075,0),(0,-0.0008)], bezier([(0,0,0),(0,0.006,0.011),(0,0.014,0.020),(0,0.026,0.020)], segs=6), scale_end=0.55) | scale({size},{size},{size}) | rot(0, 0, 0) | rot(-80, 0, 0) | rot(0, {a}, 0) | move(0, 0.014 * {size}, 0) | smooth(angle=70) | {mat("hoa_m", FLOWER_C, 0.7)} | group("{g}")')
+    o.append(f'nhuy = cyl({0.0030 * size:.4f}, {0.016 * size:.4f}, segs=8, axis=y, z0=0) | smooth(angle=70) | {mat("nhuy_m", (0.80, 0.55, 0.14), 0.8)} | group("{g}")')
     return "\n".join(o)
 
 

@@ -27,10 +27,11 @@ group samples §3, order §4), `design/art/forma-style-guide.md` (§3 palette, �
    `design/assets/models/forma/kit/kit_lib.py`. New parts go into it as functions that
    return Forma-Pipe text at the origin (pivot at ground contact, Z-up, 1 unit = 1 m).
    Forma has no `load`; assemble with Python and `place()`.
-4. **Pass budget = `tri_max`.** Use the asset's row in baseline-3d §1. The approved actual figures for the Ruộng group
-   (lv1 168k, lv2 212k, lv3 230k) show what the owner accepts as the source tier. If you go over
-   the row, say so in the report. Never quietly raise or lower it. Runtime budgets wait for the
-   60 fps scene spike (ADR-0003).
+4. **Triangles: at least 100k per object, never reduced (D-024).** Owner: "không giảm số poly
+   nữa, tất cả phải 100k min". Every source model has ≥ 100,000 triangles. Spend them on real
+   shape: curvature, veins, nodes, lashings, strand fringes. Flat cards don't count. Never cut
+   detail to fit a ceiling. The baseline-3d §1 figures are floors for the source tier, not caps.
+   Runtime reduction happens only after the 60 fps scene spike (ADR-0003), and the owner decides it.
 5. **Era.** Nothing outside the 199x rules in the material bible. Props with no source are
    `[unsourced — stylized]` (D-016).
 6. **Tripo is the fallback for parts only** (D-021). Use it for organic props and parts that
@@ -83,7 +84,7 @@ python3 -I .claude/skills/forma-asset-pipeline/scripts/render_asset.py <asset>.g
 
 ```bash
 cp .claude/skills/forma-asset-pipeline/templates/review_spec.json design/assets/models/forma/review/<asset>/
-# edit: concept, renders, glb, tri_max, size_m, classes (HSV + regions), measurements
+# edit: concept, renders, glb, tri_min (default 100000), size_m, classes (HSV + regions), measurements
 python3 -I .claude/skills/forma-asset-pipeline/scripts/review_asset.py \
     --spec design/assets/models/forma/review/<asset>/review_spec.json \
     --out  design/assets/models/forma/review/<asset>/r<N>
@@ -101,7 +102,7 @@ It checks:
 
 | Check | Pass |
 |---|---|
-| triangles (`glb_stats.py`, counts instances) | ≤ `tri_max` |
+| triangles (`glb_stats.py`, counts instances) | ≥ `tri_min` (100k, D-024) |
 | pivot | lowest point y = 0 ± 0.01 m |
 | size | `size_m` ± 10% |
 | silhouette IoU after box alignment | ≥ 0.80 |
@@ -117,7 +118,7 @@ Exit code and verdict:
 
 - **0 PASS:** every check passed.
 - **1 FAIL:** at least one check failed.
-- **3 NOT ASSESSED:** at least one check could not run (missing glb, `tri_max`, `size_m` or
+- **3 NOT ASSESSED:** at least one check could not run (missing glb, `size_m` or
   colour classes, a class not found, or an LFS pointer instead of an image). The report names
   each reason.
 
