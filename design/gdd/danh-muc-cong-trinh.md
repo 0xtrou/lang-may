@@ -24,14 +24,14 @@ Danh mục là bảng dữ liệu các công trình đặt lên ô đất: 4 nh�
 3. **`cost_tien[1]`** là giá dựng lên ô `empty`; `cost_tien[2..3]` là giá nâng cấp lên cấp đó. Phí mở ô là của #10, không nằm ở đây.
 4. **Chỉ số tăng theo cấp** (`output_*[lv]` không giảm; `cycle_s` không tăng theo cấp).
 5. **`unlock_cap`:** công trình chỉ vào kho thẻ (#12) khi `cap` ≥ `unlock_cap`. `ruong_lua` là ngoại lệ: có sẵn ở F1.
-6. **Mỗi id tối đa một ô một lô** (xem `lo-nha-va-o-dat.md`). Mỗi thẻ build chọn tạo đúng một công trình.
+6. **Một id có thể dựng trên nhiều ô, tối đa `max_copies` bản** (mặc định: `ruong` 4, nhóm khác 2 *(guessed — tuning)*) *(đối chiếu 2026-12-05: cho phép nhiều ô cùng loại công trình; luật layout là "một công trình chiếm đúng một ô", không phải "mỗi loại một ô"; brief muốn mở rộng ruộng. Chờ chủ dự án xác nhận)*. Mỗi thẻ build chọn tạo đúng một công trình.
 7. **Người phụ trách (`supervisor`):** Sửu = `ruong`, Thân = `may_moc`, Hợi = `cay_coi`. `chuong_trai` thuộc Tuất *(guessed, story-bible §3)* nhưng Tuất không có ở M1: công trình `chuong_trai` dựng được, chạy bình thường, **không có con giáp đứng** cho tới khi Tuất vào game.
 8. **Vật nuôi** hiện trong `chuong_trai` đi bốn chân hoặc là thú không áo, không nói; không dùng hình con giáp cư dân cho vật nuôi. Gà trong chuồng là vật nuôi, khác hẳn Dậu (cư dân hai chân, mặc áo).
 9. **Vật phẩm trang trí (khung):** `item_id`, `name_vi`, `name_en`, `socket_group` ∈ {`hien`, `san`, `nha`, `loi`}, `unlock_cap`, `price_tien`. Cửa hàng #22 bán; lắp vào điểm đặt `sk_*` cùng nhóm (`lo-nha-va-o-dat.md`). Mỗi vật phải đi qua bảng MB §2 Đồ vật trước khi thêm. Ví dụ hợp thời *(chưa vào bảng M1)*: chum vại sành, ghế đẩu gỗ, đèn bão, phản gỗ, quạt nan, lịch bloc.
 
 ### States and Transitions
 
-Danh mục là dữ liệu tĩnh, không có trạng thái chạy. Mỗi công trình trên một ô đi theo trạng thái của ô (`lo-nha-va-o-dat.md`): `built(1) → built(2) → built(3)`. Đối với một người chơi, mỗi công trình có ba trạng thái hiển thị trong thẻ: *chưa tới cấp* (không hiện) → *sẵn sàng* (vào kho thẻ) → *đã dựng* (rời kho build, vào kho nâng cấp tới cấp 3).
+Danh mục là dữ liệu tĩnh, không có trạng thái chạy. Mỗi công trình trên một ô đi theo trạng thái của ô (`lo-nha-va-o-dat.md`): `built(1) → built(2) → built(3)`. Đối với một người chơi, mỗi công trình có ba trạng thái hiển thị trong thẻ: *chưa tới cấp* (không hiện) → *sẵn sàng* (vào kho thẻ) → *đã dựng* (vào kho nâng cấp tới cấp 3; còn ở kho build tới khi đạt `max_copies`).
 
 ### Interactions with Other Systems
 
@@ -46,7 +46,7 @@ Mỗi ô là `cấp1 / cấp2 / cấp3`. Đơn vị: `tien`, `exp`, giây. *(gue
 
 | id | name_vi / name_en | nhóm | unlock_cap | cost_tien | output_tien | output_exp | cycle_s | NPC |
 |---|---|---|---|---|---|---|---|---|
-| `ruong_lua` | Ruộng lúa / Rice paddy | ruong | 1 (có sẵn F1) | 0 / 120 / 500 | 6 / 10 / 18 | 3 / 5 / 9 | 20 / 20 / 20 | Sửu |
+| `ruong_lua` | Ruộng lúa / Rice paddy | ruong | 1 (có sẵn F1) | 0 / 120 / 500 | 6 / 11 / 19 | 4 / 7 / 13 | 20 / 20 / 20 | Sửu |
 | `ruong_mau` | Ruộng màu (ngô, khoai) / Field crops | ruong | 3 | 300 / 700 / 1600 | 20 / 34 / 60 | 8 / 13 / 22 | 60 / 60 / 60 | Sửu |
 | `gian_muop` | Giàn mướp / Loofah trellis | cay_coi | 2 | 200 / 450 / 1000 | 12 / 20 / 34 | 5 / 8 / 14 | 45 / 45 / 45 | Hợi |
 | `vuon_chuoi` | Vườn chuối / Banana grove | cay_coi | 4 | 600 / 1300 / 2800 | 40 / 66 / 110 | 14 / 22 / 36 | 90 / 90 / 90 | Hợi |
@@ -103,7 +103,7 @@ Không công trình dùng mái tôn, LED, smartphone, xe máy đời sau; không
 
 ## Open Questions
 
-1. M1 chỉ có 8 công trình nhưng 12 ô: thêm 4 công trình (ví dụ nhóm cây cối hay chuồng trại khác) hay cho trùng id? Trùng id mâu thuẫn quy tắc "không công trình trên hai ô".
+1. ~~8 công trình cho 12 ô~~: giải bằng `max_copies` (quy tắc 6). Thêm trường tuỳ chọn `stack_max` (sức chứa) theo `san-xuat-idle.md`. Số liệu các công trình khác `ruong_lua` chưa khớp công thức F2 của `tien-va-exp.md`: chạy `/balance-check`.
 2. Chuồng trại không có NPC ở M1: chấp nhận ô trống người, hay nhờ Hợi/Sửu tạm giữ? Cần chủ dự án quyết.
 3. Gà là chim, "vật nuôi bốn chân" trong MB §2 có áp dụng cho gà? Đề xuất: gà là vật nuôi không áo, không nói (art-director xác nhận dáng).
 4. Ao cá xếp `chuong_trai` hay nhóm riêng "ao"?

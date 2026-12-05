@@ -68,7 +68,7 @@ Không có bước quay lại (M1 không dỡ công trình, xem Open Questions).
 | Biến | Ý nghĩa | Giá trị |
 |---|---|---|
 | `n` | cấp hiện tại | 1–14 |
-| `E0` | exp cần để lên cấp 2 | 50 *(guessed — tuning)* |
+| `E0` | exp cần để lên cấp 2 | 12 *(guessed — tuning; đối chiếu 2026-12-05: hạ từ 50 để khớp "lên cấp 2 trong phút đầu" của brief, ruộng lv1 cho 4 exp/20 s)* |
 | `g_e` | hệ số tăng | 1,30 *(guessed — tuning)* |
 
 Ví dụ: n=1→50, 2→65, 3→85, 4→110, 5→143 (50×1,3^4=142,8), 6→186, 7→241, 8→314, 9→408, 10→530, 11→689, 12→896, 13→1165, 14→1514. Tổng từ cấp 1 lên 15 = 6396 exp.
@@ -84,7 +84,7 @@ Ví dụ: n=1→50, 2→65, 3→85, 4→110, 5→143 (50×1,3^4=142,8), 6→186,
 Ví dụ: k=5 → 60×1,45^3 = 182,9 → 183. Tổng 11 ô = 5345 `tien`. `g_p` > `g_e` có chủ ý: càng về sau càng phải mở rộng thu nhập.
 
 **F3. nhịp mục tiêu (ràng buộc cho #8, #9; không phải số sản xuất):** `T(n) = T0 * g_t^(n-1)` phút giữa cấp n và n+1, `T0 = 1`, `g_t = 1,2` *(guessed — tuning)*. Đạt cấp 7 sau ~9,9 phút (đúng "phút 5–10" của brief), cấp 15 sau ~59 phút chơi.
-Exp/s cần của người chơi hoạt động: `r_exp(n) = exp_to_next(n) / (60*T(n))` → n=1: 0,83; n=5: 1,15; n=10: 1,71; n=14: 2,36.
+Exp/s cần của người chơi hoạt động: `r_exp(n) = exp_to_next(n) / (60*T(n))` → với `E0` = 12: n=1: 0,2; n=5: 0,27; n=10: 0,41; n=14: 0,57 *(tính lại sau đối chiếu; cần `/balance-check`)*. Bảng: 12 · 16 · 20 · 26 · 34 · 45 · 58 · 75 · 98 · 127 · 165 · 215 · 280 · 363; tổng tới cấp 15 = 1534 exp.
 `tien`/s tối thiểu để mở ô trong một nhịp cấp: `r_tien(k) = plot_cost(k) / (60*T(k+1))` → k=2: 0,69; k=11: 3,81. Chưa tính nâng cấp, nên thu nhập thực phải cao hơn (Open Questions).
 
 ## Edge Cases

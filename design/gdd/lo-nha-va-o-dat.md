@@ -24,7 +24,7 @@ Người chơi sở hữu một lô. Lô dùng chung khuôn cho mọi người c
 3. **Một ô chứa tối đa một công trình; một công trình chiếm đúng một ô.** Không công trình hai ô.
 4. **Mỗi ô lưu:** `plot_id`, `state`, `structure_id` (rỗng nếu chưa có), `level` (0 nếu chưa có, 1–3 khi có).
 5. **Khởi tạo lô mới:** `F1 = built(ruong_lua, 1)`; `F2–F4, L1–L4, R1–R4 = locked`.
-6. **Một `structure_id` tối đa một ô trong một lô** *(khoá theo yêu cầu: không công trình trên hai ô)*. Chọn công trình chỉ liệt kê id chưa có trong lô (trừ khi đang nâng cấp).
+6. **Cùng một `structure_id` được dựng trên nhiều ô** (mỗi bản là một công trình riêng, mỗi bản đúng một ô) *(đối chiếu 2026-12-05: cho phép nhiều ô cùng loại công trình; luật layout là "một công trình chiếm đúng một ô", không phải "mỗi loại một ô"; brief muốn mở rộng ruộng. Chờ chủ dự án xác nhận)*. Mỗi loại có thể có trần số bản `max_copies` trong danh mục.
 7. **Nâng cấp tại chỗ:** `level` 1→2→3 trong cùng ô; hình dựng lớn hơn nhưng nằm trong chân ô. Không có cấp 4 ở M1.
 8. **Đặt công trình lên ô trống** chỉ qua thẻ chọn 1 trong 3 (#12); mỗi thẻ được chọn tạo đúng **một** công trình trên đúng **một** ô (sửa lỗi demo). Mở ô và chọn công trình là hai bước riêng.
 9. **Điểm đặt trang trí (cố định, 15 điểm *(guessed — tuning)*):**
@@ -61,7 +61,7 @@ Không có chuyển ngược `empty → locked`. `cap` không giảm nên `unloc
 ### Interactions with Other Systems
 
 - **#10 Cấp và mở ô:** sở hữu yêu cầu `cap`, `tien`, thứ tự mở. Lô nhà chỉ lưu `state`.
-- **#3 Danh mục:** cung cấp `structure_id`, cấp, giá; lô nhà kiểm tra không trùng id.
+- **#3 Danh mục:** cung cấp `structure_id`, cấp, giá; lô nhà kiểm tra trần `max_copies`.
 - **#9 Sản xuất idle:** đọc ô `built` để tính sản lượng; ô khác trạng thái không sản xuất.
 - **#12 Thẻ:** thẻ build chỉ ra khi có ô `empty`; thẻ chọn xong ghi `built(1)` cho một ô.
 - **#14 NPC:** con giáp đứng ở ô `built` thuộc nhóm mình phụ trách.
@@ -92,7 +92,7 @@ Không có chuyển ngược `empty → locked`. `cap` không giảm nên `unloc
 1. **Given** lô mới, **when** vào game, **then** `F1=built(ruong_lua,1)` và đúng 11 ô `locked`.
 2. **Given** ô `locked` và `cap` đủ, **when** kiểm tra, **then** ô thành `unlockable`; **when** trả đủ `tien`, **then** thành `empty`.
 3. **Given** ô `empty`, **when** chọn một thẻ build, **then** đúng một ô thành `built(1)` và đúng một công trình được tạo.
-4. **Given** `structure_id` đã có trong lô, **when** mở thẻ build, **then** id đó không xuất hiện.
+4. **Given** số bản của `structure_id` trong lô đã bằng `max_copies`, **when** mở thẻ build, **then** id đó không xuất hiện.
 5. **Given** `built(3)`, **when** nâng cấp, **then** bị từ chối.
 6. **Given** bất kỳ bản cập nhật nào, **when** tải lô cũ, **then** vị trí 12 ô và 15 điểm đặt không đổi.
 7. **Given** điểm `sk_san_1` đã có vật, **when** lắp vật khác nhóm `san`, **then** vật cũ về kho, điểm giữ vật mới.
@@ -102,5 +102,5 @@ Không có chuyển ngược `empty → locked`. `cap` không giảm nên `unloc
 
 1. **Dỡ công trình (layout-plan luật 5, guessed):** đề xuất cho dỡ công trình để đặt cái khác; hoàn 50% tổng `tien` đã chi *(guessed — tuning)*, mất cấp, có hộp xác nhận, không dỡ được lúc đang có tiền chưa thu. Chủ dự án duyệt hay bỏ?
 2. Thứ tự mở ô cố định (F2 trước…) hay tự chọn ô? Thuộc `cap-va-mo-o.md`, cần thống nhất.
-3. M1 có 8 công trình (#3) nhưng 12 ô: ít nhất 4 ô không bao giờ đầy. Thêm 4 công trình, hay cho trùng id ở vài loại (mâu thuẫn quy tắc 6)?
+3. ~~8 công trình cho 12 ô~~: đã giải bằng quy tắc 6 mới (cho nhiều bản). Chủ dự án xác nhận.
 4. Số điểm đặt trang trí 3/4/4/4 có đủ cho cửa hàng M2 không?
