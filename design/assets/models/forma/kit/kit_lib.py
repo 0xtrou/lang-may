@@ -38,7 +38,7 @@ LEAF_VARIANTS = {
     "b": ([(0, 0, 0), (0, 0.003, 0.05), (0, 0.016, 0.10), (0, 0.045, 0.138)], 0.011),   # medium bend (~35 deg)
     "c": ([(0, 0, 0), (0, 0.006, 0.055), (0, 0.032, 0.108), (0, 0.075, 0.100)], 0.011), # drooping (~60 deg, tip below apex)
 }
-LEAF_COL = [(0.306, 0.541, 0.165), (0.490, 0.729, 0.227), (0.788, 0.871, 0.369)]   # base #4E8A2A, mid #7DBA3A, tip #C9DE5E
+LEAF_COL = [(0.306, 0.541, 0.165), (0.430, 0.665, 0.205), (0.600, 0.780, 0.285), (0.788, 0.871, 0.369)]   # #4E8A2A -> #C9DE5E in 5 steps
 
 
 def _split(pts, t):
@@ -54,21 +54,26 @@ def _bz(pts, segs):
     return "bezier([" + ",".join("(%s,%s,%s)" % tuple(f(c) for c in p) for p in pts) + f"], segs={segs})"
 
 
-def leaf_parts(v, name, segs=3):
-    """Slender leaf with a V (chevron) fold along the midrib, widest at ~1/3, round soft tip, 3 colour parts base/mid/tip along the length.
-    Returns 3 proto lines named {name}1/{name}2/{name}3 (~84 tris per leaf)."""
+def leaf_parts(v, name, segs=1):
+    """Slender leaf with a V (chevron) fold, widest at ~1/3, round soft tip; 5 graded colour parts along the length (#4E8A2A -> #C9DE5E).
+    Returns 5 proto lines named {name}1..{name}5 (~100 tris per leaf)."""
     pts, hw = LEAF_VARIANTS[v]
-    lo, rest = _split(pts, 0.34)
-    mid, tip = _split(rest, 0.52)
+    cuts = [0.0, 0.25, 0.50, 0.75, 1.0]
     prof = lambda w_: f"[({w_:.4f},0),(0,0.0065),(-{w_:.4f},0),(0,0.0022)]"
-    w0 = hw * 0.62
-    wm = hw          # widest at the end of part 1 (~1/3)
-    w2 = hw * 0.78
-    lines = [
-        f'{name}1 = sweep({prof(w0)}, {_bz(lo, segs)}, scale_end={wm / w0:.3f}, twist=6) | smooth(angle=85) | {mat("lua1" + v, LEAF_COL[0], 0.8)}',
-        f'{name}2 = sweep({prof(wm)}, {_bz(mid, segs)}, scale_end={w2 / wm:.3f}, twist=6) | smooth(angle=85) | {mat("lua2" + v, LEAF_COL[1], 0.8)}',
-        f'{name}3 = sweep({prof(w2)}, {_bz(tip, segs)}, scale_end=0.16, twist=6) | smooth(angle=85) | {mat("lua3" + v, LEAF_COL[2], 0.8)}',
-    ]
+    # width profile along the leaf: widest at ~1/3, tapering to a rounded tip
+    wd = lambda t: hw * (0.62 + 0.38 * (t / 0.34) if t < 0.34 else (1.0 - 0.80 * ((t - 0.34) / 0.66) ** 1.4))
+    lines = []
+    rest = pts
+    t0 = 0.0
+    segpts = []
+    cur = [tuple(p) for p in pts]
+    for k in range(4):
+        t1 = cuts[k + 1]
+        u = (t1 - t0) / (1.0 - t0)
+        part, cur = _split(cur, u) if k < 3 else (cur, None)
+        w0, w1 = wd(t0), max(wd(t1), hw * 0.14)
+        lines.append(f'{name}{k + 1} = sweep({prof(w0)}, {_bz(part, segs)}, scale_end={w1 / w0:.3f}, twist=4) | smooth(angle=85) | {mat("lua%d%s" % (k + 1, v), LEAF_COL[k], 0.8)}')
+        t0 = t1
     return lines
 
 
@@ -97,7 +102,7 @@ def _brush(nin, nmid, nout, seed):
     return spec
 
 
-CLUMPS = {"a": _brush(3, 4, 3, 10), "b": _brush(3, 5, 4, 40), "c": _brush(2, 4, 3, 70)}
+CLUMPS = {"a": _brush(2, 4, 3, 10), "b": _brush(3, 4, 4, 40), "c": _brush(2, 4, 3, 70)}
 
 
 CLUMP_SCALE = 0.80
@@ -120,7 +125,7 @@ def clump(v, name=None):
         sc = [(CLUMP_SCALE * s_[3] * (0.95 + 0.1 * h(i + len(name), 3)),) * 3 for i, s_ in rows]
         lines = leaf_parts(pv, f"_{name}_p{pv}")
         out += lines
-        for k in (1, 2, 3):
+        for k in (1, 2, 3, 4):
             out.append(f'{name}_{pv}{k} = inst(_{name}_p{pv}{k}, at={lst(pos)}, rot={lst(rot)}, scale={lst(sc)}, group="kit_khom_lua_xanh/{name}")')
     return "\n".join(out)
 
@@ -161,25 +166,40 @@ def _spray(name, group, cx, cy, cz, n, seed, scale=1.0):
 
 
 FUR_COL = [(0.612, 0.769, 0.353), (0.710, 0.847, 0.416), (0.498, 0.659, 0.271)]
+MOSS_BLOB = "revolve([(0,0),(1.0,0.30),(0.80,0.78),(0.35,0.97),(0,1.0)], segs=7) | smooth(angle=85)"
+
+
+def _moss(name, g, boxes, n, seed, drape=None):
+    """Shaggy moss carpet from many overlapping round cushions in 3 yellow-green tones (~70% coverage of the given boxes
+    [(x0,x1,y0,y1,z)]), plus draping cushions hanging over the outer edge (drape = [(x0,x1,y,z)]). Round shapes only, no spiky fans."""
+    sets = [([], []), ([], []), ([], [])]
+    k = 0
+    for (x0, x1, y0, y1, z) in boxes:
+        for i in range(n):
+            x = x0 + (x1 - x0) * h(seed + k, 1); y = y0 + (y1 - y0) * h(seed + k, 2)
+            r = 0.016 + 0.014 * h(seed + k, 3)
+            t = int(h(seed + k, 4) * 3) % 3
+            sets[t][0].append((x, y, z + 0.008 * h(seed + k, 5))); sets[t][1].append((r * 1.15, r, r * 0.95))
+            k += 1
+    for (x0, x1, y, z) in (drape or []):
+        for i in range(max(4, int((x1 - x0) / 0.04))):
+            x = x0 + (x1 - x0) * (i + 0.5 * h(seed + k, 6)) / max(4, int((x1 - x0) / 0.04))
+            r = 0.018 + 0.010 * h(seed + k, 7)
+            t = int(h(seed + k, 8) * 3) % 3
+            sets[t][0].append((x, y + (h(seed + k, 9) - 0.5) * 0.01, z)); sets[t][1].append((r * 1.2, r * 0.9, r * 1.1))
+            k += 1
+    out = []
+    for t in range(3):
+        if sets[t][0]:
+            out.append(f'_{name}{t} = {MOSS_BLOB} | {mat("reu" + str(t), FUR_COL[t], 0.85)}')
+            out.append(f'{name}{t} = inst(_{name}{t}, at={lst(sets[t][0])}, scale={lst(sets[t][1])}, group="{g}")')
+    return out
 
 
 def _fur(name, g, centres, z, n, seed, scale=1.0, outward=None):
-    """Moss tufts: each centre gets n narrow pointed leaves fanned and lying outward, in 3 yellow-green tones (mane-like)."""
-    path = "bezier([(0,0,0),(0,0.014,0.026),(0,0.042,0.038),(0,0.075,0.010)], segs=4)"
-    out = []
-    for t in range(3):
-        pos, rot, sc = [], [], []
-        for ci, (cx, cy) in enumerate(centres):
-            for b in range(n):
-                if (b + ci) % 3 != t:
-                    continue
-                a = 360 * (b + 0.5 * h(seed + ci * 11 + b, 5)) / n
-                pos.append((cx, cy, z)); rot.append((-8 + 22 * h(seed + ci * 11 + b, 6), 0, a))
-                s0 = scale * (0.75 + 0.55 * h(seed + ci * 11 + b, 7)); sc.append((s0, s0, s0))
-        if pos:
-            out.append(f'_{name}{t} = sweep([(0.021,0),(0,0.007),(-0.021,0),(0,-0.003)], {path}, scale_end=0.30) | smooth(angle=85) | {mat("fur" + str(t), FUR_COL[t], 0.85)}')
-            out.append(f'{name}{t} = inst(_{name}{t}, at={lst(pos)}, rot={lst(rot)}, scale={lst(sc)}, group="{g}")')
-    return out
+    """Back-compat wrapper: small round moss cushions at the given centres (no spiky fans)."""
+    boxes = [(cx - 0.03, cx + 0.03, cy - 0.025, cy + 0.025, z) for cx, cy in centres]
+    return _moss(name, g, boxes, 8, seed)
 
 
 def _cobbles(g, rows, L, seed0):
@@ -203,7 +223,7 @@ def _cobbles(g, rows, L, seed0):
 STONE_TONES = [((0.788, 0.541, 0.306), "da1"), ((0.831, 0.604, 0.353), "da2"), ((0.725, 0.478, 0.267), "da3"), ((0.761, 0.510, 0.298), "da4")]
 CORE = (0.420, 0.255, 0.153)
 CROWN = (0.659, 0.416, 0.235)
-PEBBLE = "revolve([(0,0),(0.60,0.04),(0.90,0.14),(1.0,0.40),(0.95,0.70),(0.70,0.92),(0.30,0.99),(0,1.0)], segs=9) | smooth(angle=60)"
+PEBBLE = "revolve([(0,0),(0.60,0.04),(0.90,0.14),(1.0,0.40),(0.95,0.70),(0.70,0.92),(0.30,0.99),(0,1.0)], segs=7) | smooth(angle=60)"
 # 5 variants (length, height, depth) in metres, section 9
 DA_VAR = [(0.072, 0.030, 0.045), (0.080, 0.034, 0.050), (0.064, 0.028, 0.040), (0.090, 0.036, 0.056), (0.058, 0.026, 0.036)]
 
@@ -261,16 +281,14 @@ def kit_bo_dat_thang(length=0.64):
     o.append(f'noc = box({L - 0.01}, 0.115, 0.035, z0=0.083) | bevel(vertical, 0.04, segs=3) | bevel(top_rim, 0.022, segs=3) | smooth(angle=60) | {mat("noc", CROWN, 0.95)} | group("{g}")')
     o += _da_protos("dr", g)
     out = _row(-L / 2 + 0.01, L / 2 - 0.01, -0.058, 0.000, 11) + _row(-L / 2 + 0.01, L / 2 - 0.01, -0.055, 0.034, 31, offset=0.035) + _row(-L / 2 + 0.01, L / 2 - 0.01, -0.052, 0.068, 41, offset=0.0)
-    inner = _row(-L / 2 + 0.01, L / 2 - 0.01, 0.056, 0.000, 51, 0.7, rx=-7.0) + _row(-L / 2 + 0.01, L / 2 - 0.01, 0.053, 0.030, 71, 0.7, offset=0.025, rx=-7.0)
+    inner = _row(-L / 2 + 0.01, L / 2 - 0.01, 0.056, 0.012, 51, 0.8, rx=-7.0)
     ends = []
     for sx_ in (-1, 1):
         for k, z in enumerate((0.0, 0.034, 0.068)):
             for yy in (-0.035, 0.0, 0.035):
                 ends.append((sx_ * (L / 2 - 0.014), yy, z, 0.050, 0.034, 0.040, 90 + (h(k * 3 + sx_ + 9, 4) - 0.5) * 10, 0.0))
     o += _da_insts("dr", g, out + inner + ends)
-    o.append(f'pad = box({L * 0.70}, 0.075, 0.030, z0=0.108) | bevel(vertical, 0.03, segs=3) | bevel(top_rim, 0.018, segs=3) | smooth(angle=60) | {mat("pad", FUR_COL[2], 0.85)} | group("{g}")')
-    cs = [(-0.25, -0.030), (-0.12, -0.040), (0.00, -0.032), (0.12, -0.040), (0.25, -0.030)]
-    o += _fur("fur", g, cs, 0.118, 13, 51, 0.9)
+    o += _moss("moss", g, [(-L / 2 + 0.02, L / 2 - 0.02, -0.050, 0.045, 0.118)], int(L * 70), 51, drape=[(-L / 2 + 0.04, L / 2 - 0.04, -0.060, 0.098)])
     return "\n".join(o)
 
 
@@ -300,9 +318,7 @@ def kit_bo_dat_goc():
             a_ += da + 0.003 / r
             i += 1
     o += _da_insts("dr", g, stones)
-    o.append(f'_m = revolve([(0,0.110),(0.090,0.110),(0.102,0.118),(0.098,0.130),(0.076,0.134),(0,0.134)], segs=28) | intersect({quad})')
-    o.append(f'pad = _m | smooth(angle=60) | {mat("pad", FUR_COL[2], 0.85)} | group("{g}")')
-    o += _fur("fur", g, [(0.055, 0.055), (0.095, 0.035), (0.035, 0.095)], 0.118, 14, 131, 0.8)
+    o += _moss("moss", g, [(0.02, 0.10, 0.02, 0.10, 0.118)], 14, 131)
     return "\n".join(o)
 
 
@@ -353,8 +369,8 @@ def kit_reu_tham():
     """Moss carpet patch 0.2 x 0.14 (standalone)."""
     g = "kit_reu_tham"
     o = ["# kit_reu_tham: mang reu tham xu 0.2 x 0.14."]
-    o.append(f'reu = box(0.20, 0.14, 0.05, z0=0) | bevel(all, 0.024, segs=3) | smooth(angle=85) | {mat("reu", MOSS, 0.85)} | group("{g}")')
-    o += _fur("fur", g, [(-0.06, 0.0), (0.0, 0.03), (0.06, -0.02), (0.0, -0.03)], 0.048, 16, 7)
+    o.append(f'base = box(0.20, 0.14, 0.03, z0=0) | bevel(all, 0.014, segs=3) | smooth(angle=85) | {mat("noc", (0.659, 0.416, 0.235), 0.95)} | group("{g}")')
+    o += _moss("moss", g, [(-0.09, 0.09, -0.06, 0.06, 0.030)], 60, 7, drape=[(-0.08, 0.08, -0.068, 0.012)])
     return "\n".join(o)
 
 
