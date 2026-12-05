@@ -27,15 +27,15 @@ EBX, YF2 = 0.55, -0.34      # end bays (single doors) are enclosed rooms whose f
 PLASTER = (0.90, 0.68, 0.28)        # concept lit plaster #F0B54A (probe: front chai #F9B84B median, gable shade #CB9145)
 PLASTER_L = (0.96, 0.82, 0.50)      # soft pale-lime patches, only slightly lighter than the wall (concept patches are low contrast; #F4E4C4 is their brightest core)
 PLASTER_D = (0.86, 0.62, 0.26)
-BRICK = [(0.74, 0.43, 0.28), (0.69, 0.39, 0.25), (0.79, 0.49, 0.32)]   # concept plinth #CB794E median (probe)
-MORTAR = (0.86, 0.68, 0.56)
+BRICK = [(0.74, 0.43, 0.28), (0.715, 0.41, 0.265), (0.765, 0.455, 0.295)]   # concept plinth #CB794E median (probe)
+MORTAR = (0.77, 0.54, 0.41)
 TILE = [(0.60, 0.29, 0.155), (0.58, 0.28, 0.15), (0.62, 0.31, 0.165), (0.56, 0.27, 0.145)]   # concept roof #CF6234 median (probe); small tone spread
 WOOD = (0.69, 0.38, 0.18)            # pillars: concept #B1612D (probe)
 WOOD_D = (0.50, 0.32, 0.19)
 DOOR = (0.70, 0.44, 0.26)           # door leaves: concept #6B3B22 median is lit wood; raised so the eave shadow does not turn them black
 DOOR_D = (0.62, 0.38, 0.22)          # doors: concept #6B3B22 (probe)
 STONE = (0.74, 0.70, 0.62)
-FLOOR = [(0.75, 0.43, 0.27), (0.71, 0.40, 0.25)]        # concept floor tiles #CF744A (probe)
+FLOOR = [(0.75, 0.43, 0.27), (0.73, 0.415, 0.26)]        # concept floor tiles #CF744A (probe)
 
 
 def bx(name, sx, sy, sz, x, y, z0, colour, rough=0.9, bev=0.003, grp=G, cname=None):
@@ -52,8 +52,8 @@ n_ = 0
 
 def brick(side_pos, rz, k, jit=0.0):
     v = int(h(k, 7) * 3) % 3
-    side_pos = (side_pos[0] + (h(k, 13) - 0.5) * 0.004, side_pos[1] + (h(k, 14) - 0.5) * 0.004, side_pos[2] + (h(k, 15) - 0.5) * 0.002)
-    bpos[v].append(side_pos); brot[v].append((0, 0, rz + (h(k, 8) - 0.5) * 4.0)); bsc[v].append((0.92 + h(k, 9) * 0.16, 0.9 + 0.2 * h(k, 16), 0.9 + (h(k, 10)) * 0.12))
+    side_pos = (side_pos[0] + (h(k, 13) - 0.5) * 0.0015, side_pos[1] + (h(k, 14) - 0.5) * 0.0015, side_pos[2] + (h(k, 15) - 0.5) * 0.0008)
+    bpos[v].append(side_pos); brot[v].append((0, 0, rz + (h(k, 8) - 0.5) * 1.2)); bsc[v].append((0.97 + h(k, 9) * 0.06, 0.95 + 0.1 * h(k, 16), 0.96 + (h(k, 10)) * 0.06))
 
 
 k = 0
@@ -74,7 +74,7 @@ for c in range(NC):
             if y > PBK - 0.5 * BL: continue
             brick((xx, y, z), 90, k); k += 1
 for v in range(3):
-    w(f'_brk{v} = box({BL}, {BD}, {BH}) | bevel(all, 0.0028, segs=6) | smooth(angle=65) | {mat("brick%d" % v, BRICK[v], 0.9)}')
+    w(f'_brk{v} = box({BL}, {BD}, {BH}) | bevel(all, 0.0010, segs=3) | smooth(angle=65) | {mat("brick%d" % v, BRICK[v], 0.9)}')
     w(f'brk{v} = inst(_brk{v}, at={lst(bpos[v])}, rot={lst(brot[v])}, scale={lst(bsc[v])}, group="{G}")')
 
 # steps (two treads, centred on the front, width 0.52): brick cores + tile slabs
@@ -92,7 +92,7 @@ for si, (yf, top) in enumerate(((-0.605, 0.0420), (-0.545, 0.0735))):
             sp.append((-0.26 + 0.5 * BL + i * (BL + 0.004) + 0.5 * (BL + 0.004) * (c % 2) - (BL + 0.004) * (1 if c % 2 else 0) * 0, yf - 0.002, (c + 0.5) * (top - 0.008) / nco))
             sr.append((0, 0, (h(c * 9 + i + si * 40, 21) - 0.5) * 1.2)); ss.append((1.0, 0.8, (top - 0.008) / nco / BH * 0.96))
 sp = [p for p in sp if abs(p[0]) < 0.26]
-w(f'_brks = box({BL}, {BD}, {BH}) | bevel(all, 0.0028, segs=6) | smooth(angle=65) | {mat("brick0", BRICK[0], 0.9)}')
+w(f'_brks = box({BL}, {BD}, {BH}) | bevel(all, 0.0010, segs=3) | smooth(angle=65) | {mat("brick0", BRICK[0], 0.9)}')
 w(f'stfr = inst(_brks, at={lst(sp)}, rot={lst(sr[:len(sp)])}, scale={lst(ss[:len(sp)])}, group="{G}")')
 
 # terrace floor tiles (square, glazed-clay orange) on the plinth top in front of the front wall
@@ -106,9 +106,9 @@ for j, y in enumerate(rows_y):
         if abs(x) > 0.79: continue
         if abs(x) > EBX - 0.02 and y > YF2 - 0.03: continue      # under the end-bay rooms
         v = int(h(i + j * 50, 31) * 2) % 2
-        tp[v].append((x, y, PZ + 0.0035)); tr[v].append((0, 0, (h(i + j * 50, 32) - 0.5) * 1.0)); ts[v].append((1.0, 1.0, 1.0))
+        tp[v].append((x, y, PZ + 0.002)); tr[v].append((0, 0, (h(i + j * 50, 32) - 0.5) * 1.0)); ts[v].append((1.0, 1.0, 1.0))
 for v in range(2):
-    w(f'_flt{v} = box({TL}, {TL}, 0.007) | bevel(all, 0.0022, segs=2) | smooth(angle=65) | {mat("floor%d" % v, FLOOR[v], 0.8)}')
+    w(f'_flt{v} = box({TL}, {TL}, 0.004) | bevel(all, 0.0012, segs=2) | smooth(angle=65) | {mat("floor%d" % v, FLOOR[v], 0.8)}')
     w(f'flt{v} = inst(_flt{v}, at={lst(tp[v])}, rot={lst(tr[v])}, scale={lst(ts[v])}, group="{G}")')
 
 # ------------------------------------------------------------------ walls (lime plaster) with door recesses
@@ -166,7 +166,7 @@ for c in range(BC):
             if y > BY - 0.5 * BL: continue
             wbrick((xx, y, z), 90)
 for v in range(3):
-    w(f'_brkw{v} = box({BL}, {BD}, {BH}) | bevel(all, 0.0028, segs=6) | smooth(angle=65) | {mat("brick%d" % v, BRICK[v], 0.9)}')
+    w(f'_brkw{v} = box({BL}, {BD}, {BH}) | bevel(all, 0.0010, segs=3) | smooth(angle=65) | {mat("brick%d" % v, BRICK[v], 0.9)}')
     w(f'wbk{v} = inst(_brkw{v}, at={lst(wp[v])}, rot={lst(wr[v])}, scale={lst(wsc[v])}, group="{G}")')
 
 # plaster blotches (lighter and darker lime patches, lobed outlines) on all wall faces
@@ -360,7 +360,7 @@ for ln in K._tuft_leaves("mosst", G, mossc, 21, n=3):
     w(ln)
 # moss cushions (flat olive lumps): on the low tile rows and on the brick feet
 mbase = []
-for i in range(110):
+for i in range(70):
     sd = int(h(i, 81) * 4); t = h(i, 82); zz = 0.014 + 0.03 * h(i, 83) ** 2
     if sd == 0: mbase.append((-0.80 + 1.60 * t, -0.499, zz, 0.7 + 0.9 * h(i, 84)))
     elif sd == 1: mbase.append((0.825, -0.46 + (PBK + 0.46) * t, zz, 0.7 + 0.9 * h(i, 84)))
