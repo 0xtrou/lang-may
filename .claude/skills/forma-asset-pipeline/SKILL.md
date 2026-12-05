@@ -70,6 +70,10 @@ npx forma-3d eval --scene --strict --out <asset>.glb <asset>.forma
 - One assembly script per asset family, for example `assemble_rice.py` for lv1, lv2 and lv3.
 - Also produce a `green` variant (no ready-state overlay) when the asset has states.
 - `postprocess_glb.py` adds the `fx_anchor` node.
+- **A failed export must stop the build.** A Forma file holds at most 4096 statements; past that,
+  `forma-3d eval` prints an error and writes no new GLB, and a build script that ignores the error
+  ships the previous GLB. Run with `set -e` (or check the exit code and stderr for `ERR`), delete the old
+  `.glb` before exporting, and batch repeated parts with instancing (`clump_multi`) to stay under the limit.
 
 ## 4. Render (standard viewer)
 
