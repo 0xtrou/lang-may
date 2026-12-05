@@ -29,18 +29,18 @@ Tên hệ thống ở đây là tên làm việc. Tên khẩu hiệu thời 90 (
 | # | System Name | Category | Priority | Status | Design Doc | Depends On |
 |---|-------------|----------|----------|--------|------------|------------|
 | 1 | Tài khoản (đăng nhập) và lưu trữ server (inferred) | Persistence | MVP (M2; M1 lưu cục bộ) | Not Started | — | — |
-| 2 | Lô nhà và ô đất (12 ô, điểm đặt trang trí) | Core | MVP (M1) | Not Started | — | — |
-| 3 | Danh mục công trình và vật phẩm (nhóm, cấp nâng cấp) | Economy | MVP (M1) | Not Started | — | — |
+| 2 | Lô nhà và ô đất (12 ô, điểm đặt trang trí) | Core | MVP (M1) | In Design | design/gdd/lo-nha-va-o-dat.md | — |
+| 3 | Danh mục công trình và vật phẩm (nhóm, cấp nâng cấp) | Economy | MVP (M1) | In Design | design/gdd/danh-muc-cong-trinh.md | — |
 | 4 | Đồng hồ, thời tiết, âm lịch của xóm (inferred) | Core | MVP (M1 ngày–đêm cục bộ; M2 server) | Not Started | — | — |
 | 5 | Bản địa hoá VI/EN (inferred) | Meta | MVP (M1: bảng chuỗi) | Not Started | — | — |
 | 6 | Camera sa bàn | Core | MVP (M1) | Not Started | — | Lô nhà |
 | 7 | Nhân vật người chơi và joystick | Core | MVP (M1) | Not Started | — | Camera |
-| 8 | Tiền và exp | Economy | MVP (M1) | Not Started | — | Tài khoản (M2) |
-| 9 | Sản xuất idle (ruộng, công trình) | Gameplay | MVP (M1) | Not Started | — | Lô nhà, Danh mục, Tiền và exp, Đồng hồ |
-| 10 | Cấp và mở ô | Progression | MVP (M1) | Not Started | — | Tiền và exp, Lô nhà |
+| 8 | Tiền và exp | Economy | MVP (M1) | In Design | design/gdd/tien-va-exp.md | Tài khoản (M2) |
+| 9 | Sản xuất idle (ruộng, công trình) | Gameplay | MVP (M1) | In Design | design/gdd/san-xuat-idle.md | Lô nhà, Danh mục, Tiền và exp, Đồng hồ |
+| 10 | Cấp và mở ô | Progression | MVP (M1) | In Design | design/gdd/cap-va-mo-o.md | Tiền và exp, Lô nhà |
 | 11 | Mạng realtime trong xóm | Core | MVP (M2) | Not Started (chặn: ADR backend) | — | Tài khoản, Nhân vật |
-| 12 | Thẻ chọn 1 trong 3 | Progression | MVP (M1) | Not Started | — | Cấp và mở ô, Danh mục |
-| 13 | Thu nhập khi vắng mặt | Economy | MVP (M1) | Not Started | — | Sản xuất idle, Đồng hồ |
+| 12 | Thẻ chọn 1 trong 3 | Progression | MVP (M1) | In Design | design/gdd/the-chon-1-trong-3.md | Cấp và mở ô, Danh mục |
+| 13 | Thu nhập khi vắng mặt | Economy | MVP (M1) | In Design | design/gdd/thu-nhap-vang-mat.md | Sản xuất idle, Đồng hồ |
 | 14 | NPC con giáp (3 con: Sửu, Thân, Hợi) | Gameplay | MVP (M1) | Not Started | — | Danh mục, Lô nhà |
 | 15 | Thăm nhà, emote, nhà vắng chủ | Gameplay | MVP (M2) | Not Started | — | Mạng realtime, Lô nhà |
 | 16 | Tình làng nghĩa xóm (thân thiết) | Progression | Vertical Slice | Not Started | — | Tài khoản, NPC, Thăm nhà |
@@ -150,10 +150,10 @@ Analytics.
 | Metric | Count |
 |--------|-------|
 | Total systems identified | 33 |
-| Design docs started | 0 |
+| Design docs started | 7 |
 | Design docs reviewed | 0 |
 | Design docs approved | 0 |
-| MVP systems designed | 0/19 |
+| MVP systems designed | 0/19 (7 In Design) |
 | Vertical Slice systems designed | 0/7 |
 
 ---
