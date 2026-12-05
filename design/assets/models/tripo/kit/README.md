@@ -1,5 +1,7 @@
 # Linh kiện Tripo cho ruộng lúa (D-021)
 
+> **Cập nhật 2026-12-05:** chủ dự án nhắn thẳng cho phiên cloud: "dùng forma đi em". Ruộng lúa tiếp tục làm bằng Forma. Các GLB Tripo ở đây chỉ dùng **tham khảo hình dáng**, không đưa vào bản lắp. Tám lượt sinh đã gửi trước khi có tin này.
+
 Cách làm kết hợp, quyết định 2026-12-05 sau báo cáo Forma #21:
 
 - **Giữ Forma:** khung ruộng, gồm tường đá ráp, nền, đáy bùn với mặt nước, và bố cục 7×7.
