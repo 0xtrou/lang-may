@@ -11,7 +11,7 @@ from kit_lib import h, f, lst, mat
 MODE = sys.argv[1] if len(sys.argv) > 1 else "full"
 G = "struct_ruonglua_lv1"
 GB = G + "/base"
-WALL = (0.77, 0.58, 0.37)      # #B9733A
+WALL = (0.77, 0.684, 0.481)      # #B9733A
 WALL_TOP = (0.788, 0.541, 0.306)  # #C98A4E
 out = ["# struct_ruonglua_lv1 v2 (section 12). Sinh boi assemble_v2.py."]
 w = out.append
@@ -38,18 +38,18 @@ w(f"_wi = loft([{sec(0.04, WIN, 0.06)}, {sec(WH - 0.04, WIN, 0.06)}, {sec(WH - 0
 w(f'wall = _wo | cut(_wi) | smooth(angle=85) | {mat("tuong", WALL, 0.95)} | group("{GB}")')
 
 # ---- stone bumps embedded ~40% into the wall (soft lumps, faint seams)
-K.STONE_TONES[:] = [((0.79, 0.58, 0.38), "da1"), ((0.76, 0.55, 0.35), "da2"), ((0.81, 0.60, 0.40), "da3"), ((0.71, 0.52, 0.34), "da4")]
+K.STONE_TONES[:] = [((0.79, 0.684, 0.494), "da1"), ((0.76, 0.649, 0.455), "da2"), ((0.81, 0.708, 0.52), "da3"), ((0.71, 0.614, 0.442), "da4")]
 w(K._da_protos("dr", GB)[0]); [w(l) for l in K._da_protos("dr", GB)[1:]]
 stones = []
 R = 0.10   # corner radius of the outer face
 SIZE = 0.95
 for side in range(4):
-    for row, z in enumerate((0.032, 0.085, 0.138)):
+    for row, z in enumerate((0.040, 0.100)):
         x = -(O - R) - 0.01 + (0.035 if row % 2 else 0.0)
         i = 0
         while True:
             l, hh, d = K.DA_VAR[int(h(side * 40 + row * 9 + i, 1) * 5) % 5]
-            l, hh, d = l * SIZE, hh * SIZE * 0.95, d * SIZE
+            l, hh, d = l * SIZE, hh * SIZE * 1.35, d * SIZE
             if x + l > (O - R) + 0.01:
                 break
             xc = x + l / 2
@@ -60,7 +60,7 @@ for side in range(4):
             i += 1
 # corner arcs
 for cxy, a0 in (((O - R, -(O - R)), 270), ((O - R, O - R), 0), ((-(O - R), O - R), 90), ((-(O - R), -(O - R)), 180)):
-    for row, z in enumerate((0.032, 0.085, 0.138)):
+    for row, z in enumerate((0.040, 0.100)):
         for j in range(4):
             ang = math.radians(a0 + 8 + 74 * (j + 0.5 * (row % 2)) / 4)
             l, hh, d = K.DA_VAR[int(h(a0 + row * 7 + j, 1) * 5) % 5]
@@ -91,6 +91,10 @@ for ln in BODY:
         ln = ln.replace(" | mat(", f" | move(0, 0, {TZ}) | mat(", 1)
     w(ln)
 
+# sky-reflection streaks (Fresnel-style, soft light blue, alpha 0.25), running along the screen-horizontal direction
+for i, (sx_, sy_, ln_) in enumerate(((-0.12, 0.18, 0.22), (0.10, 0.05, 0.28), (-0.20, -0.10, 0.20), (0.18, -0.20, 0.24), (0.0, 0.30, 0.18), (-0.02, -0.28, 0.16))):
+    w(f'refl{i} = box({ln_}, 0.010, 0.0015, z0={TZ + 0.070 + 0.0035}) | bevel(vertical, 0.004, segs=2) | rot(0, 0, 45) | move({sx_}, {sy_}, 0) | {mat("refl", (0.75, 0.88, 0.92), 0.05, 0.25)} | group("{GB}")')
+
 # ---- moss mane: layer 1 = solid mossy mound ring over the wall top spilling over the rim (+ round drooping lobes), layer 2 = dense SHORT tufts
 HW = 0.465
 def rsq(t, half, rad):
@@ -109,7 +113,7 @@ def rsq(t, half, rad):
     if d < L: return (-half, (half - rad) - d, 270.0)
     a = (d - L) / rad; return (-(half - rad) - rad * math.cos(a), -(half - rad) - rad * math.sin(a), 270.0)
 
-MOSS_BASE = (0.62, 0.69, 0.27)   # #6E9A2C
+MOSS_BASE = (0.658, 0.688, 0.369)   # #6E9A2C
 w(f'_mo = box({2 * O + 0.016}, {2 * O + 0.016}, 0.060, z0={WH - 0.040}) | bevel(vertical, 0.11, segs=4) | bevel(top_rim, 0.028, segs=3)')
 w(f"_mi = loft([{sec(WH - 0.05, WIN + 0.03, 0.07)}, {sec(WH + 0.03, WIN + 0.03, 0.07)}])")
 w(f'mosbase = _mo | cut(_mi) | smooth(angle=85) | {mat("reunen", MOSS_BASE, 0.9)} | group("{GB}")')
@@ -126,9 +130,9 @@ for i in range(100):
     t = 4.0 * (i + 0.5 * h(i, 51)) / 100
     x, y, ang = rsq(t, HW + (h(i, 52) - 0.5) * 0.05, 0.08)
     bp_.append((x, y, WH - 0.004)); r_ = 0.026 + 0.012 * h(i, 53); bs_.append((r_ * 1.2, r_, r_ * 0.9))
-w(f'_bump = revolve([(0,0),(1.0,0.25),(0.8,0.75),(0,1.0)], segs=6) | smooth(angle=85) | {mat("bump", (0.72, 0.77, 0.31), 0.9)}')
+w(f'_bump = revolve([(0,0),(1.0,0.25),(0.8,0.75),(0,1.0)], segs=6) | smooth(angle=85) | {mat("bump", (0.764, 0.767, 0.422), 0.9)}')
 w(f'bump = inst(_bump, at={lst(bp_)}, scale={lst(bs_)}, group="{GB}")')
-K.MOSS_TONES[:] = [(0.769, 0.812, 0.353), (0.745, 0.790, 0.330), (0.670, 0.730, 0.290), (0.450, 0.560, 0.200)]   # tops #B5CC45 ... base #6E9A2C
+K.MOSS_TONES[:] = [(0.816, 0.809, 0.481), (0.791, 0.788, 0.451), (0.711, 0.728, 0.395), (0.478, 0.558, 0.273)]   # tops #B5CC45 ... base #6E9A2C
 centres = []
 N = 190
 for i in range(N):
@@ -160,7 +164,7 @@ for ln in K._tuft_leaves("imoss", GB, ic, 91, n=5):
     w(ln)
 
 # ---- small ferns (fan tufts) at corners and along the bund + round-leaf plants on the outer face
-fern_pos = [(-0.42, 0.42), (0.40, 0.43), (-0.43, -0.20), (0.43, -0.30), (-0.05, 0.45), (0.15, -0.46)]
+fern_pos = [(-0.37, 0.43), (0.40, 0.43), (-0.43, -0.20), (0.43, -0.30), (-0.05, 0.45), (0.15, -0.46)]
 fp, fr, fs = [], [], []
 for k, (x, y) in enumerate(fern_pos):
     for b in range(9):
@@ -208,12 +212,12 @@ k = 0
 for j, y in enumerate(rows):
     for i, x in enumerate(cols):
         v = "abc"[int(h(k, 3) * 3) % 3]
-        w(xf_text(K.clump(v, f"khom_{v}"), f"k{k}", x + (h(k, 1) - 0.5) * 0.012, y + (h(k, 2) - 0.5) * 0.012, 0.135, 360 * h(k, 4), G))
+        w(xf_text(K.clump(v, f"khom_{v}"), f"k{k}", x + (h(k, 1) - 0.5) * 0.012, y + (h(k, 2) - 0.5) * 0.012, 0.140, 360 * h(k, 4), G))
         if MODE != "green" and h(k, 30) < 0.30:
             for e in range(2):
-                w(xf_text(K.kit_bong_lua_chin(), f"ear{k}_{e}", x, y, 0.225, 360 * h(k * 7 + e, 31), G + "/ready_overlay"))
+                w(xf_text(K.kit_bong_lua_chin(), f"ear{k}_{e}", x, y, 0.190, 360 * h(k * 7 + e, 31), G + "/ready_overlay"))
         k += 1
 
 # ---- bamboo stake on the bund top at the back corner, ~2.5x wall height, with twine
-w(xf_text(K.kit_coc_tre(0.30), "coc", -0.43, 0.43, WH - 0.010, 0, GB))
+w(xf_text(K.kit_coc_tre(0.22), "coc", -0.41, 0.41, WH - 0.010, 0, GB))
 print("\n".join(out))

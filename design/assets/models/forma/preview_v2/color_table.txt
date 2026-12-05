@@ -1,0 +1,5 @@
+wall_lit   target (176, 123, 68) n= 14591 | model (179, 134, 71) n= 18410 | diff% [2, 9, 4]
+wall_dark  target (115, 78, 58) n= 14591 | model (107, 73, 30) n= 18411 | diff% [-7, -6, -48]
+moss_rim   target (152, 156, 58) n= 57699 | model (139, 140, 46) n= 53466 | diff% [-9, -10, -21]
+rice       target (150, 159, 66) n= 23567 | model (136, 148, 52) n= 19451 | diff% [-9, -7, -21]
+water      target (163, 148, 124) n= 16298 | model (163, 140, 108) n= 23219 | diff% [0, -5, -13]
