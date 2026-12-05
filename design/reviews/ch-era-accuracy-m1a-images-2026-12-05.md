@@ -91,4 +91,21 @@ Agent `cultural-historian` mở xem ảnh ở độ phân giải đầy đủ.
 |---|---|---|
 | `m1a/env_nhabagian_vang_lv3.png` | **PASS with stylized flag** | Đạt: một đường nóc liên tục, một mặt mái trước liền, không bậc, không mái hai tầng (khớp quyết định owner). Không đầu đao; hai đầu hồi chỉ có bờ ngói bo nhẹ (không cong vút). Ăng-ten râu chữ V trên cột tre vàng, đúng quyết định owner. Không chữ, số, biển; bàn thờ gian giữa chỉ có lư, lọ hoa, nhang, không hoành phi câu đối. Ngói vảy cá, rêu mép, tường vôi ve vàng, sân gạch, bậc gạch, chum, cửa lim: khớp MB §2 và §5 (phần lớn `[unsourced]`). Cờ `[unsourced — stylized]`: dáng cột có chân tảng đá và đầu cột loe, bờ ngói hồi, cửa lim nhiều ô. Ghi chú nhỏ, không chặn: hai đầu hồi có đường viền ngói hơi cuộn ở mép dưới, giữ ở mức này |
 
+*(Round 8 bên dưới đóng các ghi nhận không chặn nêu ở đây.)*
+
 **Overall gate verdict (sau Round 7): PASS with stylized flags.** Bốn ảnh (nhà lv3, thẻ cối xay thóc, `upgraded_one`, `sunset_one`) đều PASS with stylized flag; không còn FAIL. Ghi nhận không chặn, để dành lần sinh lại cảnh kế tiếp: dép đục lỗ của mèo giống Crocs (MB §2 dép) → dép quai ngang trơn hoặc chân đất, thêm "no Crocs, no clogs"; tuỳ chọn đổi giá treo thẻ cối xay sang giá chữ A thấp (owner quyết). Vẫn là concept nội bộ, chưa ship.
+
+---
+
+## Round 8 (2026-12-05, regenerated after owner decisions: treadle thresher, strap dép, A-frame mill)
+Agent `cultural-historian` mở xem 3 ảnh ở độ phân giải đầy đủ. Không có chữ, số, logo ở cả 3 ảnh.
+
+| Ảnh | Verdict | Phát hiện |
+|---|---|---|
+| `scenes-v2/upgraded_one.png` | **PASS with stylized flag** | Mèo đi dép quai ngang trơn (không còn dạng clog đục lỗ, không Crocs). Máy tuốt có thanh đạp chân gỗ ở phía dưới, đọc là máy tuốt đạp chân (MB §2 Nông nghiệp, `[unsourced]`). Giữ: một máy, chân trời phẳng không đồi, ăng-ten râu, mái một lớp. Hình dáng chính xác của máy tuốt, áo mèo, cổng tre: `[unsourced — stylized]` |
+| `scenes-v2/sunset_one.png` | **PASS with stylized flag** | Như trên; đèn bão nay treo trên tường hiên (vẫn đúng MB §3 Đèn: https://vnexpress.net/nhung-vat-dung-tu-thap-nien-90-3585056.html), khói bếp, hoàng hôn, chân trời phẳng |
+| `m1a/ui_the_coixaythoc.png` | **PASS with stylized flag** | Giá treo nay là giá chữ A bằng hai cây tre buộc lạt, một sợi dây thẳng từ đỉnh xuống cần đẩy: hết hình giá treo cổ. Thùng gỗ đai tre trên đế gạch thấp, cần đẩy, nia: giữ. Hình dáng cối xay thóc: `[unsourced — stylized]` |
+
+**Đóng ghi nhận:** (1) dép/Crocs: ĐÓNG. (2) loại máy tuốt (đạp chân): ĐÓNG ở mức cách điệu; hình thức máy thật vẫn NOT ASSESSED, cần ảnh tư liệu để APPROVE. (3) giá treo giống giá treo cổ: ĐÓNG.
+
+**Overall gate verdict (sau Round 8): PASS with stylized flags.** Không còn FAIL hay ghi nhận chặn. Concept nội bộ, chưa ship.
