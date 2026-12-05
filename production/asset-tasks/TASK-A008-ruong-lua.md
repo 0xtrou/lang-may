@@ -148,21 +148,27 @@ Công trình **không có xương** (ADR-0003). Mọi chuyển động là trans
 
 ## 10. Nhật ký dựng Forma (2026-12-05, phiên M1a-review-assets)
 
-Pipeline: `design/assets/models/forma/gen_ruonglua.py N [full|green|ready]` sinh `struct_ruonglua_lvN_gen.forma`, `npx forma-3d eval --scene --strict --critique` ra `.glb` (forma-3d 0.4.5, cài trong scratchpad, không vào dự án). Xem bằng `preview_view_zoom.html` (bản của `preview_view.html`, camera xa hơn cho cấp cao) qua Playwright + three.js. Renderer của Forma không dùng để chấm thẩm mỹ. Không dùng Tripo.
+Pipeline: `design/assets/models/forma/gen_ruonglua_soft.py N [full|green]` sinh `struct_ruonglua_lvN_soft.forma`; `npx forma-3d eval --scene --strict --critique` ra `.glb` (forma-3d 0.4.5 cài trong scratchpad, không vào dự án); `postprocess_glb.py` thêm node rỗng `fx_anchor` (0, 0,3 m, Y-up). Xem bằng `preview_view_soft.html` (ACES 1,1, nắng ấm, hemisphere trời/đất, sàn nhận bóng, 1200×900) qua Playwright + three.js. Tam giác đo từ chỉ số index của GLB, không phải số F của Forma (không cài gltf-transform). Không dùng Tripo.
 
-| Cấp | Tam giác LOD0 (base + rice_green) | Ngân sách | `ready_overlay` | Ghi chú hình |
-|---|---|---|---|---|
-| lv1 | 1.668 | ≤ 2.500 | 144 | Tường đất, nắp cỏ, nước, 36 cụm lúa non thẳng hàng, cọc tre có đốt và dây buộc |
-| lv2 | 1.856 | ≤ 3.500 | 144 | Bờ cao hơn, mương dẫn nước với cầu ván tre phẳng, gàu đan treo trên giá ba chân tre |
-| lv3 | 1.994 | ≤ 5.000 | 144 | Lúa cao hơn, chòi canh mái rạ, ụ rơm, bù nhìn đội nón, giữ cọc tre |
+**Vòng 1 (bản thô, bị chê "gen thô quá, nhọn cứng"):** các file `*_gen.*`, `gen_ruonglua.py`, `preview/`, `tri_count.py`, `preview_view_zoom.html` là của bản này. Đã thay bằng bản soft, nên xoá khi được phép.
 
-Tất cả part WT=ok, NM=0 (`--strict`). Hierarchy glTF: `struct_ruonglua_lvN` → `base` (nhóm các mesh dat, bo, co, bun, nuoc, coc, tuft...), `rice_green` (instance lá), `ready_overlay` (bông chín `#E2B23A`), `fx_anchor` (hộp 2 cm, cao 0,3 m). Pivot tâm chân ô, z = 0 (Forma Z-up, GLB tự đổi sang Y-up).
+**Vòng 2, làm lại theo `design/art/forma-style-guide.md` (chỉ lv1), 5 vòng:** nền "bánh đất" bevel 4 đoạn; bờ bo hai mép (khối cắt loe miệng vì bevel sau cut tự cắt mặt); nước ngọc nhạt có hai vệt sáng; 12 khóm lúa hàng thẳng, 4 lá tròn mỗi khóm bằng revolve scale; 8 búi cỏ tròn; cọc tre đầu bo, hai đốt và dây buộc bằng cyl smooth (torus 1.024 tam giác, sphere 960 nên không dùng); `smooth(angle=85)`.
 
-Vòng lặp lv1: 4 vòng (nháp phẳng và thưa → tường đất + nắp cỏ → lúa quá rậm → lúa thưa thẳng hàng, bỏ bậc thềm). lv2 và lv3: 3 vòng (lỗi `rot` quay quanh gốc toạ độ làm chân tripod và mái chòi văng ra; sửa bằng dựng ở gốc, xoay, rồi `move`; cầu ván thò ngoài ô, đã rút ngắn).
+| Part | Tam giác |
+|---|---|
+| base + tuft (đất, bờ, bùn, nước, cọc, cỏ) | 1.092 |
+| rice_green (lá) | 1.152 |
+| **LOD0 (green)** | **2.244** (≤ 2.500) |
+| ready_overlay (4 bông) | 192 |
+| tổng khi chín | 2.436 |
 
-Chấm so với ảnh concept (tự chấm, chưa có mắt chủ dự án):
-- Đạt: khối vát tròn, tường đất có nắp cỏ, nước thấy được, lúa thẳng hàng, cọc tre có đốt, ba cấp khác nhau ở bóng dáng 64 px (`preview/silhouette_64px.png`), không chữ.
-- Chưa đạt: mặt nước phẳng màu xám xanh (ảnh concept có gợn và phản chiếu), tường đất không có vân đá cục, màu phẳng không có AO bake và vertex colour mask gió (chưa làm), lv1 và lv2 chỉ khác nhau nhẹ ở 64 px (lv2 chỉ có giá ba chân), cầu ván và gàu là đoán hình `[unsourced — stylized]`.
-- Chưa làm: UV và texture 512, vertex colour, LOD1, FBX (cần Blender), 7 clip animation, material `LM/StylizedLit`, CH-ERA trên ảnh chụp model.
+Tự chấm 7 mục của style guide §7 (đặt cạnh ảnh concept: `preview_soft/compare_concept_green_ready.png`):
+1. Không đỉnh nhọn, cạnh sắc: **chưa đạt**. Nền, bờ, búi cỏ, cọc tròn mượt, nhưng lá lúa còn nhìn như mảnh tinh thể có cạnh (revolve 6 cạnh, ngọn nhọn nhẹ).
+2. Màu sáng, ấm: **đạt một phần**. Bờ, nước, đất sáng; lá phía bóng còn xám olive.
+3. Bóng dáng đọc được ở 64 px: **đạt** (khối phẳng, một cọc).
+4. Chi tiết to, ít, có nhịp: **đạt**.
+5. Ngân sách: **đạt** (2.244 / 2.436).
+6. Không khối debug, không chữ: **đạt** (`fx_anchor` là node rỗng).
+7. Cozy ngang ảnh concept: **chưa đạt**. Concept dày lá mảnh cong và bờ rậm cỏ, bản Forma thưa và dày chắc, bông chín quá nhỏ để thấy.
 
-Ảnh xem trước: `design/assets/models/forma/preview/` (`contact_iso_3levels.png` là bảng 3 cấp × xanh/chín).
+Chưa làm: lv2, lv3 (chờ duyệt lv1), UV/texture 512, AO, vertex colour gió, LOD1, FBX, 7 clip animation, CH-ERA trên ảnh chụp model.

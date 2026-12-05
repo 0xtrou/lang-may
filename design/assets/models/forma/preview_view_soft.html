@@ -1,0 +1,17 @@
+<!doctype html><html><body style="margin:0;background:#F3E7C9">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const W=1200,H=900;const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.outputColorSpace=THREE.SRGBColorSpace;
+r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.1;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(r.domElement);
+const sc=new THREE.Scene();sc.background=new THREE.Color(0xF3E7C9);
+sc.add(new THREE.HemisphereLight(0xDDEBFF,0xC9A27A,1.2));
+const d=new THREE.DirectionalLight(0xFFF1D6,2.5);d.position.set(1.6,3.0,1.2);d.castShadow=true;d.shadow.mapSize.set(2048,2048);d.shadow.radius=6;d.shadow.camera.left=-1.4;d.shadow.camera.right=1.4;d.shadow.camera.top=1.4;d.shadow.camera.bottom=-1.4;d.shadow.bias=-0.0004;sc.add(d);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(6,6),new THREE.ShadowMaterial({opacity:0.22}));floor.rotation.x=-Math.PI/2;floor.position.y=-0.002;floor.receiveShadow=true;sc.add(floor);
+const cam=new THREE.PerspectiveCamera(26,W/H,0.01,100);
+new GLTFLoader().load('model.glb',g=>{g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});sc.add(g.scene);
+ const views=[[2.3,1.75,2.3],[0,4.0,0.001],[3.4,0.6,0],[0,0.6,3.4]];
+ window.shots=[];for(const v of views){cam.position.set(...v);cam.lookAt(0,0.1,0);r.render(sc,cam);window.shots.push(r.domElement.toDataURL('image/png'));}
+ window.done=true;});
+</script></body></html>
