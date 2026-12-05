@@ -1014,9 +1014,9 @@ def kit_leu_ra():
         o += _straw_strands("eave" + side, g, pts, rots, scs, THATCH_A if side == "a" else THATCH_B, 0.040)
     for side, sg in (("a", -1), ("b", 1)):
         for gx in (-0.150, 0.150):
-            s_m = 0.068; offg = 0.016
+            s_m = 0.070; offg = 0.026
             yy = sg * (s_m * ca + sa * offg); zz = rz - s_m * sa + ca * offg
-            o.append(f'barge{side}{int(gx * 100) + 15} = box(0.008, 0.160, 0.012, at=({gx}, 0, 0)) | smooth(angle=70) | rot({-ang if sg > 0 else ang}, 0, 0) | move(0, {yy:.4f}, {zz:.4f}) | {mat("tre", POST_C, 0.7)} | group("{g}")')
+            o.append(f'barge{side}{int(gx * 100) + 15} = box(0.008, 0.165, 0.024, at=({gx}, 0, 0)) | smooth(angle=70) | rot({-ang if sg > 0 else ang}, 0, 0) | move(0, {yy:.4f}, {zz:.4f}) | {mat("tre", POST_C, 0.7)} | group("{g}")')
     o.append(f'noc = {hcyl(0.0075, 0.292, "x", 0, 0, rz + 0.038)} | smooth(angle=85) | {mat("tre", POST_C, 0.7)} | group("{g}")')
     for xk in (-0.12, 0.0, 0.12):
         o.append(f'nocb{int(xk * 100) + 12} = {hcyl(0.0102, 0.007, "x", xk, 0, rz + 0.038)} | smooth(angle=85) | {mat("day", ROPE, 0.9)} | group("{g}")')
@@ -1109,8 +1109,8 @@ def kit_u_rom():
     g = "kit_u_rom"
     o = ["# kit_u_rom v6: dong rom hinh chuong, rong nhat o 25% cao, 4 tang tua rom rui, co buoc day, bup nhon ngan tren dinh."]
     o.append(f'coc = cyl(0.013, 0.30, segs=8, z0=0) | smooth(angle=85) | {mat("tre", POST_C, 0.7)} | group("{g}")')
-    HL, HD = (0.90, 0.74, 0.42), (0.84, 0.68, 0.37)
-    o.append(f'core = revolve([(0,0),(0.082,0),(0.095,0.060),(0.084,0.120),(0.058,0.180),(0.030,0.240),(0,0.240)], segs=16) | smooth(angle=70) | {mat("romcore", (0.80, 0.64, 0.34), 0.95)} | group("{g}")')
+    HL, HD = (0.90, 0.74, 0.42), (0.88, 0.72, 0.42)
+    o.append(f'core = revolve([(0,-0.040),(0.090,-0.040),(0.092,0),(0.095,0.060),(0.084,0.120),(0.058,0.180),(0.030,0.240),(0,0.240)], segs=16) | smooth(angle=70) | {mat("romcore", (0.80, 0.64, 0.34), 0.95)} | group("{g}")')
     bounds = [(0.000, 0.088), (0.060, 0.101), (0.120, 0.090), (0.180, 0.064), (0.240, 0.032)]
     for t in range(4):
         (z0_, r0), (z1_, r1) = bounds[t], bounds[t + 1]
@@ -1123,7 +1123,7 @@ def kit_u_rom():
                 rr_ = r1 + 0.004 + layer * 0.004
                 pts.append((rr_ * math.cos(math.radians(a)), rr_ * math.sin(math.radians(a)), z1_ - layer * 0.014))
                 rots.append((0, 0, a - 90)); scs.append((0.65 + 0.45 * h(t * 80 + layer * 40 + i, 2),) * 3)
-            o += _straw_strands(f"str{t}{layer}", g, pts, rots, scs, HL if (t + layer) % 2 == 0 else HD, 0.100 - 0.010 * t)
+            o += _straw_strands(f"str{t}{layer}", g, pts, rots, scs, HL if (t + layer) % 2 == 0 else HD, (0.075 if t == 0 else 0.100 - 0.010 * t))
     zt = 0.240
     pts, rots, scs = [], [], []
     for i in range(16):
