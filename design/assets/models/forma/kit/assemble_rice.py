@@ -283,29 +283,29 @@ for v_, pl_ in CL.items():
 if LV == 2:
     # L-shaped irrigation channel OUTSIDE the wall (right + front), width 0.10, with a low mossy outer bank (~1/2 wall height)
     X0 = -0.30
-    for ln in K.kit_dat_bac(x0=X0, soil=(0.78, 0.66, 0.54), soil_d=(0.72, 0.60, 0.49)).split("\n"):
+    for ln in K.kit_dat_bac(x0=X0, soil=(0.80, 0.66, 0.52), soil_d=(0.80, 0.66, 0.52)).split("\n"):
         if ln and not ln.startswith("#"):
             w(ln.replace('group("kit_dat_bac")', f'group("{GB}")'))
     for nm_, bx, by, sx_, sy_ in (("lf", (X0 + 0.60) / 2, -0.55, 0.60 - X0, 0.10), ("lr", 0.55, -0.05, 0.10, 1.10)):
-        w(f'{nm_}bed = box({sx_:.3f}, {sy_:.3f}, 0.022, z0=0.120) | smooth(angle=70) | move({bx:.3f}, {by:.3f}, 0) | {mat("bun_c", (0.50, 0.36, 0.22), 1.0)} | group("{GB}")')
-        w(f'{nm_}water = box({sx_:.3f}, {sy_:.3f}, 0.004, z0=0.152) | move({bx:.3f}, {by:.3f}, 0) | {mat("nuoc", (0.612, 0.784, 0.816), 0.05, 0.50)} | group("{GB}")')
+        w(f'{nm_}bed = box({sx_:.3f}, {sy_:.3f}, 0.022, z0=0.150) | smooth(angle=70) | move({bx:.3f}, {by:.3f}, 0) | {mat("bun_c", (0.50, 0.36, 0.22), 1.0)} | group("{GB}")')
+        w(f'{nm_}water = box({sx_:.3f}, {sy_:.3f}, 0.004, z0=0.182) | move({bx:.3f}, {by:.3f}, 0) | {mat("nuoc", (0.612, 0.784, 0.816), 0.05, 0.50)} | group("{GB}")')
     bc = []
     for i in range(110):
         t = i / 109
-        bc.append((X0 + 0.02 + (0.67 - X0 - 0.04) * t, -0.640 + (h(i, 91) - 0.5) * 0.05, 0.170, 0.9))
-        bc.append((0.640 + (h(i, 92) - 0.5) * 0.05, -0.64 + 1.12 * t, 0.170, 0.9))
+        bc.append((X0 + 0.02 + (0.67 - X0 - 0.04) * t, -0.640 + (h(i, 91) - 0.5) * 0.05, 0.202, 0.9))
+        bc.append((0.640 + (h(i, 92) - 0.5) * 0.05, -0.64 + 1.12 * t, 0.202, 0.9))
     K.MOSS_TONES[:] = K.MOSS_TONES
     for ln in K._tuft_leaves("bmoss", GB, bc, 301, n=10):
         w(ln)
     PL = (0.80, 0.70, 0.54)       # light tan (desaturated: sun + saturation 1.10 push it orange)
-    BX, BY, BZ = 0.585, -0.20, 0.200
+    BX, BY, BZ = 0.600, -0.30, 0.232
     for p_ in range(6):
         jz = (h(p_, 71) - 0.5) * 0.004; jr = (h(p_, 72) - 0.5) * 4
-        w(f'plank{p_} = box(0.270, 0.0235, 0.011, z0=0.0, at=(0, {(p_ - 2.5) * 0.0275:.4f}, {jz:.4f})) | bevel(all, 0.002, segs=2) | smooth(angle=60) | rot(0, -4, {jr:.2f}) | move({BX}, {BY}, {BZ}) | {mat("van_go", (PL[0] - 0.02 * (p_ % 2), PL[1] - 0.02 * (p_ % 2), PL[2] - 0.015 * (p_ % 2)), 0.9)} | group("{GB}")')
-    for b_ in (-0.085, 0.085):
-        w(f'batten{0 if b_ < 0 else 1} = box(0.020, 0.176, 0.012, z0=-0.011, at=({b_}, 0, 0)) | bevel(all, 0.002, segs=2) | smooth(angle=60) | rot(0, -4, 0) | move({BX}, {BY}, {BZ}) | {mat("van_go2", (0.70, 0.58, 0.40), 0.9)} | group("{GB}")')
-    for kx in (-0.085, 0.085):
-        for ky in (-0.083, 0.083):
+        w(f'plank{p_} = box(0.324, 0.0282, 0.013, z0=0.0, at=(0, {(p_ - 2.5) * 0.033:.4f}, {jz:.4f})) | bevel(all, 0.002, segs=2) | smooth(angle=60) | rot(0, -4, {jr:.2f}) | move({BX}, {BY}, {BZ}) | {mat("van_go", (PL[0] - 0.02 * (p_ % 2), PL[1] - 0.02 * (p_ % 2), PL[2] - 0.015 * (p_ % 2)), 0.9)} | group("{GB}")')
+    for b_ in (-0.102, 0.102):
+        w(f'batten{0 if b_ < 0 else 1} = box(0.024, 0.211, 0.014, z0=-0.011, at=({b_}, 0, 0)) | bevel(all, 0.002, segs=2) | smooth(angle=60) | rot(0, -4, 0) | move({BX}, {BY}, {BZ}) | {mat("van_go2", (0.70, 0.58, 0.40), 0.9)} | group("{GB}")')
+    for kx in (-0.102, 0.102):
+        for ky in (-0.100, 0.100):
             w(f'knot{int(kx > 0)}{int(ky > 0)} = revolve([(0,0),(0.010,0),(0.012,0.004),(0.009,0.009),(0,0.011)], segs=12) | move({kx}, {ky}, 0.010) | rot(0, -4, 0) | move({BX}, {BY}, {BZ}) | {mat("day_cau", (0.66, 0.54, 0.36), 0.9)} | group("{GB}")')
     if os.environ.get("FORMA_PROPS"):      # default: scoop from Tripo (ruong_gau_v1.glb)
         w(xf_text(K.kit_gau_tre(), "gau", -0.43, -0.57, 0.0, 0, GB))
