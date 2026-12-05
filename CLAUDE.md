@@ -17,7 +17,7 @@ Cozy idle farming game, stylized 3D diorama, set in a **Vietnamese countryside v
 7. Never print API keys, upload grants or signed URLs.
 
 ## Workflow
-Top-down harness: `.claude/docs/top-down-harness.md` (`/game-research` → `/brainstorm` → `/material-bible` → `/art-bible` → `/story-bible` → `/map-systems`). Scene art and 10 s demos: `.claude/skills/lang-may-scene-video/`.
+Top-down harness: `.claude/docs/top-down-harness.md` (`/game-research` → `/brainstorm` → `/material-bible` → `/art-bible` → `/story-bible` → `/map-systems`). Scene art and 10 s demos: `.claude/skills/lang-may-scene-video/`. Every 3D model: `.claude/skills/forma-asset-pipeline/` (D-023).
 
 **Roadmap:** `production/roadmap.md` (milestones M0–M5, each with entry/exit checklists) and `design/gdd/systems-index.md`. Read the roadmap before planning or building. Never drop, cut, defer, reorder or revert a roadmap item on your own: log it in `production/decisions.md` (D-xxx, owner's approval) and, if technical, write or supersede an ADR in `docs/architecture/`.
 

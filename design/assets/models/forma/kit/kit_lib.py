@@ -834,25 +834,26 @@ THATCH_A = (0.851, 0.690, 0.376); THATCH_B = (0.812, 0.647, 0.333)     # #D9B060
 
 
 def kit_gau_tre():
-    """Bamboo scoop-net (ro huc): long leaning handle; a flattened truncated-cone basket whose mouth is bevelled wide on one side like a shovel lip,
-    woven diagonal two-tone cells (#D6B36A / #B8924A, checker of 12 sectors x 3 bands), bamboo rim, sagging cord from handle to rim."""
+    """Bamboo scoop-net (gau song / ro huc): leaning handle with a HOLLOW woven basket (thin truncated-cone wall, open mouth facing up and away from the handle),
+    diagonal two-tone cells (#D6B36A / #B8924A, 12 sectors x 3 bands), bamboo rim ring, solid base disc, sagging cord from the handle to both sides of the rim."""
     g = "kit_gau_tre"
-    o = ["# kit_gau_tre: ro huc non cut det, mieng vat nhu xeng, o dan cheo 2 tong, vanh tre, day vong tu can."]
-    o.append(f'can = cyl(0.0085, 0.26, segs=8, z0=0) | smooth(angle=85) | rot(-12, 0, 0) | {mat("tre", TRE_C, 0.7)} | group("{g}")')
-    r0, r1, hh = 0.030, 0.050, 0.048
+    o = ["# kit_gau_tre: ro dan rong (thanh mong), mieng mo huong len, o dan cheo 2 tong, vanh tre, day vong tu can."]
+    o.append(f'can = cyl(0.0085, 0.26, segs=8, z0=0) | smooth(angle=85) | rot(-12, 0, 0) | move(0, 0.032, 0) | {mat("tre", TRE_C, 0.7)} | group("{g}")')
+    r0, r1, hh, tw = 0.030, 0.050, 0.048, 0.004
     bands = 3
-    place = "rot(-62, 0, 0) | move(0, -0.045, 0.032)"
+    place = "rot(62, 0, 0) | move(0, 0.005, 0.030)"
     TONE = [TRE_C, (0.722, 0.573, 0.290)]
     for b in range(bands):
         ra = r0 + (r1 - r0) * b / bands; rb = r0 + (r1 - r0) * (b + 1) / bands
+        za = hh * b / bands; zb = hh * (b + 1) / bands
         for sct in range(12):
             a = 30 * sct
             col = TONE[(sct + b) % 2]
-            o.append(f'oc{b}_{sct} = cone({ra:.4f}, {rb:.4f}, {hh / bands:.4f}, segs=12, z0={hh * b / bands:.4f}) | intersect(box(0.09, 0.0245, 0.05, at=(0.045, 0, {hh * b / bands + 0.017:.4f})) | rot(0, 0, {a})) | smooth(angle=70) | {place} | {mat("oc%d" % ((sct + b) % 2), col, 0.9)} | group("{g}")')
-    o.append(f'vanh = cyl(0.0525, 0.006, segs=16, z0={hh - 0.004:.4f}) | smooth(angle=60) | {place} | {mat("viengau", TRE_D, 0.8)} | group("{g}")')
-    # sagging cord (hung from the handle)
-    o.append(f'day = tube([(-0.028, -0.052, 0.062), (-0.030, -0.040, 0.095), (-0.012, -0.020, 0.108), (0.0, -0.004, 0.118), (0.012, -0.020, 0.108), (0.030, -0.040, 0.095), (0.028, -0.052, 0.062)], r=0.0016) | {mat("day", ROM_C, 0.9)} | group("{g}")')
-    return "\n".join(o)
+            o.append(f'oc{b}_{sct} = revolve([({ra - tw:.4f},{za:.4f}),({ra:.4f},{za:.4f}),({rb:.4f},{zb:.4f}),({rb - tw:.4f},{zb:.4f})], segs=24) | intersect(box(0.09, 0.0245, 0.05, at=(0.045, 0, {za + 0.017:.4f})) | rot(0, 0, {a})) | smooth(angle=70) | {place} | {mat("oc%d" % ((sct + b) % 2), col, 0.9)} | group("{g}")')
+    o.append(f'base = cyl({r0:.4f}, 0.005, segs=16, z0=0) | smooth(angle=60) | {place} | {mat("viengau", TRE_D, 0.8)} | group("{g}")')
+    o.append(f'vanh = revolve([({r1 - 0.005:.4f},{hh - 0.004:.4f}),({r1 + 0.003:.4f},{hh - 0.004:.4f}),({r1 + 0.003:.4f},{hh + 0.003:.4f}),({r1 - 0.005:.4f},{hh + 0.003:.4f})], segs=24) | smooth(angle=60) | {place} | {mat("viengau", TRE_D, 0.8)} | group("{g}")')
+    o.append(f'day = tube([(-0.050, -0.037, 0.0525), (-0.035, 0.008, 0.072), (-0.012, 0.036, 0.095), (0.0, 0.050, 0.100), (0.012, 0.036, 0.095), (0.035, 0.008, 0.072), (0.050, -0.037, 0.0525)], r=0.0016) | {mat("day", ROM_C, 0.9)} | group("{g}")')
+    return "\n".join(l.replace(" | mat(", " | rot(0, 0, 180) | mat(") for l in o)   # mouth faces +y (toward the iso camera)
 
 
 def kit_leu_ra():
@@ -865,9 +866,9 @@ def kit_leu_ra():
         o.append(f'coc{i} = cyl(0.0105, {H_}, segs=8, z0=0, at=({px}, {py}, 0)) | smooth(angle=85) | {mat("tre", TRE_C, 0.7)} | group("{g}")')
         o.append(f'nut{i} = cyl(0.0135, 0.008, segs=8, z0={H_ - 0.034:.3f}, at=({px}, {py}, 0)) | smooth(angle=85) | {mat("day", ROM_C, 0.9)} | group("{g}")')
     for j, y in enumerate((-0.090, 0.090)):
-        o.append(f'ham{j} = cyl(0.0075, 0.26, segs=8, axis=x, z0=0, at=(0, {y}, {H_ - 0.015})) | smooth(angle=85) | {mat("tre", TRE_C, 0.7)} | group("{g}")')
+        o.append(f'ham{j} = cyl(0.0075, 0.26, segs=8, axis=x, z0={(H_ - 0.015) - 0.0075:.4f}, at=(0, {y}, 0)) | smooth(angle=85) | {mat("tre", TRE_C, 0.7)} | group("{g}")')
     for i in range(8):
-        o.append(f'sap{i} = cyl(0.0065, 0.15, segs=6, axis=y, z0=0, at=({-0.082 + 0.0235 * i:.4f}, 0, 0.052)) | smooth(angle=85) | {mat("tre", TRE_C, 0.7)} | group("{g}")')
+        o.append(f'sap{i} = cyl(0.0065, 0.15, segs=6, axis=y, z0={(0.052) - 0.0065:.4f}, at=({-0.082 + 0.0235 * i:.4f}, 0, 0)) | smooth(angle=85) | {mat("tre", TRE_C, 0.7)} | group("{g}")')
     for i, (lx, ly) in enumerate(((-0.082, -0.070), (0.082, -0.070), (-0.082, 0.070), (0.082, 0.070))):
         o.append(f'chan{i} = cyl(0.007, 0.050, segs=6, z0=0, at=({lx}, {ly}, 0)) | smooth(angle=85) | {mat("tre_d", TRE_D, 0.7)} | group("{g}")')
     ang = 28.0
@@ -876,7 +877,7 @@ def kit_leu_ra():
     NL = 7
     for side, sg in (("a", -1), ("b", 1)):
         for k in range(NL):
-            s_ = 0.012 + k * 0.0185
+            s_ = -0.0153 + k * 0.0185
             off = (NL - 1 - k) * 0.004 + 0.006
             yy = sg * s_ * ca + sg * sa * off
             zz = rz - s_ * sa + ca * off
@@ -894,25 +895,25 @@ def kit_leu_ra():
             rotz = ""
             rotx = -ang if sg > 0 else ang
             o.append(f'mai{side}{k} = extrude2d({poly}, 0, 0.010) | {rotz}rot({rotx}, 0, 0) | move(0, {yy:.4f}, {zz:.4f}) | {mat("mairom", col, 0.95)} | group("{g}")')
-    o.append(f'noc = cyl(0.0105, 0.30, segs=8, axis=x, z0=0, at=(0, 0, {rz + 0.028})) | smooth(angle=85) | {mat("tre", TRE_C, 0.7)} | group("{g}")')
+    o.append(f'noc = cyl(0.0105, 0.30, segs=8, axis=x, z0={(rz + 0.038) - 0.0105:.4f}, at=(0, 0, 0)) | smooth(angle=85) | {mat("tre", TRE_C, 0.7)} | group("{g}")')
     for side, sg in (("a", -1), ("b", 1)):
-        for q, s_ in enumerate((0.030, 0.070, 0.108)):
+        for q, s_ in enumerate((0.012, 0.052, 0.090)):
             off = (NL - 1 - (s_ - 0.012) / 0.0185) * 0.004 + 0.016
             yy = sg * (s_ * ca + sa * off); zz = rz - s_ * sa + ca * off
-            o.append(f'ngang{side}{q} = cyl(0.0065, 0.29, segs=8, axis=x, z0=0, at=(0, {yy:.4f}, {zz:.4f})) | smooth(angle=85) | {mat("tre", TRE_C, 0.7)} | group("{g}")')
+            o.append(f'ngang{side}{q} = cyl(0.0065, 0.29, segs=8, axis=x, z0={(zz) - 0.0065:.4f}, at=(0, {yy:.4f}, 0)) | smooth(angle=85) | {mat("tre", TRE_C, 0.7)} | group("{g}")')
             for xk in (-0.12, 0.0, 0.12):
-                o.append(f'nutb{side}{q}{int(xk * 100) + 12} = cyl(0.0092, 0.007, segs=8, axis=x, z0=0, at=({xk}, {yy:.4f}, {zz:.4f})) | smooth(angle=85) | {mat("day", TRE_D, 0.9)} | group("{g}")')
+                o.append(f'nutb{side}{q}{int(xk * 100) + 12} = cyl(0.0092, 0.007, segs=8, axis=x, z0={(zz) - 0.0092:.4f}, at=({xk}, {yy:.4f}, 0)) | smooth(angle=85) | {mat("day", TRE_D, 0.9)} | group("{g}")')
     return "\n".join(o)
 
 
 def kit_bu_nhin():
-    """Scarecrow ~0.30 tall: bamboo pole, shoulder-height bamboo arm rod 0.16 with splayed straw bunches at both ends, bright straw barrel body (#E0C070)
+    """Scarecrow ~0.245 tall (pole stops at the neck, hat sits over the head): bamboo pole, shoulder-height bamboo arm rod 0.16 with splayed straw bunches at both ends, bright straw barrel body (#E0C070)
     tied at chest and waist with a fringed skirt, round straw head, flat wide straw hat (d~0.10, thin ribs). Pivot at the pole foot."""
     g = "kit_bu_nhin"
     STR = (0.878, 0.753, 0.439)   # #E0C070
     o = ["# kit_bu_nhin: bu nhin cao 0,30: than thung rom sang #E0C070 co tua, tay ngang vai dai 0,16 co tuc rom, non la phang rong 0,10."]
-    o.append(f'coc = cyl(0.0085, 0.30, segs=8, z0=0) | smooth(angle=85) | {mat("tre", TRE_C, 0.7)} | group("{g}")')
-    o.append(f'tay = cyl(0.0065, 0.16, segs=8, axis=x, z0=0, at=(0, 0, 0.200)) | smooth(angle=85) | {mat("tre", TRE_C, 0.7)} | group("{g}")')
+    o.append(f'coc = cyl(0.0085, 0.215, segs=8, z0=0) | smooth(angle=85) | {mat("tre", TRE_C, 0.7)} | group("{g}")')
+    o.append(f'tay = cyl(0.0065, 0.16, segs=8, axis=x, z0={(0.2) - 0.0065:.4f}, at=(0, 0, 0)) | smooth(angle=85) | {mat("tre", TRE_C, 0.7)} | group("{g}")')
     o.append(f'than = revolve([(0,0.085),(0.022,0.085),(0.030,0.115),(0.032,0.155),(0.027,0.195),(0,0.195)], segs=12) | smooth(angle=70) | {mat("romtang", STR, 0.95)} | group("{g}")')
     for j, zz in enumerate((0.105, 0.180)):
         o.append(f'buoc{j} = cyl(0.0325, 0.008, segs=12, z0={zz}) | smooth(angle=70) | {mat("day", TRE_D, 0.9)} | group("{g}")')
@@ -922,11 +923,11 @@ def kit_bu_nhin():
         pts.append((0.026 * math.cos(math.radians(a)), 0.026 * math.sin(math.radians(a)), 0.092))
         rots.append((0, 0, a - 90)); scs.append((1.0 + 0.6 * h(i, 12),) * 3)
     o += _straw_strands("skirt", g, pts, rots, scs, STR, 0.048)
-    o.append(f'dau = revolve([(0,0),(0.9,0.12),(1.0,0.5),(0.8,0.9),(0,1.0)], segs=8) | scale(0.023, 0.023, 0.040) | smooth(angle=70) | move(0, 0, 0.212) | {mat("dau", (0.93, 0.82, 0.58), 0.95)} | group("{g}")')
-    o.append(f'non = cone(0.050, 0.004, 0.024, segs=18, z0=0.245) | smooth(angle=60) | {mat("non", (0.910, 0.847, 0.659), 0.95)} | group("{g}")')
+    o.append(f'dau = revolve([(0,0),(0.9,0.12),(1.0,0.5),(0.8,0.9),(0,1.0)], segs=8) | scale(0.023, 0.023, 0.040) | smooth(angle=70) | move(0, 0, 0.190) | {mat("dau", (0.93, 0.82, 0.58), 0.95)} | group("{g}")')
+    o.append(f'non = cone(0.050, 0.004, 0.032, segs=18, z0=0.212) | smooth(angle=60) | {mat("non", (0.910, 0.847, 0.659), 0.95)} | group("{g}")')
     for q, t_ in enumerate((0.3, 0.6)):
         rr_ = 0.050 + (0.004 - 0.050) * t_ + 0.0012
-        o.append(f'gan{q} = cyl({rr_:.4f}, 0.0016, segs=18, z0={0.245 + 0.024 * t_:.4f}) | smooth(angle=60) | {mat("gan", (0.80, 0.70, 0.46), 0.95)} | group("{g}")')
+        o.append(f'gan{q} = cyl({rr_:.4f}, 0.0016, segs=18, z0={0.212 + 0.032 * t_:.4f}) | smooth(angle=60) | {mat("gan", (0.80, 0.70, 0.46), 0.95)} | group("{g}")')
     pts, rots, scs = [], [], []
     for sx_ in (-1, 1):
         for i in range(12):

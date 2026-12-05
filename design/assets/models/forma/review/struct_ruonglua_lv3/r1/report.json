@@ -1,0 +1,241 @@
+{
+  "asset": "struct_ruonglua_lv3",
+  "verdict": "FAIL",
+  "rows": [
+    {
+      "group": "mesh",
+      "check": "triangles",
+      "value": "229,800",
+      "threshold": "<= 230,000",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "mesh",
+      "check": "pivot at ground",
+      "value": "min y 0.0",
+      "threshold": "|min y| <= 0.01 m",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "mesh",
+      "check": "size m (x, y-up, z)",
+      "value": "[1.0764, 0.505, 1.0777]",
+      "threshold": "[1.08, 0.505, 1.08] \u00b1 10%",
+      "verdict": "PASS",
+      "note": "diff % [-0.3, 0.0, -0.2]"
+    },
+    {
+      "group": "mesh",
+      "check": "materials",
+      "value": 51,
+      "threshold": "info",
+      "verdict": "PASS",
+      "note": "bump, bun, bun2, bunuot, chin, co, cuong, da1, da2, da3, da4, dau"
+    },
+    {
+      "group": "silhouette",
+      "check": "IoU after box alignment",
+      "value": 0.822,
+      "threshold": ">= 0.8",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "silhouette",
+      "check": "box height / width",
+      "value": "concept 0.907 model 0.687",
+      "threshold": "\u00b1 10%",
+      "verdict": "FAIL",
+      "note": "-22.0%"
+    },
+    {
+      "group": "palette",
+      "check": "concept colour #857C14 (25%)",
+      "value": "nearest model dE 10.0",
+      "threshold": "info (dE <= 10 good, > 20 wrong hue)",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "palette",
+      "check": "concept colour #E0BF26 (20%)",
+      "value": "nearest model dE 8.6",
+      "threshold": "info (dE <= 10 good, > 20 wrong hue)",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "palette",
+      "check": "concept colour #E0A219 (20%)",
+      "value": "nearest model dE 18.2",
+      "threshold": "info (dE <= 10 good, > 20 wrong hue)",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "palette",
+      "check": "concept colour #774F34 (16%)",
+      "value": "nearest model dE 10.5",
+      "threshold": "info (dE <= 10 good, > 20 wrong hue)",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "palette",
+      "check": "concept colour #C68142 (15%)",
+      "value": "nearest model dE 11.0",
+      "threshold": "info (dE <= 10 good, > 20 wrong hue)",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "colour",
+      "check": "wall_lit",
+      "value": "concept #D58E43 model #C28031",
+      "threshold": "dE <= 12, |dL| <= 10",
+      "verdict": "PASS",
+      "note": "dE 6.2, dL -5.8, R,G,B % [-9.1, -9.8, -26.8]"
+    },
+    {
+      "group": "colour",
+      "check": "wall_dark",
+      "value": "concept #805335 model #683E1A",
+      "threshold": "dE <= 12, |dL| <= 10",
+      "verdict": "PASS",
+      "note": "dE 9.7, dL -9.1, R,G,B % [-18.6, -25.2, -49.2]"
+    },
+    {
+      "group": "colour",
+      "check": "moss_rim",
+      "value": "concept #A0911A model #86872A",
+      "threshold": "dE <= 12, |dL| <= 10",
+      "verdict": "FAIL",
+      "note": "dE 13.5, dL -5.2, R,G,B % [-15.9, -7.3, 59.5]"
+    },
+    {
+      "group": "proportion",
+      "check": "moss_rim centre x,y / height / area",
+      "value": "concept [0.456, 0.461, 0.623, 0.128] model [0.485, 0.563, 0.576, 0.13]",
+      "threshold": "\u00b1 0.08 of width",
+      "verdict": "FAIL",
+      "note": ""
+    },
+    {
+      "group": "colour",
+      "check": "rice",
+      "value": "concept #BA9A16 model #A28723",
+      "threshold": "dE <= 12, |dL| <= 10",
+      "verdict": "FAIL",
+      "note": "dE 13.5, dL -7.5, R,G,B % [-12.6, -12.4, 57.8]"
+    },
+    {
+      "group": "proportion",
+      "check": "rice centre x,y / height / area",
+      "value": "concept [0.493, 0.517, 0.382, 0.216] model [0.477, 0.522, 0.408, 0.18]",
+      "threshold": "\u00b1 0.08 of width",
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "group": "colour",
+      "check": "water",
+      "value": "concept #92755B model #505047",
+      "threshold": "dE <= 12, |dL| <= 10",
+      "verdict": "INFO",
+      "note": "dE 24.0, dL -17.7, R,G,B % [-45.1, -31.8, -21.7] (info only: water is a URP shader in game (D-022))"
+    },
+    {
+      "group": "proportion",
+      "check": "water centre x,y / height / area",
+      "value": "concept [0.578, 0.383, 0.428, 0.003] model [0.441, 0.539, 0.363, 0.025]",
+      "threshold": "\u00b1 0.08 of width",
+      "verdict": "FAIL",
+      "note": ""
+    }
+  ],
+  "fixes": [
+    "Overall height/width -22.0% vs concept: object is too flat (check wall height, vertical parts) \u2014 or the camera is not the standard one.",
+    "moss_rim: model #86872A vs concept #A0911A: fix hue/saturation (chroma concept 59, model 49). Edit the sRGB value in kit_lib (mat() converts to linear), never the viewer.",
+    "moss_rim: sits lower by 0.10 (fractions of plot width).",
+    "rice: model #A28723 vs concept #BA9A16: fix hue/saturation (chroma concept 65, model 54). Edit the sRGB value in kit_lib (mat() converts to linear), never the viewer.",
+    "water: sits lower by 0.16, shifted left by 0.14 (fractions of plot width)."
+  ],
+  "glb": {
+    "file": "/home/user/lang-may/design/assets/models/forma/review/struct_ruonglua_lv3/../../struct_ruonglua_lv3_v2.glb",
+    "triangles": 229800,
+    "mesh_nodes": 9224,
+    "instanced_nodes": 0,
+    "meshes": 85,
+    "materials": [
+      "bump",
+      "bun",
+      "bun2",
+      "bunuot",
+      "chin",
+      "co",
+      "cuong",
+      "da1",
+      "da2",
+      "da3",
+      "da4",
+      "dau",
+      "day",
+      "fern1c",
+      "fern2c",
+      "fern3c",
+      "fern4c",
+      "fr1",
+      "fr2",
+      "gan",
+      "go",
+      "ilobe",
+      "lato",
+      "lua1a",
+      "lua1b",
+      "lua1c",
+      "lua2a",
+      "lua2b",
+      "lua2c",
+      "lua3a",
+      "lua3b",
+      "lua3c",
+      "lua4a",
+      "lua4b",
+      "lua4c",
+      "mairom",
+      "non",
+      "nuoc",
+      "refl",
+      "reu0",
+      "reu1",
+      "reu2",
+      "reu3",
+      "reunen",
+      "rom",
+      "romtang",
+      "soi",
+      "tre",
+      "tre_d",
+      "tre_dot",
+      "tuong"
+    ],
+    "extensions_used": [],
+    "bounds_min": [
+      -0.5354,
+      0.0,
+      -0.5429
+    ],
+    "bounds_max": [
+      0.541,
+      0.505,
+      0.5348
+    ],
+    "size_m": [
+      1.0764,
+      0.505,
+      1.0777
+    ]
+  }
+}
