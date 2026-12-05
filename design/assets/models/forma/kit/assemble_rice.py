@@ -32,26 +32,22 @@ def sec(z, half, r):
 
 
 if LV == 2:
-    K.CLUMP_SCALE = 1.05
-    K.CLUMPS.update({"a": K._brush(3, 4, 2, 10), "b": K._brush(3, 4, 3, 40), "c": K._brush(3, 4, 2, 70)})
+    K.CLUMP_SCALE = 1.55
+    K.CLUMPS.update({"a": K._brush(3, 4, 3, 10), "b": K._brush(3, 4, 4, 40), "c": K._brush(3, 4, 3, 70)})
 elif LV == 3:
-    K.CLUMP_SCALE = 1.28
-    K.CLUMPS.update({"a": K._brush(3, 4, 3, 10), "b": K._brush(3, 5, 3, 40), "c": K._brush(3, 4, 3, 70)})
-    K.LEAF_COL[:] = [(0.55, 0.66, 0.22), (0.70, 0.74, 0.24), (0.85, 0.80, 0.28), (0.92, 0.78, 0.25)]
+    K.CLUMP_SCALE = 1.70
+    K.CLUMPS.update({"a": K._brush(3, 5, 3, 10), "b": K._brush(3, 5, 4, 40), "c": K._brush(3, 4, 3, 70)})
+    K.LEAF_COL[:] = [(0.700, 0.700, 0.270), (0.784, 0.753, 0.314), (0.850, 0.760, 0.280), (0.878, 0.753, 0.251)]   # #C8C050 -> #E0C040
 NOTCH = (0.14, 0.30)     # lv2: irrigation inlet cut through the front wall
 def in_notch(x, y):
-    return LV == 2 and NOTCH[0] - 0.03 < x < NOTCH[1] + 0.03 and y < -0.38
+    return False
 
 O = 0.50            # outer half extent
 WH = 0.17           # wall height
 WIN = 0.41          # inner half extent at the water line
 w(f'_wo = box({2 * O}, {2 * O}, {WH}, z0=0) | bevel(vertical, 0.10, segs=4) | bevel(top_rim, 0.035, segs=3)')
 w(f"_wi = loft([{sec(0.04, WIN, 0.06)}, {sec(WH - 0.04, WIN, 0.06)}, {sec(WH - 0.012, WIN + 0.01, 0.065)}, {sec(WH + 0.005, WIN + 0.02, 0.07)}])")
-if LV == 2:
-    w(f"_nt = box({NOTCH[1] - NOTCH[0]}, 0.22, 0.30, z0=0.092) | move({(NOTCH[0] + NOTCH[1]) / 2}, -0.45, 0)")
-    w(f'wall = _wo | cut(_wi) | cut(_nt) | smooth(angle=85) | {mat("tuong", WALL, 0.95)} | group("{GB}")')
-else:
-    w(f'wall = _wo | cut(_wi) | smooth(angle=85) | {mat("tuong", WALL, 0.95)} | group("{GB}")')
+w(f'wall = _wo | cut(_wi) | smooth(angle=85) | {mat("tuong", WALL, 0.95)} | group("{GB}")')
 
 # ---- stone bumps embedded ~40% into the wall (soft lumps, faint seams)
 K.STONE_TONES[:] = [((0.79, 0.684, 0.494), "da1"), ((0.76, 0.649, 0.455), "da2"), ((0.81, 0.708, 0.52), "da3"), ((0.71, 0.614, 0.442), "da4")]
@@ -69,8 +65,6 @@ for side in range(4):
             if x + l > (O - R) + 0.01:
                 break
             xc = x + l / 2
-            if side == 0 and NOTCH[0] - 0.04 < xc < NOTCH[1] + 0.04 and LV == 2:
-                x += l + 0.002; i += 1; continue
             yc = -O + d * 0.02               # embedded: centre almost on the face so ~40% sinks into the wall
             c, s_ = math.cos(math.radians(90 * side)), math.sin(math.radians(90 * side))
             stones.append((xc * c - yc * s_, xc * s_ + yc * c, z, l, hh, d, 90 * side + (h(side * 40 + row * 9 + i, 4) - 0.5) * 8, 7 + (h(i, 5) - 0.5) * 4))
@@ -166,14 +160,15 @@ bp_ = [bp_[i] for i in keep_]; bs_ = [bs_[i] for i in keep_]
 w(f'bump = inst(_bump, at={lst(bp_)}, scale={lst(bs_)}, group="{GB}")')
 K.MOSS_TONES[:] = [(0.816, 0.809, 0.553), (0.791, 0.788, 0.519), (0.711, 0.728, 0.454), (0.478, 0.558, 0.314)]   # tops #B5CC45 ... base #6E9A2C
 centres = []
-N = 190
+N = 190 if LV == 1 else 120
+MN = 5 if LV == 1 else 4
 for i in range(N):
     t = 4.0 * i / N
     for off in (-0.022, 0.012, 0.040):
         x, y, ang = rsq(t, HW + off, 0.08)
         centres.append((x, y, WH + 0.010 - 0.4 * abs(off) * 0.2, 0.55 + 0.15 * h(i * 7 + int(off * 100), 3)))
 centres = [c for c in centres if not in_notch(c[0], c[1])]
-for ln in K._tuft_leaves("moss", GB, centres, 7, n=5):
+for ln in K._tuft_leaves("moss", GB, centres, 7, n=MN):
     w(ln)
 
 # inner wall: round moss lobes + short tufts so moss touches the water (no bare inner wall)
@@ -185,11 +180,11 @@ for i in range(110):
 w(f'_ilobe = revolve([(0,0),(0.9,0.2),(1.0,0.55),(0.55,0.92),(0,1.0)], segs=6) | smooth(angle=85) | {mat("ilobe", MOSS_BASE, 0.9)}')
 w(f'ilobe = inst(_ilobe, at={lst(ilp)}, scale={lst(ils)}, group="{GB}")')
 ic = []
-for i in range(90):
-    t = 4.0 * (i + 0.5 * h(i, 65)) / 90
+for i in range(90 if LV == 1 else 64):
+    t = 4.0 * (i + 0.5 * h(i, 65)) / (90 if LV == 1 else 64)
     x, y, ang = rsq(t, WIN + 0.012, 0.075)
     ic.append((x, y, WH - 0.024 - 0.02 * h(i, 66), 0.6))
-for ln in K._tuft_leaves("imoss", GB, ic, 91, n=5):
+for ln in K._tuft_leaves("imoss", GB, ic, 91, n=MN):
     w(ln)
 
 # ---- small ferns (fan tufts) at corners and along the bund + round-leaf plants on the outer face
@@ -212,8 +207,8 @@ w(f'_rl = sweep([(0.020,0),(0.014,0.006),(0,0.008),(-0.014,0.006),(-0.020,0),(0,
 w(f'rl = inst(_rl, at={lst(lp)}, rot={lst(lr_)}, scale={lst(ls_)}, group="{GB}")')
 
 # ---- 6 x 7 compact V clumps
-cols = [(-2.5 + i) * 0.12 for i in range(6)]
-rows = [(-3 + j) * 0.105 for j in range(7)]
+cols = [(-2.5 + i) * 0.12 for i in range(6)] if LV == 1 else [(-3 + i) * 0.10 for i in range(7)]
+rows = [(-3 + j) * 0.105 for j in range(7)] if LV == 1 else [(-3 + j) * 0.09 for j in range(7)]
 def xf_text(text, sfx, tx, ty, tz, th, grp):
     th_r = math.radians(th); c, s_ = math.cos(th_r), math.sin(th_r)
     for pn in set(re.findall(r"^(_\w+) = ", text, re.M)):
@@ -238,7 +233,9 @@ def xf_text(text, sfx, tx, ty, tz, th, grp):
     return "\n".join(res)
 
 k = 0
-hut_zone = lambda x, y: LV == 3 and y > 0.14 and x > -0.03
+hut_zone = lambda x, y: LV == 3 and ((y > 0.14 and x > -0.03) or math.hypot(x + 0.20, y - 0.04) < 0.115)
+GRAIN_GREEN = (0.784, 0.816, 0.314)   # #C8D050 young heading ears (lv2)
+GRAIN_GOLD = (0.910, 0.720, 0.190)    # #E8B830 ripe ears (lv3)
 for j, y in enumerate(rows):
     for i, x in enumerate(cols):
         if hut_zone(x, y):
@@ -246,26 +243,47 @@ for j, y in enumerate(rows):
             continue
         v = "abc"[int(h(k, 3) * 3) % 3]
         w(xf_text(K.clump(v, f"khom_{v}"), f"k{k}", x + (h(k, 1) - 0.5) * 0.012, y + (h(k, 2) - 0.5) * 0.012, 0.140, 360 * h(k, 4), G))
-        p_ear, n_ear = {1: (0.30, 2), 2: (0.55, 3), 3: (1.01, 4)}[LV]
-        if MODE != "green" and h(k, 30) < p_ear:
-            for e in range(n_ear):
-                w(xf_text(K.kit_bong_lua_chin(), f"ear{k}_{e}", x, y, 0.190 + 0.03 * (LV - 1), 360 * h(k * 7 + e, 31), G + "/ready_overlay"))
+        if LV == 1:
+            if MODE != "green" and h(k, 30) < 0.30:
+                for e in range(2):
+                    w(xf_text(K.kit_bong_lua_chin(), f"ear{k}_{e}", x, y, 0.190, 360 * h(k * 7 + e, 31), G + "/ready_overlay"))
+        elif LV == 2:
+            for e in range(2 + (1 if h(k, 33) > 0.6 else 0)):     # 2-3 young green-yellow ears per clump (part of the green state)
+                w(xf_text(K.kit_bong_lua_chin(GRAIN_GREEN, 1.1, 10), f"ear{k}_{e}", x, y, 0.140 + 0.12, 360 * h(k * 7 + e, 31), G))
+        else:
+            if MODE != "green":
+                for e in range(4 + int(h(k, 33) * 2)):  # 4-5 big golden drooping ears
+                    w(xf_text(K.kit_bong_lua_chin(GRAIN_GOLD, 1.6, 12), f"ear{k}_{e}", x, y, 0.140 + 0.20, 360 * h(k * 7 + e, 31), G + "/ready_overlay"))
         k += 1
 
 if LV == 2:
-    # irrigation channel through the notch (mud bed + one thin water plane) and a flat bamboo plank bridge over it; bamboo scoop at the front-left corner
-    cxn = (NOTCH[0] + NOTCH[1]) / 2
-    w(f'chbed = box({NOTCH[1] - NOTCH[0] + 0.02}, 0.14, 0.020, z0=0.085) | smooth(angle=85) | move({cxn}, -0.44, 0) | {mat("bun", (0.69, 0.54, 0.35), 1.0)} | group("{GB}")')
-    w(f'chwater = box({NOTCH[1] - NOTCH[0]}, 0.14, 0.004, z0=0.155) | move({cxn}, -0.44, 0) | {mat("nuoc", (0.612, 0.784, 0.816), 0.05, 0.50)} | group("{GB}")')
-    w(xf_text(K.kit_cau_van(), "cau", cxn, -0.43, WH - 0.004, 90, GB))
-    w(xf_text(K.kit_gau_tre(), "gau", -0.40, -0.57, 0.0, 0, GB))
+    # L-shaped irrigation channel OUTSIDE the wall (right + front), width 0.10, with a low mossy outer bank (~1/2 wall height)
+    X0 = -0.30
+    for nm_, bx, by, sx_, sy_ in (("lf", (X0 + 0.67) / 2, -0.585, 0.67 - X0, 0.17), ("lr", 0.585, -0.085, 0.17, 1.17)):
+        w(f'{nm_}slab = box({sx_:.3f}, {sy_:.3f}, 0.040, z0=0) | bevel(all, 0.008, segs=2) | smooth(angle=70) | move({bx:.3f}, {by:.3f}, 0) | {mat("tuong", WALL, 0.95)} | group("{GB}")')
+    for nm_, bx, by, sx_, sy_ in (("lf", (X0 + 0.60) / 2, -0.55, 0.60 - X0, 0.10), ("lr", 0.55, -0.05, 0.10, 1.10)):
+        w(f'{nm_}bed = box({sx_:.3f}, {sy_:.3f}, 0.022, z0=0.038) | smooth(angle=70) | move({bx:.3f}, {by:.3f}, 0) | {mat("bun", (0.69, 0.54, 0.35), 1.0)} | group("{GB}")')
+        w(f'{nm_}water = box({sx_:.3f}, {sy_:.3f}, 0.004, z0=0.066) | move({bx:.3f}, {by:.3f}, 0) | {mat("nuoc", (0.612, 0.784, 0.816), 0.05, 0.50)} | group("{GB}")')
+    for nm_, bx, by, sx_, sy_ in (("bf", (X0 + 0.67) / 2, -0.635, 0.67 - X0, 0.07), ("br", 0.635, -0.085, 0.07, 1.17)):
+        w(f'{nm_} = box({sx_:.3f}, {sy_:.3f}, 0.085, z0=0) | bevel(all, 0.015, segs=3) | smooth(angle=70) | move({bx:.3f}, {by:.3f}, 0) | {mat("tuong", WALL, 0.95)} | group("{GB}")')
+    bc = []
+    for i in range(70 if False else 46):
+        t = i / 45
+        bc.append((X0 + 0.02 + (0.67 - X0 - 0.04) * t, -0.635 + (h(i, 91) - 0.5) * 0.03, 0.082, 0.9))
+        bc.append((0.635 + (h(i, 92) - 0.5) * 0.03, -0.64 + 1.12 * t, 0.082, 0.9))
+    K.MOSS_TONES[:] = K.MOSS_TONES
+    for ln in K._tuft_leaves("bmoss", GB, bc, 301, n=4):
+        w(ln)
+    w(xf_text(K.kit_cau_van(), "cau", 0.15, -0.55, 0.078, 0, GB))
+    w(xf_text(K.kit_gau_tre(), "gau", -0.43, -0.57, 0.0, 0, GB))
 if LV == 3:
-    # raised soil mound at the back right with watch hut and straw heap; scarecrow among the rice
     w(f'_mound = revolve([(0,0),(0.19,0),(0.205,0.012),(0.195,0.040),(0.15,0.062),(0,0.066)], segs=18) | scale(1.0, 0.85, 1.0) | smooth(angle=70) | {mat("go", (0.66, 0.48, 0.30), 0.95)}')
     w(f'mound = _mound | move(0.15, 0.255, 0.108) | group("{GB}")')
-    w(xf_text(K.kit_leu_ra(), "leu", 0.22, 0.25, 0.172, 0, GB))
-    w(xf_text(K.kit_u_rom(), "urom", 0.01, 0.27, 0.172, 0, GB))
-    w(xf_text(K.kit_bu_nhin(), "bunhin", -0.18, 0.06, 0.110, 20, GB))
+    w(xf_text(K.kit_leu_ra(), "leu", 0.21, 0.26, 0.172, 0, GB))
+    w(xf_text(K.kit_u_rom(), "urom", -0.005, 0.285, 0.172, 0, GB))
+    w(xf_text(K.kit_bu_nhin(), "bunhin", -0.20, 0.04, 0.110, 20, GB))
+    for q, (px, py) in enumerate(((0.30, -0.46), (-0.20, -0.47), (0.47, 0.20), (-0.47, 0.18), (0.10, 0.47))):
+        w(xf_text(K.kit_bui_co(), f"buico{q}", px, py, WH + 0.004, 40 * q, GB))
 
 # ---- bamboo stake on the bund top at the back corner, ~2.5x wall height, with twine
 w(xf_text(K.kit_coc_tre(0.22), "coc", -0.41, 0.41, WH - 0.010, 0, GB))

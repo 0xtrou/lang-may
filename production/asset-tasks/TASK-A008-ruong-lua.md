@@ -205,13 +205,15 @@ Chủ dự án duyệt lv1 bản #32 ("đẹp chuẩn rồi đó", D-022): đây
 - Viewer (chuẩn chụp): `kit/viewer_target.html` + `kit/viewer_target_shot.js`: camera ortho, iso 45° nhìn xuống 30°, ACES exposure 1,0, nắng #FFE2B8 4,8 ở ~50°, hemisphere trời #DDEBFF / đất #9C8AB0 0,5, env gradient trời, GTAO (radius 0,06), saturation 1,10 + contrast 1,05; nước MeshStandard opacity 0,3 màu #7FA8B0, đáy bùn #B08A5A. Nền ảnh được thay bằng kem #F6E9CC sau khi xuất (tone mapping của OutputPass làm nền xám).
 - Kit và script giữ nguyên làm chuẩn.
 
-**lv2 và lv3 (bản nguồn, cùng chuẩn §12, cùng viewer):** `kit/assemble_rice.py [full|green] [1|2|3]` (lv1 tương đương `assemble_v2.py`), `kit/render_level.sh N`.
+**lv2 và lv3, vòng 2 theo chấm #33:** tường đá và rêu lv1 giữ cho cả hai cấp (ô nâng cấp vẫn là một khối liên tục). `kit/assemble_rice.py [full|green] [1|2|3]`, `kit/render_level.sh N`. Khung chụp HW 0,95, CY 0,22 (cọc không bị cắt).
 
-| Cấp | Tam giác (index GLB) | Khác lv1 |
+| Cấp | Tam giác (index GLB) | Nội dung |
 |---|---|---|
-| lv2 | 190.200 | khóm cao hơn, 9–11 lá, 55% khóm có 3 bông; mương dẫn nước xẻ qua tường trước, cầu ván tre phẳng (`kit_cau_van`) và gàu tre (`kit_gau_tre`) ở góc trước-trái |
-| lv3 | 209.124 | lúa chín vàng, khóm cao nhất, mọi khóm 4 bông; gò đất ở góc sau-phải có lều rạ (`kit_leu_ra`) và ụ rơm (`kit_u_rom`), bù nhìn (`kit_bu_nhin`) giữa ruộng |
+| lv2 | 183.628 | khóm cao ~1,55× lv1 (10–11 lá rủ), lưới 7×7 sát hơn, 2–3 bông non `#C8D050` mỗi khóm (thuộc trạng thái xanh); mương nước chữ L ngoài tường (cạnh phải + trước, rộng 0,10) có bờ thấp phủ rêu; cầu bè tre 6 cây d=0,02 buộc 2 dây; gàu tre phễu ở góc trước-trái |
+| lv3 | 182.482 | lúa chín vàng (lá `#C8C050` → `#E0C040`), khóm ~1,7× lv1, 4–5 bông vàng `#E8B830` to mỗi khóm; gò đất góc sau-phải có lều rạ (4 cột, chõng nan, mái hai dốc 7 lớp so le có tua), đống rơm nón 7 tầng quanh cọc, bù nhìn đội nón thật; vài cụm cỏ ở mép bờ |
 
-Ảnh: `preview_v2/cmp_lv2.png`, `cmp_lv3.png` (concept | xanh | chín), `ov_lv2.png`, `ov_lv3.png` (chồng 50%).
+Linh kiện mới (kit_lib.py): `kit_cau_van`, `kit_gau_tre`, `kit_u_rom`, `kit_leu_ra`, `kit_bu_nhin`; `kit_bong_lua_chin` nhận màu hạt và cỡ hạt. Ảnh cận: `kit/preview/kit_*_vs_concept.png` và `props_lv2_lv3_vs_concept.png`.
 
-Tự chấm (lv2, lv3 chưa đạt tới lv1): cầu ván và gàu có nhưng gàu nhìn như đĩa cam; mương xẻ qua tường chỉ là rãnh ngắn, không phải mương song song như concept; lều rạ của lv3 là khối mái dốc phẳng, chưa có đường tre và rạ chồng lớp như concept; ụ rơm tầng nhìn thấp; lúa lv3 chưa dày và vàng sáng bằng concept; chưa đo màu pixel cho lv2, lv3.
+Sửa lỗi: cọc tre (`kit_coc_tre`) có đốt thứ hai đặt sai cao độ nên nổi thành một vật cam lơ lửng phía trên cọc (thấy ở ảnh lv1 từ #26 trở đi); đã sửa cho cả lv1, lv2, lv3 (lv1 sinh lại, số tam giác không đổi 168.380).
+
+Tự chấm: lv2: mương và bờ phủ rêu, cầu bè, lúa cao có bông non đã gần concept; gàu còn nhỏ, rổ phễu chưa có vân đan thật. lv3: lúa vàng dày, lều rạ có dốc hai phía và chõng; bù nhìn và đống rơm bị lúa che một phần ở góc 45°; mái lều nhìn như một mảng khi nhìn từ xa (7 lớp chỉ rõ khi cận cảnh).
