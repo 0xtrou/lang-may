@@ -25,7 +25,7 @@
 - **Primary Input**: Mouse click-to-move + hotkeys 1-6
 - **Gamepad Support**: None for now (Partial once PC release is planned)
 - **Touch Support**: None for now (Full required before the mobile releases)
-- **Platform Notes**: WebGL first: no threads, no blocking I/O, mind build size and memory. All player-facing text is Vietnamese (Be Vietnam Pro font, legacy uGUI Text).
+- **Platform Notes**: WebGL first: no threads, no blocking I/O, mind build size and memory. Mobile first, landscape (`owner` 2026-12-05). Player-facing text is Vietnamese and English from M1 (international market; ADR-0005 pending). Font: Be Vietnam Pro Regular/Thin (art bible §7).
 
 ## Naming Conventions
 

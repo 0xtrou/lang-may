@@ -39,8 +39,8 @@ Checklist:
 - [x] Story bible (CH-ERA, CD: CONCERNS; chủ dự án chấp nhận 2026-12-05)
 - [x] Systems index (`design/gdd/systems-index.md`)
 - [x] Roadmap này và `production/decisions.md`
-- [ ] Sửa các chỗ còn lệch: vision.md (async → realtime, "TV ắc quy"); technical-preferences.md (chỉ tiếng Việt → VI/EN); game brief (tài khoản đã vào phạm vi)
-- [ ] Thêm font Be Vietnam Pro Thin vào repo
+- [x] Sửa các chỗ còn lệch: vision.md (async → realtime, "TV ắc quy"); technical-preferences.md (chỉ tiếng Việt → VI/EN); game brief (tài khoản đã vào phạm vi)
+- [x] Thêm font Be Vietnam Pro Thin vào repo (`.claude/skills/lang-may-scene-video/fonts/`, kèm OFL.txt)
 
 **Checkpoint thoát M0:** mọi ô trên đã tích; `/gate-check systems-design` không còn FAIL.
 
@@ -168,4 +168,4 @@ Hệ thống: 21 Hội thi trâu khoẻ, trâu đẹp (D-002: thay chọi trâu)
 ## Nhật ký checkpoint
 | Ngày | Milestone | Kết quả | Ghi chú |
 |---|---|---|---|
-| 2026-12-05 | M0 | Đang làm | Systems index và roadmap vừa tạo |
+| 2026-12-05 | M0 | Checklist đủ; còn chạy `/gate-check systems-design` | D-005 đã được xác nhận; đã sửa vision, technical-preferences, thêm font Thin |
