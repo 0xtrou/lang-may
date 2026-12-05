@@ -243,6 +243,7 @@ def xf_text(text, sfx, tx, ty, tz, th, grp):
     return "\n".join(res)
 
 k = 0
+CL = {}
 SC_POS = (-0.14, -0.28)
 hut_zone = lambda x, y: LV == 3 and ((y > 0.14 and x > -0.03) or math.hypot(x - SC_POS[0], y - SC_POS[1]) < 0.13)
 GRAIN_GREEN = (0.784, 0.816, 0.314)   # #C8D050 young heading ears (lv2)
@@ -253,7 +254,7 @@ for j, y in enumerate(rows):
             k += 1
             continue
         v = "abc"[int(h(k, 3) * 3) % 3]
-        w(xf_text(K.clump(v, f"khom_{v}"), f"k{k}", x + (h(k, 1) - 0.5) * 0.012, y + (h(k, 2) - 0.5) * 0.012, 0.140, 360 * h(k, 4), G))
+        CL.setdefault(v, []).append((x + (h(k, 1) - 0.5) * 0.012, y + (h(k, 2) - 0.5) * 0.012, 0.140, 360 * h(k, 4)))
         if LV == 1:
             if MODE != "green" and h(k, 30) < 0.30:
                 for e in range(2):
@@ -266,6 +267,9 @@ for j, y in enumerate(rows):
             for e in range(5 + int(h(k, 33) * 2)):
                 w(xf_text(K.kit_bong_lua_chin(GRAIN_GOLD, 1.2, 0, 1.0, True, 0.32, 18), f"ear{k}_{e}", x + (h(k * 3 + e, 41) - 0.5) * 0.04, y + (h(k * 3 + e, 42) - 0.5) * 0.04, 0.140 + 0.150 + 0.03 * h(k * 7 + e, 43), 360 * h(k * 7 + e, 31), G))
         k += 1
+
+for v_, pl_ in CL.items():
+    w(K.clump_multi(v_, pl_).replace('group="base"', f'group="{G}"'))
 
 if LV == 2:
     # L-shaped irrigation channel OUTSIDE the wall (right + front), width 0.10, with a low mossy outer bank (~1/2 wall height)

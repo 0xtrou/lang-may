@@ -146,6 +146,30 @@ def clump(v, name=None):
     return "\n".join(out)
 
 
+def clump_multi(v, placements, name=None):
+    """All placements of clump variant v as ONE proto set and ONE inst set per colour part (placements = [(tx, ty, tz, theta_deg)]).
+    Keeps the Forma statement count low (a statement limit of 4096) while every clump keeps its own position, azimuth and jitter."""
+    name = name or f"khom_{v}"
+    spec = CLUMPS[v]
+    out = []
+    for pv in ("a", "b", "c"):
+        rows = [(i, s_) for i, s_ in enumerate(spec) if s_[0] == pv]
+        if not rows:
+            continue
+        pos, rot, sc = [], [], []
+        for pi, (tx, ty, tz, th) in enumerate(placements):
+            c_, s2 = math.cos(math.radians(th)), math.sin(math.radians(th))
+            for i, s_ in rows:
+                px_, py_ = 0.004 * math.cos(math.radians(s_[1])), 0.004 * math.sin(math.radians(s_[1]))
+                pos.append((px_ * c_ - py_ * s2 + tx, px_ * s2 + py_ * c_ + ty, tz))
+                rot.append((-s_[2], 0, s_[1] + 90 + th))
+                sc.append((CLUMP_SCALE * s_[3] * (0.95 + 0.1 * h(i + pi * 7 + len(name), 3)),) * 3)
+        out += leaf_parts(pv, f"_{name}_p{pv}")
+        for k in range(1, NP + 1):
+            out.append(f'{name}_{pv}{k} = inst(_{name}_p{pv}{k}, at={lst(pos)}, rot={lst(rot)}, scale={lst(sc)}, group="base")')
+    return "\n".join(out)
+
+
 def kit_khom_lua_xanh(variants="abc"):
     return "# kit_khom_lua_xanh: 3 bien the khom lua, ghep tu kit_la_lua.\n" + "\n".join(clump(v) for v in variants)
 
