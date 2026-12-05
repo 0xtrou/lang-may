@@ -5,12 +5,12 @@
   "renders": [
     "full.png"
   ],
-  "glb": "../../struct_ganmuop_lv1_v6.glb",
+  "glb": "../../struct_ganmuop_lv1_v7.glb",
   "tri_max": 100000,
   "size_m": [
-    1.13,
-    0.74,
-    1.07
+    1.175,
+    0.853,
+    1.232
   ],
   "size_tol_pct": 10,
   "silhouette_iou_min": 0.8,

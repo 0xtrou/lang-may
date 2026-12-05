@@ -9,7 +9,8 @@ from kit_lib import h, mat, lst
 out = []
 GB = "base"
 SLAB_Z = 0.09
-DY = -0.10
+DY = 0.0
+LEAF_UP = float(os.environ.get('LEAF_UP', '25'))
 ROT = 73.3        # ridge direction in model XY; measured 16.2 degrees rise on screen at the standard camera (concept about 15)
 SOIL = (0.80, 0.68, 0.54)
 
@@ -71,13 +72,13 @@ out.append(K.clump_multi("a", [(sx, sy, SLAB_Z, 360 * h(si, 45)) for si, (sx, sy
 K.LEAF_COL[:] = _lc; K.CLUMP_SCALE = _cs
 
 # ---- frame geometry
-HALF, HGT = 0.30, 0.50
+HALF, HGT = 0.28, 0.62
 M = HALF / HGT
 A = math.degrees(math.atan2(HALF, HGT))
 LEG_L = 1.20 * math.hypot(HALF, HGT)
-XS = (-0.28, 0.28)
+XS = (-0.40, 0.40)
 ZC = SLAB_Z + HALF / M
-BAR_Z = (SLAB_Z + 0.14, SLAB_Z + 0.30)
+BAR_Z = (SLAB_Z + 0.17, SLAB_Z + 0.37)
 FRONT = -1
 
 
@@ -99,27 +100,27 @@ for bi, z in enumerate(BAR_Z):
         if bi == 0 and sg > 0:
             continue                      # low rail on the front face only
         yy = face_y(sg, z) + sg * 0.020
-        put(K.kit_doan_tre(0.72, 0.0160, (0.16, 0.32, 0.48, 0.64, 0.80, 0.94)), f"rail{bi}{sg + 1}", f"rot(0, 90, 0) | move(-0.36, {yy:.4f}, {z})")
+        put(K.kit_doan_tre(0.96, 0.0160, (0.12, 0.24, 0.36, 0.48, 0.60, 0.72, 0.84, 0.94)), f"rail{bi}{sg + 1}", f"rot(0, 90, 0) | move(-0.48, {yy:.4f}, {z})")
         for xq, xk in enumerate(XS):
             put(K.kit_khop_buoc(0.0215, 3), f"rj{bi}{sg + 1}{xq}", f"rot(0, 90, 0) | move({xk - 0.008}, {yy:.4f}, {z})")
-put(K.kit_doan_tre(0.76, 0.0155, (0.16, 0.32, 0.48, 0.64, 0.80, 0.94)), "ridge", f"rot(0, 90, 0) | move(-0.38, 0, {ZC + 0.008})")
+put(K.kit_doan_tre(1.00, 0.0155, (0.12, 0.24, 0.36, 0.48, 0.60, 0.72, 0.84, 0.94)), "ridge", f"rot(0, 90, 0) | move(-0.50, 0, {ZC + 0.008})")
 
 # ---- vine stems hugging the faces (no free-standing strands)
 for sg in (-1, 1):
     for vi in range(3):
-        x0 = -0.24 + 0.24 * vi + 0.03 * h(vi + sg, 20)
+        x0 = -0.36 + 0.36 * vi + 0.03 * h(vi + sg, 20)
         pts = []
         for k in range(34):
             z = SLAB_Z + 0.02 + k * (0.64 / 33)
-            pts.append((max(-0.32, min(0.32, x0 + 0.020 * math.sin(k * 0.55 + vi * 1.7))), face_y(sg, z) + sg * 0.028, z))
+            pts.append((max(-0.46, min(0.46, x0 + 0.020 * math.sin(k * 0.55 + vi * 1.7))), face_y(sg, z) + sg * 0.028, z))
         emit(K.kit_day_leo(pts, 0.0040).replace("day_leo = ", f"vine{sg + 1}{vi} = ", 1))
 
 # ---- leaves: leafy mound along the ridge and upper rails, 2-3 overlapping layers, mixed orientations, lower front face mostly open
 li = 0
 for sg in (FRONT, 1):
-    n_l = 30 if sg == FRONT else 34
+    n_l = 42 if sg == FRONT else 46
     for i in range(n_l):
-        x = -0.32 + 0.64 * h(i * 3 + sg + 11, 70)
+        x = -0.46 + 0.92 * h(i * 3 + sg + 11, 70)
         u = h(i * 5 + sg + 2, 71)
         z = ZC - 0.04 - 0.46 * (u ** 3.0)
         if sg == FRONT and i % 7 == 6:
@@ -129,20 +130,20 @@ for sg in (FRONT, 1):
         if sg == FRONT and (-0.19 < x < 0.03 or 0.07 < x < 0.30) and 0.34 < z < ZC - 0.02:
             continue                                                 # keep the two gourds in the open
         yy = face_y(sg, z) + sg * 0.036
-        size = 0.054 + 0.020 * h(i + sg * 9, 32)
+        size = 0.060 + 0.022 * h(i + sg * 9, 32)
         rz = 360 * h(i + sg * 3, 33)
-        dev = (-45 + 85 * h(i, 34))                                   # mixed orientation: turns -45..+40 degrees away from the face plane
+        dev = -LEAF_UP + 10 * (h(i, 34) - 0.5)                                   # mixed orientation: turns -45..+40 degrees away from the face plane
         tn = (90 - A) * (1 if sg < 0 else -1) + dev
         t = K.kit_la_muop(size, 0 if h(i + sg, 36) > 0.5 else 1, seed=li * 13)
         put(t, f"la{li}", f"rot(0, 0, {rz:.1f}) | rot({tn:.1f}, 0, 0) | move({x:.3f}, {yy:.3f}, {z:.3f})")
         li += 1
 
 # ---- flowers (3) on the front face, gourds: two in front under the upper rail, two extra in group ready_overlay
-for fi, (fx, fz) in enumerate(((-0.20, 0.50), (0.20, 0.44), (-0.26, 0.30), (0.04, 0.58))):
+for fi, (fx, fz) in enumerate(((-0.30, 0.55), (0.30, 0.48), (-0.40, 0.32), (0.10, 0.62))):
     yy = face_y(FRONT, fz) + FRONT * 0.050
     put(K.kit_hoa_muop(1.30), f"hoa{fi}", f"rot(0, 0, 180) | rot(-25, 0, 0) | move({fx}, {yy:.3f}, {fz})")
 RZ = ZC
-for qi, qx in enumerate((-0.08, 0.19)):
+for qi, qx in enumerate((-0.10, 0.20)):
     yy = face_y(FRONT, RZ) + FRONT * 0.085
     put(K.kit_qua_muop(0.170 + 0.008 * qi, 0.033), f"qua{qi}", f"move({qx}, {yy:.3f}, {RZ - 0.012})")
 for qi, qx in enumerate((-0.24, 0.26)):
@@ -152,7 +153,7 @@ for qi, qx in enumerate((-0.24, 0.26)):
 for ti in range(5):
     sg = FRONT if ti % 2 == 0 else 1
     z = SLAB_Z + 0.30 + 0.28 * h(ti, 50)
-    tx = -0.24 + 0.12 * ti
+    tx = -0.40 + 0.20 * ti
     hp = K.helix_pts(0.011, 0.0, 0.048, 2.6, 16, 0.5 * ti, taper=0.006)
     emit(f'tend{ti} = tube([{",".join("(%.4f,%.4f,%.4f)" % p for p in hp)}], r=0.0017) | rot({20 * sg}, 0, 0) | move({tx:.3f}, {face_y(sg, z) + sg * 0.05:.3f}, {z:.3f}) | {mat("vine_m", K.VINE_C, 0.8)} | group("{GB}")')
 print("\n".join(out))
