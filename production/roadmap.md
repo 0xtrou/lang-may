@@ -168,4 +168,4 @@ Hệ thống: 21 Hội thi trâu khoẻ, trâu đẹp (D-002: thay chọi trâu)
 ## Nhật ký checkpoint
 | Ngày | Milestone | Kết quả | Ghi chú |
 |---|---|---|---|
-| 2026-12-05 | M0 | Checklist đủ; còn chạy `/gate-check systems-design` | D-005 đã được xác nhận; đã sửa vision, technical-preferences, thêm font Thin |
+| 2026-12-05 | M0 | **Thoát.** `/gate-check systems-design` PASS (`production/gate-checks/2026-12-05-systems-design.md`); stage = Systems Design | D-005 đã được xác nhận; đã sửa vision, technical-preferences, thêm font Thin |
