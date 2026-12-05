@@ -44,7 +44,7 @@ if LV == 2:
     K.CLUMPS.update({"a": K._brush(4, 6, 4, 10), "b": K._brush(4, 6, 5, 40), "c": K._brush(4, 6, 4, 70)})   # 14-15 leaves, many drooping
     K.LEAF_COL[:] = [(0.50, 0.74, 0.25), (0.60, 0.80, 0.27), (0.70, 0.86, 0.29), (0.78, 0.92, 0.32)]   # #6FA83A -> #B8D84A, lifted for thin blades
 elif LV == 3:
-    thin_leaves(1.50)       # blade length 0.225
+    thin_leaves(1.15)       # blade length ~0.17, clump ~0.20 tall
     K.CLUMPS.update({"a": K._brush(4, 6, 5, 10), "b": K._brush(4, 7, 5, 40), "c": K._brush(4, 6, 5, 70)})
     K.LEAF_COL[:] = [(0.80, 0.84, 0.30), (0.88, 0.88, 0.33), (0.94, 0.90, 0.36), (0.98, 0.90, 0.40)]   # #A8B840 -> #E0C850, lifted for thin blades
 NOTCH = (0.14, 0.30)     # lv2: irrigation inlet cut through the front wall
@@ -262,8 +262,8 @@ for j, y in enumerate(rows):
                 w(xf_text(K.kit_bong_lua_chin(GRAIN_GREEN, 1.9, 10, 0.72), f"ear{k}_{e}", x, y, 0.140 + 0.12, 360 * h(k * 7 + e, 31), G))
         else:
             # lv3 = ripe field: 4-6 slender hook-shaped ears per clump, in the base group so the green frame is golden too
-            for e in range(4 + int(h(k, 33) * 3)):
-                w(xf_text(K.kit_bong_lua_chin(GRAIN_GOLD, 2.0, 12, 1.15, True), f"ear{k}_{e}", x + (h(k * 3 + e, 41) - 0.5) * 0.04, y + (h(k * 3 + e, 42) - 0.5) * 0.04, 0.140 + 0.17 + 0.05 * h(k * 7 + e, 43), 360 * h(k * 7 + e, 31), G))
+            for e in range(3 + int(h(k, 33) * 2)):
+                w(xf_text(K.kit_bong_lua_chin(GRAIN_GOLD, 1.5, 8, 0.50, True), f"ear{k}_{e}", x + (h(k * 3 + e, 41) - 0.5) * 0.04, y + (h(k * 3 + e, 42) - 0.5) * 0.04, 0.140 + 0.085 + 0.03 * h(k * 7 + e, 43), 360 * h(k * 7 + e, 31), G))
         k += 1
 
 if LV == 2:
