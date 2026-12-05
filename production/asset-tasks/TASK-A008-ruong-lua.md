@@ -189,8 +189,8 @@ Tự chấm §7 (cả ba cấp): 1 gần đạt (lá cong, đầu thu nhỏ như
 
 | | Tam giác |
 |---|---|
-| Xanh (base, lá, cỏ, đất, nước) | 13.224 |
-| ready_overlay | 1.536 hạt + 704 cuống ≈ 1.536 tính cả (xem tổng) |
+| Xanh (base, lá, cỏ, đất, nước) | 12.520 |
+| ready_overlay (cuống 704 + hạt 1.536) | 2.240 |
 | Tổng khi chín | 14.760 (≤ 15.000) |
 
 Ảnh: `preview_rich/compare_concept_green_ready.png` (concept | xanh | chín), các góc 45°/trên/cạnh/trước cho cả xanh và chín. Tự chấm §7: 1 đạt một phần (ngọn lá cắt tròn nhỏ, còn vài cạnh), 2 đạt, 3 đạt, 4 đạt, 5 đạt, 6 đạt, 7 chưa trọn: concept dày rêu và lá nhỏ đều hơn, màu wall nhiều lớp hơn; bản Forma hơi thưa ở bờ trước. Chưa làm: lv2, lv3, UV/texture, FBX, animation.
