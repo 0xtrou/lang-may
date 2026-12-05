@@ -245,7 +245,7 @@ def xf_text(text, sfx, tx, ty, tz, th, grp):
     return "\n".join(res)
 
 k = 0
-SC_POS = (-0.22, -0.16)
+SC_POS = (-0.14, -0.28)
 hut_zone = lambda x, y: LV == 3 and ((y > 0.14 and x > -0.03) or math.hypot(x - SC_POS[0], y - SC_POS[1]) < 0.13)
 GRAIN_GREEN = (0.784, 0.816, 0.314)   # #C8D050 young heading ears (lv2)
 GRAIN_GOLD = (0.980, 0.863, 0.353)   # #FADC5A    # #F0C030 intended; lifted so the render reads golden yellow, not orange

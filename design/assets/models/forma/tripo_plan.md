@@ -14,3 +14,15 @@ Chưa chạy Tripo, chưa tiêu credit. Chờ orchestrator báo chuyển phươn
 | Cọc tre có dây lạt | `coc_tre.png` | hd | 2.000 | 2 đốt |
 
 Đáy bùn và mặt nước vẫn dựng bằng Forma (`kit_mat_nuoc`). Mỗi linh kiện một `idempotency_key` cố định, không gửi lại để thử lại. Không dùng Smart Mesh. Ráp bằng Python hoặc Blender: 1 đơn vị = 1 m, pivot ở gốc, Y-up, atlas 512, một vật liệu cho công trình.
+
+## Dự phòng Tripo cho bù nhìn và gàu sòng (chuẩn bị sau Forma r4, CHƯA chạy, CHƯA tiêu credit)
+
+Điều kiện chạy: orchestrator báo (forma-style-guide §11, D-021). Mỗi linh kiện một ảnh nguồn, cắt từ concept (không sinh mới, không tốn gì):
+
+| Linh kiện | Ảnh nguồn | Ghi chú |
+|---|---|---|
+| bù nhìn | `design/concept/m1a/tripo_src/bu_nhin_crop.png` (cắt từ struct_ruonglua_lv3.png) | nền còn lúa, cần cắt sạch hoặc làm nền trơn trước khi gửi |
+| gàu sòng | `design/concept/m1a/tripo_src/gau_song_crop.png` (cắt từ struct_ruonglua_lv2.png) | nền có nước và bờ, cần làm nền trơn |
+
+Thông số: bản HD (`family: hd`, v3.1-20260211), texture bật, `face_limit` bù nhìn 3k, gàu sòng 2k, một `idempotency_key` cố định cho mỗi linh kiện (`ruong-bunhin-v1`, `ruong-gau-v1`). Chuẩn hoá sau khi sinh: 1 đơn vị = 1 m, pivot ở gốc, Y-up, gỡ meshopt bằng skill `blender-cli`; bù nhìn cao ~0,30, gàu sòng dài ~0,26; một material, atlas 512.
+Ước credit: chưa biết giá theo gói; hai mô hình HD có texture, mỗi mô hình một lần sinh, không sinh lại. Cần orchestrator xác nhận con số hoặc mức trần trước khi chạy. Không in URL đã ký hay upload grant.
