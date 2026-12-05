@@ -13,7 +13,9 @@ Only framing may change: --hw (half width of the view in metres; larger object -
 larger hw) and --cy (look-at height). Record both in the task log.
 
 --bg cream replaces the flat background with the concept cream (246,233,204) so
-the comparison sheet reads evenly; the shadow on the floor is kept.
+the comparison sheet reads evenly; the shadow on the floor is kept. Only pixels
+connected to the image border are replaced (flood fill); a close-up with no
+visible background is left raw and the output line says so.
 
 Needs node + playwright (pre-installed) and three r187; three is installed once
 into ~/.cache/lang-may-viewer. Exit 2 when the render fails: report NOT ASSESSED.
@@ -70,15 +72,40 @@ def main():
             sys.exit(2)
     finally:
         shutil.rmtree(work, ignore_errors=True)
+    note = ""
     if a.bg == "cream":
-        from PIL import Image
-        import numpy as np
-        im = np.array(Image.open(out).convert("RGB")).astype(int)
-        bg = im[3, 3]
-        m = np.abs(im - bg).sum(-1) < 26
-        im[m] = (246, 233, 204)
-        Image.fromarray(im.astype("uint8")).save(out)
-    print(f"rendered {out} ({q})")
+        note = key_background(out)
+    print(f"rendered {out} ({q}){note}")
+
+
+def key_background(path, tol=26):
+    """Replace the viewer's flat background with concept cream.
+
+    Only pixels CONNECTED to the image border and close to the corner colour are
+    replaced (flood fill), so model pixels that happen to match the background
+    colour (bright leaf creases, pale water) are never touched. When the four
+    corners disagree there is no visible background (a close-up filling the frame):
+    nothing is replaced and the note says so.
+    """
+    from PIL import Image, ImageDraw
+    import numpy as np
+    im = np.array(Image.open(path).convert("RGB")).astype(int)
+    h, w, _ = im.shape
+    corners = [im[3, 3], im[3, w - 4], im[h - 4, 3], im[h - 4, w - 4]]
+    bg = corners[0]
+    if any(np.abs(c - bg).sum() >= tol for c in corners[1:]):
+        return " | background NOT keyed: corners differ (no visible background), image left raw"
+    near = (np.abs(im - bg).sum(-1) < tol).astype("uint8") * 255
+    mask = Image.fromarray(near).copy()  # copy: fromarray may share a read-only buffer
+    seeds = [(x, y) for x in range(0, w, 8) for y in (0, h - 1)] + \
+            [(x, y) for y in range(0, h, 8) for x in (0, w - 1)]
+    for s in seeds:
+        if mask.getpixel(s) == 255:
+            ImageDraw.floodfill(mask, s, 128, thresh=0)
+    m = np.array(mask) == 128
+    im[m] = (246, 233, 204)
+    Image.fromarray(im.astype("uint8")).save(path)
+    return f" | background keyed: {m.mean() * 100:.1f}% of pixels"
 
 
 if __name__ == "__main__":
