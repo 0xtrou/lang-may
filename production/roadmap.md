@@ -46,13 +46,28 @@ Checklist:
 
 ---
 
-## M1. MVP-1: chơi một mình ("mở khoá có vui không")
+## M1a. Tài sản cho M1 (D-007: tài sản trước, code sau)
+**Mục tiêu:** có đủ hình ảnh và model cho M1 trước khi viết code.
+
+**Checkpoint vào:**
+- [ ] GDD #2, #3 (danh mục công trình chốt danh sách) đã duyệt
+- [ ] Art bible §8: chủ dự án chấp nhận chuẩn texture; ADR-0003 (ngân sách hiệu năng) ít nhất ở dạng Proposed
+
+**Checklist thoát:**
+- [ ] `/asset-spec` cho: nhà ba gian (3 cấp nếu có), lô đất và sân, lũy tre, 8 công trình × 3 cấp, nhân vật chibi chung, Sửu, Thân, Hợi, vật nuôi (gà, cá), icon thẻ, icon tiền và exp, khung UI
+- [ ] Ảnh concept từng tài sản (pipeline `lang-may-scene-video`, gen.py); mỗi ảnh qua CH-ERA-ACCURACY
+- [ ] Sprite 2D, icon, UI xuất đúng chuẩn art bible §7, §8
+- [ ] Model 3D: **hỏi chủ dự án trước mỗi đợt dùng credit Tripo**; rig và animation cho nhân vật và 3 NPC
+- [ ] Import thử vào Unity (cần ADR-0006 nếu dùng GLB và glTFast)
+- [ ] Sửa ảnh `upgraded.png`: Sửu đi hai chân, mặc áo
+
+## M1b. MVP-1 code: chơi một mình ("mở khoá có vui không")
 **Mục tiêu:** trả lời câu hỏi của brief: mở khoá công trình bằng exp và tiền có đủ vui để quay lại hôm sau không. Build order 1–4. Không mạng, lưu cục bộ.
 
 Hệ thống (#systems-index): 2 Lô nhà, 3 Danh mục, 4 Đồng hồ (cục bộ), 5 Bản địa hoá (bảng chuỗi), 6 Camera, 7 Nhân vật, 8 Tiền và exp, 9 Sản xuất idle, 10 Cấp và mở ô, 12 Thẻ 1 trong 3, 13 Thu nhập vắng mặt, 14 NPC (Sửu, Thân, Hợi), 25 Onboarding E0, 29 HUD, 31 Màn vắng mặt, 33 Analytics tối thiểu (sự kiện cục bộ).
 
 **Checkpoint vào:**
-- [ ] M0 thoát
+- [ ] M0 thoát; M1a thoát
 - [ ] ADR-0004 (lưu cục bộ), ADR-0005 (chuỗi, font) đã Accepted
 - [ ] GDD đã duyệt (`/design-review`) cho #2, #3, #8, #9, #10, #12, #13
 

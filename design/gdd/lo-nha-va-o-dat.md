@@ -1,0 +1,106 @@
+# Lô nhà và ô đất (System #2)
+
+> **Status**: In Design
+> **Author**: systems-designer (agent) — chờ chủ dự án duyệt
+> **Last Updated**: 2026-12-05
+> **Nguồn**: `design/concept/layout-plan.md` (luật ô đất 1–6), `design/game-brief.md`
+
+## Summary
+
+Lô nhà là khuôn cố định gồm 12 ô đất cùng cỡ và 4 nhóm điểm đặt trang trí; nhà, sân gạch, lối vào, lũy tre không phải ô. Mỗi ô đi qua các trạng thái khoá → mở được → trống → có công trình (cấp 1–3), và không bao giờ đổi vị trí. Hệ thống này chỉ giữ cấu trúc và trạng thái; luật mở ô thuộc #10, dữ liệu công trình thuộc #3.
+
+> **Quick reference** — Layer: Foundation · Priority: MVP (M1) · Key deps: không có (được #3, #6, #9, #10, #12, #14, #22 phụ thuộc)
+
+## Overview
+
+Người chơi sở hữu một lô. Lô dùng chung khuôn cho mọi người chơi (layout-plan, "xóm thế giới mở"), nên nội dung mới chỉ là lựa chọn mới cho ô và điểm đặt có sẵn. Ô là khoảnh đất chung chung, không gắn cây hay con cụ thể (`owner`). Bắt đầu: F1 có `ruong_lua` cấp 1, 11 ô còn lại khoá, cắm cọc dây. Mục tiêu thiết kế: bố cục không bao giờ phải dời, nên mọi thứ khác (công trình, trang trí, nâng cấp nhà) phải nằm gọn trong ô hoặc điểm đặt đã có.
+
+## Detailed Design
+
+### Core Rules
+
+1. **12 ô, cùng kích thước:** `L1–L4` (trái), `R1–R4` (phải), `F1–F4` (hàng trước). Id ô là hằng số, không đổi qua mọi bản cập nhật. *(provisional: số ô và vị trí, theo layout-plan)*
+2. **Phần cố định, không phải ô:** nhà ba gian (nâng cấp tại chỗ, giữ nền), sân gạch, lối vào, lũy tre. Không thể đặt công trình lên các phần này.
+3. **Một ô chứa tối đa một công trình; một công trình chiếm đúng một ô.** Không công trình hai ô.
+4. **Mỗi ô lưu:** `plot_id`, `state`, `structure_id` (rỗng nếu chưa có), `level` (0 nếu chưa có, 1–3 khi có).
+5. **Khởi tạo lô mới:** `F1 = built(ruong_lua, 1)`; `F2–F4, L1–L4, R1–R4 = locked`.
+6. **Một `structure_id` tối đa một ô trong một lô** *(khoá theo yêu cầu: không công trình trên hai ô)*. Chọn công trình chỉ liệt kê id chưa có trong lô (trừ khi đang nâng cấp).
+7. **Nâng cấp tại chỗ:** `level` 1→2→3 trong cùng ô; hình dựng lớn hơn nhưng nằm trong chân ô. Không có cấp 4 ở M1.
+8. **Đặt công trình lên ô trống** chỉ qua thẻ chọn 1 trong 3 (#12); mỗi thẻ được chọn tạo đúng **một** công trình trên đúng **một** ô (sửa lỗi demo). Mở ô và chọn công trình là hai bước riêng.
+9. **Điểm đặt trang trí (cố định, 15 điểm *(guessed — tuning)*):**
+
+| Nhóm | Id | Số điểm | Vị trí |
+|---|---|---|---|
+| Hiên | `sk_hien_1..3` | 3 | hiên nhà chính |
+| Sân | `sk_san_1..4` | 4 | sân gạch |
+| Trong nhà | `sk_nha_1..4` | 4 | gian giữa, hai chái |
+| Ven lối đi | `sk_loi_1..4` | 4 | hai bên lối vào |
+
+10. **Luật điểm đặt:** mỗi điểm giữ tối đa một vật phẩm; vật phẩm của cửa hàng (#22) có `socket_group` và chỉ lắp được vào điểm cùng nhóm; lắp vật mới vào điểm đã có vật thì vật cũ về kho (không mất). Vật mới là mẫu khác cho điểm cũ, không bao giờ cần điểm mới.
+11. **Chỉ chủ lô sửa lô.** Khách (M2) chỉ xem và emote.
+
+### States and Transitions
+
+| Trạng thái | Hiển thị | Ghi chú |
+|---|---|---|
+| `locked` | đất cắm cọc dây | chưa đủ điều kiện cấp |
+| `unlockable` | cọc dây sáng, có giá | đủ yêu cầu `cap`, chưa trả `tien` |
+| `empty` | đất trống đã dọn | chờ chọn công trình |
+| `built(1..3)` | công trình + con giáp phụ trách (nếu có) | cấp 1, 2, 3 |
+
+| Từ | Đến | Điều kiện |
+|---|---|---|
+| `locked` | `unlockable` | `cap` ≥ yêu cầu của ô (số do #10 quyết) |
+| `unlockable` | `empty` | trả `tien` mở ô (số do #10 quyết) |
+| `empty` | `built(1)` | chọn công trình qua thẻ (#12) và trả `cost_tien[1]` (#3) |
+| `built(n)` | `built(n+1)` | n < 3, đủ `cap` và `cost_tien[n+1]` |
+| `built(n)` | `empty` | **đề xuất, chờ duyệt:** dỡ công trình (xem Open Questions 1) |
+
+Không có chuyển ngược `empty → locked`. `cap` không giảm nên `unlockable` không quay về `locked`.
+
+### Interactions with Other Systems
+
+- **#10 Cấp và mở ô:** sở hữu yêu cầu `cap`, `tien`, thứ tự mở. Lô nhà chỉ lưu `state`.
+- **#3 Danh mục:** cung cấp `structure_id`, cấp, giá; lô nhà kiểm tra không trùng id.
+- **#9 Sản xuất idle:** đọc ô `built` để tính sản lượng; ô khác trạng thái không sản xuất.
+- **#12 Thẻ:** thẻ build chỉ ra khi có ô `empty`; thẻ chọn xong ghi `built(1)` cho một ô.
+- **#14 NPC:** con giáp đứng ở ô `built` thuộc nhóm mình phụ trách.
+- **#22 Cửa hàng (M2):** lắp vật vào điểm đặt. **#6 Camera:** khung ngắm cố định theo khuôn lô.
+- **#1/#4 Lưu trữ:** M1 lưu cục bộ 12 bản ghi ô và 15 bản ghi điểm đặt.
+
+## Edge Cases
+
+- Không còn ô `empty` khi lên cấp: thẻ build không ra; chỉ ra thẻ nâng cấp. Nếu không có cả hai, cấp vẫn lên và không phát thẻ (không báo lỗi).
+- Đủ `tien` cho ô nhưng thiếu `cap`: ô giữ `locked`, hiện yêu cầu còn thiếu.
+- Mọi công trình của danh mục đã dựng mà vẫn còn ô `empty`: ô giữ trống (xem Open Questions 3).
+- Thoát game giữa lúc đã trả tiền mở ô nhưng chưa chọn công trình: ô lưu `empty`; thẻ build sẽ ra ở lần chọn kế.
+- Lưu hỏng hoặc thiếu bản ghi ô: ô thiếu đọc là `locked`; riêng `F1` thiếu thì khôi phục `built(ruong_lua,1)`.
+- Công trình cũ bị bỏ khỏi danh mục ở bản sau: giữ id, không xoá khỏi ô đang dựng (không đổi layout).
+- Lắp vật vào điểm đặt sai nhóm: từ chối, vật không rời kho.
+
+## Dependencies
+
+| Hệ thống | Hướng | Ghi chú |
+|---|---|---|
+| #3 Danh mục | lô nhà dùng | id, cấp, giá |
+| #10 Cấp và mở ô (`cap-va-mo-o.md`) | hai chiều | #10 ghi `state`; lô nhà cung cấp danh sách ô |
+| #9 Sản xuất idle (`san-xuat-idle.md`) | #9 phụ thuộc | đọc `built` |
+| #12 Thẻ; #14 NPC; #22 Cửa hàng; #6 Camera | họ phụ thuộc | xem trên |
+
+## Acceptance Criteria
+
+1. **Given** lô mới, **when** vào game, **then** `F1=built(ruong_lua,1)` và đúng 11 ô `locked`.
+2. **Given** ô `locked` và `cap` đủ, **when** kiểm tra, **then** ô thành `unlockable`; **when** trả đủ `tien`, **then** thành `empty`.
+3. **Given** ô `empty`, **when** chọn một thẻ build, **then** đúng một ô thành `built(1)` và đúng một công trình được tạo.
+4. **Given** `structure_id` đã có trong lô, **when** mở thẻ build, **then** id đó không xuất hiện.
+5. **Given** `built(3)`, **when** nâng cấp, **then** bị từ chối.
+6. **Given** bất kỳ bản cập nhật nào, **when** tải lô cũ, **then** vị trí 12 ô và 15 điểm đặt không đổi.
+7. **Given** điểm `sk_san_1` đã có vật, **when** lắp vật khác nhóm `san`, **then** vật cũ về kho, điểm giữ vật mới.
+8. **Given** người chơi khác (M2), **when** chạm ô của lô này, **then** không có thao tác sửa.
+
+## Open Questions
+
+1. **Dỡ công trình (layout-plan luật 5, guessed):** đề xuất cho dỡ công trình để đặt cái khác; hoàn 50% tổng `tien` đã chi *(guessed — tuning)*, mất cấp, có hộp xác nhận, không dỡ được lúc đang có tiền chưa thu. Chủ dự án duyệt hay bỏ?
+2. Thứ tự mở ô cố định (F2 trước…) hay tự chọn ô? Thuộc `cap-va-mo-o.md`, cần thống nhất.
+3. M1 có 8 công trình (#3) nhưng 12 ô: ít nhất 4 ô không bao giờ đầy. Thêm 4 công trình, hay cho trùng id ở vài loại (mâu thuẫn quy tắc 6)?
+4. Số điểm đặt trang trí 3/4/4/4 có đủ cho cửa hàng M2 không?
