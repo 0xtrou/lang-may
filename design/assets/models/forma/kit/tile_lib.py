@@ -1,0 +1,64 @@
+"""Roof tile proto for the nhà roof (one part, instanced everywhere), shared by assemble_nha.py and tile_proto.py.
+
+Frame of a tile before any roof pitch: x across the tile, z along the slope (z = 0 is the free lower end that faces the eave),
+y = normal, pointing away from the deck.  All sizes in metres, taken from the concept eave crop:
+  width W 0.072; convex across the width (arch height 0.12 W); thickness 0.09 W; lower corners rounded with radius 0.17 W;
+  a rolled lip along the lower edge made as a tube (round section, 0.12 W tall in view).
+"""
+import math
+
+WT = 0.072                 # tile width
+ARCH = 0.0086              # arch height across the width (0.12 W)
+THICK = 0.0065             # shell thickness (0.09 W)
+RC = 0.0122                # lower corner radius (0.17 W)
+LIP_R = 0.0050             # radius of the rolled lip (diameter 0.12 W)
+LEN = 0.105                # tile length along the slope
+N_ARC = 32
+SIGN = -1.0                # profile y flips under rot(0,0,-90): -1 gives a convex (bulged) visible top, +1 gave a trough
+
+
+def rpath(sx, rc, zb, zt, n=8):
+    """polyline down the left side, round the lower-left corner, along the flat free end, round the lower-right corner, up the right side"""
+    pts = [(-sx, zt), (-sx, zb + rc)]
+    for i in range(1, n):
+        th = math.pi + (math.pi / 2) * i / n
+        pts.append((-sx + rc + rc * math.cos(th), zb + rc + rc * math.sin(th)))
+    pts.append((-sx + rc, zb))
+    pts.append((sx - rc, zb))
+    for i in range(1, n):
+        th = 1.5 * math.pi + (math.pi / 2) * i / n
+        pts.append((sx - rc + rc * math.cos(th), zb + rc + rc * math.sin(th)))
+    pts += [(sx, zb + rc), (sx, zt)]
+    return pts
+
+
+def _txt(pts):
+    return "[" + ",".join("(%.4f,%.4f)" % p for p in pts) + "]"
+
+
+def profile_txt():
+    top = [(-WT / 2 + WT * i / N_ARC, -SIGN * ARCH * (2 * i / N_ARC - 1) ** 2) for i in range(N_ARC + 1)]
+    bot = [(x, y - THICK) for x, y in reversed(top)]
+    return ",".join("(%.4f,%.4f)" % p for p in top + bot)
+
+
+TILE_PATH = "bezier([(0,0,0),(-0.0008,0,0.037),(-0.0030,0,0.074),(-0.0060,0,0.110)], segs=20)"      # x of the path becomes -y after rot(0,0,-90): a gentle lengthwise camber (0.006 over the tile); a straight path collapses to 2 sections
+
+
+def prism_stmt(name="_tprism"):
+    """extruded rounded outline that trims the swept body to its rounded lower end"""
+    return f"{name} = extrude2d({_txt(rpath(WT / 2, RC, -0.002, LEN))}, -0.03, 0.03) | rot(90, 0, 0)"
+
+
+def body_stmt(name, mat_str, pitch_deg, rz, prism="_tprism"):
+    return (f"{name} = sweep([{profile_txt()}], {TILE_PATH}) | smooth(angle=70) | rot(0, 0, -90) | intersect({prism}) | smooth(angle=70)"
+            f" | rot({-pitch_deg:.3f}, 0, 0) | rot(0, 0, {rz}) | {mat_str}")
+
+
+def lip_stmt(name, mat_str, pitch_deg, rz):
+    """rolled lip: a round tube (stays manifold, unlike a bevelled ring) along the lower edge and a short way up both sides"""
+    pts = rpath(WT / 2 - LIP_R * 0.4, RC, 0.0, RC + 0.004, n=8)
+    def surf(x):
+        return THICK - ARCH * (2 * x / WT) ** 2                 # visible top surface height after the flip
+    path = "[" + ",".join("(%.4f,%.4f,%.4f)" % (x, surf(x) + LIP_R * 0.05, z) for x, z in pts) + "]"
+    return f"{name} = tube({path}, r={LIP_R}) | smooth(angle=60) | rot({-pitch_deg:.3f}, 0, 0) | rot(0, 0, {rz}) | {mat_str}"

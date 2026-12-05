@@ -20,7 +20,7 @@ GLOBAL_AMP = float(sys.argv[sys.argv.index('--amp') + 1]) if '--amp' in sys.argv
 PITCH = float(sys.argv[sys.argv.index('--pitch') + 1]) if '--pitch' in sys.argv else 24.0     # roof pitch in degrees (tile UV runs along the slope)
 AMP = GLOBAL_AMP
 # per-family amplitude, tuned so the window std of L (8x8 px) per review class lands within +-25% of the concept (see the r6 report)
-AMPS = {'plaster': 4.0, 'ngoi': 2.7, 'ngoim': 2.7, 'ridge': 0.4, 'brickm': 1.0, 'lip': 1.3, 'brick': 0.30, 'floor': 0.30, 'door': 2.2, 'doorrail': 2.2, 'doorpanel': 2.2, 'doorframe': 2.2, 'woodbeam': 0.9, 'wood': 0.9}
+AMPS = {'plaster': 4.0, 'ngoi': 4.1, 'ngoim': 4.1, 'ridge': 0.4, 'brickm': 1.0, 'lip': 1.3, 'brick': 0.30, 'floor': 0.30, 'door': 2.2, 'doorrail': 2.2, 'doorpanel': 2.2, 'doorframe': 2.2, 'woodbeam': 0.9, 'wood': 0.9}
 
 
 def fbm(n, octaves, seed, aniso=(1, 1)):
@@ -58,11 +58,26 @@ def tex_plaster(n=512):
     stain = np.clip(fbm(n, 3, 13), 0, None)
     fine = fbm(n, 8, 15)
     patch = np.clip((fbm(n, 3, 16) + 0.35 * fbm(n, 6, 17) - 0.62) * 7.0, 0, 1)        # irregular pale-lime patches with soft edges (concept: lighter than the wall, #F4E4C4 core)
-    m = 1.0 + AMP * (0.045 * mott + 0.035 * streak - 0.025 * stain + 0.075 * fine) + 0.26 * patch
+    m = 1.0 + AMP * (0.045 * mott + 0.035 * streak - 0.025 * stain + 0.075 * fine)
     # warm / cool drift (lime vs damp ochre): a small per-channel tilt
     tint = fbm(n, 3, 14)
-    rgb = np.stack([m * (1 + AMP * 0.012 * tint), m * (1 + 0.04 * patch), m * (1 - AMP * 0.030 * tint) * (1 + 0.45 * patch)], -1)
+    rgb = np.stack([m * (1 + AMP * 0.012 * tint), m, m * (1 - AMP * 0.030 * tint)], -1)
     return rgb
+
+
+PATCH_THR = float(os.environ.get('NHA_PATCH_THR', '0.72'))
+LIME_SRGB = (0.90, 0.77, 0.50)          # concept pale lime patch core (#F4E4C4 region), lighter than the ochre wall by ~+20 L
+
+
+def plaster_patch(n=512):
+    """hard-edged ragged patch mask: threshold of low-frequency noise plus a ragged high-frequency edge (concept: sharp, irregular lime patches)"""
+    x = 0.5 * fbm(n, 3, 16) + 0.85 * fbm(n, 5, 19) + 0.35 * fbm(n, 7, 17)
+    return np.clip((x - PATCH_THR) * 30.0, 0, 1)
+
+
+def srgb_to_lin(c):
+    c = np.asarray(c, float)
+    return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
 
 
 def tex_tile(n=256, seed=21):
@@ -197,14 +212,20 @@ def main(src, dst):
             rgb = cache[(pre, AMP)]
         pbr = m['pbrMetallicRoughness']; fac = pbr.get('baseColorFactor', [1, 1, 1, 1])
         m_max = min(1.35, 1.0 / max(fac[:3]))
-        lin = np.clip(rgb / m_max, 0, 1)                                    # linear multiplier / m_max
+        if pre == 'plaster':                                                # absolute colour: ochre wall x mottling, hard-edged pale lime patches on top
+            patch = plaster_patch(rgb.shape[0])[..., None]
+            lime = srgb_to_lin(LIME_SRGB) * (1.0 + 0.5 * (rgb - rgb.mean()))
+            lin = np.clip(np.array(fac[:3]) * rgb * (1 - patch) + lime * patch, 0, 1)
+            m_max = 1.0
+        else:
+            lin = np.clip(rgb / m_max, 0, 1)                                # linear multiplier / m_max
         enc = np.where(lin <= 0.0031308, lin * 12.92, 1.055 * np.power(lin, 1 / 2.4) - 0.055)
         img = Image.fromarray((np.clip(enc, 0, 1) * 255 + 0.5).astype(np.uint8), 'RGB')
         buf = io.BytesIO(); img.save(buf, 'PNG', optimize=True)
         js['images'].append({'bufferView': add_buf(buf.getvalue()), 'mimeType': 'image/png', 'name': name + '_tex'})
         js['textures'].append({'source': len(js['images']) - 1, 'sampler': samp})
         pbr['baseColorTexture'] = {'index': len(js['textures']) - 1}
-        pbr['baseColorFactor'] = [min(1.0, fac[0] * m_max), min(1.0, fac[1] * m_max), min(1.0, fac[2] * m_max), fac[3] if len(fac) > 3 else 1.0]
+        pbr['baseColorFactor'] = ([1.0, 1.0, 1.0, fac[3] if len(fac) > 3 else 1.0] if pre == 'plaster' else [min(1.0, fac[0] * m_max), min(1.0, fac[1] * m_max), min(1.0, fac[2] * m_max), fac[3] if len(fac) > 3 else 1.0])
         tex_index[mi] = (size, proj)
         stats.append((name, img.size, round(float(rgb.mean()), 3), round(float(rgb.std()), 3)))
 

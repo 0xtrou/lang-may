@@ -246,7 +246,7 @@ for i, (cx_, cy_) in enumerate(CORBELS):
     w(f'corb{i} = extrude2d({cpoly}, -{CORB_W / 2}, {CORB_W / 2}) | rot(90, 0, 0) | rot(0, 0, 90) | move({cx_:.4f}, {cy_:.4f}, {beam_z - 0.004 - CORB_H + 0.0:.4f}) | {mat("woodbeam", WOOD_D, 0.85)} | group("{G}")')
 
 # ------------------------------------------------------------------ wall foot: damp band, ragged worn-plaster edge (brick chips) and hanging moss (concept: dark damp band + olive streaks above the plinth)
-FOOT_DAMP, FOOT_MOSS = (0.52, 0.37, 0.14), (0.36, 0.42, 0.10)
+FOOT_DAMP, FOOT_MOSS = (0.36, 0.25, 0.09), (0.26, 0.36, 0.05)
 
 
 def foot_run(tag, axis, fixed, a0, a1, face):
@@ -258,7 +258,7 @@ def foot_run(tag, axis, fixed, a0, a1, face):
         hd = 0.045 + 0.045 * h(i + 31, 81)                       # damp band height, ragged
         hm = 0.014 + 0.050 * h(i + 31, 82) ** 1.3                # moss streak, mostly short, a few long
         hc = 0.006 + 0.026 * h(i + 31, 83)                       # brick chip showing through the worn plaster
-        for nm, hh, depth, col, cn in ((f"{tag}d{i}", hd, 0.0060, FOOT_DAMP, "footdamp"), (f"{tag}m{i}", hm, 0.0085, FOOT_MOSS, "footmoss")):
+        for nm, hh, depth, col, cn in ((f"{tag}d{i}", hd, 0.0070, FOOT_DAMP, "footdamp"), (f"{tag}m{i}", hm, 0.0100, FOOT_MOSS, "footmoss")):
             if axis == 'y':
                 bx(nm, depth, wd * 0.96, hh, fixed + face * depth / 2, a, PZ, col, 0.95, 0.0008, cname=cn)
             else:
@@ -266,9 +266,9 @@ def foot_run(tag, axis, fixed, a0, a1, face):
         if h(i + 31, 84) > 0.35:
             cw = wd * (0.35 + 0.4 * h(i + 31, 85))
             if axis == 'y':
-                bx(f"{tag}c{i}", 0.0046, cw, hc, fixed + face * 0.0023, a + (h(i + 31, 86) - 0.5) * wd * 0.4, PZ, BRICK[i % 3], 0.9, 0.0008, cname=f"brick{i % 3}")
+                bx(f"{tag}c{i}", 0.0090, cw, hc, fixed + face * 0.0045, a + (h(i + 31, 86) - 0.5) * wd * 0.4, PZ, BRICK[i % 3], 0.9, 0.0008, cname=f"brick{i % 3}")
             else:
-                bx(f"{tag}c{i}", cw, 0.0046, hc, a + (h(i + 31, 86) - 0.5) * wd * 0.4, fixed + face * 0.0023, PZ, BRICK[i % 3], 0.9, 0.0008, cname=f"brick{i % 3}")
+                bx(f"{tag}c{i}", cw, 0.0090, hc, a + (h(i + 31, 86) - 0.5) * wd * 0.4, fixed + face * 0.0045, PZ, BRICK[i % 3], 0.9, 0.0008, cname=f"brick{i % 3}")
 
 
 foot_run("fl", 'y', -XW, FY + 0.01, BY - 0.01, -1)         # left gable wall
@@ -289,42 +289,21 @@ for sgn, nm in ((-1, "rf"), (1, "rb")):
     sl_z = (ZE + ZR) / 2
     w(f'{nm}deck = box(1.64, {SL + 0.02:.4f}, 0.014, z0=-0.014) | rot({math.degrees(TH) if sgn < 0 else -math.degrees(TH)}, 0, 0) | move(0, {sl_y:.4f}, {sl_z:.4f}) | {mat("deck", tuple(min(1.0, c * float(os.environ.get("NHA_DECK", "0.95"))) for c in (0.60, 0.30, 0.17)), 0.9)} | group("{G}")')
 
-# tiles
-WT = 0.072
-CP = 0.0700      # column pitch (concept: ~21 tiles across the slope, width : exposed length ~1.5 : 1)
-n_arc = 24
-top = [(-WT / 2 + WT * i / n_arc, 0.0086 * (2 * i / n_arc - 1) ** 2) for i in range(n_arc + 1)]
-bot = [(x, y - 0.0065) for x, y in reversed(top)]
-prof = ",".join("(%.4f,%.4f)" % p for p in top + bot)
-tile_path = "bezier([(0,0,0),(0,0.0012,0.024),(0,0.0042,0.048),(0,0.0085,0.072)], segs=20)"
+# tiles: ONE proto from tile_lib (convex bulged body, rounded lower end, rolled lip as a tube), instanced for every tile
+import tile_lib as TL
+WT = TL.WT
+CP = 0.0700      # column pitch: neighbours touch (concept: gap ~0.04 W, rows staggered by half a tile)
 PITCH_DEG = 90 - math.degrees(TH)
-# rounded-end outline (x across, z along the slope; the free end z=0 faces the eave)
-def rpath(sx, rc, zb, zt, n=8):
-    """open polyline: down the left side, round the lower-left corner, along the flat free end, round the lower-right corner, up the right side"""
-    pts = [(-sx, zt), (-sx, zb + rc)]
-    for i in range(1, n):
-        th = math.pi + (math.pi / 2) * i / n
-        pts.append((-sx + rc + rc * math.cos(th), zb + rc + rc * math.sin(th)))
-    pts.append((-sx + rc, zb)); pts.append((sx - rc, zb))
-    for i in range(1, n):
-        th = 1.5 * math.pi + (math.pi / 2) * i / n
-        pts.append((sx - rc + rc * math.cos(th), zb + rc + rc * math.sin(th)))
-    pts += [(sx, zb + rc), (sx, zt)]
-    return pts
-
-
-oc = rpath(0.0350, 0.022, -0.002, 0.085, n=12)          # concept tile: flat plate, rounded lower corners (radius ~0.23 of the width)
-otxt = "[" + ",".join("(%.4f,%.4f)" % p for p in oc) + "]"
-w(f'_tprism = extrude2d({otxt}, -0.03, 0.03) | rot(90, 0, 0)')
+w(TL.prism_stmt())
 for v in range(4):
     for side, rz in (("f", 0), ("b", 180)):
-        w(f'_tilem{side}{v} = sweep([{prof}], {tile_path}) | smooth(angle=70) | rot(0, 0, -90) | intersect(_tprism) | smooth(angle=70) | rot({-PITCH_DEG:.3f}, 0, 0) | rot(0, 0, {rz}) | {mat("ngoim%d" % v, TILE[v], 0.75)}')
-        w(f'_tile{side}{v} = sweep([{prof}], {tile_path}) | smooth(angle=70) | rot(0, 0, -90) | intersect(_tprism) | smooth(angle=70) | rot({-PITCH_DEG:.3f}, 0, 0) | rot(0, 0, {rz}) | {mat("ngoi%d" % v, TILE[v], 0.75)}')
+        w(TL.body_stmt(f"_tilem{side}{v}", mat("ngoim%d" % v, TILE[v], 0.75), PITCH_DEG, rz))
+        w(TL.body_stmt(f"_tile{side}{v}", mat("ngoi%d" % v, TILE[v], 0.75), PITCH_DEG, rz))
 tp = [[[] for _ in range(4)] for _ in range(2)]; tr = [[[] for _ in range(4)] for _ in range(2)]; ts = [[[] for _ in range(4)] for _ in range(2)]
 tpm = [[[] for _ in range(4)] for _ in range(2)]; trm = [[[] for _ in range(4)] for _ in range(2)]; tsm = [[[] for _ in range(4)] for _ in range(2)]      # moss tiles (texture 'ngoim')
 tpn = [[[] for _ in range(4)] for _ in range(2)]; trn = [[[] for _ in range(4)] for _ in range(2)]; tsn = [[[] for _ in range(4)] for _ in range(2)]
 NR, NCOL = 14, 24
-ROWP = 0.060        # concept: exposed length ~0.75 of the tile width
+ROWP = 0.076        # concept: exposed length ~0.75 of the tile width
 mossc = []
 for sgn in (-1, 1):
     for r in range(NR):
@@ -348,13 +327,11 @@ for sgn in (-1, 1):
             (tpm if mflag else tpn)[si_][ci].append(pos_); (trm if mflag else trn)[si_][ci].append(rot_); (tsm if mflag else tsn)[si_][ci].append(sc_)
             if (r <= 1 and h(kk_, 65) > 0.45) or (r <= 4 and h(kk_, 65) > 0.80):
                 mossc.append((cx, y - 0.003 * sgn, z + 0.004, 0.40))
-# rolled lip (mũi hài): a thick rounded rim that follows the tile's rounded end (ring polygon extruded on the tile's top), one proto per colour and slope side
-ring = rpath(0.0350, 0.022, -0.002, 0.030, n=12) + list(reversed(rpath(0.0275, 0.016, 0.0055, 0.030, n=12)))
-rtxt = "[" + ",".join("(%.4f,%.4f)" % p for p in ring) + "]"
+# rolled lip: tube along the rounded lower edge (tile_lib), one proto per colour and slope side
 for v in range(4):
     lc = tuple(min(1.0, c * 1.26) for c in TILE[v])
     for side, rz in (("f", 0), ("b", 180)):
-        w(f'_rim{side}{v} = extrude2d({rtxt}, -0.013, 0.0) | rot(90, 0, 0) | smooth(angle=60) | rot({-PITCH_DEG:.3f}, 0, 0) | rot(0, 0, {rz}) | {mat("lip%d" % v, lc, 0.7)}')
+        w(TL.lip_stmt(f"_rim{side}{v}", mat("lip%d" % v, lc, 0.7), PITCH_DEG, rz))
 for si_, side in enumerate(("f", "b")):
     for v in range(4):
         if tpn[si_][v]: w(f'tile{side}{v} = inst(_tile{side}{v}, at={lst(tpn[si_][v])}, rot={lst(trn[si_][v])}, scale={lst(tsn[si_][v])}, group="{G}")')
