@@ -935,3 +935,155 @@ def kit_bu_nhin():
             pts.append((sx_ * 0.080, 0.0, 0.200)); rots.append((-(30 + 16 * h(i, 7)), 0, a + 90)); scs.append((1.3,) * 3)
     o += _straw_strands("hand", g, pts, rots, scs, STR, 0.040, droop=False)
     return "\n".join(o)
+
+
+# ======================================================================= props v5 (orchestrator review r1, D-023)
+def hcyl(r, L, axis, x, y, z, segs=8):
+    """Horizontal cylinder (axis x or y) centred at (x, y, z). Forma ignores the z of `at` for a horizontal cyl and uses z0 as the lowest point,
+    so z0 must be z - r. Always use this helper for horizontal cylinders."""
+    return f"cyl({r}, {L}, segs={segs}, axis={axis}, z0={z - r:.4f}, at=({x:.4f}, {y:.4f}, 0))"
+
+
+POST_C = (0.824, 0.659, 0.353)          # #D2A85A bamboo yellow
+THATCH_A = (0.860, 0.730, 0.450); THATCH_B = (0.790, 0.660, 0.380)   # lighter, less orange straw (#DBBA73 / #C9A861)
+
+
+def kit_leu_ra():
+    """Watch hut: 4 yellow bamboo posts with node rings and rope lashings, a low woven deck (4 legs, edge rails, weave relief) between the posts,
+    ridge pole + one mid batten per slope (thin, lashed), roof of 7 rows of soft scalloped (rounded, uneven) thatch strips per slope."""
+    g = "kit_leu_ra"
+    o = ["# kit_leu_ra v5: lieu ra: cot tre vang co dot va day buoc, san dan phang giua 4 cot, mai 7 hang ra mep tron, tre noc + 1 thanh ngang."]
+    H_ = 0.20
+    for i, (px, py) in enumerate(((-0.105, -0.080), (0.105, -0.080), (-0.105, 0.080), (0.105, 0.080))):
+        o.append(f'coc{i} = cyl(0.0105, {H_}, segs=8, z0=0, at=({px}, {py}, 0)) | smooth(angle=85) | {mat("tre", POST_C, 0.7)} | group("{g}")')
+        for q, zq in enumerate((0.085, H_ - 0.034)):
+            o.append(f'nut{i}_{q} = cyl(0.0135, 0.008, segs=8, z0={zq:.3f}, at=({px}, {py}, 0)) | smooth(angle=85) | {mat("day", ROM_D, 0.9)} | group("{g}")')
+    for j, y in enumerate((-0.080, 0.080)):
+        o.append(f'ham{j} = {hcyl(0.0065, 0.23, "x", 0, y, H_ - 0.015)} | smooth(angle=85) | {mat("tre", POST_C, 0.7)} | group("{g}")')
+    for j, x in enumerate((-0.105, 0.105)):
+        o.append(f'hamy{j} = {hcyl(0.0065, 0.17, "y", x, 0, H_ - 0.015)} | smooth(angle=85) | {mat("tre", POST_C, 0.7)} | group("{g}")')
+    # woven deck between the posts: panel + weave relief + edge rails + 4 short legs
+    o.append(f'deck = box(0.176, 0.128, 0.010, z0=0.050) | bevel(all, 0.002, segs=2) | smooth(angle=70) | {mat("san", (0.760, 0.600, 0.330), 0.9)} | group("{g}")')
+    for i in range(12):
+        y = -0.060 + 0.0109 * i
+        o.append(f'dx{i} = box(0.170, 0.0075, 0.003, z0=0.0595, at=(0, {y:.4f}, 0)) | smooth(angle=70) | {mat("san%d" % (i % 2), TRE_C if i % 2 == 0 else (0.700, 0.545, 0.285), 0.9)} | group("{g}")')
+    for i in range(16):
+        x = -0.083 + 0.0111 * i
+        o.append(f'dy{i} = box(0.0075, 0.122, 0.0025, z0=0.0625, at=({x:.4f}, 0, 0)) | smooth(angle=70) | {mat("sany%d" % (i % 2), (0.640, 0.500, 0.250) if i % 2 == 0 else TRE_C, 0.9)} | group("{g}")')
+    for j, y in enumerate((-0.066, 0.066)):
+        o.append(f'rx{j} = {hcyl(0.0045, 0.182, "x", 0, y, 0.0675)} | smooth(angle=85) | {mat("tre", POST_C, 0.7)} | group("{g}")')
+    for j, x in enumerate((-0.090, 0.090)):
+        o.append(f'ry{j} = {hcyl(0.0045, 0.136, "y", x, 0, 0.0675)} | smooth(angle=85) | {mat("tre", POST_C, 0.7)} | group("{g}")')
+    for i, (lx, ly) in enumerate(((-0.082, -0.058), (0.082, -0.058), (-0.082, 0.058), (0.082, 0.058))):
+        o.append(f'chan{i} = cyl(0.0075, 0.050, segs=6, z0=0, at=({lx}, {ly}, 0)) | smooth(angle=85) | {mat("tre", POST_C, 0.7)} | group("{g}")')
+    ang = 28.0
+    ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    rz = H_ + 0.048
+    NL = 7
+    for side, sg in (("a", -1), ("b", 1)):
+        for k in range(NL):
+            s_ = -0.0153 + k * 0.0185
+            off = (NL - 1 - k) * 0.004 + 0.006
+            yy = sg * s_ * ca + sg * sa * off
+            zz = rz - s_ * sa + ca * off
+            # strip polygon (x along ridge, y downhill): straight top edge, rounded scalloped lower edge (no sharp points)
+            L_ = 0.292; Dn = 0.034; tw = 0.0185; nt = int(L_ / tw)
+            pts = [(-L_ / 2, 0.0)]
+            for i_ in range(nt):
+                x0 = -L_ / 2 + i_ * tw
+                amp = 0.006 + 0.010 * h(k * 50 + i_, 4)
+                base = Dn - 0.003 * h(k * 50 + i_, 3)
+                for t in (0.0, 0.2, 0.4, 0.6, 0.8):
+                    pts.append((x0 + tw * t, base + amp * math.sin(math.pi * t) ** 0.6 + 0.0012))
+            pts += [(L_ / 2, Dn), (L_ / 2, 0.0)]
+            if sg < 0:
+                pts = [(px_, -py_) for px_, py_ in reversed(pts)]
+            poly = "[" + ",".join("(%.4f,%.4f)" % p for p in pts) + "]"
+            col = THATCH_A if k % 2 == 0 else THATCH_B
+            rotx = -ang if sg > 0 else ang
+            o.append(f'mai{side}{k} = extrude2d({poly}, 0, 0.010) | rot({rotx}, 0, 0) | move(0, {yy:.4f}, {zz:.4f}) | {mat("mairom", col, 0.95)} | group("{g}")')
+    o.append(f'noc = {hcyl(0.0075, 0.30, "x", 0, 0, rz + 0.038)} | smooth(angle=85) | {mat("tre", POST_C, 0.7)} | group("{g}")')
+    for xk in (-0.12, 0.0, 0.12):
+        o.append(f'nocb{int(xk * 100) + 12} = {hcyl(0.0102, 0.007, "x", xk, 0, rz + 0.038)} | smooth(angle=85) | {mat("day", ROM_D, 0.9)} | group("{g}")')
+    for side, sg in (("a", -1), ("b", 1)):
+        s_ = 0.058
+        off = (NL - 1 - (s_ + 0.0153) / 0.0185) * 0.004 + 0.026
+        yy = sg * (s_ * ca + sa * off); zz = rz - s_ * sa + ca * off
+        o.append(f'ngang{side} = {hcyl(0.0050, 0.29, "x", 0, yy, zz)} | smooth(angle=85) | {mat("tre", POST_C, 0.7)} | group("{g}")')
+        for xk in (-0.12, 0.0, 0.12):
+            o.append(f'nutb{side}{int(xk * 100) + 12} = {hcyl(0.0075, 0.007, "x", xk, yy, zz)} | smooth(angle=85) | {mat("day", ROM_D, 0.9)} | group("{g}")')
+    return "\n".join(o)
+
+
+def kit_bu_nhin():
+    """Scarecrow (pivot at the pole foot): bare bamboo pole, straw-strand skirt, torso bundle of upright strands tied at waist and neck, head bundle under a true
+    non la cone hat (pointed apex, d 0.116 = 2.5x head, slight tilt), one horizontal bamboo cross-bar through the shoulders (span 0.21) with rope rings and
+    straw tufts flaring at both ends. Total height ~0.28."""
+    g = "kit_bu_nhin"
+    STR = (0.878, 0.753, 0.439)   # #E0C070
+    Z0 = 0.035                    # lift of the whole figure above the pole foot -> ~25% bare pole under the skirt
+    o = ["# kit_bu_nhin v5: bu nhin: coc tre tran, vay tua rom, than bo rom dung buoc co + eo, dau bo rom, non la chop nhon, thanh ngang vai co day buoc va tuc rom."]
+    o.append(f'coc = cyl(0.0085, {Z0 + 0.215:.3f}, segs=8, z0=0) | smooth(angle=85) | {mat("tre", POST_C, 0.7)} | group("{g}")')
+    o.append(f'tay = {hcyl(0.0065, 0.21, "x", 0, 0, Z0 + 0.168)} | smooth(angle=85) | {mat("tre", POST_C, 0.7)} | group("{g}")')
+    for q, xk in enumerate((-0.080, 0.080)):
+        o.append(f'tayb{q} = {hcyl(0.0092, 0.007, "x", xk, 0, Z0 + 0.168)} | smooth(angle=85) | {mat("day", ROM_D, 0.9)} | group("{g}")')
+    o.append(f'loi = revolve([(0,{Z0 + 0.090:.3f}),(0.018,{Z0 + 0.090:.3f}),(0.022,{Z0 + 0.130:.3f}),(0.020,{Z0 + 0.185:.3f}),(0,{Z0 + 0.185:.3f})], segs=10) | smooth(angle=70) | {mat("romtang_d", (0.80, 0.66, 0.36), 0.95)} | group("{g}")')
+    pts, rots, scs = [], [], []
+    for i in range(22):
+        a = 360 * (i + 0.4 * h(i, 21)) / 22
+        pts.append((0.017 * math.cos(math.radians(a)), 0.017 * math.sin(math.radians(a)), Z0 + 0.090)); rots.append((0, 0, a - 90)); scs.append((1.0 + 0.3 * h(i, 22),) * 3)
+    o += _straw_strands("torso", g, pts, rots, scs, STR, 0.100, droop=False)
+    for j, (zz, rr) in enumerate(((Z0 + 0.105, 0.0285), (Z0 + 0.186, 0.0245))):
+        o.append(f'buoc{j} = cyl({rr}, 0.008, segs=12, z0={zz}) | smooth(angle=70) | {mat("day", ROM_D, 0.9)} | group("{g}")')
+    pts, rots, scs = [], [], []
+    for i in range(30):
+        a = 360 * (i + 0.4 * h(i, 11)) / 30
+        pts.append((0.022 * math.cos(math.radians(a)), 0.022 * math.sin(math.radians(a)), Z0 + 0.100))
+        rots.append((0, 0, a - 90)); scs.append((1.0 + 0.6 * h(i, 12),) * 3)
+    o += _straw_strands("skirt", g, pts, rots, scs, STR, 0.055)
+    o.append(f'dau = revolve([(0,0),(0.9,0.12),(1.0,0.5),(0.8,0.9),(0,1.0)], segs=8) | scale(0.021, 0.021, 0.046) | smooth(angle=70) | move(0, 0, {Z0 + 0.190:.3f}) | {mat("dau", STR, 0.95)} | group("{g}")')
+    hat = "rot(0, 6, 0) | move(0, 0, %.3f)" % (Z0 + 0.232)
+    o.append(f'non = cone(0.058, 0.002, 0.044, segs=24, z0=0) | smooth(angle=60) | {hat} | {mat("non", (0.910, 0.847, 0.659), 0.95)} | group("{g}")')
+    for q, t_ in enumerate((0.25, 0.5, 0.75)):
+        rr_ = 0.058 + (0.002 - 0.058) * t_ + 0.0010
+        o.append(f'gan{q} = cyl({rr_:.4f}, 0.0016, segs=24, z0={0.044 * t_:.4f}) | smooth(angle=60) | {hat} | {mat("gan", (0.80, 0.70, 0.46), 0.95)} | group("{g}")')
+    pts, rots, scs = [], [], []
+    for sx_ in (-1, 1):
+        for i in range(12):
+            a = 360 * i / 12
+            pts.append((sx_ * 0.105, 0.0, Z0 + 0.168)); rots.append((-(30 + 16 * h(i, 7)), 0, a + 90)); scs.append((1.3,) * 3)
+    o += _straw_strands("hand", g, pts, rots, scs, STR, 0.040, droop=False)
+    return "\n".join(o)
+
+
+def kit_gau_tre():
+    """Bamboo scoop-net (gau song): yellow bamboo handle with 4 node rings and rope wraps, lashed to the LOWER END of a deep hollow woven basket
+    (depth 0.06 = 1.2 x rim radius, rounded bottom, thin wall, fine weave 8 bands x 24 sectors, straw #C99A55), bamboo rim, sagging cord from the handle to
+    both sides of the rim. Mouth faces +y and up (toward the iso camera); pivot at the handle foot."""
+    g = "kit_gau_tre"
+    o = ["# kit_gau_tre v5: gau song: ro sau 0,06 rong thanh mong, dan min 8x24, can tre vang co dot + day buoc vao ro, day vong tu can toi vanh."]
+    lean = "rot(-12, 0, 0)"
+    o.append(f'can = cyl(0.0085, 0.26, segs=8, z0=0) | smooth(angle=85) | {lean} | move(0, 0.020, 0.012) | {mat("tre", POST_C, 0.7)} | group("{g}")')
+    for q, zq in enumerate((0.05, 0.10, 0.15, 0.20)):
+        o.append(f'cn{q} = cyl(0.0105, 0.006, segs=8, z0={zq}) | smooth(angle=85) | {lean} | move(0, 0.020, 0.012) | {mat("day", ROM_D, 0.9)} | group("{g}")')
+    for q, zq in enumerate((0.022, 0.030)):
+        o.append(f'cb{q} = cyl(0.0098, 0.005, segs=8, z0={zq}) | smooth(angle=85) | {lean} | move(0, 0.020, 0.012) | {mat("day", ROM_C, 0.9)} | group("{g}")')
+    hh = 0.060
+    prof = [(0.012, 0.000), (0.022, 0.006), (0.033, 0.018), (0.043, 0.036), (0.050, 0.060)]
+    tw = 0.004
+    place = "rot(62, 0, 0) | move(0, 0.005, 0.030)"
+    TONE = [(0.788, 0.604, 0.333), (0.690, 0.520, 0.270)]
+    nb = 4
+    for b in range(nb):
+        (ra, za), (rb, zb) = prof[b], prof[b + 1]
+        for sct in range(24):
+            a = 15 * sct
+            col = TONE[(sct + b) % 2]
+            wedge = "extrude2d([(0,0),(0.08,-0.0105),(0.08,0.0105)], -0.01, 0.07) | rot(0, 0, %d)" % a
+            o.append(f'oc{b}_{sct} = revolve([({ra - tw:.4f},{za:.4f}),({ra:.4f},{za:.4f}),({rb:.4f},{zb:.4f}),({rb - tw:.4f},{zb:.4f})], segs=24) | intersect({wedge}) | smooth(angle=70) | {place} | {mat("oc%d" % ((sct + b) % 2), col, 0.9)} | group("{g}")')
+    o.append(f'base = cyl(0.0125, 0.005, segs=12, z0=0) | smooth(angle=60) | {place} | {mat("viengau", TRE_D, 0.8)} | group("{g}")')
+    o.append(f'vanh = revolve([(0.045,{hh - 0.004:.4f}),(0.053,{hh - 0.004:.4f}),(0.053,{hh + 0.003:.4f}),(0.045,{hh + 0.003:.4f})], segs=24) | smooth(angle=60) | {place} | {mat("viengau", POST_C, 0.8)} | group("{g}")')
+    o.append(f'day = tube([(0.050, -0.035, 0.080), (0.035, 0.008, 0.088), (0.012, 0.034, 0.100), (0.0, 0.048, 0.105), (-0.012, 0.034, 0.100), (-0.035, 0.008, 0.088), (-0.050, -0.035, 0.080)], r=0.0016) | {mat("day", ROM_C, 0.9)} | group("{g}")')
+    return "\n".join(l.replace(" | mat(", " | rot(0, 0, 180) | mat(") for l in o)
+
+HEAP_Dk = (0.820, 0.660, 0.330)   # closer to HEAP_L: soft layering instead of harsh dark blades (review r1 #16)
