@@ -45,6 +45,7 @@ Brief hứa "nhà mình mỗi ngày một đẹp thêm"; lô có 12 ô cho công
    Cấm ở mọi cấp (MB §3): mái cong vút, mái tôn, nhà ống bê tông, kính cường lực, chảo vệ tinh, đèn LED, biển bạt in. Nhà vẫn là nhà nông thôn, không thành biệt thự. Đàn thờ trên bàn thờ: không đồ đùa, không nhân vật trèo lên (MB §7).
 8. **Khoảnh khắc nâng nhà** (art bible §2 trạng thái c, rút gọn): bấm "Nâng" → vầng sáng ấm ~3500K rọi nhà, phần còn lại của lô tối ~20% trong ≤ 1,5 s, mô hình đổi giữa khoảnh khắc (ngói bay vào, bụi vàng thóc), chạm để bỏ qua sau 0,5 s. Hợi bê mâm sang chúc mừng (hoạt cảnh, không chặn; hệ thống #14 quyết) *(guessed — tuning)*.
 9. **Hiển thị:** HUD có một biển gỗ nhỏ trên nhà "Nâng nhà" khi đủ cả hai điều kiện (cùng ngôn ngữ bong bóng của #9); chưa đủ thì chạm nhà mở hộp thông tin hiện giá, cấp cần, cấp hiện tại (#29).
+   Nút nâng nhà **luôn hiện gợi ý số chỗ đặt đồ mở thêm** (ví dụ "Cấp 2: mở thêm 2 chỗ đặt đồ", theo bảng 6b) *(guessed — UX, orchestrator xác nhận 2026-12-05; #29 chốt chữ và vị trí)*.
 10. **Chỉ chủ lô nâng nhà.** Khách (M2) thấy nhà ở cấp hiện tại, không sửa được.
 
 ### States and Transitions
