@@ -12,7 +12,7 @@ SLAB_Z = 0.09
 DY = 0.0
 LEAF_UP = float(os.environ.get('LEAF_UP', '25'))
 ROT = 73.3        # ridge direction in model XY; measured 16.2 degrees rise on screen at the standard camera (concept about 15)
-SOIL = (0.80, 0.68, 0.54)
+SOIL = (0.80, 0.70, 0.58)
 
 
 def emit(line, rot=True):
@@ -42,12 +42,19 @@ def put(text, sfx, ops, rot=True, grp=GB):
 # ---- soil plot: one thick soft slab with irregular rounded rim chunks, flat irregular clods, moss, sparse light sprouts (no inner recess line)
 out.append(f'slab = box(1.0, 1.0, {SLAB_Z}, z0=0) | bevel(vertical, 0.04, segs=6) | bevel(top_rim, 0.035, segs=6) | smooth(angle=75) | {mat("dat_m", SOIL, 0.95)} | group("{GB}")')
 ep, er, es = [], [], []
-for i in range(130):
-    t_ = i / 130 * 4; sd = int(t_); u_ = (t_ - sd) * 0.9 - 0.45
-    x_, y_ = ((u_, -0.495), (0.495, u_), (-u_, 0.495), (-0.495, -u_))[sd]
-    ep.append((x_, y_, 0.008 + 0.070 * h(i, 21))); er.append((0, 0, 360 * h(i, 22))); es.append((0.55 + 0.6 * h(i, 23), 0.45 + 0.5 * h(i, 24), 0.40 + 0.5 * h(i, 25)))
-out.append(f'_edge = revolve([(0,0),(0.030,0),(0.034,0.012),(0.028,0.026),(0.016,0.034),(0,0.037)], segs=14) | smooth(angle=65) | {mat("dat_e", (SOIL[0] - 0.05, SOIL[1] - 0.05, SOIL[2] - 0.04), 0.95)}')
+for i in range(820):
+    t_ = i / 820 * 4; sd = int(t_); u_ = (t_ - sd) * 0.96 - 0.48
+    x_, y_ = ((u_, -0.492), (0.492, u_), (-u_, 0.492), (-0.492, -u_))[sd]
+    ep.append((x_ * 1.004 + 0.008 * (h(i, 26) - 0.5), y_ * 1.004 + 0.008 * (h(i, 27) - 0.5), 0.050 + 0.040 * h(i, 21))); er.append((0, 0, 360 * h(i, 22))); es.append((0.55 + 0.45 * h(i, 23), 0.50 + 0.40 * h(i, 24), 0.80 + 0.60 * h(i, 25)))
+out.append(f'_edge = revolve([(0,0),(0.030,0),(0.034,0.012),(0.028,0.026),(0.016,0.034),(0,0.037)], segs=12) | smooth(angle=65) | {mat("dat_e", (SOIL[0] - 0.07, SOIL[1] - 0.07, SOIL[2] - 0.06), 0.95)}')
 out.append(f'edge = inst(_edge, at={lst(ep)}, rot={lst(er)}, scale={lst(es)}, group="{GB}")')
+pp_, pr_, ps_ = [], [], []
+for i in range(12):
+    t_ = i / 12 * 4 + 0.13; sd = int(t_); u_ = (t_ - sd) * 0.9 - 0.45
+    x_, y_ = ((u_, -0.5), (0.5, u_), (-u_, 0.5), (-0.5, -u_))[sd]
+    pp_.append((x_, y_, 0.035 + 0.03 * h(i, 31))); pr_.append((0, 0, 360 * h(i, 32))); ps_.append((0.6 + 0.4 * h(i, 33), 0.5 + 0.4 * h(i, 34), 0.5 + 0.3 * h(i, 35)))
+out.append(f'_edge2 = revolve([(0,0),(0.030,0),(0.034,0.012),(0.028,0.026),(0.016,0.034),(0,0.037)], segs=12) | smooth(angle=65) | {mat("dat_e2", (SOIL[0] - 0.03, SOIL[1] - 0.03, SOIL[2] - 0.03), 0.95)}')
+out.append(f'peb = inst(_edge2, at={lst(pp_)}, rot={lst(pr_)}, scale={lst(ps_)}, group="{GB}")')
 cp, cr, cs = [], [], []
 for i in range(90):
     x = -0.40 + 0.80 * h(i, 1); y = -0.40 + 0.80 * h(i, 2)
@@ -62,13 +69,14 @@ for i in range(40):
     o_ = 0.470
     x, y = ((u, -o_), (o_, u), (-u, o_), (-o_, -u))[side]
     centres.append((x, y, SLAB_Z + 0.012, 0.9 + 0.6 * h(i, 8)))
-for ln in K._tuft_leaves("gmoss", GB, centres, 11, n=3):
+centres = [(cx_ + 0.03 * math.cos(q_), cy_ + 0.03 * math.sin(q_), SLAB_Z + 0.012, 1.0) for (cx_, cy_) in ((-0.30, -0.49), (0.49, -0.20), (0.15, 0.49)) for q_ in range(0, 7)]
+for ln in K._tuft_leaves("gmoss", GB, centres, 11, n=6):
     out.append(ln)
-K.CLUMPS["a"] = K._brush(2, 1, 0, 5)
+K.CLUMPS["a"] = K._brush(3, 0, 0, 5)
 _lc = list(K.LEAF_COL); _cs = K.CLUMP_SCALE
-K.LEAF_COL[:] = [(0.44, 0.58, 0.24), (0.54, 0.70, 0.27), (0.64, 0.80, 0.30), (0.72, 0.86, 0.33), (0.78, 0.90, 0.36)]
-K.CLUMP_SCALE = 0.36
-out.append(K.clump_multi("a", [(sx, sy, SLAB_Z, 360 * h(si, 45)) for si, (sx, sy) in enumerate(((0.36, -0.28), (-0.33, 0.28), (0.18, 0.36), (-0.10, -0.38), (0.40, 0.10), (-0.38, -0.12), (0.30, 0.30), (-0.30, -0.34)))], name="sprout").replace('group="base"', f'group="{GB}"'))
+K.LEAF_COL[:] = [(0.50, 0.64, 0.26), (0.58, 0.72, 0.28), (0.64, 0.78, 0.30), (0.68, 0.80, 0.32), (0.72, 0.84, 0.34)]
+K.CLUMP_SCALE = 0.32
+out.append(K.clump_multi("a", [(sx, sy, SLAB_Z, 360 * h(si, 45)) for si, (sx, sy) in enumerate(((0.36, -0.28), (-0.33, 0.28), (0.18, 0.36), (-0.10, -0.38), (0.40, 0.10), (-0.38, -0.12), (0.30, 0.30), (-0.30, -0.34), (0.05, 0.10), (-0.15, 0.33)))], name="sprout").replace('group="base"', f'group="{GB}"'))
 K.LEAF_COL[:] = _lc; K.CLUMP_SCALE = _cs
 
 # ---- frame geometry
@@ -118,7 +126,7 @@ for sg in (-1, 1):
 # ---- leaves: leafy mound along the ridge and upper rails, 2-3 overlapping layers, mixed orientations, lower front face mostly open
 li = 0
 for sg in (FRONT, 1):
-    n_l = 42 if sg == FRONT else 46
+    n_l = 21 if sg == FRONT else 23
     for i in range(n_l):
         x = -0.46 + 0.92 * h(i * 3 + sg + 11, 70)
         u = h(i * 5 + sg + 2, 71)
@@ -127,7 +135,7 @@ for sg in (FRONT, 1):
             z = SLAB_Z + 0.12 + 0.10 * h(i, 35)                     # a few hang low on the front face
         elif sg == FRONT and z < SLAB_Z + 0.22:
             z = SLAB_Z + 0.22 + 0.2 * h(i, 36)
-        if sg == FRONT and (-0.19 < x < 0.03 or 0.07 < x < 0.30) and 0.34 < z < ZC - 0.02:
+        if sg == FRONT and (-0.30 < x < -0.02 or 0.06 < x < 0.36) and 0.36 < z < ZC + 0.02:
             continue                                                 # keep the two gourds in the open
         yy = face_y(sg, z) + sg * 0.036
         size = 0.060 + 0.022 * h(i + sg * 9, 32)
@@ -143,9 +151,8 @@ for fi, (fx, fz) in enumerate(((-0.30, 0.55), (0.30, 0.48), (-0.40, 0.32), (0.10
     yy = face_y(FRONT, fz) + FRONT * 0.050
     put(K.kit_hoa_muop(1.30), f"hoa{fi}", f"rot(0, 0, 180) | rot(-25, 0, 0) | move({fx}, {yy:.3f}, {fz})")
 RZ = ZC
-for qi, qx in enumerate((-0.10, 0.20)):
-    yy = face_y(FRONT, RZ) + FRONT * 0.085
-    put(K.kit_qua_muop(0.170 + 0.008 * qi, 0.033), f"qua{qi}", f"move({qx}, {yy:.3f}, {RZ - 0.012})")
+for qi, qx in enumerate((-0.16, 0.20)):
+    put(K.kit_qua_muop(0.26 + 0.015 * qi, 0.040), f"qua{qi}", f"move({qx}, {FRONT * 0.060}, {RZ + 0.004})")
 for qi, qx in enumerate((-0.24, 0.26)):
     yy = face_y(1, RZ) - 0.075
     put(K.kit_qua_muop(0.140, 0.033), f"qr{qi}", f"move({qx}, {yy:.3f}, {RZ - 0.012})", grp="ready_overlay")

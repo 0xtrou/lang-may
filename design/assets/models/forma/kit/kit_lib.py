@@ -1542,7 +1542,7 @@ def kit_qua_muop(length=0.17, r=0.036):
         pts = [((r * k_ * 1.010) * math.cos(math.radians(a + 5 * f_)), (r * k_ * 1.010) * math.sin(math.radians(a + 5 * f_)), -length * f_) for f_, k_ in zip(fr[3:-2], rr[3:-2])]
         o.append(f'gan{q} = tube([{",".join("(%.4f,%.4f,%.4f)" % p for p in pts)}], r=0.0011) | {mat("gan_m", LUFFA_D, 0.8)} | group("{g}")')
     o.append(f'cuong = tube([(0.012,0.004,0.070),(0.010,0.002,0.050),(0.006,0,0.032),(0.002,0,0.016),(0,0,0.004),(0,0,-0.003)], r=0.0040) | {mat("vine_m", VINE_C, 0.8)} | group("{g}")')
-    o.append(f'tip = revolve([(0,0),(0.0040,0.0),(0.0068,-0.0035),(0.0075,-0.0070),(0.0050,-0.0115),(0.0024,-0.0150),(0,-0.016)], segs=16) | move(0, 0, {-length - 0.002:.4f}) | smooth(angle=70) | {mat("hoa_kho", (0.64, 0.50, 0.24), 0.9)} | group("{g}")')
+    o.append(f'tip = revolve([(0,0),(0.0040,0.0),(0.0068,-0.0035),(0.0075,-0.0070),(0.0050,-0.0115),(0.0024,-0.0150),(0,-0.016)], segs=16) | scale(2.0, 2.0, 2.0) | move(0, 0, {-length - 0.002:.4f}) | smooth(angle=70) | {mat("hoa_kho", (0.86, 0.68, 0.26), 0.9)} | group("{g}")')
     return "\n".join(o)
 
 
@@ -1662,3 +1662,23 @@ LEAF_UNDER = (0.62, 0.72, 0.36)
 VEIN_C = (0.47, 0.58, 0.25)
 LUFFA_C = (0.50, 0.63, 0.29); LUFFA_D = (0.45, 0.57, 0.26)
 BAM = (0.80, 0.70, 0.50)
+
+
+# ---- giàn mướp r8 overrides
+LEAF_M = [(0.66, 0.74, 0.48), (0.56, 0.63, 0.40)]
+LEAF_UNDER = (0.62, 0.70, 0.44)
+VEIN_C = (0.58, 0.68, 0.32)
+LUFFA_C = (0.70, 0.82, 0.48); LUFFA_D = (0.64, 0.76, 0.43)
+
+
+def kit_hoa_muop(size=1.0):
+    """Loofah flower v4 facing +y: funnel throat, five broad petals whose outline is a 16-point rounded ellipse (smooth, not angular), orange centre."""
+    g = "kit_hoa_muop"
+    prof = "[" + ",".join("(%.5f,%.5f)" % (0.0170 * math.cos(2 * math.pi * t_ / 16), 0.0035 * math.sin(2 * math.pi * t_ / 16) + 0.0030) for t_ in range(16)) + "]"
+    o = ["# kit_hoa_muop v4: hoa muop 5 canh elip 16 diem, tam cam."]
+    o.append(f'hong = revolve([(0,0),(0.0050,0),(0.0085,0.008),(0.0105,0.016),(0.0090,0.019),(0.0045,0.011),(0,0.004)], segs=20) | scale({size},{size},{size}) | rot(-90, 0, 0) | smooth(angle=70) | {mat("hoa_m", FLOWER_C, 0.7)} | group("{g}")')
+    for q in range(5):
+        a = 72 * q
+        o.append(f'canh{q} = sweep({prof}, bezier([(0,0,0),(0,0.006,0.010),(0,0.014,0.020),(0,0.024,0.021)], segs=12), scale_end=0.55) | scale({size},{size},{size}) | rot(-80, 0, 0) | rot(0, {a}, 0) | move(0, 0.014 * {size}, 0) | smooth(angle=70) | {mat("hoa_m", FLOWER_C, 0.7)} | group("{g}")')
+    o.append(f'nhuy = cyl({0.0045 * size:.4f}, {0.012 * size:.4f}, segs=12, axis=y, z0=0, at=(0,0,0)) | smooth(angle=70) | {mat("nhuy_m", (0.95, 0.50, 0.12), 0.8)} | group("{g}")')
+    return "\n".join(o)
