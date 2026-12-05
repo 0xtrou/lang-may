@@ -983,9 +983,9 @@ def hcyl(r, L, axis, x, y, z, segs=8):
     return f"cyl({r}, {L}, segs={segs}, axis={axis}, z0={z - r:.4f}, at=({x:.4f}, {y:.4f}, 0))"
 
 
-POST_C = (0.820, 0.680, 0.420)          # bamboo, desaturated 25 % (orchestrator r3)
+POST_C = (0.800, 0.700, 0.500)          # bamboo, desaturated 25 % (orchestrator r3)
 ROPE = (0.700, 0.580, 0.380)
-THATCH_A = (0.900, 0.740, 0.420); THATCH_B = (0.840, 0.690, 0.380)   # straw lit / shade (orchestrator r2 colour table)
+THATCH_A = (0.880, 0.760, 0.520); THATCH_B = (0.800, 0.680, 0.460)   # straw lit / shade (orchestrator r2 colour table)
 
 
 def kit_leu_ra():

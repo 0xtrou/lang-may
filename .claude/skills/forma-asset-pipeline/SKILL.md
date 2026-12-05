@@ -70,6 +70,10 @@ npx forma-3d eval --scene --strict --out <asset>.glb <asset>.forma
 - One assembly script per asset family, for example `assemble_rice.py` for lv1, lv2 and lv3.
 - Also produce a `green` variant (no ready-state overlay) when the asset has states.
 - `postprocess_glb.py` adds the `fx_anchor` node.
+- **A failed export must stop the build.** A Forma file holds at most 4096 statements; past that,
+  `forma-3d eval` prints an error and writes no new GLB, and a build script that ignores the error
+  ships the previous GLB. Run with `set -e` (or check the exit code and stderr for `ERR`), delete the old
+  `.glb` before exporting, and batch repeated parts with instancing (`clump_multi`) to stay under the limit.
 
 ## 4. Render (standard viewer)
 
@@ -86,6 +90,12 @@ python3 -I .claude/skills/forma-asset-pipeline/scripts/render_asset.py <asset>.g
   - its curves have ≥ 12 segments;
   - it reads as the concept shape at close range.
 - Make extra angles for the log with `--az 135`, `--el 60` or `--el 5`. These never replace the 45°/30° shot.
+- **Cream background keying.** `--bg cream` replaces only background pixels connected to the image
+  border (flood fill). In a close-up with no visible background it replaces nothing, and the
+  output line says `background NOT keyed`. Before 2026-12-05 it replaced every pixel near the corner colour,
+  which put cream speckles on bright blade creases and pale water in close-ups (rice lv1 v7, lv2).
+  If you see white speckles, first check the render line for the keying note, and compare with
+  `--bg raw`, before changing the model. Never change `viewer_standard.html`.
 - Exit code 2 means the render failed. Report NOT ASSESSED, not an old image.
 
 ## 5. Automatic review
