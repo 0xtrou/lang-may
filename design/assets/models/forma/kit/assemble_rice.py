@@ -39,6 +39,11 @@ def thin_leaves(scale, half_width=0.0042):
         K.LEAF_VARIANTS[v] = (pts, half_width / scale)
 
 
+if LV == 1:
+    # narrower (-25 %), stiffer-looking blades replaced by curved ones: outer blades bend out 30-50 degrees, drooping ones more
+    K.LEAF_VARIANTS["a"] = ([(0, 0, 0), (0, 0.001, 0.05), (0, 0.006, 0.10), (0, 0.018, 0.146)], 0.0090)
+    K.LEAF_VARIANTS["b"] = ([(0, 0, 0), (0, 0.003, 0.05), (0, 0.018, 0.10), (0, 0.048, 0.132)], 0.0090)
+    K.LEAF_VARIANTS["c"] = ([(0, 0, 0), (0, 0.007, 0.05), (0, 0.034, 0.095), (0, 0.090, 0.105)], 0.0090)
 if LV == 2:
     thin_leaves(1.40)       # blade length 0.15 * 1.4 = 0.21
     K.CLUMPS.update({"a": K._brush(4, 6, 4, 10), "b": K._brush(4, 6, 5, 40), "c": K._brush(4, 6, 4, 70)})   # 14-15 leaves, many drooping
@@ -254,11 +259,11 @@ for j, y in enumerate(rows):
             k += 1
             continue
         v = "abc"[int(h(k, 3) * 3) % 3]
-        CL.setdefault(v, []).append((x + (h(k, 1) - 0.5) * 0.012, y + (h(k, 2) - 0.5) * 0.012, 0.140, 360 * h(k, 4)))
+        CL.setdefault(v, []).append((x + (h(k, 1) - 0.5) * 0.012, y + (h(k, 2) - 0.5) * 0.012, 0.150, 360 * h(k, 4)))
         if LV == 1:
             if MODE != "green" and h(k, 30) < 0.30:
                 for e in range(2):
-                    w(xf_text(K.kit_bong_lua_chin((0.98, 0.86, 0.35)), f"ear{k}_{e}", x, y, 0.190, 360 * h(k * 7 + e, 31), G + "/ready_overlay"))
+                    w(xf_text(K.kit_bong_lua_chin((0.98, 0.86, 0.35), 0.8, 0, 0.8, True, 0.0, 14), f"ear{k}_{e}", x, y, 0.150 + 0.045, 360 * h(k * 7 + e, 31), G + "/ready_overlay"))
         elif LV == 2:
             for e in range(2 + (1 if h(k, 33) > 0.6 else 0)):     # 2-3 young green-yellow ears per clump (part of the green state)
                 w(xf_text(K.kit_bong_lua_chin(GRAIN_GREEN, 1.0, 0, 0.72, False, 0.0, 9), f"ear{k}_{e}", x, y, 0.140 + 0.12, 360 * h(k * 7 + e, 31), G))

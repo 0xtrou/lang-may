@@ -71,7 +71,7 @@ def _leaf_col(k):
     return tuple(LEAF_COL[i][c] + (LEAF_COL[i + 1][c] - LEAF_COL[i][c]) * f for c in range(3))
 
 
-def leaf_parts(v, name, segs=2):
+def leaf_parts(v, name, segs=3):
     """Thin flat rice blade with a shallow V fold along the midrib (open ribbon, 0.0008 thick, 6-point profile), widest at ~1/3, tapering to a clean point,
     NP colour parts (smooth gradient). Pieces are sweeps of a split bezier; no twist (twist per piece made hooks). Returns NP proto lines {name}1..{name}NP."""
     pts, hw = LEAF_VARIANTS[v]
@@ -88,7 +88,9 @@ def leaf_parts(v, name, segs=2):
         u = (t1 - t0) / (1.0 - t0)
         part, cur = _split(cur, u) if k < NP - 1 else (cur, None)
         w0 = max(wd(t0), 1e-4); w1 = max(wd(t1), hw * 0.02)
-        lines.append(f'{name}{k + 1} = sweep({prof(w0)}, {_bz(part, segs)}, scale_end={w1 / w0:.3f}) | smooth(angle=85) | {mat("lua%d%s" % (k + 1, v), _leaf_col(k), 0.8, emis=LEAF_EMIS)}')
+        # sweep along +x (stable frame; a path close to +z gave an unstable start frame and a kink at every piece), then rotate x -> z
+        part_x = [(p[2], p[1], p[0]) for p in part]
+        lines.append(f'{name}{k + 1} = sweep({prof(w0)}, {_bz(part_x, segs)}, scale_end={w1 / w0:.3f}) | smooth(angle=85) | rot(0, -90, 0) | {mat("lua%d%s" % (k + 1, v), _leaf_col(k), 0.8, emis=LEAF_EMIS)}')
         t0 = t1
     return lines
 
@@ -408,11 +410,11 @@ def kit_mat_nuoc(size=0.64, grid=None):
     o.append(f'bun = box({size}, {size}, 0.02, z0=0) | bevel(vertical, 0.05, segs=3) | smooth(angle=85) | {mat("bun", (0.69, 0.54, 0.35), 1.0)} | group("{g}")')
     mp = [((h(i, 1) - 0.5) * size * 0.85, (h(i, 2) - 0.5) * size * 0.85, 0.018) for i in range(18)]
     ms = [(0.06 + 0.05 * h(i, 3), 0.05 + 0.04 * h(i, 4), 0.010 + 0.006 * h(i, 5)) for i in range(18)]
-    o.append(f'_mo = revolve([(0,0),(1.0,0.2),(0.8,0.7),(0,1.0)], segs=24) | smooth(angle=85) | {mat("bun2", (0.694, 0.6, 0.434), 1.0)}')
+    o.append(f'_mo = revolve([(0,0),(1.0,0.2),(0.8,0.7),(0,1.0)], segs=24) | smooth(angle=85) | {mat("bun2", (0.700, 0.570, 0.390), 1.0)}')
     o.append(f'mo = inst(_mo, at={lst(mp)}, scale={lst(ms)}, group="{g}")')
     sp = [((h(i, 31) - 0.5) * size * 0.9, (h(i, 32) - 0.5) * size * 0.9, 0.019) for i in range(48)]
-    ss = [(0.010 + 0.008 * h(i, 33),) * 2 + (0.007 + 0.006 * h(i, 34),) for i in range(48)]
-    o.append(f'_sj = revolve([(0,0),(0.9,0.2),(1.0,0.6),(0.5,0.95),(0,1.0)], segs=16) | smooth(angle=60) | {mat("soi", (0.780, 0.640, 0.440), 0.9)}')
+    ss = [(0.006 + 0.016 * h(i, 33), 0.005 + 0.010 * h(i, 35), 0.004 + 0.007 * h(i, 34)) for i in range(48)]
+    o.append(f'_sj = revolve([(0,0),(0.9,0.2),(1.0,0.6),(0.5,0.95),(0,1.0)], segs=16) | smooth(angle=60) | {mat("soi", (0.740, 0.600, 0.410), 0.9)}')
     o.append(f'soi = inst(_sj, at={lst(sp)}, scale={lst(ss)}, group="{g}")')
     hs = size / 2
     wet = f"{mat('bunuot', (0.420, 0.270, 0.176), 1.0)}"
