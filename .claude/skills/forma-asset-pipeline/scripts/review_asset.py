@@ -237,6 +237,10 @@ def run(cfg, out):
     model_ims = []
     for r in renders:
         try:
+            g_ = cfg.get("glb")
+            if g_ and os.path.exists(g_) and os.path.exists(r) and os.path.getmtime(r) < os.path.getmtime(g_):
+                rep.add("input", f"render {os.path.basename(r)}", "-", "newer than glb", NA, "render older than glb: re-render before reviewing")
+                continue                                  # stale render: never measure it (SKILL obligation 1)
             model_ims.append((r, load_rgb(r)))
         except Exception as e:  # noqa: BLE001
             rep.add("input", f"render {os.path.basename(r)}", "-", "required", NA, str(e))

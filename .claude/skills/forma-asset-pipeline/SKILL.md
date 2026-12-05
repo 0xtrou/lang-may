@@ -137,8 +137,9 @@ Exit code and verdict:
 - **0 PASS:** every check passed.
 - **1 FAIL:** at least one check failed.
 - **3 NOT ASSESSED:** at least one check could not run (missing glb, `size_m` or
-  colour classes, a class not found, or an LFS pointer instead of an image). The report names
-  each reason.
+  colour classes, a class not found, an LFS pointer instead of an image, or a render older than
+  the glb). The report names each reason. After a fresh checkout, file times can be out of order:
+  re-render, then review.
 
 FAIL outranks NOT ASSESSED, which outranks PASS. NOT ASSESSED is never sent as a pass: supply the
 input and run again.
