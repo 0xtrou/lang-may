@@ -203,9 +203,9 @@ def _cobbles(g, rows, L, seed0):
 STONE_TONES = [((0.788, 0.541, 0.306), "da1"), ((0.831, 0.604, 0.353), "da2"), ((0.725, 0.478, 0.267), "da3"), ((0.761, 0.510, 0.298), "da4")]
 CORE = (0.420, 0.255, 0.153)
 CROWN = (0.659, 0.416, 0.235)
-PEBBLE = "revolve([(0,0),(0.60,0.04),(0.90,0.14),(1.0,0.40),(0.95,0.70),(0.70,0.92),(0.30,0.99),(0,1.0)], segs=14) | smooth(angle=60)"
+PEBBLE = "revolve([(0,0),(0.60,0.04),(0.90,0.14),(1.0,0.40),(0.95,0.70),(0.70,0.92),(0.30,0.99),(0,1.0)], segs=9) | smooth(angle=60)"
 # 5 variants (length, height, depth) in metres, section 9
-DA_VAR = [(0.070, 0.040, 0.050), (0.080, 0.045, 0.055), (0.060, 0.038, 0.045), (0.090, 0.050, 0.060), (0.055, 0.036, 0.042)]
+DA_VAR = [(0.072, 0.030, 0.045), (0.080, 0.034, 0.050), (0.064, 0.028, 0.040), (0.090, 0.036, 0.056), (0.058, 0.026, 0.036)]
 
 
 def _da_protos(prefix, g):
@@ -235,7 +235,7 @@ def _row(x0, x1, y, z, seed, size=1.0, offset=0.0, rx=7.0):
         if x + l > x1:
             break
         stones.append((x + l / 2, y + (h(seed + i, 2) - 0.5) * 0.006, z + (h(seed + i, 3) - 0.5) * 0.006, l, hh, d, (h(seed + i, 4) - 0.5) * 16, rx + (h(seed + i, 5) - 0.5) * 10))
-        x += l + 0.004 + 0.002 * h(seed + i, 6)
+        x += l + 0.003 + 0.002 * h(seed + i, 6)
         i += 1
     return stones
 
@@ -251,50 +251,58 @@ def kit_da_rap(variants="01234"):
 
 
 def kit_bo_dat_thang(length=0.64):
-    """Straight dry-stone bund (section 9): dark rounded core, outer face of 2 staggered rows of flattened pebbles leaning in 7 deg,
-    inner row of smaller pebbles, soil crown, moss tufts over ~70% of the crown draping the top outer row. Runs along +x (centred),
-    outer face at -y, ground z=0, footprint 0.16 wide."""
+    """Straight dry-stone bund (section 9, lowered ~20%): dark core fully hidden by tight flattened pebbles (3 staggered outer rows leaning
+    in 7 deg, 2 inner rows ~70%, end stones closing the cross-section), soil crown, moss pad over ~70% of the crown with draping tufts.
+    Runs along +x (centred), outer face at -y, ground z=0, footprint 0.16 wide, height ~0.12."""
     g = "kit_bo_dat_thang"
     L = length
-    o = [f"# kit_bo_dat_thang: bo da rap {L} m: loi toi, 2 hang vien so le mat ngoai, 1 hang vien trong, noc dat, reu tham."]
-    o.append(f'loi = box({L}, 0.11, 0.13, z0=0) | bevel(vertical, 0.03, segs=3) | bevel(top_rim, 0.03, segs=3) | smooth(angle=60) | {mat("loi", CORE, 0.95)} | group("{g}")')
-    o.append(f'noc = box({L - 0.01}, 0.115, 0.040, z0=0.105) | bevel(vertical, 0.04, segs=3) | bevel(top_rim, 0.025, segs=3) | smooth(angle=60) | {mat("noc", CROWN, 0.95)} | group("{g}")')
+    o = [f"# kit_bo_dat_thang: bo da rap {L} m: vien det ep sat 3 hang ngoai so le, 2 hang trong, dong dau kin, noc dat phu reu."]
+    o.append(f'loi = box({L - 0.01}, 0.10, 0.100, z0=0) | bevel(vertical, 0.03, segs=3) | bevel(top_rim, 0.025, segs=3) | smooth(angle=60) | {mat("loi", CORE, 0.95)} | group("{g}")')
+    o.append(f'noc = box({L - 0.01}, 0.115, 0.035, z0=0.083) | bevel(vertical, 0.04, segs=3) | bevel(top_rim, 0.022, segs=3) | smooth(angle=60) | {mat("noc", CROWN, 0.95)} | group("{g}")')
     o += _da_protos("dr", g)
-    stones = _row(-L / 2 + 0.01, L / 2 - 0.01, -0.062, 0.000, 11) + _row(-L / 2 + 0.01, L / 2 - 0.01, -0.058, 0.044, 31, offset=0.035)
-    inner = _row(-L / 2 + 0.01, L / 2 - 0.01, 0.060, 0.000, 51, 0.7, rx=-7.0) + _row(-L / 2 + 0.01, L / 2 - 0.01, 0.057, 0.034, 71, 0.7, offset=0.025, rx=-7.0)
-    o += _da_insts("dr", g, stones + inner)
-    cs = [(-0.27, -0.025), (-0.15, -0.035), (0.00, -0.030), (0.13, -0.035), (0.25, -0.025)]
-    o += _fur("fur", g, cs, 0.140, 16, 51, 0.9)
+    out = _row(-L / 2 + 0.01, L / 2 - 0.01, -0.058, 0.000, 11) + _row(-L / 2 + 0.01, L / 2 - 0.01, -0.055, 0.034, 31, offset=0.035) + _row(-L / 2 + 0.01, L / 2 - 0.01, -0.052, 0.068, 41, offset=0.0)
+    inner = _row(-L / 2 + 0.01, L / 2 - 0.01, 0.056, 0.000, 51, 0.7, rx=-7.0) + _row(-L / 2 + 0.01, L / 2 - 0.01, 0.053, 0.030, 71, 0.7, offset=0.025, rx=-7.0)
+    ends = []
+    for sx_ in (-1, 1):
+        for k, z in enumerate((0.0, 0.034, 0.068)):
+            for yy in (-0.035, 0.0, 0.035):
+                ends.append((sx_ * (L / 2 - 0.014), yy, z, 0.050, 0.034, 0.040, 90 + (h(k * 3 + sx_ + 9, 4) - 0.5) * 10, 0.0))
+    o += _da_insts("dr", g, out + inner + ends)
+    o.append(f'pad = box({L * 0.70}, 0.075, 0.030, z0=0.108) | bevel(vertical, 0.03, segs=3) | bevel(top_rim, 0.018, segs=3) | smooth(angle=60) | {mat("pad", FUR_COL[2], 0.85)} | group("{g}")')
+    cs = [(-0.25, -0.030), (-0.12, -0.040), (0.00, -0.032), (0.12, -0.040), (0.25, -0.030)]
+    o += _fur("fur", g, cs, 0.118, 13, 51, 0.9)
     return "\n".join(o)
 
 
 def kit_bo_dat_goc():
-    """Rounded corner of the dry-stone bund: dark core + crown as a quarter disc (inner corner at the origin), two rows of pebbles
-    running along the outer arc, moss tufts; occupies x,y in [0,0.17]."""
+    """Rounded corner of the dry-stone bund: quarter-disc core + crown hidden by three rows of pebbles on the outer arc (radius matches the
+    straight module's outer stone face, ~0.135 from the inner corner), moss cap with draping tufts. Inner corner at the origin."""
     g = "kit_bo_dat_goc"
-    o = ["# kit_bo_dat_goc: goc bo da rap bo cung (goc trong o goc toa do)."]
-    quad = "box(0.20, 0.20, 0.3, z0=0, at=(0.10, 0.10, 0))"
-    o.append(f'_c = revolve([(0,0),(0.150,0),(0.162,0.03),(0.162,0.10),(0.150,0.125),(0,0.130)], segs=28) | intersect({quad})')
+    o = ["# kit_bo_dat_goc: goc bo da rap bo cung lien voi doan thang, 3 hang vien chay theo cung."]
+    quad = "box(0.16, 0.16, 0.3, z0=0, at=(0.08, 0.08, 0))"
+    o.append(f'_c = revolve([(0,0),(0.100,0),(0.108,0.03),(0.108,0.085),(0.100,0.100),(0,0.102)], segs=28) | intersect({quad})')
     o.append(f'loi = _c | smooth(angle=60) | {mat("loi", CORE, 0.95)} | group("{g}")')
-    o.append(f'_n = revolve([(0,0.105),(0.150,0.105),(0.160,0.118),(0.152,0.140),(0.130,0.146),(0,0.146)], segs=28) | intersect({quad})')
+    o.append(f'_n = revolve([(0,0.083),(0.108,0.083),(0.116,0.092),(0.112,0.112),(0.095,0.118),(0,0.118)], segs=28) | intersect({quad})')
     o.append(f'noc = _n | smooth(angle=60) | {mat("noc", CROWN, 0.95)} | group("{g}")')
     o += _da_protos("dr", g)
     stones = []
-    for row, (z, r, off, seed) in enumerate(((0.0, 0.170, 0.0, 91), (0.044, 0.166, 0.5, 111))):
-        a = math.radians(6)
+    for row, (z, r, off, seed) in enumerate(((0.0, 0.118, 0.0, 91), (0.034, 0.115, 0.5, 111), (0.068, 0.112, 0.0, 131))):
+        a_ = math.radians(3)
         i = 0
         while True:
             l, hh, d = DA_VAR[int(h(seed + i, 1) * 5) % 5]
+            l *= 0.8
             da = l / r
-            if a + da > math.radians(84):
+            if a_ + da > math.radians(87):
                 break
-            mid = a + da / 2 + (0.5 * da if off else 0) * 0
-            ang = a + da / 2 + off * 0.4 * da
-            stones.append((r * math.cos(ang), r * math.sin(ang), z, l, hh, d, math.degrees(ang) + 90 + (h(seed + i, 4) - 0.5) * 10, 7.0 + (h(seed + i, 5) - 0.5) * 8))
-            a += da + 0.004 / r
+            ang = a_ + da / 2 + off * 0.4 * da
+            stones.append((r * math.cos(ang), r * math.sin(ang), z, l, hh, d, math.degrees(ang) + 90 + (h(seed + i, 4) - 0.5) * 8, 7.0 + (h(seed + i, 5) - 0.5) * 6))
+            a_ += da + 0.003 / r
             i += 1
     o += _da_insts("dr", g, stones)
-    o += _fur("fur", g, [(0.08, 0.08), (0.12, 0.04)], 0.140, 16, 131, 0.9)
+    o.append(f'_m = revolve([(0,0.110),(0.090,0.110),(0.102,0.118),(0.098,0.130),(0.076,0.134),(0,0.134)], segs=28) | intersect({quad})')
+    o.append(f'pad = _m | smooth(angle=60) | {mat("pad", FUR_COL[2], 0.85)} | group("{g}")')
+    o += _fur("fur", g, [(0.055, 0.055), (0.095, 0.035), (0.035, 0.095)], 0.118, 14, 131, 0.8)
     return "\n".join(o)
 
 
@@ -364,15 +372,20 @@ def kit_bui_co():
 
 
 def kit_cay_la_to():
-    """Large-leaf plant: 5 broad rounded leaves on short stems (standalone)."""
+    """Small round-leaf plant: 4 broad oval leaves with a midrib vein on short stems, rounded tips (standalone, ~0.12 m)."""
     g = "kit_cay_la_to"
-    o = ["# kit_cay_la_to: cay la to (5 la rong tron)."]
+    o = ["# kit_cay_la_to: cay la tron ban to nho, 4 la bau duc co gan."]
     pos, rot, sc = [], [], []
-    for b in range(5):
-        a = 360 * (b + 0.3 * h(b, 15)) / 5
-        pos.append((0, 0, 0)); rot.append((28 + 22 * h(b, 16), 0, a)); sc.append(((0.9 + 0.3 * h(b, 17)),) * 3)
-    o.append(f'_lt = sweep([(0.040,0),(0.030,0.010),(0.012,0.014),(-0.012,0.014),(-0.030,0.010),(-0.040,0),(-0.030,-0.004),(0.030,-0.004)], bezier([(0,0,0),(0,0.012,0.045),(0,0.050,0.090),(0,0.110,0.100)], segs=6), scale_end=0.45) | smooth(angle=85) | {mat("lato", (0.46, 0.74, 0.24), 0.85)}')
-    o.append(f'lt = inst(_lt, at={lst(pos)}, rot={lst(rot)}, scale={lst(sc)}, group="{g}")')
+    for b in range(4):
+        a = 360 * (b + 0.35 * h(b, 15)) / 4
+        pos.append((0, 0, 0.022)); rot.append((-(40 + 14 * h(b, 16)), 0, a)); sc.append(((0.85 + 0.3 * h(b, 17)),) * 3)
+    # stems
+    o.append(f'_st = sweep([(0.004,0),(0,0.004),(-0.004,0),(0,-0.004)], bezier([(0,0,0),(0,0.002,0.015),(0,0.008,0.030),(0,0.016,0.040)], segs=2), scale_end=0.9) | smooth(angle=85) | {mat("cuong", (0.360, 0.560, 0.200), 0.85)}')
+    o.append(f'st = inst(_st, at={lst([(0, 0, 0)] * 4)}, rot={lst([(-(40 + 14 * h(b, 16)) * 0.0, 0, 360 * (b + 0.35 * h(b, 15)) / 4) for b in range(4)])}, group="{g}")')
+    # oval leaf with a V fold (vein): wide in the middle, round ends
+    path = "bezier([(0,0,0),(0,0.006,0.026),(0,0.026,0.052),(0,0.062,0.060)], segs=5)"
+    o.append(f'_lt1 = sweep([(0.012,0),(0,0.005),(-0.012,0),(0,0.002)], {path}, scale_end=2.4) | smooth(angle=85) | {mat("lato", (0.420, 0.690, 0.230), 0.85)}')
+    o.append(f'lt = inst(_lt1, at={lst([(p[0], p[1], 0.036) for p in pos])}, rot={lst(rot)}, scale={lst(sc)}, group="{g}")')
     return "\n".join(o)
 
 
