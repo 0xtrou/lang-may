@@ -20,7 +20,7 @@ GLOBAL_AMP = float(sys.argv[sys.argv.index('--amp') + 1]) if '--amp' in sys.argv
 PITCH = float(sys.argv[sys.argv.index('--pitch') + 1]) if '--pitch' in sys.argv else 24.0     # roof pitch in degrees (tile UV runs along the slope)
 AMP = GLOBAL_AMP
 # per-family amplitude, tuned so the window std of L (8x8 px) per review class lands within +-25% of the concept (see the r6 report)
-AMPS = {'plaster': 4.0, 'ngoi': 2.45, 'ngoim': 2.45, 'ridge': 0.4, 'brickm': 1.0, 'lip': 1.3, 'brick': 0.30, 'floor': 0.30, 'door': 2.7, 'doorrail': 2.7, 'doorpanel': 2.7, 'doorframe': 2.7, 'woodbeam': 0.9, 'wood': 0.9}
+AMPS = {'plaster': 4.0, 'ngoi': 2.8, 'ngoim': 2.8, 'ridge': 0.4, 'brickm': 1.0, 'lip': 1.3, 'brick': 0.30, 'floor': 0.30, 'door': 2.7, 'doorrail': 2.7, 'doorpanel': 2.7, 'doorframe': 2.7, 'woodbeam': 0.9, 'wood': 0.9}
 
 
 def fbm(n, octaves, seed, aniso=(1, 1)):
@@ -216,6 +216,16 @@ def main(src, dst):
             patch = plaster_patch(rgb.shape[0])[..., None]
             lime = srgb_to_lin(LIME_SRGB) * (1.0 + 0.5 * (rgb - rgb.mean()))
             lin = np.clip(np.array(fac[:3]) * rgb * (1 - patch) + lime * patch, 0, 1)
+            n_ = lin.shape[0]
+            rows = (np.arange(n_) / n_)[:, None] * np.ones((1, n_))
+            ragged = fbm(n_, 5, 41, aniso=(1.0, 0.5)) * 0.018 + fbm(n_, 7, 42) * 0.008
+            top_d = 0.606 + 0.115 + ragged                                   # damp band edge above the plinth (row = v, z grows with row)
+            damp = np.clip((top_d - rows) * 55.0, 0, 1) * (rows >= 0.600)    # hard ragged edge
+            soft = np.clip((top_d + 0.05 - rows) / 0.17, 0, 1) * (rows >= 0.600) * 0.35   # faint damp stain above the band
+            streak = np.clip(fbm(n_, 5, 43, aniso=(0.25, 1.0)) * 0.6 + 0.2, 0, 1)
+            moss = np.clip((0.606 + 0.055 * streak * 2.2 + ragged - rows) * 70.0, 0, 1) * (rows >= 0.600)
+            lin = lin * (1 - np.maximum(damp * 0.28, soft)[..., None] * np.array([0.25, 0.40, 0.65]))
+            lin = lin * (1 - moss[..., None]) + srgb_to_lin((0.42, 0.43, 0.14)) * moss[..., None] * (1.0 + 0.3 * (rgb - rgb.mean()))
             m_max = 1.0
         else:
             lin = np.clip(rgb / m_max, 0, 1)                                # linear multiplier / m_max

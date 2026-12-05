@@ -16,7 +16,7 @@ PZ = 0.095                  # plinth top
 ZW = PZ + float(os.environ.get('NHA_WALL', '0.60'))   # wall top
 TH = math.radians(float(os.environ.get('NHA_PITCH', '26')))     # roof pitch
 ZE = ZW + 0.010             # eave z
-FY, BY = -0.25, float(os.environ.get('NHA_BY', '0.45'))        # front / back wall outer planes (deeper house: the concept gable is ~17% of the object width)
+FY, BY = -0.25, float(os.environ.get('NHA_BY', '0.65'))        # front / back wall outer planes (deeper house: the concept gable is ~17% of the object width)
 PBK = BY + 0.05             # plinth back edge
 EXT = float(os.environ.get('NHA_EXT', '-0.10'))   # deeper terrace in front: the concept's floor + steps band below the doors is 0.40 of the object height (model r6: 0.28)
 PF = 0.46 + EXT             # plinth front distance from y = 0
@@ -148,7 +148,7 @@ for sgn, nm in ((-1, "wl"), (1, "wr")):
 # gables: triangle plaster between wall top and the roof surface
 rfz = lambda y: ZE + (y - YE) * math.tan(TH) if y <= YR else ZR - (y - YR) * math.tan(TH)
 gtop = lambda y, d: max(rfz(y) - d - PZ, ZW - PZ + 0.006)     # never below the wall top (a low pitch made the corner vertices cross)
-GOFF = 0.006      # gable plaster reaches 6 mm under the roof surface (deck bottom is 14 mm under it): no dark slot between gable and roof
+GOFF = -0.003      # gable plaster reaches 6 mm under the roof surface (deck bottom is 14 mm under it): no dark slot between gable and roof
 poly = [(YF2, ZW - PZ), (BY, ZW - PZ), (BY, gtop(BY, GOFF)), (YR, ZR - 0.012 - PZ), (YF2, gtop(YF2, GOFF))]
 ptxt = "[" + ",".join("(%.4f,%.4f)" % p for p in poly) + "]"
 for sgn, nm in ((-1, "gl"), (1, "gr")):
@@ -165,25 +165,31 @@ kk = 900
 def wbrick(p, rz):
     global kk
     v = int(h(kk, 11) * 3) % 3
-    wp[v].append(p); wr[v].append((0, 0, rz + (h(kk, 12) - 0.5) * 1.0)); wsc[v].append((1.0, 0.9, BH2 / BH)); kk += 1
+    wp[v].append(p); wr[v].append((0, 0, rz)); wsc[v].append((1.0, 1.0, BH2 / BH)); kk += 1
 
 
 for c in range(BC):
     z = PZ + (c + 0.5) * BH2
     off = 0.5 * (BL + 0.004) * (c % 2)
-    for yy0 in (FY - 0.0085, BY + 0.0085):
+    for yy0 in (FY + 0.0085, BY - 0.0085):
         for i in range(int(2 * XW / (BL + 0.004))):
             x = -XW + 0.5 * BL + i * (BL + 0.004) + off
             if x > XW - 0.5 * BL: continue
-            yy = (YF2 - 0.0085 if abs(x) > EBX else yy0) if yy0 < 0 else yy0
+            yy = (YF2 + 0.0085 if abs(x) > EBX else yy0) if yy0 < 0.2 else yy0
             if yy < 0 and any(abs(x - xc) < DW / 2 + 0.01 for xc in BAYX): continue
             if yy < 0 and any(abs(x - xc) < SDW / 2 + 0.01 for xc in SDX): continue
             wbrick((x, yy, z), 0)
-    for xx in (-XW - 0.0085, XW + 0.0085):
+    for xx in (-(XW - 0.0085), XW - 0.0085):
         for i in range(int((BY - YF2) / (BL + 0.004))):
             y = YF2 + 0.5 * BL + i * (BL + 0.004) + off
             if y > BY - 0.5 * BL: continue
             wbrick((xx, y, z), 90)
+HB = BC * BH2
+w(f'wmorl = box(0.004, {BY - FY - 0.02:.3f}, {HB:.4f}, z0={PZ}, at=({-XW - 0.002:.4f}, {(BY + FY) / 2:.4f}, 0)) | {mat("mortar", MORTAR, 0.95)} | group("{G}")')
+w(f'wmorr = box(0.004, {BY - FY - 0.02:.3f}, {HB:.4f}, z0={PZ}, at=({XW + 0.002:.4f}, {(BY + FY) / 2:.4f}, 0)) | {mat("mortar", MORTAR, 0.95)} | group("{G}")')
+w(f'wmorb = box({2 * XW - 0.02:.3f}, 0.004, {HB:.4f}, z0={PZ}, at=(0, {BY + 0.002:.4f}, 0)) | {mat("mortar", MORTAR, 0.95)} | group("{G}")')
+for k_, (xa_, xb_, yy_) in enumerate(((-XW, -EBX, YF2), (EBX, XW, YF2), (-EBX, BAYX[0] - DW / 2, FY), (BAYX[0] + DW / 2, BAYX[1] - DW / 2, FY), (BAYX[1] + DW / 2, BAYX[2] - DW / 2, FY), (BAYX[2] + DW / 2, EBX, FY))):
+    w(f'wmorf{k_} = box({xb_ - xa_ - 0.01:.3f}, 0.004, {HB:.4f}, z0={PZ}, at=({(xa_ + xb_) / 2:.4f}, {yy_ - 0.002:.4f}, 0)) | {mat("mortar", MORTAR, 0.95)} | group("{G}")')
 for v in range(3):
     w(f'_brkw{v} = box({BL}, {BD}, {BH}) | bevel(all, 0.0010, segs=3) | smooth(angle=65) | {mat("brick%d" % v, BRICK[v], 0.9)}')
     w(f'wbk{v} = inst(_brkw{v}, at={lst(wp[v])}, rot={lst(wr[v])}, scale={lst(wsc[v])}, group="{G}")')
@@ -276,10 +282,10 @@ def foot_run(tag, axis, fixed, a0, a1, face):
                 bx(f"{tag}c{i}", cw, 0.0200, hc, a + (h(i + 31, 86) - 0.5) * wd * 0.4, fixed + face * 0.0100, ZFOOT - 0.002, BRICK[i % 3], 0.9, 0.0008, cname=f"brick{i % 3}")
 
 
-foot_run("fl", 'y', -XW, FY + 0.01, BY - 0.01, -1)         # left gable wall
-foot_run("fr", 'y', XW, FY + 0.01, BY - 0.01, 1)           # right gable wall
+if os.environ.get('NHA_FOOTBOX') == '1': foot_run("fl", 'y', -XW, FY + 0.01, BY - 0.01, -1)         # left gable wall
+if os.environ.get('NHA_FOOTBOX') == '1': foot_run("fr", 'y', XW, FY + 0.01, BY - 0.01, 1)           # right gable wall
 for k, (xa, xb) in enumerate(((-EBX, BAYX[0] - DW / 2), (BAYX[0] + DW / 2, BAYX[1] - DW / 2), (BAYX[1] + DW / 2, BAYX[2] - DW / 2), (BAYX[2] + DW / 2, EBX))):
-    foot_run(f"ff{k}", 'x', FY, xa + 0.01, xb - 0.01, -1)       # piers between the doors
+    if os.environ.get('NHA_FOOTBOX') == '1': foot_run(f"ff{k}", 'x', FY, xa + 0.01, xb - 0.01, -1)       # piers between the doors
 for i, px in enumerate(PX):                                    # moss collar on the stone column bases
     thick = i in (1, 2)
     sb_ = 0.098 if thick else 0.074
@@ -292,7 +298,7 @@ for sgn, nm in ((-1, "rf"), (1, "rb")):
     yy0 = YE if sgn < 0 else (YR + (YR - YE))
     sl_y = (YE + YR) / 2 if sgn < 0 else YR + (YR - YE) / 2
     sl_z = (ZE + ZR) / 2
-    w(f'{nm}deck = box({2 * (XW + 0.05):.3f}, {SL + 0.02:.4f}, 0.014, z0=-0.014) | rot({math.degrees(TH) if sgn < 0 else -math.degrees(TH)}, 0, 0) | move(0, {sl_y:.4f}, {sl_z:.4f}) | {mat("deck", tuple(min(1.0, c * float(os.environ.get("NHA_DECK", "0.95"))) for c in (0.60, 0.30, 0.17)), 0.9)} | group("{G}")')
+    w(f'{nm}deck = box({2 * (XW + 0.11):.3f}, {SL + 0.02:.4f}, 0.014, z0=-0.014) | rot({math.degrees(TH) if sgn < 0 else -math.degrees(TH)}, 0, 0) | move(0, {sl_y:.4f}, {sl_z:.4f}) | {mat("deck", tuple(min(1.0, c * float(os.environ.get("NHA_DECK", "0.95"))) for c in (0.60, 0.30, 0.17)), 0.9)} | group("{G}")')
 
 # tiles: ONE proto from tile_lib (convex bulged body, rounded lower end, rolled lip as a tube), instanced for every tile
 import tile_lib as TL
@@ -307,7 +313,7 @@ for v in range(4):
 tp = [[[] for _ in range(4)] for _ in range(2)]; tr = [[[] for _ in range(4)] for _ in range(2)]; ts = [[[] for _ in range(4)] for _ in range(2)]
 tpm = [[[] for _ in range(4)] for _ in range(2)]; trm = [[[] for _ in range(4)] for _ in range(2)]; tsm = [[[] for _ in range(4)] for _ in range(2)]      # moss tiles (texture 'ngoim')
 tpn = [[[] for _ in range(4)] for _ in range(2)]; trn = [[[] for _ in range(4)] for _ in range(2)]; tsn = [[[] for _ in range(4)] for _ in range(2)]
-NR, NCOL = 14, int(2 * (XW + 0.05) / 0.07) + 2
+NR, NCOL = 14, int(2 * (XW + 0.11) / 0.07) + 2
 ROWP = 0.076        # concept: exposed length ~0.75 of the tile width
 mossc = []
 for sgn in (-1, 1):
@@ -315,7 +321,7 @@ for sgn in (-1, 1):
         for c in range(NCOL):
             if r % 2 == 0 and c >= NCOL - 1: continue                                  # even rows: 21 tiles, centred; odd rows: 22 tiles, centred
             cx = (c - (NCOL - 2) / 2) * CP if r % 2 == 0 else (c - (NCOL - 1) / 2) * CP
-            if abs(cx) > XW + 0.04: continue
+            if abs(cx) > XW + 0.10: continue
             v_ = float(os.environ.get("NHA_V0", "-0.012")) + r * ROWP + (h(r * 40 + c, 5) - 0.5) * 0.002
             if v_ > SL - float(os.environ.get("NHA_VMAX", "0.060")): continue
             if sgn < 0:
@@ -345,7 +351,7 @@ for si_, side in enumerate(("f", "b")):
 
 # ridge cap: half-round tiles with a raised lip, along the ridge
 w(f'_ridge = {K.hcyl(0.036, 0.120, "x", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.05, z0=0, at=(0, 0, 0))) | smooth(angle=65) | {mat("ridge4", TILE[1], 0.75)}')
-NRP = int(math.ceil(2 * (XW + 0.05) / 0.1155))
+NRP = int(math.ceil(2 * (XW + 0.11) / 0.1155))
 rp = [((i - (NRP - 1) / 2) * 0.1155, YR, ZR + 0.004) for i in range(NRP)]
 w(f'ridge = inst(_ridge, at={lst(rp)}, rot={lst([(0, 0, 0)] * len(rp))}, scale={lst([(1.0, 1.0, 1.0)] * len(rp))}, group="{G}")')
 w(f'_rlip = {K.hcyl(0.0385, 0.012, "x", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.06, z0=0, at=(0, 0, 0))) | smooth(angle=65) | {mat("ridge5", TILE[2], 0.75)}')
