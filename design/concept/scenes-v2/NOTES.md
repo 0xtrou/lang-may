@@ -33,3 +33,8 @@ Model ảnh: `codex/gpt-image-2.6-sunburst` qua Solo Engineer API (`gen.py`).
 Dựng lại: chạy `render.py storyboard_20s_part1.json`, lấy khung cuối làm `part1_last.jpg` (`ffmpeg -sseof -0.05 -i part1.mp4 -frames:v 1 part1_last.jpg`), chạy `render_map.py map_storyboard.json`, rồi ghép `part1.mp4` + `part2.mp4`.
 
 CH-ERA (self-checked, solo): `neighborhood_v2.png` không còn thỏ. Còn trâu thật gặm cỏ ngoài đồng, có thể lẫn với Sửu là cư dân; chờ quyết định về vật nuôi. So với material bible: NOT ASSESSED (chưa có file).
+
+## Sửa Sửu (2026-12-05, roadmap M1a)
+| File | Nguồn | Ghi chú |
+|---|---|---|
+| `upgraded_v2.png` | `edit` `upgraded.png` + prompt "ONLY CHANGE" (Sửu đứng hai chân, áo cánh nâu, quần sẫm, nón lá, liềm) | Giữ nguyên `upgraded.png` để so sánh. Sửu giờ đứng hai chân, mặc áo; bố cục 12 ô và công trình giữ nguyên. Ảnh vẫn chứa máy tuốt lúa đạp chân (NOT ASSESSED ở CH-ERA, chưa có nguồn): **chưa qua CH-ERA trên ảnh, chưa dùng trong demo hay artifact**. `sunset.png` và video v1/v2 vẫn dựng từ `upgraded.png` cũ (Sửu bốn chân) và chưa dựng lại. |
