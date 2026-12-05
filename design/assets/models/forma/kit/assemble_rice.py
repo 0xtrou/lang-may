@@ -266,7 +266,7 @@ for j, y in enumerate(rows):
         else:
             # lv3 = ripe field: 4-6 slender hook-shaped ears per clump, in the base group so the green frame is golden too
             for e in range(5 + int(h(k, 33) * 2)):
-                w(xf_text(K.kit_bong_lua_chin(GRAIN_GOLD, 1.6, 0, 0.85, True, 0.32, 10), f"ear{k}_{e}", x + (h(k * 3 + e, 41) - 0.5) * 0.04, y + (h(k * 3 + e, 42) - 0.5) * 0.04, 0.140 + 0.185 + 0.03 * h(k * 7 + e, 43), 360 * h(k * 7 + e, 31), G))
+                w(xf_text(K.kit_bong_lua_chin(GRAIN_GOLD, 1.2, 0, 1.0, True, 0.32, 18), f"ear{k}_{e}", x + (h(k * 3 + e, 41) - 0.5) * 0.04, y + (h(k * 3 + e, 42) - 0.5) * 0.04, 0.140 + 0.150 + 0.03 * h(k * 7 + e, 43), 360 * h(k * 7 + e, 31), G))
         k += 1
 
 if LV == 2:

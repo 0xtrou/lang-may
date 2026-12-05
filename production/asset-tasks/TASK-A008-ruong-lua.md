@@ -249,3 +249,5 @@ lv2 vượt mức 200k khoảng 12k; lv3 trong mức 230k. Nước mương lv2 d
 **r6 lv3 (2026-12-05, D-025):** kit_bong_lua_chin v2 (hạt thoi 9 điểm, cuống tròn 8 cạnh cong 16 đoạn, 4 hàng quanh cuống) và lá 8 điểm x 16 đoạn; lv3 1.634.882 tam giác (gồm bù nhìn Tripo 145.510), IoU 0,863. Cao/rộng 0,694 vs 0,907 vẫn FAIL, rice dE 13,7 FAIL. File `struct_ruonglua_lv3_v3.glb`, review `design/assets/models/forma/review/struct_ruonglua_lv3/r6/`.
 
 **lv1 dựng lại cho D-025 (2026-12-05):** 504.828 tam giác bằng cách làm mượt lá (tiết diện 8 điểm, 12 đoạn mỗi phần màu), giữ nguyên bố cục, màu, tỉ lệ của bản đã duyệt #32. review_asset lv1: PASS toàn bộ, IoU 0,924. File `struct_ruonglua_lv1_v3.forma/.glb`, review `design/assets/models/forma/review/struct_ruonglua_lv1/r1/`.
+
+**r7 lv3 (2026-12-05):** bông chụm vòng cung ngắn (cuống ngắn, hạt phủ 62% đoạn cong, 18 trạm, hạt x1,2), lv3 2.855.490 tam giác (rất cao so với sàn 500k, cần LOD runtime). rice dE 8,2 PASS, IoU 0,870. Còn FAIL: cao/rộng, chưa có nhánh phụ ở gốc bông, lá chưa thêm cong ngoài/xoắn.
