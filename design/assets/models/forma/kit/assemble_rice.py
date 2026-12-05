@@ -282,7 +282,7 @@ for v_, pl_ in CL.items():
 if LV == 2:
     # L-shaped irrigation channel OUTSIDE the wall (right + front), width 0.10, with a low mossy outer bank (~1/2 wall height)
     X0 = -0.30
-    SOIL2 = (0.78, 0.58, 0.40)
+    SOIL2 = (0.76, 0.64, 0.50)
     w(f'soilbody = box({0.67 - X0:.3f}, 0.17, 0.05, z0=0, at=({(X0 + 0.67) / 2:.3f}, -0.585, 0)) | bevel(all, 0.020, segs=6) | smooth(angle=60) | {mat("dat_s", SOIL2, 0.95)} | group("{GB}")')
     w(f'soilbody2 = box(0.17, 1.17, 0.05, z0=0, at=(0.585, -0.085, 0)) | bevel(all, 0.020, segs=6) | smooth(angle=60) | {mat("dat_s", SOIL2, 0.95)} | group("{GB}")')
     for nm_, bx, by, sx_, sy_ in (("lf", (X0 + 0.60) / 2, -0.55, 0.60 - X0, 0.10), ("lr", 0.55, -0.05, 0.10, 1.10)):
@@ -293,9 +293,9 @@ if LV == 2:
         return "[" + ",".join("(%.4f,%.4f)" % (r_ * _m.cos(_m.pi * (1 - t / 8)), hgt * _m.sin(_m.pi * (1 - t / 8))) for t in range(9)) + "]"
     for nm_, ax, bx, by, ln_ in (("bf", "x", (X0 + 0.67) / 2, -0.640, 0.67 - X0), ("br", "y", 0.640, -0.085, 1.17)):
         rot_ = "rot(0, 0, 0)" if ax == "x" else "rot(0, 0, 90)"
-        w(f'{nm_} = extrude2d({_semi(0.040, 0.075)} + [(0.0,0.0)], 0, {ln_:.3f}) | rot(90, 0, 0) | rot(0, 0, 0) | move(0, 0, 0) | smooth(angle=70) | {mat("dat_b", (0.74, 0.55, 0.36), 0.95)} | group("{GB}")') if False else None
+        w(f'{nm_} = extrude2d({_semi(0.040, 0.075)} + [(0.0,0.0)], 0, {ln_:.3f}) | rot(90, 0, 0) | rot(0, 0, 0) | move(0, 0, 0) | smooth(angle=70) | {mat("dat_b", (0.76, 0.64, 0.49), 0.95)} | group("{GB}")') if False else None
         pr = "[(%.4f,%.4f)]" % (0, 0)
-        w(f'{nm_} = box({ln_:.3f}, 0.080, 0.075, z0=0.050, at=(0, 0, 0)) | bevel(all, 0.034, segs=10) | smooth(angle=50) | {rot_} | move({bx:.3f}, {by:.3f}, 0) | {mat("dat_b", (0.74, 0.55, 0.36), 0.95)} | group("{GB}")')
+        w(f'{nm_} = box({ln_:.3f}, 0.080, 0.075, z0=0.050, at=(0, 0, 0)) | bevel(all, 0.034, segs=10) | smooth(angle=50) | {rot_} | move({bx:.3f}, {by:.3f}, 0) | {mat("dat_b", (0.76, 0.64, 0.49), 0.95)} | group("{GB}")')
     bc = []
     for i in range(70 if False else 46):
         t = i / 45
