@@ -5,12 +5,12 @@
   "renders": [
     "full.png"
   ],
-  "glb": "../../struct_nhabagian_lv1_v10.glb",
+  "glb": "../../struct_nhabagian_lv1_v11.glb",
   "tri_min": 500000,
   "size_m": [
-    2.033,
-    1.0668,
-    2.7131
+    1.8883,
+    1.0905,
+    2.6432
   ],
   "size_tol_pct": 10,
   "silhouette_iou_min": 0.8,

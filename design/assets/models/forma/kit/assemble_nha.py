@@ -18,13 +18,13 @@ TH = math.radians(float(os.environ.get('NHA_PITCH', '26')))     # roof pitch
 ZE = ZW + 0.010             # eave z
 FY, BY = -0.25, float(os.environ.get('NHA_BY', '0.45'))        # front / back wall outer planes (deeper house: the concept gable is ~17% of the object width)
 PBK = BY + 0.05             # plinth back edge
-EXT = float(os.environ.get('NHA_EXT', '0.07'))   # deeper terrace in front: the concept's floor + steps band below the doors is 0.40 of the object height (model r6: 0.28)
+EXT = float(os.environ.get('NHA_EXT', '-0.10'))   # deeper terrace in front: the concept's floor + steps band below the doors is 0.40 of the object height (model r6: 0.28)
 PF = 0.46 + EXT             # plinth front distance from y = 0
-YE = float(os.environ.get('NHA_YE', '-0.34'))   # front eave y (a short overhang keeps the facade out of the eave shadow)
+YE = float(os.environ.get('NHA_YE', '-0.40'))   # front eave y (a short overhang keeps the facade out of the eave shadow)
 YR = (YE + BY + 0.10) / 2   # ridge y (back eave 0.10 beyond the back wall)
 ZR = ZE + (YR - YE) * math.tan(TH)
 XW = 0.77                   # outer wall x
-EBX, YF2 = 0.55, -0.34      # end bays (single doors) are enclosed rooms whose front wall sits on the porch column line (concept crop)
+EBX, YF2 = 0.55, -0.32      # end bays (single doors) are enclosed rooms whose front wall sits on the porch column line (concept crop)
 
 PLASTER = (0.90, 0.68, 0.28)        # concept lit plaster #F0B54A (probe: front chai #F9B84B median, gable shade #CB9145)
 PLASTER_L = (0.96, 0.82, 0.50)      # soft pale-lime patches, only slightly lighter than the wall (concept patches are low contrast; #F4E4C4 is their brightest core)
@@ -32,7 +32,7 @@ PLASTER_D = (0.86, 0.62, 0.26)
 BRICK = [(0.70, 0.405, 0.264), (0.64, 0.365, 0.235), (0.75, 0.445, 0.29)]   # concept plinth #CB794E median (probe)
 MORTAR = (0.77, 0.54, 0.41)
 TILE = [(0.60, 0.29, 0.155), (0.58, 0.28, 0.15), (0.62, 0.31, 0.165), (0.56, 0.27, 0.145)]   # concept roof #CF6234 median (probe); small tone spread
-WOOD = (0.69, 0.38, 0.18)            # pillars: concept #B1612D (probe)
+WOOD = (0.62, 0.355, 0.19)            # pillars: concept #B1612D (probe)
 WOOD_D = (0.50, 0.32, 0.19)
 DOOR = (0.50, 0.30, 0.165)           # door leaves: concept #6B3B22 median is lit wood; raised so the eave shadow does not turn them black
 DOOR_D = (0.44, 0.26, 0.14)          # doors: concept #6B3B22 (probe)
@@ -109,7 +109,7 @@ w(f'stfr = inst(_brks, at={lst(sp)}, rot={lst(sr)}, scale={lst(ss)}, group="{G}"
 
 # terrace floor: square tiles in 4 rows from the front wall to the nosing (no bare strip under the doors)
 tp, tr, ts, tv = [[] for _ in range(4)], [[] for _ in range(4)], [[] for _ in range(4)], 0
-NROW = 4
+NROW = 2
 PITCH_T = (PF - 0.25 + 0.0025) / NROW
 TL = PITCH_T - 0.004
 nx = int(1.58 / (TL + 0.004))
@@ -221,12 +221,12 @@ for i, xc in enumerate(SDX):
 
 # ------------------------------------------------------------------ pillars on stone feet, eave beam, corbels
 PX = (-0.53, -0.1833, 0.1833, 0.53)
-PYF = -0.34
+PYF = -0.32
 beam_z = ZW - 0.030
 for i, px in enumerate(PX):
     thick = i in (1, 2)
     r0, r1 = (0.0265, 0.0235) if thick else (0.0195, 0.0175)
-    sb, hb = (0.066, 0.034) if thick else (0.050, 0.028)
+    sb, hb = (0.098, 0.058) if thick else (0.074, 0.045)
     w(f'pbase{i} = box({sb}, {sb}, {hb}, z0={PZ}, at=({px}, {PYF}, 0)) | bevel(all, 0.004, segs=3) | smooth(angle=65) | {mat("stone", STONE, 0.95)} | group("{G}")')
     z0 = PZ + hb
     prof = [(0, 0), (r0 * 1.05, 0), (r0 * 1.04, 0.004), (r0, 0.012), (r1 * 1.02, beam_z - z0 - 0.020), (r1 * 1.12, beam_z - z0 - 0.012), (r1 * 1.12, beam_z - z0 - 0.006), (0, beam_z - z0 - 0.006)]
