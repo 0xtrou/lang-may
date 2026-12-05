@@ -48,7 +48,7 @@ holding its placeholder is incomplete; a later run fills only those.
 
 ## 3. Shape Language
 
-- **Cư dân con giáp** (MB §2 Cư dân, Vật nuôi `owner`; §1 nguyên tắc 3): khối đứng dọc hình quả lê, đầu to (đầu : thân ~1 : 1,5), hai chân, luôn mặc áo cánh, quần sẫm (MB §2 Trang phục: dân làng). Mỗi con một nét đầu riêng: Mão tai tam giác nhọn; Mùi sừng cong ra sau, chòm râu; Sửu sừng lưỡi liềm rộng và nón lá (MB §5 Lá nón).
+- **Cư dân con giáp** (MB §2 Cư dân, Vật nuôi `owner`; §1 nguyên tắc 3): khối đứng dọc hình quả lê, đầu to (đầu : thân ~1 : 1,5), hai chân, luôn mặc áo, quần sẫm (MB §2 Trang phục: dân làng): áo cánh cho Sửu, Hợi và phần lớn cư dân; **sơ mi cộc tay cho Thân và Tuất** (D-014). Mỗi con một nét đầu riêng: Mão tai tam giác nhọn; Mùi sừng cong ra sau, chòm râu; Sửu sừng lưỡi liềm rộng và nón lá (MB §5 Lá nón).
 - **Vật nuôi:** khối nằm ngang, bốn chân, không áo, màu da lông tự nhiên, bão hoà thấp hơn cư dân. Trâu cày khác cư dân Sửu ở ba điểm: ngang/dọc, áo, nón.
 - **Đọc được trên điện thoại:** cư dân cao ≥ 40 px ở zoom mặc định *(provisional)*. Phép thử: bóng dáng tô đen ở 64 px vẫn đoán đúng con nào. Áo là mảng màu sạch duy nhất trên người.
 - **Môi trường** (§1 nguyên tắc 1): giữ hình thức thật, chỉ bo cạnh và phóng tỉ lệ. Nhà ba gian mái thấp, viên ngói to đếm được (MB §2 Kiến trúc: nhà; MB §5 Ngói ta). Đình đầu đao cong vừa (MB §2 Kiến trúc: đình). Cấm mái cong vút, mái tôn, nhà ống (MB §3).
@@ -101,12 +101,12 @@ holding its placeholder is incomplete; a later run fills only those.
 
 ## 5. Character Design Direction
 
-- **Nhân vật người chơi** (`owner` 2026-12-05): **một nhân vật chính chung, cố định** cho mọi người chơi; 12 con giáp là NPC. Người chơi khác nhau ở bảng tên, quần áo, phụ kiện. Nhân vật chính là **người**, dáng chibi ấm, 3D theo phong cách game (`owner` 2026-12-05, xem story bible §1).
+- **Nhân vật người chơi** (`owner` 2026-12-05, D-014): **người chơi chọn nam hoặc nữ, cả hai khoảng 18 tuổi**, chung một bộ xương và animation; 12 con giáp là NPC. Người chơi khác nhau ở giới, bảng tên, quần áo, phụ kiện. Nhân vật chính là **người**, dáng chibi ấm, 3D theo phong cách game (`owner` 2026-12-05, xem story bible §1).
 - **Phân biệt ở một cái nhìn:**
   - Người chơi: đi tự do, thẻ tên nâu gỗ chữ trắng ngà (§4).
   - Con giáp NPC: không bảng tên; gắn với ô, nhà hoặc điểm chung (đình, chợ); lặp động tác nghề đọc được từ bóng dáng (cày, cào thóc, đạp máy tuốt).
   - Vật nuôi: bốn chân, không áo, bão hoà thấp (§3; MB §2 Vật nuôi `owner`).
-- **Trang phục** (MB §2 Trang phục: dân làng; MB §3): áo cánh, quần sẫm, nón lá, dép nhựa. Áo tứ thân, khăn mỏ quạ chỉ ngày hội. Không áo bà ba, không áo dài khi làm việc. Chưa vẽ công an xã cho tới khi MB §8 câu 1 được chốt.
+- **Trang phục** (MB §2 Trang phục: dân làng; MB §3): áo cánh, quần sẫm, nón lá, dép nhựa; Thân và Tuất mặc **sơ mi cộc tay** cổ bẻ, khuy thường (D-014; sơ mi 1993–97: `[unsourced]`). Áo tứ thân, khăn mỏ quạ chỉ ngày hội. Không áo bà ba, không áo dài khi làm việc. Chưa vẽ công an xã cho tới khi MB §8 câu 1 được chốt.
 - **Màu áo:** nâu non, trắng ngà, chàm sẫm, xanh cốm nhạt [unsourced: màu áo cánh 199x]. Không trùng đỏ gạch, vàng thóc, nâu gỗ của thẻ tên, để nhân vật nổi trên nền mức bão hoà trung bình (§3 Chính và phụ).
 - **Biểu cảm, tư thế:** mắt chấm, miệng đơn giản; 3 biểu cảm cơ bản (vui, ngạc nhiên, ngái ngủ). Tư thế phóng đại, co giãn kiểu đồ chơi. Mọi động tác nghề phải đọc được khi tô đen bóng dáng.
 - **LOD theo camera:**

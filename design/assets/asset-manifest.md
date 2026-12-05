@@ -6,7 +6,7 @@
 
 | Total | Needed | In Progress | Done | Approved |
 |-------|--------|-------------|------|----------|
-| 57 | 57 | 0 | 0 | 0 |
+| 58 | 58 | 0 | 0 | 0 |
 
 (Quy ước đặt tên theo art bible §8 (chữ thường không dấu), không theo mục Naming Conventions của `technical-preferences.md` (dành cho code).)
 
@@ -56,13 +56,14 @@
 ### character: nhân vật, NPC, vật nuôi
 | Asset ID | Name | Category | Status | Naming | Spec File |
 |----------|------|----------|--------|--------|-----------|
-| ASSET-032 | Nhân vật chibi chung (người chơi) | char | Needed | `char_nguoichoi` | design/assets/specs/m1a-nhan-vat-assets.md |
+| ASSET-032 | Nhân vật chibi người chơi: nam (~18 tuổi) | char | Needed | `char_nguoichoi_nam` | design/assets/specs/m1a-nhan-vat-assets.md |
 | ASSET-033 | Sửu (trâu), cư dân | npc | Needed | `npc_suu` | design/assets/specs/m1a-nhan-vat-assets.md |
 | ASSET-034 | Thân (khỉ), cư dân | npc | Needed | `npc_than` | design/assets/specs/m1a-nhan-vat-assets.md |
 | ASSET-035 | Hợi (lợn), cư dân | npc | Needed | `npc_hoi` | design/assets/specs/m1a-nhan-vat-assets.md |
 | ASSET-036 | Tuất (chó), cư dân | npc | Needed | `npc_tuat` | design/assets/specs/m1a-nhan-vat-assets.md |
 | ASSET-037 | Gà mái (vật nuôi) | pet | Needed | `pet_ga` | design/assets/specs/m1a-nhan-vat-assets.md |
 | ASSET-038 | Cá (vật nuôi trong ao) | pet | Needed | `pet_ca` | design/assets/specs/m1a-nhan-vat-assets.md |
+| ASSET-058 | Nhân vật chibi người chơi: nữ (~18 tuổi) | char | Needed | `char_nguoichoi_nu` | design/assets/specs/m1a-nhan-vat-assets.md |
 
 ### system: tien-va-exp + the-chon-1-trong-3 (UI)
 | Asset ID | Name | Category | Status | Naming | Spec File |

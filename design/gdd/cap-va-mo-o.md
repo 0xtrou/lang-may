@@ -100,6 +100,7 @@ Exp/s cần của người chơi hoạt động: `r_exp(n) = exp_to_next(n) / (6
 
 ## Dependencies
 - **Phụ thuộc vào:** #8 (exp/`tien`), #2 (12 ô), #3 (`unlock_cap`, `cost_tien[lv]`).
+- **Được #2b dùng:** `cap` là cổng cấp nhà (`nang-cap-nha.md` F2).
 - **Được dùng bởi:** #12 (cap, ô trống), #14 (NPC bước vào), #25 (E0 nhịp 2), #29 (HUD), #33 (sự kiện), #13/#31 (màn vắng mặt hiện cấp vừa lên).
 - Phải khớp hai chiều với `tien-va-exp.md`, `san-xuat-idle.md`, `danh-muc-cong-trinh.md`, `the-chon-1-trong-3.md`.
 

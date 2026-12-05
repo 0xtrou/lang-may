@@ -1,13 +1,13 @@
 # Nâng cấp nhà ba gian (System #2b)
 
-> **Status**: In Design (viết 2026-12-05 theo D-013; chưa qua `/design-review`)
+> **Status**: Approved (viết theo D-013, D-014; `/design-review` 2026-12-05: APPROVED kèm concerns, xem design/reviews/nang-cap-nha-review.md)
 > **Author**: systems-designer (agent) — chờ chủ dự án duyệt
 > **Last Updated**: 2026-12-05
 > **Nguồn**: D-013 (nhà ba gian nâng 3 cấp trong M1); `design/concept/layout-plan.md` ("Nhà chính nâng cấp tại chỗ, giữ nguyên nền"); `lo-nha-va-o-dat.md` quy tắc 2; `design/art/art-bible.md` §3, §6; `design/material/material-bible.md` §2–§3; ADR-0003 (bảng tài sản: nhà lv1/lv2/lv3)
 
 ## Summary
 
-Nhà ba gian của người chơi có 3 cấp (`house_lv` 1–3). Cấp 1 có sẵn từ đầu. Cấp 2 và 3 mua bằng `tien` khi đủ cấp người chơi (`cap`); nhà đổi hình tại chỗ trên cùng nền, cùng trục, cùng 15 điểm đặt trang trí, không đổi layout lô. Ở M1 nhà **không sản xuất** `tien` hay `exp`: nó là chỗ tiêu `tien` và là bằng chứng nhìn thấy được của "nhà mình mỗi ngày một đẹp thêm".
+Nhà ba gian của người chơi có 3 cấp (`house_lv` 1–3). Cấp 1 có sẵn từ đầu. Cấp 2 và 3 mua bằng `tien` khi đủ cấp người chơi (`cap`); nhà đổi hình tại chỗ trên cùng nền, cùng trục, cùng 15 điểm đặt trang trí, không đổi layout lô. Ở M1 nhà **không sản xuất** `tien` hay `exp`: nó là chỗ tiêu `tien`, là bằng chứng nhìn thấy được của "nhà mình mỗi ngày một đẹp thêm", và mỗi cấp **mở thêm điểm đặt trang trí** ở hiên và trong nhà (D-014).
 
 > **Quick reference** — Layer: Feature · Priority: MVP (M1) · Key deps: Lô nhà (#2), Tiền và exp (#8), Cấp và mở ô (#10); được #14 NPC, #25 Onboarding, #29 HUD, #33 Analytics dùng
 
@@ -20,11 +20,20 @@ Brief hứa "nhà mình mỗi ngày một đẹp thêm"; lô có 12 ô cho công
 ### Core Rules
 
 1. **Một nhà mỗi lô, 3 cấp.** Trạng thái lưu: `house_lv` ∈ {1, 2, 3}, mặc định 1. Không có cấp 4 ở M1.
-2. **Nâng tại chỗ:** nền (footprint), trục, cửa chính, đường vào hiên và 15 điểm đặt (`sk_hien_1..3`, `sk_nha_1..4` và các điểm sân, lối) không đổi vị trí ở mọi cấp. Mô hình mới thay mô hình cũ trong cùng chân nhà.
+2. **Nâng tại chỗ:** nền (footprint), trục, cửa chính, đường vào hiên và toạ độ 15 điểm đặt (`sk_hien_1..3`, `sk_nha_1..4` và các điểm sân, lối) không đổi ở mọi cấp. Mô hình mới thay mô hình cũ trong cùng chân nhà. Cấp nhà chỉ quyết **điểm nào dùng được**, không bao giờ thêm hay dời điểm.
 3. **Điều kiện nâng lên cấp n (n = 2, 3):** `cap` ≥ `house_cap[n]` **và** `tien` ≥ `house_cost[n]`. Giá và cổng ở Formulas. Nâng theo thứ tự: không nhảy cấp.
 4. **Đường mua duy nhất là `tien` trực tiếp** (D-013: thẻ miễn phí, mua trực tiếp bằng `tien` cũng có; nhà không nằm trong kho thẻ của #12). Không thẻ nâng nhà ở M1.
 5. **Chi tiêu nguyên tử** (cùng luật `tien-va-exp.md` quy tắc 4): đủ `tien` thì trừ và đổi `house_lv` trong cùng một lần ghi; không đủ thì nút xám, hiện còn thiếu bao nhiêu `tien` hoặc cấp nào, không phạt, không chặn.
-6. **Nhà không sản xuất, không đổi sản lượng, không đổi giá, không đổi exp** của công trình nào ở M1. Thay đổi này là thay đổi cân bằng và phải qua `san-xuat-idle.md`.
+6. **Nhà không sản xuất, không đổi sản lượng, không đổi giá, không đổi exp** của công trình nào ở M1 (D-014: chỉ mở điểm đặt). Thay đổi này là thay đổi cân bằng và phải qua `san-xuat-idle.md`.
+6b. **Điểm đặt mở theo cấp nhà (D-014, *(guessed — tuning)*):**
+
+| Cấp nhà | Điểm mở thêm | Tổng dùng được |
+|---|---|---|
+| 1 | `sk_hien_1`, `sk_nha_1`, `sk_nha_2`, `sk_san_1..4`, `sk_loi_1..4` | 11 |
+| 2 | `sk_hien_2`, `sk_nha_3` (hiên, gian nhà) | 13 |
+| 3 | `sk_hien_3`, `sk_nha_4` | 15 |
+
+   Mốc 11/13/15 giữ tổng 15 điểm cố định của `lo-nha-va-o-dat.md` (id và toạ độ bất biến); điểm đã mở không bao giờ đóng lại; vật đã lắp không bao giờ rời. Mô hình nhà mọi cấp phải có sẵn chỗ cho cả 15 toạ độ (điểm chưa mở không hiện dấu). Cửa hàng #22 (M2) là nơi bán vật để lắp; M1 chưa có vật nên chỉ là dữ liệu và dòng trên hộp thông tin ("Cấp 2 mở thêm 2 chỗ đặt đồ").
 7. **Mỗi cấp đổi bóng dáng mái và hiên** (art bible §1 nguyên tắc 2, §3: nâng cấp phải đổi bóng dáng, không chỉ thêm chi tiết). Đúng thời 1993–97 Bắc Bộ (MB §2, §3):
 
 | Cấp | Mô hình (`env_nhabagian_vang_lvN`) | Thay đổi nhìn thấy | Căn cứ thời đại |
@@ -50,10 +59,11 @@ Không có chuyển ngược (không hạ cấp, không dỡ nhà).
 
 ### Interactions with Other Systems
 
-- **#2 Lô nhà:** nhà là phần cố định, không phải ô; nâng không đổi `state` của 12 ô hay 15 điểm đặt. `lo-nha-va-o-dat.md` quy tắc 2 trỏ về đây.
+- **#2 Lô nhà:** nhà là phần cố định, không phải ô; nâng không đổi `state` của 12 ô hay toạ độ 15 điểm đặt; #2 giữ `unlock_house_lv` của từng điểm. `lo-nha-va-o-dat.md` quy tắc 2 và 9 trỏ về đây.
 - **#8 Tiền và exp:** `TrySpend(tien)` cho `house_cost`; nhà không gọi `Credit`.
 - **#10 Cấp và mở ô:** nguồn của `cap`; `house_cap` nằm ở đây, #10 không giữ.
 - **#12 Thẻ:** không liên quan (nhà không phải thẻ; nâng nhà không tạo hay tiêu thẻ).
+- **#22 Cửa hàng (M2):** chỉ lắp được vào điểm đã mở theo `house_lv`; hiện số điểm còn khoá và cấp nhà cần.
 - **#14 NPC:** hoạt cảnh chúc mừng (tuỳ chọn); NPC chỉ trang trí, không đổi số.
 - **#25 Onboarding:** E0 không đòi nâng nhà (cấp 7 sớm nhất); E0 có thể chỉ ngôi nhà lv1.
 - **#29 HUD, #33 Analytics:** biển "Nâng nhà"; sự kiện `house_upgraded(lv)` (tham số do #33 quyết).
@@ -94,7 +104,7 @@ Nhà thêm 4.200 `tien` vào hố tiêu (13.069 → 17.269 với mỗi công tr�
 - **Đã lv3:** không có nút nâng, hộp thông tin hiện "Đã đủ cấp" (giọng ấm, không chê).
 - **Lô cũ thiếu `house_lv` trong lưu:** đọc là 1; không bao giờ giảm cấp đã lưu.
 - **Danh mục đổi `house_cost` hoặc `house_cap` ở bản sau:** cấp đã mua giữ nguyên, không hoàn, không thu thêm.
-- **Điểm đặt đã có vật:** nâng nhà không làm vật rời điểm đặt (vị trí 15 điểm không đổi); vật cũ vẫn đúng chỗ trên mô hình mới. Mô hình mới phải khớp toạ độ điểm đặt của mô hình cũ (kiểm bằng script import).
+- **Điểm đặt đã có vật:** nâng nhà không làm vật rời điểm đặt (vị trí 15 điểm không đổi); vật cũ vẫn đúng chỗ trên mô hình mới. Điểm đã mở không bao giờ đóng lại, kể cả khi bản sau đổi `unlock_house_lv`. Mô hình mới phải khớp toạ độ điểm đặt của mô hình cũ (kiểm bằng script import).
 - **Khách đang thăm (M2) lúc chủ nâng:** khách thấy mô hình mới ở khung hình kế tiếp; hoạt cảnh chỉ chiếu cho chủ, khách không bị làm tối màn hình (ánh sáng xóm là của chung, art bible §2).
 - **Hiệu năng:** đổi mô hình nhà là một lần đổi mesh trong một khung hình; LOD và vật liệu theo ADR-0003; không dựng lại mesh cả lô.
 
@@ -106,6 +116,7 @@ Nhà thêm 4.200 `tien` vào hố tiêu (13.069 → 17.269 với mỗi công tr�
 | #8 Tiền và exp (`tien-va-exp.md`) | #2b phụ thuộc | `TrySpend`; #8 đã ghi nhà là một hố tiêu |
 | #10 Cấp và mở ô (`cap-va-mo-o.md`) | #2b phụ thuộc | nguồn `cap`; #10 ghi nhà là hố tiêu song song |
 | #3 Danh mục, #12 Thẻ | không phụ thuộc | nhà không nằm trong danh mục công trình hay kho thẻ |
+| #22 Cửa hàng (M2) | họ phụ thuộc | điểm đặt mở theo cấp nhà |
 | #14 NPC, #25 Onboarding, #29 HUD, #33 Analytics | họ phụ thuộc | hoạt cảnh, biển nâng nhà, sự kiện `house_upgraded` (chưa có GDD) |
 
 ## Acceptance Criteria
@@ -119,14 +130,15 @@ Nhà thêm 4.200 `tien` vào hố tiêu (13.069 → 17.269 với mỗi công tr�
 7. **Given** tắt app lúc đang nâng, **when** mở lại, **then** `tien` và `house_lv` nhất quán (cả hai áp dụng hoặc cả hai không).
 8. **Given** bất kỳ `house_lv`, **when** so vị trí 12 ô và 15 điểm đặt, **then** giống hệt lv1 (script so sánh toạ độ mô hình lv1/lv2/lv3 và dữ liệu lô).
 9. **Given** `sk_hien_1` có vật và nhà lên lv2, **then** vật vẫn ở `sk_hien_1`.
+9b. **Given** `house_lv` = 1, **when** đếm điểm đặt dùng được, **then** đúng 11; sau nâng lv2 đúng 13 (thêm `sk_hien_2`, `sk_nha_3`); sau lv3 đúng 15. **Given** `house_lv` = 1, **when** lắp vật vào `sk_nha_3`, **then** bị từ chối và vật không rời kho.
 10. **Given** ba mô hình nhà đã import, **then** mỗi mô hình ≤ 6.000 / 8.000 / 10.000 tam giác LOD0, texture 1024, ≤ 2 vật liệu, đủ 3 mức LOD (script kiểm import theo ADR-0003).
 11. **Given** ba ảnh chụp màn hình nhà lv1–lv3, **when** review CH-ERA-ACCURACY, **then** không có mục trong danh sách negatives của MB §3 (mái tôn, nhà ống, mái cong vút, chảo vệ tinh, LED).
-12. **Given** `house_lv` = 3, **then** nhà không đổi `tien/s` hay `exp/s` so với lv1 (test: sản lượng công trình không phụ thuộc `house_lv`).
-13. **Given** mô phỏng `sim_m1_economy.py last`, **then** nhà lv3 mua được trước phút 60 và cấp 15 đạt trong ±25% mục tiêu 59 phút.
+12. **Given** `house_lv` = 3, **then** nhà không đổi `tien/s` hay `exp/s` so với lv1 (test: sản lượng công trình không phụ thuộc `house_lv`); tác dụng duy nhất của cấp nhà ở M1 là số điểm đặt dùng được (9b).
+13. **Given** chạy `python3 -I design/balance/sim_m1_economy.py last` (script cân bằng, không phải test chơi), **then** dòng `house3` có giá trị ≤ 60 phút và cấp 15 nằm trong ±25% của 59 phút.
 
 ## Open Questions
 
-1. **Nhà chỉ là chỗ tiêu và là hình ảnh tiến bộ.** Có nên cho nhà một tác dụng nhỏ (ví dụ mở thêm điểm đặt, hoặc là điều kiện để Hợi tổ chức "bữa cơm" lớn hơn)? Mặc định M1: không (giữ cân bằng đã mô phỏng). Chủ dự án quyết.
+1. ~~Nhà có tác dụng gì~~: đã chốt D-014, mỗi cấp mở thêm điểm đặt trang trí (hiên, trong nhà), không đổi sản lượng. Số điểm mỗi cấp (11/13/15) là *(guessed)*. Hệ thống trang trí nhà (kho đồ, cửa hàng) cần GDD riêng ở M2.
 2. `H0` 1.200, `g_nha` 2,5, `house_cap` 7 và 12 là số giả định; chốt bằng playtest (cùng `cap-va-mo-o.md` F3).
 3. Mua nhà có hiển thị bằng thẻ lịch bloc hay biển gỗ ngay trên nhà? (UX #29 quyết; GDD này mô tả biển gỗ.)
 4. Đổi màu tường (vàng, ngà, xanh lơ; art bible §6) là hệ thống riêng, chưa có GDD; M1a chỉ làm màu vàng.

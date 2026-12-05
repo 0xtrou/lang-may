@@ -1,11 +1,11 @@
 # Asset Specs: Nhân vật: người chơi chibi, NPC Sửu, Thân, Hợi, Tuất, vật nuôi (gà, cá)
 
-> **Source**: design/narrative/story-bible.md §1, §3; design/gdd/danh-muc-cong-trinh.md (supervisor, quy tắc 7–8); design/art/art-bible.md §3, §5
+> **Source**: design/narrative/story-bible.md §1, §3; design/gdd/danh-muc-cong-trinh.md (supervisor, quy tắc 7–8); design/art/art-bible.md §3, §5; production/decisions.md D-014
 > **Art Bible**: design/art/art-bible.md (Draft; AD-ART-BIBLE CONCERNS accepted) · **Material Bible**: design/material/material-bible.md (CH-ERA: self-checked, chưa phải APPROVE) · **Ngân sách**: docs/architecture/adr-0003-ngan-sach-hieu-nang-mobile.md (Accepted, 60 fps, D-012)
 > **Generated**: 2026-12-05 · **Review mode**: solo (`workflow: minimal`)
 > **art-director and technical-artist skipped — Solo mode: specs derived in this session from the art bible, material bible and ADR-0003; technical constraints not validated by an agent.** Mọi số tam giác, texture, vật liệu, xương, LOD lấy từ bảng tài sản của ADR-0003 (nhãn *G* = guessed, chờ spike giữa M1a). Không tạo kích thước texture mới ngoài 1024/512/256 (art bible §8).
 > **CH-ERA-ACCURACY: not run** — chưa chạy cổng `cultural-historian` cho các prompt này. **Phải chạy trước khi dùng bất kỳ prompt nào để sinh ảnh hàng loạt hoặc trả phí** (roadmap M1a: mỗi ảnh qua CH-ERA-ACCURACY). Mục `[unsourced]` của MB được gắn cờ ngay trong từng tài sản.
-> **Status**: 7 assets specced / 0 approved / 0 in production / 0 done
+> **Status**: 8 assets specced / 0 approved / 0 in production / 0 done
 > **Không đã làm ở đây**: không sinh ảnh, không gọi Tripo, không gọi ElevenLabs, không thêm package.
 
 ## Quy ước chung của tệp này
@@ -16,14 +16,14 @@
 
 > Khác với `design/concept/scenes-v2/style.txt` (không dùng nguyên văn): bỏ "clean, no grime" (art bible §1 nguyên tắc 3: "cũ mà ấm"), bỏ "Unity HDRP / Unreal look" và bloom (pipeline là URP, bloom tắt, ADR-0003), bỏ "plush toy-like anthropomorphic animals with soft fur" (cư dân đứng hai chân, mặc áo cánh; vật nuôi bốn chân, không áo; MB §2 `owner`), bỏ tilt-shift (là hậu kỳ của camera, không nằm trong từng tài sản).
 
-## ASSET-032: Nhân vật chibi chung (người chơi)
+## ASSET-032: Nhân vật chibi người chơi: nam (~18 tuổi)
 
 | Field | Value |
 |-------|-------|
 | Category | 3D, char (có rig và animation) |
 | Dimensions | ≤ 4.000 tam giác LOD0, LOD1 ≈ 1.500 (ADR-0003 nhân vật chibi chung); cao ≥ 40 px ở zoom mặc định (art bible §3) |
 | Format | FBX có rig; animation clip tách file hoặc cùng file (`_anim`) |
-| Naming | `char_nguoichoi` (+ `_LOD1`); clip: `char_nguoichoi_idle`, `char_nguoichoi_walk`, … |
+| Naming | `char_nguoichoi_nam` (+ `_LOD1`); clip: `char_nguoichoi_nam_idle`, `char_nguoichoi_nam_walk`, … |
 | Texture Res | 512 (Art Bible §8 / ADR-0003), albedo + AO bake, không normal |
 | Vật liệu | 1 |
 | Xương | ≤ 40; skin ≤ 2 xương/đỉnh |
@@ -31,7 +31,7 @@
 | Animation cần | idle, walk, run (tuỳ chọn), `wave` (chào, emote), `gat_tay` (chạm thu hoạch), `sit_eat` (bữa cơm ra mắt ở hiên, E0), 3 biểu cảm mặt (vui, ngạc nhiên, ngái ngủ: blendshape hoặc 3 texture mặt) |
 
 **Visual Description:**
-Một thiết kế người duy nhất cho mọi người chơi: chibi ấm, đầu to (đầu : thân ≈ 1 : 1,5 theo art bible §3 cho cư dân; người chibi giữ cùng tỉ lệ để cùng thế giới), mắt chấm, miệng đơn giản. Trang phục mặc định: áo cánh trắng ngà, quần sẫm chàm, dép nhựa Tiền Phong, không nón (nón lá là đồ thay, cửa hàng). Cao ≥ 40 px ở zoom mặc định. Khác nhau giữa người chơi chỉ ở bảng tên (hệ thống riêng), quần áo, phụ kiện: **mesh áo/đầu/phụ kiện tách khớp** để hoán đổi ở M3 (Tủ đồ), nhưng M1a chỉ làm bộ mặc định.
+Biến thể **nam** (D-014: người chơi chọn nam hoặc nữ, cả hai khoảng 18 tuổi; chung bộ xương và clip với ASSET-058): chibi ấm, đầu to (đầu : thân ≈ 1 : 1,5 theo art bible §3 cho cư dân; người chibi giữ cùng tỉ lệ để cùng thế giới), mắt chấm, miệng đơn giản. Trang phục mặc định: áo cánh trắng ngà, quần sẫm chàm, dép nhựa, tóc cắt ngắn gọn, không nón (nón lá là đồ thay, cửa hàng). Cao ≥ 40 px ở zoom mặc định. Khác nhau giữa người chơi ở giới, bảng tên (hệ thống riêng), quần áo, phụ kiện: **mesh áo/đầu/phụ kiện tách khớp** để hoán đổi ở M3 (Tủ đồ), nhưng M1a chỉ làm bộ mặc định.
 
 **Art Bible Anchors:**
 - §5: nhân vật người chơi là người, chibi, một thiết kế chung (`owner`); áo cánh, quần sẫm, dép nhựa
@@ -40,13 +40,13 @@ Một thiết kế người duy nhất cho mọi người chơi: chibi ấm, đ�
 - §8 và ADR-0003: nhân vật 512, LOD 2, xương ≤ 35–40
 
 **Flags (cần xử lý trước khi chốt):**
-- Chưa có hồ sơ nhân vật riêng cho người chơi (story bible §1 chỉ chốt "chibi người, một thiết kế chung"). Cần chủ dự án duyệt giới tính/độ tuổi/ngoại hình mặc định khi có ảnh concept (câu hỏi 4).
+- **D-014:** người chơi chọn nam hoặc nữ, ~18 tuổi; cần ảnh concept để chủ dự án duyệt nét mặt và tóc. **Chi phí ngân sách (ADR-0003):** hai mesh, mỗi mesh ≤ 4k tam giác, 512, ≤ 40 xương, **chung một skeleton và bộ clip** (retarget); M1 chỉ một người chơi hiện nên không thêm SetPass; M2 (≤ 8 người) có thể thêm 1 vật liệu/SetPass cho biến thể thứ hai: nằm trong trần 80 (G), kiểm ở spike giữa M1a.
 - MB §2 Trang phục: áo cánh `[unsourced]`; dép Tiền Phong có nguồn. Trẻ con áo phông quần soóc chân đất cũng `[unsourced]`: không dùng cho bản mặc định.
-- CH-ERA-ACCURACY (ASSET-032–036): áo cánh làm mặc định cho cả 5 là lựa chọn cách điệu của art bible §3, MB §2 ghi `[unsourced]`; năm 1993–97 nhiều đàn ông và người trẻ mặc sơ mi, áo phông. **Chủ dự án quyết**: giữ áo cánh cho mọi cư dân, hay cho Thân hoặc Tuất (và người chơi) mặc sơ mi tay ngắn. Cắt may áo cánh (cổ tròn, xẻ ngực, khuy vải) đã tả trong prompt; không cổ đứng, không khuy cài kiểu Tàu.
+- CH-ERA-ACCURACY (ASSET-032–036): áo cánh làm mặc định cho cả 5 là lựa chọn cách điệu của art bible §3, MB §2 ghi `[unsourced]`; năm 1993–97 nhiều đàn ông và người trẻ mặc sơ mi, áo phông. **Đã quyết (D-014):** Sửu và Hợi giữ áo cánh; Thân và Tuất mặc sơ mi cộc tay (cổ bẻ, khuy thường). Sơ mi 1993–97 vẫn `[unsourced]` ở MB. Cắt may áo cánh (cổ tròn, xẻ ngực, khuy vải) đã tả trong prompt; không cổ đứng, không khuy cài kiểu Tàu.
 - Biểu cảm: bảng tên và quần áo là hệ thống khác; không bake vào mesh mặc định.
 
 **Generation Prompt:**
-`Stylized 3D game asset concept, hand-painted albedo look with baked ambient occlusion, soft rounded toy-like bevelled shapes, chunky readable silhouette, oversized countable details (roof tiles, bricks), 'old but warm': lived-in, mossy tile edges, uneven lime-wash, never dirty or shabby. Warm late-morning sun about 5000K, cool blue-violet shadows, camera at a high three-quarter 45 degree view, ONE object centred on a plain warm cream background (#F3E7C9), soft contact shadow only. An ordinary Red River Delta village in northern Vietnam, mid-1990s (1993-1997). Subject (full-body, front three-quarter turnaround feel, neutral A-pose-ish stance): a cute chibi young Vietnamese villager (human, not an animal), big head, dot eyes, simple smile, off-white loose cotton shirt with a round collar and plain buttons, dark indigo trousers, plain single-colour plastic sandals, bare head, neutral standing pose with slightly oversized hands. Residents stand on two legs and always wear a shirt; no fur-plush toy look, Keep the clothing colour as the only clean flat patch on the body. NEGATIVE: no rabbit, no ox, no sheep, no Chinese or Japanese roofs, no koi, no torii, no ao ba ba, no ao dai at work, no scooters, no Honda Wave, no cars, no smartphones, no satellite dishes, no solar panels, no LED lights, no polymer banknotes, no corrugated metal roofs, no concrete tube houses, no printed vinyl signs, no photoreal PBR, no tilt-shift, no text, no UI, no watermark, no logo. ALSO NO: mandarin collar, frog buttons, ao tu than or khan mo qua worn for work, branded sneakers, Crocs, reflective vest, kimono, qipao.`
+`Stylized 3D game asset concept, hand-painted albedo look with baked ambient occlusion, soft rounded toy-like bevelled shapes, chunky readable silhouette, oversized countable details (roof tiles, bricks), 'old but warm': lived-in, mossy tile edges, uneven lime-wash, never dirty or shabby. Warm late-morning sun about 5000K, cool blue-violet shadows, camera at a high three-quarter 45 degree view, ONE object centred on a plain warm cream background (#F3E7C9), soft contact shadow only. An ordinary Red River Delta village in northern Vietnam, mid-1990s (1993-1997). Subject (full-body, front three-quarter turnaround feel, neutral A-pose-ish stance): a cute chibi young Vietnamese village man of about eighteen (human, not an animal), short tidy hair, big head, dot eyes, simple smile, off-white loose cotton shirt with a round collar and plain buttons, dark indigo trousers, plain single-colour plastic sandals, bare head, neutral standing pose with slightly oversized hands. Residents stand on two legs and always wear a shirt; no fur-plush toy look, Keep the clothing colour as the only clean flat patch on the body. NEGATIVE: no rabbit, no ox, no sheep, no Chinese or Japanese roofs, no koi, no torii, no ao ba ba, no ao dai at work, no scooters, no Honda Wave, no cars, no smartphones, no satellite dishes, no solar panels, no LED lights, no polymer banknotes, no corrugated metal roofs, no concrete tube houses, no printed vinyl signs, no photoreal PBR, no tilt-shift, no text, no UI, no watermark, no logo. ALSO NO: mandarin collar, frog buttons, ao tu than or khan mo qua worn for work, branded sneakers, Crocs, reflective vest, kimono, qipao.`
 
 **Status:** Needed
 
@@ -101,7 +101,7 @@ Nông dân trâu, chậm chắc. **Đứng hai chân, mặc áo cánh nâu non, 
 | Animation cần | idle, walk, `sua_may` (sửa máy, vòng lặp), `thao_lap` (tháo ra lắp vào một lần cho vui, E0), `greet_wave`, `cheer` |
 
 **Visual Description:**
-Thợ sửa đài, máy tuốt, ăng-ten; lém lỉnh, tự tin quá. **Hai chân, áo cánh xanh cốm nhạt (hơi sờn), quần sẫm**, dép nhựa, túi vải đựng tua vít bên hông, đuôi cuộn ra sau. Tai tròn lớn, mặt bầu lộ ra (nét đầu riêng). Mang theo cái khăn vắt vai, tua vít trong tay.
+Thợ sửa đài, máy tuốt, ăng-ten; lém lỉnh, tự tin quá. **Hai chân, sơ mi cộc tay xanh cốm nhạt (hơi sờn, cổ bẻ, khuy thường; D-014), quần sẫm**, dép nhựa, túi vải đựng tua vít bên hông, đuôi cuộn ra sau. Tai tròn lớn, mặt bầu lộ ra (nét đầu riêng). Mang theo cái khăn vắt vai, tua vít trong tay.
 
 **Art Bible Anchors:**
 - §3 Cư dân con giáp: khối quả lê, đầu to, hai chân, áo cánh, quần sẫm; nét đầu riêng
@@ -113,7 +113,7 @@ Thợ sửa đài, máy tuốt, ăng-ten; lém lỉnh, tự tin quá. **Hai châ
 - Không vẽ vôn kế, TV màu, đài bán dẫn đời sau trong tay; chỉ dụng cụ cầm tay đơn giản (MB §2 Điện, TV).
 
 **Generation Prompt:**
-`Stylized 3D game asset concept, hand-painted albedo look with baked ambient occlusion, soft rounded toy-like bevelled shapes, chunky readable silhouette, oversized countable details (roof tiles, bricks), 'old but warm': lived-in, mossy tile edges, uneven lime-wash, never dirty or shabby. Warm late-morning sun about 5000K, cool blue-violet shadows, camera at a high three-quarter 45 degree view, ONE object centred on a plain warm cream background (#F3E7C9), soft contact shadow only. An ordinary Red River Delta village in northern Vietnam, mid-1990s (1993-1997). Subject (full-body, front three-quarter turnaround feel, neutral A-pose-ish stance): an anthropomorphic monkey villager standing upright on two legs, pale young-rice green loose cotton shirt with a round collar, slightly worn, dark trousers, plastic sandals, a cloth tool pouch at the hip, curled tail, large round ears, holding a screwdriver, cheeky confident grin. Residents stand on two legs and always wear a shirt; no fur-plush toy look, Keep the clothing colour as the only clean flat patch on the body. NEGATIVE: no rabbit, no ox, no sheep, no Chinese or Japanese roofs, no koi, no torii, no ao ba ba, no ao dai at work, no scooters, no Honda Wave, no cars, no smartphones, no satellite dishes, no solar panels, no LED lights, no polymer banknotes, no corrugated metal roofs, no concrete tube houses, no printed vinyl signs, no photoreal PBR, no tilt-shift, no text, no UI, no watermark, no logo. ALSO NO: mandarin collar, frog buttons, ao tu than or khan mo qua worn for work, branded sneakers, Crocs, reflective vest, kimono, qipao.`
+`Stylized 3D game asset concept, hand-painted albedo look with baked ambient occlusion, soft rounded toy-like bevelled shapes, chunky readable silhouette, oversized countable details (roof tiles, bricks), 'old but warm': lived-in, mossy tile edges, uneven lime-wash, never dirty or shabby. Warm late-morning sun about 5000K, cool blue-violet shadows, camera at a high three-quarter 45 degree view, ONE object centred on a plain warm cream background (#F3E7C9), soft contact shadow only. An ordinary Red River Delta village in northern Vietnam, mid-1990s (1993-1997). Subject (full-body, front three-quarter turnaround feel, neutral A-pose-ish stance): an anthropomorphic monkey villager standing upright on two legs, pale young-rice green plain short-sleeve cotton shirt with a turned-down collar and plain buttons, slightly worn, dark trousers, plastic sandals, a cloth tool pouch at the hip, curled tail, large round ears, holding a screwdriver, cheeky confident grin. Residents stand on two legs and always wear a shirt; no fur-plush toy look, Keep the clothing colour as the only clean flat patch on the body. NEGATIVE: no rabbit, no ox, no sheep, no Chinese or Japanese roofs, no koi, no torii, no ao ba ba, no ao dai at work, no scooters, no Honda Wave, no cars, no smartphones, no satellite dishes, no solar panels, no LED lights, no polymer banknotes, no corrugated metal roofs, no concrete tube houses, no printed vinyl signs, no photoreal PBR, no tilt-shift, no text, no UI, no watermark, no logo. ALSO NO: mandarin collar, frog buttons, ao tu than or khan mo qua worn for work, branded sneakers, Crocs, reflective vest, kimono, qipao.`
 
 **Status:** Needed
 
@@ -167,7 +167,7 @@ Thợ sửa đài, máy tuốt, ăng-ten; lém lỉnh, tự tin quá. **Hai châ
 | Animation cần | idle, walk, `canh_gac` (đứng canh, nghiêng đầu, vòng lặp), `sua` (sủa theo nhịp, E3), `greet_wave`, `cheer` |
 
 **Visual Description:**
-Bảo vệ kho thóc hợp tác xã, tuần đêm; cảnh giác rồi mừng rỡ. **Hai chân, áo cánh nâu non, quần sẫm**, dép nhựa; tai cụp, đuôi vẫy, đầu to; xách đèn bão (MB §2 Đồ vật). Không đội mũ cối ở bản đầu (mũ cối `[unsourced]`).
+Bảo vệ kho thóc hợp tác xã, tuần đêm; cảnh giác rồi mừng rỡ. **Hai chân, sơ mi cộc tay nâu non (cổ bẻ, khuy thường; D-014), quần sẫm**, dép nhựa; tai cụp, đuôi vẫy, đầu to; xách đèn bão (MB §2 Đồ vật). Không đội mũ cối ở bản đầu (mũ cối `[unsourced]`).
 
 **Art Bible Anchors:**
 - §3 Cư dân con giáp: khối quả lê, đầu to, hai chân, áo cánh, quần sẫm; nét đầu riêng
@@ -181,7 +181,41 @@ Bảo vệ kho thóc hợp tác xã, tuần đêm; cảnh giác rồi mừng r�
 - Mũ cối `[unsourced]`: chờ nguồn mới thêm.
 
 **Generation Prompt:**
-`Stylized 3D game asset concept, hand-painted albedo look with baked ambient occlusion, soft rounded toy-like bevelled shapes, chunky readable silhouette, oversized countable details (roof tiles, bricks), 'old but warm': lived-in, mossy tile edges, uneven lime-wash, never dirty or shabby. Warm late-morning sun about 5000K, cool blue-violet shadows, camera at a high three-quarter 45 degree view, ONE object centred on a plain warm cream background (#F3E7C9), soft contact shadow only. An ordinary Red River Delta village in northern Vietnam, mid-1990s (1993-1997). Subject (full-body, front three-quarter turnaround feel, neutral A-pose-ish stance): an anthropomorphic dog villager standing upright on two legs, light brown loose cotton shirt with a round collar and plain buttons, dark trousers, plain plastic sandals, floppy ears, wagging tail, big head, holding a kerosene storm lantern, alert then cheerful expression. Residents stand on two legs and always wear a shirt; no fur-plush toy look, Keep the clothing colour as the only clean flat patch on the body. NEGATIVE: no rabbit, no ox, no sheep, no Chinese or Japanese roofs, no koi, no torii, no ao ba ba, no ao dai at work, no scooters, no Honda Wave, no cars, no smartphones, no satellite dishes, no solar panels, no LED lights, no polymer banknotes, no corrugated metal roofs, no concrete tube houses, no printed vinyl signs, no photoreal PBR, no tilt-shift, no text, no UI, no watermark, no logo. ALSO NO: mandarin collar, frog buttons, ao tu than or khan mo qua worn for work, branded sneakers, Crocs, reflective vest, kimono, qipao.`
+`Stylized 3D game asset concept, hand-painted albedo look with baked ambient occlusion, soft rounded toy-like bevelled shapes, chunky readable silhouette, oversized countable details (roof tiles, bricks), 'old but warm': lived-in, mossy tile edges, uneven lime-wash, never dirty or shabby. Warm late-morning sun about 5000K, cool blue-violet shadows, camera at a high three-quarter 45 degree view, ONE object centred on a plain warm cream background (#F3E7C9), soft contact shadow only. An ordinary Red River Delta village in northern Vietnam, mid-1990s (1993-1997). Subject (full-body, front three-quarter turnaround feel, neutral A-pose-ish stance): an anthropomorphic dog villager standing upright on two legs, light brown plain short-sleeve cotton shirt with a turned-down collar and plain buttons, dark trousers, plain plastic sandals, floppy ears, wagging tail, big head, holding a kerosene storm lantern, alert then cheerful expression. Residents stand on two legs and always wear a shirt; no fur-plush toy look, Keep the clothing colour as the only clean flat patch on the body. NEGATIVE: no rabbit, no ox, no sheep, no Chinese or Japanese roofs, no koi, no torii, no ao ba ba, no ao dai at work, no scooters, no Honda Wave, no cars, no smartphones, no satellite dishes, no solar panels, no LED lights, no polymer banknotes, no corrugated metal roofs, no concrete tube houses, no printed vinyl signs, no photoreal PBR, no tilt-shift, no text, no UI, no watermark, no logo. ALSO NO: mandarin collar, frog buttons, ao tu than or khan mo qua worn for work, branded sneakers, Crocs, reflective vest, kimono, qipao.`
+
+**Status:** Needed
+
+---
+
+## ASSET-058: Nhân vật chibi người chơi: nữ (~18 tuổi)
+
+| Field | Value |
+|-------|-------|
+| Category | 3D, char (có rig và animation) |
+| Dimensions | ≤ 4.000 tam giác LOD0, LOD1 ≈ 1.500 (ADR-0003 nhân vật chibi chung); cao ≥ 40 px ở zoom mặc định (art bible §3) |
+| Format | FBX có rig; animation clip tách file hoặc cùng file (`_anim`) |
+| Naming | `char_nguoichoi_nu` (+ `_LOD1`); clip: `char_nguoichoi_nu_idle`, `char_nguoichoi_nu_walk`, … |
+| Texture Res | 512 (Art Bible §8 / ADR-0003), albedo + AO bake, không normal |
+| Vật liệu | 1 |
+| Xương | ≤ 40 (cùng skeleton với ASSET-032); skin ≤ 2 xương/đỉnh |
+| LOD | 2 mức |
+| Animation cần | dùng chung toàn bộ clip của ASSET-032 (idle, walk, run, `wave`, `gat_tay`, `sit_eat`, 3 biểu cảm); chỉ thêm blendshape/texture mặt riêng nếu cần |
+
+**Visual Description:**
+Biến thể **nữ** (D-014), cùng tỉ lệ chibi, cùng bộ xương, cùng clip với ASSET-032 để retarget. Khoảng 18 tuổi, tóc đen buộc đuôi thấp (hoặc tết một bím), mắt chấm, miệng đơn giản. Trang phục mặc định: áo cánh trắng ngà, quần sẫm chàm, dép nhựa, không nón (nón lá là đồ thay). Không áo dài (chỉ ngày hội), không áo bà ba (Nam Bộ), không áo tứ thân khi làm việc (MB §2, §3). Cao ≥ 40 px ở zoom mặc định.
+
+**Art Bible Anchors:**
+- §5: nhân vật người chơi là người, chibi, một thiết kế chung (`owner`); áo cánh, quần sẫm, dép nhựa
+- §5 LOD: zoom mặc định chỉ cần bóng dáng, nét đầu, mảng màu áo; không hoa văn vải nhỏ
+- §5 màu áo: nâu non, trắng ngà, chàm sẫm, xanh cốm nhạt; không trùng đỏ gạch, vàng thóc, nâu gỗ của thẻ tên
+- §8 và ADR-0003: nhân vật 512, LOD 2, xương ≤ 35–40
+
+**Flags (cần xử lý trước khi chốt):**
+- **D-014:** biến thể thứ hai của người chơi. Phải khác rõ biến thể nam ở bóng dáng (tóc), không chỉ màu. Chung skeleton và clip: không tính thêm animation (ADR-0003: chi phí nằm ở 1 mesh + 1 texture 512).
+- Cần ảnh concept để chủ dự án duyệt nét mặt, tóc.
+
+**Generation Prompt:**
+`Stylized 3D game asset concept, hand-painted albedo look with baked ambient occlusion, soft rounded toy-like bevelled shapes, chunky readable silhouette, oversized countable details (roof tiles, bricks), 'old but warm': lived-in, mossy tile edges, uneven lime-wash, never dirty or shabby. Warm late-morning sun about 5000K, cool blue-violet shadows, camera at a high three-quarter 45 degree view, ONE object centred on a plain warm cream background (#F3E7C9), soft contact shadow only. An ordinary Red River Delta village in northern Vietnam, mid-1990s (1993-1997). Subject (full-body, front three-quarter turnaround feel, neutral A-pose-ish stance): a cute chibi young Vietnamese village woman of about eighteen (human, not an animal), black hair in a low ponytail, big head, dot eyes, simple smile, off-white loose cotton shirt with a round collar and plain buttons, dark indigo trousers, plain single-colour plastic sandals, bare head, neutral standing pose with slightly oversized hands. Residents stand on two legs and always wear a shirt; no fur-plush toy look, Keep the clothing colour as the only clean flat patch on the body. NEGATIVE: no rabbit, no ox, no sheep, no Chinese or Japanese roofs, no koi, no torii, no ao ba ba, no ao dai at work, no scooters, no Honda Wave, no cars, no smartphones, no satellite dishes, no solar panels, no LED lights, no polymer banknotes, no corrugated metal roofs, no concrete tube houses, no printed vinyl signs, no photoreal PBR, no tilt-shift, no text, no UI, no watermark, no logo. ALSO NO: mandarin collar, frog buttons, ao tu than or khan mo qua worn for work, branded sneakers, Crocs, reflective vest, kimono, qipao.`
 
 **Status:** Needed
 

@@ -36,6 +36,8 @@ Người chơi sở hữu một lô. Lô dùng chung khuôn cho mọi người c
 | Trong nhà | `sk_nha_1..4` | 4 | gian giữa, hai chái |
 | Ven lối đi | `sk_loi_1..4` | 4 | hai bên lối vào |
 
+**Điểm đặt mở theo cấp nhà (D-014, *(guessed — tuning)*):** cả 15 id và toạ độ có từ cấp nhà 1 và không bao giờ đổi; mỗi điểm có `unlock_house_lv`. Cấp nhà 1 dùng được 11 điểm (`sk_hien_1`, `sk_nha_1..2`, `sk_san_1..4`, `sk_loi_1..4`); cấp 2 mở thêm `sk_hien_2` và `sk_nha_3` (13 điểm); cấp 3 mở thêm `sk_hien_3` và `sk_nha_4` (15 điểm). Điểm chưa mở không hiện dấu và không lắp được; mở rồi không bao giờ đóng lại. Luật nâng ở `nang-cap-nha.md`.
+
 10. **Luật điểm đặt:** mỗi điểm giữ tối đa một vật phẩm; vật phẩm của cửa hàng (#22) có `socket_group` và chỉ lắp được vào điểm cùng nhóm; lắp vật mới vào điểm đã có vật thì vật cũ về kho (không mất). Vật mới là mẫu khác cho điểm cũ, không bao giờ cần điểm mới.
 11. **Chỉ chủ lô sửa lô.** Khách (M2) chỉ xem và emote.
 
@@ -100,6 +102,7 @@ Tên trạng thái ở `cap-va-mo-o.md` khác tên ở đây; bảng ánh xạ (
 4. **Given** số bản của `structure_id` trong lô đã bằng `max_copies`, **when** mở thẻ build, **then** id đó không xuất hiện.
 5. **Given** `built(3)`, **when** nâng cấp, **then** bị từ chối.
 6. **Given** bất kỳ bản cập nhật nào, **when** tải lô cũ, **then** vị trí 12 ô và 15 điểm đặt không đổi.
+6b. **Given** cấp nhà 1, **when** thử lắp vật vào `sk_hien_2`, **then** bị từ chối (chưa mở); **when** nhà lên cấp 2, **then** `sk_hien_2` và `sk_nha_3` lắp được; ở cấp 3 đủ 15 điểm.
 7. **Given** điểm `sk_san_1` đã có vật, **when** lắp vật khác nhóm `san`, **then** vật cũ về kho, điểm giữ vật mới.
 8. **Given** người chơi khác (M2), **when** chạm ô của lô này, **then** không có thao tác sửa.
 

@@ -12,7 +12,7 @@
 - **Giọng:** ấm, hài nhẹ, kiểu truyện tuổi thơ (`owner`).
   - Tham chiếu: *Cho tôi xin một vé đi tuổi thơ* (Nguyễn Nhật Ánh), lấy cái nghịch ngợm hồn nhiên; phim *Thương nhớ đồng quê* (Đặng Nhật Minh, 1995), lấy nhịp chậm và ánh sáng đồng quê.
   - Tránh: bi kịch nghèo khó, chuyện tình bi, phim truyền hình éo le. Bám MB §2 Giọng `owner` và MB §7 Nghèo khó.
-- **Nhân vật người chơi** (`owner` 2026-12-05): **người**, dáng chibi ấm áp, 3D theo phong cách chung của game. Mọi người chơi dùng **một thiết kế chung**, khác nhau ở bảng tên, quần áo, phụ kiện (AB §5). 12 con giáp là NPC.
+- **Nhân vật người chơi** (`owner` 2026-12-05): **người**, dáng chibi ấm áp, 3D theo phong cách chung của game. Người chơi **chọn nam hoặc nữ, cả hai khoảng 18 tuổi** (D-014, `owner` 2026-12-05); hai biến thể chung một bộ xương và animation, khác nhau ở bảng tên, quần áo, phụ kiện (AB §5). 12 con giáp là NPC.
 
 ## 2. World frame
 Xem `design/material/material-bible.md` §1: làng hư cấu, đồng bằng sông Hồng, 1993–1997. Bổ sung riêng cho truyện:
@@ -25,7 +25,7 @@ Xem `design/material/material-bible.md` §1: làng hư cấu, đồng bằng sô
 
 | Nhân vật | Vai | Muốn / cần | Ngoại hình đúng thời (trỏ MB) | Giọng một dòng |
 |---|---|---|---|---|
-| **Người mới** (người chơi, chibi người, chung) | Chủ lô mới | Muốn: dựng nhà cho ra nhà. Cần: được xóm coi là người nhà | MB §2 Trang phục: dân làng; MB §2 Trang phục: dép, mũ, trẻ con (dép); MB §5 Lá nón. Đồ thay lấy từ cửa hàng (AB §5) | Ít lời, hay hỏi, hay cảm ơn: "Cháu mới về, bác chỉ giúp cháu với." |
+| **Người mới** (người chơi, chibi người, nam hoặc nữ ~18 tuổi, D-014) | Chủ lô mới | Muốn: dựng nhà cho ra nhà. Cần: được xóm coi là người nhà | MB §2 Trang phục: dân làng; MB §2 Trang phục: dép, mũ, trẻ con (dép); MB §5 Lá nón. Đồ thay lấy từ cửa hàng (AB §5) | Ít lời, hay hỏi, hay cảm ơn: "Cháu mới về, bác chỉ giúp cháu với." |
 | Tý (chuột) | Chủ quán tạp hoá đầu ngõ | Muốn: biết tin trước cả loa xã. Cần: tin của mình giúp được người, không làm ai ngượng | MB §2 Trang phục: dân làng; biển quán theo MB §2 Chữ, biển, ký hiệu (biển kẻ tay) | Nhanh, thì thào: "Nghe đâu tối nay lại cúp điện đấy nhá." |
 | **Sửu (trâu)** ★MVP | Nông dân, chỉ việc ruộng | Muốn: ruộng nhà ai cũng tốt. Cần: có người nối nghề, và người đó là người mới | MB §2 Trang phục: dân làng; MB §5 Lá nón; công cụ theo MB §2 Nông nghiệp: công cụ, phơi (trâu cày là vật nuôi) | Chậm, chắc: "Từ từ. Lúa nó biết đợi." |
 | Dần (hổ) | Công an xã | Muốn: đường làng thông thoáng. Cần: được xóm thương, không phải sợ | **MB §2 Trang phục: công an, chưa có nguồn 1993–97 (MB §8 câu 1). Chưa vẽ đồng phục.** Xử lý theo MB §7 Công an xã | Gầm to rồi dịu ngay: "Thóc nhà ai đây? ...Thôi, để chú cào vào giúp." |
@@ -34,9 +34,9 @@ Xem `design/material/material-bible.md` §1: làng hư cấu, đồng bằng sô
 | Tỵ (rắn) | Bà lang thuốc nam | Muốn: ai cũng khoẻ. Cần: được cảm ơn bằng một chén trà | MB §2 Trang phục: dân làng; MB §5 Sành, gốm; MB §5 Nhôm, gang, đồng | Khẽ, ân cần: "Hắt hơi rồi kìa. Về xông nồi lá đi con." |
 | Ngọ (ngựa) | Thồ hàng ra chợ phiên | Muốn: kịp mọi phiên chợ. Cần: học cách dừng lại ngồi chơi | MB §2 Trang phục: dân làng; xe đạp thồ theo MB §2 Xe cộ (Cub chỉ là ước mơ, không phải xe thường ngày) | Lúc nào cũng hụt hơi: "Nhanh lên, nhanh lên, chợ sắp tan rồi!" |
 | Mùi (dê) | Thợ may | Muốn: được hát. Cần: xóm vỗ tay, không đóng cửa | MB §2 Trang phục: dân làng; máy khâu theo MB §2 Đồ vật, nội thất; dàn loa theo MB §2 Âm thanh, karaoke, loa | Hát lạc tông, cười to: "Bài này nữa thôi! Bài cuối thật đấy!" |
-| **Thân (khỉ)** ★MVP | Thợ sửa đài, máy tuốt, ăng-ten | Muốn: cái gì hỏng cũng sửa được. Cần: được tin, kể cả khi tháo ra rồi không lắp lại được | MB §2 Trang phục: dân làng; MB §2 Nông nghiệp: công cụ, phơi (máy tuốt); MB §5 Tre (cột ăng-ten) | Lém lỉnh, tự tin quá: "Dễ ợt! ...Ơ, con ốc này ở đâu ra?" |
+| **Thân (khỉ)** ★MVP | Thợ sửa đài, máy tuốt, ăng-ten; **mặc sơ mi cộc tay** (D-014) | Muốn: cái gì hỏng cũng sửa được. Cần: được tin, kể cả khi tháo ra rồi không lắp lại được | MB §2 Trang phục: dân làng; MB §2 Nông nghiệp: công cụ, phơi (máy tuốt); MB §5 Tre (cột ăng-ten) | Lém lỉnh, tự tin quá: "Dễ ợt! ...Ơ, con ốc này ở đâu ra?" |
 | Dậu (gà) | Người đọc loa truyền thanh xã | Muốn: cả xóm nghe kịp mọi tin. Cần: có người đáp lời mình | MB §2 Trang phục: dân làng; loa theo MB §2 Âm thanh, karaoke, loa | Dõng dạc, đúng giờ: "Alô alô, bà con chú ý: chiều nay có mưa rào." |
-| Tuất (chó) | Bảo vệ kho thóc hợp tác xã, tuần đêm; chỉ việc chuồng trại *(guessed)* | Muốn: không mất một hạt thóc. Cần: nhận người mới là người nhà | MB §2 Trang phục: dân làng; đèn bão theo MB §2 Đồ vật, nội thất | Cảnh giác rồi mừng rỡ: "Ai đấy? À, nhà mới! Vào đi, vào đi!" |
+| Tuất (chó) | Bảo vệ kho thóc hợp tác xã, tuần đêm; chỉ việc chuồng trại *(guessed)*; **mặc sơ mi cộc tay** (D-014) | Muốn: không mất một hạt thóc. Cần: nhận người mới là người nhà | MB §2 Trang phục: dân làng; đèn bão theo MB §2 Đồ vật, nội thất | Cảnh giác rồi mừng rỡ: "Ai đấy? À, nhà mới! Vào đi, vào đi!" |
 | **Hợi (lợn)** ★MVP | Đầu bếp nấu cỗ, giữ vườn rau | Muốn: mâm nào cũng đủ người. Cần: kéo người mới vào mâm | MB §2 Trang phục: dân làng; MB §5 Nhôm, gang, đồng (mâm, nồi) | Hồn hậu, giục ăn: "Ngồi xuống đã, đói thì sao mà làm." |
 
 - **MVP thêm Tuất** (chuồng trại, D-009, 2026-12-05). **Vì sao 3 con MVP ban đầu** (brief: 3 NPC trong MVP): mỗi con chỉ việc một nhóm công trình trong lô. Sửu lo ruộng (F1 có sẵn), Thân lo máy móc, Hợi lo cây cối và vườn. Cả ba làm việc ngay trong lô người chơi, nên MVP kể được chuyện khi chưa có bản đồ xóm.

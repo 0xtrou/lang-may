@@ -100,7 +100,7 @@ Hoàn vốn nâng cấp: `payback_min[lv] = cost_tien[lv] / (60 * (rate[lv] - ra
 ## Dependencies
 
 - Phụ thuộc: #1 Tài khoản/lưu trữ, #3 Danh mục (dữ liệu giá, sản lượng), #9 Sản xuất idle (nguồn vào).
-- Được dùng bởi: #9, #10, #12, #13, #22, #27, #29 HUD, #31, #33.
+- Được dùng bởi: #9, #10, #12, #13, #2b Nâng cấp nhà (`nang-cap-nha.md`: `TrySpend`), #22, #27, #29 HUD, #31, #33.
 - `cap-va-mo-o.md` ghi `L_max` (= `max_cap`), giá mở ô, và đã chấp nhận "cấp suy ra từ `exp_total`" (đối chiếu 2026-12-05).
 
 ## Acceptance Criteria
