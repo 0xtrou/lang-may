@@ -59,7 +59,8 @@ def brick(side_pos, rz, k, jit=0.0):
     smooth_ = 0.5 + 0.5 * math.sin(2.1 * side_pos[0] + 1.3 * math.sin(3.0 * side_pos[1] + 1.0) + 2.4 * side_pos[1])
     v = min(2, int((0.35 * h(k, 7) + 0.65 * smooth_) * 3))
     c0 = int(side_pos[2] / (PZ / NC))
-    if c0 == 0 and h(k, 18) > 0.30: v = 1
+    if c0 == 0: v = 1
+    elif c0 == 1 and h(k, 18) > 0.30: v = 1
     if (c0 == 0 and h(k, 17) > 0.35) or (c0 == 1 and h(k, 17) > 0.65) or (c0 == 2 and h(k, 17) > 0.90): v = 3      # moss variant on the foot courses (texture 'brickm')
     bpos[v].append(side_pos); brot[v].append((0, 0, rz)); bsc[v].append((1.0, 1.0, 1.0))
 
@@ -93,32 +94,34 @@ SW, SD = PLX, 0.065          # steps: half the plinth width (concept 0.50)
 YF0 = -(PF + 0.0375)                                              # plinth front face
 STEPS = ((YF0 - SD, YF0, 0.0735, 2), (YF0 - 2 * SD, YF0 - SD, 0.0380, 1))      # (y far, y near, top z, courses)
 for si, (y0, y1, top, nco) in enumerate(STEPS):
-    bx(f"stepcore{si}", SW, (y1 - y0), top - 0.008, 0.0, (y0 + y1) / 2, 0.0, MORTAR, 0.95, 0.001, cname="mortar")
+    bx(f"stepcore{si}", SW, (y1 - y0), top - 0.003, 0.0, (y0 + y1) / 2, 0.0, MORTAR, 0.95, 0.001, cname="mortar")
     nsl = int(SW / (NSL_W + 0.004))
     for i in range(nsl):
-        bx(f"steptile{si}_{i}", SW / nsl - 0.004, (y1 - y0) - 0.002, 0.008, -SW / 2 + (i + 0.5) * SW / nsl, (y0 + y1) / 2, top - 0.008, FLOOR[i % 2], 0.85, 0.001, cname=f"floor{i % 2}")
-sp, sr, ss = [], [], []
+        bx(f"steptile{si}_{i}", SW / nsl - 0.004, (y1 - y0) - 0.0015, 0.003, -SW / 2 + (i + 0.5) * SW / nsl, (y0 + y1) / 2, top - 0.003, FLOOR[i % 4], 0.85, 0.0003, cname=f"floor{i % 2}")
+sp, sr, ss, sk = [], [], [], []
 for si, (y0, y1, top, nco) in enumerate(STEPS):
     for c in range(nco):
-        for i in range(int(SW / (BL + 0.004)) + 1):
-            x = -SW / 2 + 0.5 * BL + i * (BL + 0.004) + 0.5 * (BL + 0.004) * (c % 2)
+        for i in range(int(SW / (BL + 0.0025)) + 1):
+            x = -SW / 2 + 0.5 * BL + i * (BL + 0.0025) + 0.5 * (BL + 0.0025) * (c % 2)
             if abs(x) > SW / 2 - 0.5 * BL + 0.002: continue
-            sp.append((x, y0 + 0.0115, (c + 0.5) * (top - 0.008) / nco)); sr.append((0, 0, 0)); ss.append((1.0, 1.0, (top - 0.008) / nco / BH * 0.96))
-w(f'_brks = box({BL}, {BD}, {BH}) | bevel(all, 0.0010, segs=3) | smooth(angle=65) | {mat("brick0", BRICK[0], 0.9)}')
-w(f'stfr = inst(_brks, at={lst(sp)}, rot={lst(sr)}, scale={lst(ss)}, group="{G}")')
+            sp.append((x, y0 + 0.0115, (c + 0.5) * (top - 0.003) / nco)); sr.append((0, 0, 0)); ss.append((1.0, 1.0, (top - 0.003) / nco / BH * 0.985)); sk.append((si, c))
+# step faces: the lowest course of each step is the dark damp / moss variant (concept: dark foot with moss), the rest normal
+for nm_, mat_, sel_ in (('n', mat("brick0", BRICK[0], 0.9), [k_ for k_, (si_, c_) in enumerate(sk) if not (c_ == 0)]), ('d', mat("brickm1", BRICK[1], 0.9), [k_ for k_, (si_, c_) in enumerate(sk) if c_ == 0])):
+    w(f'_brks{nm_} = box({BL}, {BD}, {BH}) | bevel(all, 0.0010, segs=3) | smooth(angle=65) | {mat_}')
+    w(f'stfr{nm_} = inst(_brks{nm_}, at={lst([sp[k_] for k_ in sel_])}, rot={lst([sr[k_] for k_ in sel_])}, scale={lst([ss[k_] for k_ in sel_])}, group="{G}")')
 
 # terrace floor: square tiles in 4 rows from the front wall to the nosing (no bare strip under the doors)
 tp, tr, ts, tv = [[] for _ in range(4)], [[] for _ in range(4)], [[] for _ in range(4)], 0
 NROW = 2
 PITCH_T = (PF - 0.25 + 0.0025) / NROW
-TLY = PITCH_T - 0.0025
-TLX = 0.0715
+TLY = PITCH_T - 0.0015
+TLX = 0.0725
 FLX = PLX - 0.03
-nx = int(2 * FLX / (TLX + 0.0025))
+nx = int(2 * FLX / (TLX + 0.0015))
 rows_y = [-0.25 - 0.5 * PITCH_T - j * PITCH_T for j in range(NROW)]
 for j, y in enumerate(rows_y):
     for i in range(nx):
-        x = -FLX + 0.5 * TLX + i * (TLX + 0.0025)
+        x = -FLX + 0.5 * TLX + i * (TLX + 0.0015)
         if abs(x) > FLX: continue
         if abs(x) > EBX - 0.02 and y > YF2 - 0.03: continue      # under the end-bay rooms
         smooth_ = 0.5 + 0.5 * math.sin(0.55 * i + 1.7 * math.sin(0.35 * j + 0.8) + 0.9 * j)      # tone clusters over 3-6 tiles (coarse variation)
@@ -127,9 +130,9 @@ for j, y in enumerate(rows_y):
 for i in range(int(2 * PLX / (NSL_W + 0.003))):
     x = -PLX + 0.5 * NSL_W + i * (NSL_W + 0.003)
     if x > PLX - 0.5 * NSL_W + 0.002: continue
-    bx(f"nose{i}", NSL_W, NOSE, 0.006, x, -(PF + 0.0375) + 0.5 * NOSE, PZ, FLOOR[(i + 1) % 2], 0.85, 0.001, cname=f"floor{(i + 1) % 2}")
+    bx(f"nose{i}", NSL_W, NOSE, 0.003, x, -(PF + 0.0375) + 0.5 * NOSE, PZ, FLOOR[(i + 1) % 4], 0.85, 0.0003, cname=f"floor{(i + 1) % 4}")
 for v in range(4):
-    w(f'_flt{v} = box({TLX}, {TLY:.4f}, 0.0035) | bevel(all, 0.0010, segs=1) | smooth(angle=65) | {mat("floor%d" % v, FLOOR[v], 0.8)}')
+    w(f'_flt{v} = box({TLX}, {TLY:.4f}, 0.0015) | smooth(angle=65) | {mat("floor%d" % v, FLOOR[v], 0.8)}')
     w(f'flt{v} = inst(_flt{v}, at={lst(tp[v])}, rot={lst(tr[v])}, scale={lst(ts[v])}, group="{G}")')
 
 # ------------------------------------------------------------------ walls (lime plaster) with door recesses
@@ -342,7 +345,7 @@ for sgn in (-1, 1):
             si_ = 0 if sgn < 0 else 1
             pos_ = (cx + (h(kk_, 63) - 0.5) * 0.003, y, z); rot_ = (0, 0, (h(kk_, 62) - 0.5) * 1.5); sc_ = (1.0 + (h(kk_, 64) - 0.5) * 0.02, 1.0, 1.0)
             tp[si_][ci].append(pos_); tr[si_][ci].append(rot_); ts[si_][ci].append(sc_)            # every tile has a rim
-            mflag = r <= 2 and h(kk_, 69) > (0.30 + 0.12 * r)                                   # moss texture on the lowest three rows, mostly the front slope
+            mflag = r <= NR // 2 and h(kk_, 69) > (0.60 + 0.035 * r)                                   # moss texture on the lowest three rows, mostly the front slope
             chip_ = (not mflag) and h(kk_, 66) < 0.30
             if chip_:
                 c_ = 1 if h(kk_, 67) > 0.5 else 0
