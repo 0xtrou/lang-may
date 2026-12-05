@@ -1602,3 +1602,31 @@ def kit_bong_lua_chin(grain=(0.93, 0.76, 0.30), gs=1.0, n=12, L=1.0, hook=False,
     o.append(f'_hat = revolve([{",".join("(%.2f,%.2f)" % p for p in prof)}], segs=8) | scale(0.0025, 0.0025, 0.0115) | smooth(angle=60) | {mat("chin", grain, 0.88, emis=emis)}')
     o.append(f'hat = inst(_hat, at={lst(pos)}, rot={lst(rot)}, scale={lst(sc)}, group="{g}")')
     return "\n".join(o)
+
+
+def kit_dat_bac(x0=-0.30, x1=0.67, y0=-0.640, y1=0.555, xr=0.640, base_h=0.090, soil=(0.76, 0.64, 0.50), soil_d=(0.70, 0.58, 0.45),
+                rw=0.070, rh=0.045):
+    """Outer earth bank of the lv2 channel (orchestrator r3 spec): ONE rounded soil base under the L footprint (vertical edges r 0.04, top edges r 0.02), plus
+    an outer half-ellipse ridge (9-point profile, width rw, height rh) running along the front and the right side, sitting on the base top. The ridge's outer
+    side lines up with the base side face (no ledge). The ridge top carries the moss. Front strip: x x0..x1 at y y0 (centre of the ridge); right strip: y y0..y1
+    at x xr. Model units, Z up."""
+    g = "kit_dat_bac"
+    o = ["# kit_dat_bac: mot khoi dat nen bo tron + song dat nua elip chay doc mep ngoai."]
+    wf = rw + 0.100          # base strip width = ridge + channel
+    # base strips (outer face flush with the ridge's outer side)
+    fy = y0 - rw / 2 + wf / 2
+    rx = xr + rw / 2 - wf / 2
+    lf = x1 - x0 + rw
+    ll = y1 - y0 + rw
+    o.append(f'base_f = box({lf:.3f}, {wf:.3f}, {base_h}, z0=0, at=({(x0 + x1) / 2 - 0.0:.3f}, {fy:.3f}, 0)) | bevel(vertical, 0.04, segs=8) | bevel(top_rim, 0.02, segs=6) | smooth(angle=55) | {mat("dat_nen", soil, 0.95)} | group("{g}")')
+    o.append(f'base_r = box({wf:.3f}, {ll:.3f}, {base_h}, z0=0, at=({rx:.3f}, {(y0 + y1) / 2 - 0.0:.3f}, 0)) | bevel(vertical, 0.04, segs=8) | bevel(top_rim, 0.02, segs=6) | smooth(angle=55) | {mat("dat_nen2", soil_d, 0.95)} | group("{g}")')
+    pts = []
+    for t in range(9):
+        a = math.pi * t / 8
+        pts.append((rh * math.sin(a), (rw / 2) * math.cos(a)))      # (height, width) -> after rotation: z, y
+    poly = "[" + ",".join("(%.4f,%.4f)" % p for p in pts) + "]"
+    L1 = (xr - rw / 2) - (x0 - rw / 2)
+    o.append(f'bac_f = extrude2d({poly}, 0, {L1:.3f}) | rot(0, -90, 0) | move({xr - rw / 2:.3f}, {y0:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac", soil, 0.95)} | group("{g}")')
+    L2 = (y1 + rw / 2) - (y0 + rw / 2)
+    o.append(f'bac_r = extrude2d({poly}, 0, {L2:.3f}) | rot(0, -90, 0) | rot(0, 0, 90) | move({xr:.3f}, {y1 + rw / 2:.3f}, {base_h}) | smooth(angle=60) | {mat("dat_bac2", soil_d, 0.95)} | group("{g}")')
+    return "\n".join(o)
