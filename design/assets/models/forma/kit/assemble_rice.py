@@ -31,13 +31,22 @@ def sec(z, half, r):
     return "(%.3f,[%s])" % (z, ",".join("(%.3f,%.3f)" % p for p in rr(half, r)))
 
 
+def thin_leaves(scale, half_width=0.0042):
+    """Same leaf kit, thin slender blades: effective half-width after the clump scale = half_width (full width ~0.008)."""
+    K.CLUMP_SCALE = scale
+    for v in K.LEAF_VARIANTS:
+        pts, _hw = K.LEAF_VARIANTS[v]
+        K.LEAF_VARIANTS[v] = (pts, half_width / scale)
+
+
 if LV == 2:
-    K.CLUMP_SCALE = 1.55
-    K.CLUMPS.update({"a": K._brush(3, 4, 3, 10), "b": K._brush(3, 4, 4, 40), "c": K._brush(3, 4, 3, 70)})
+    thin_leaves(1.40)       # blade length 0.15 * 1.4 = 0.21
+    K.CLUMPS.update({"a": K._brush(4, 6, 4, 10), "b": K._brush(4, 6, 5, 40), "c": K._brush(4, 6, 4, 70)})   # 14-15 leaves, many drooping
+    K.LEAF_COL[:] = [(0.50, 0.74, 0.25), (0.60, 0.80, 0.27), (0.70, 0.86, 0.29), (0.78, 0.92, 0.32)]   # #6FA83A -> #B8D84A, lifted for thin blades
 elif LV == 3:
-    K.CLUMP_SCALE = 1.70
-    K.CLUMPS.update({"a": K._brush(3, 5, 3, 10), "b": K._brush(3, 5, 4, 40), "c": K._brush(3, 4, 3, 70)})
-    K.LEAF_COL[:] = [(0.700, 0.700, 0.270), (0.784, 0.753, 0.314), (0.850, 0.760, 0.280), (0.878, 0.753, 0.251)]   # #C8C050 -> #E0C040
+    thin_leaves(1.50)       # blade length 0.225
+    K.CLUMPS.update({"a": K._brush(4, 6, 5, 10), "b": K._brush(4, 7, 5, 40), "c": K._brush(4, 6, 5, 70)})
+    K.LEAF_COL[:] = [(0.80, 0.84, 0.30), (0.88, 0.88, 0.33), (0.94, 0.90, 0.36), (0.98, 0.90, 0.40)]   # #A8B840 -> #E0C850, lifted for thin blades
 NOTCH = (0.14, 0.30)     # lv2: irrigation inlet cut through the front wall
 def in_notch(x, y):
     return False
@@ -233,9 +242,10 @@ def xf_text(text, sfx, tx, ty, tz, th, grp):
     return "\n".join(res)
 
 k = 0
-hut_zone = lambda x, y: LV == 3 and ((y > 0.14 and x > -0.03) or math.hypot(x + 0.20, y - 0.04) < 0.115)
+SC_POS = (-0.22, -0.16)
+hut_zone = lambda x, y: LV == 3 and ((y > 0.14 and x > -0.03) or math.hypot(x - SC_POS[0], y - SC_POS[1]) < 0.13)
 GRAIN_GREEN = (0.784, 0.816, 0.314)   # #C8D050 young heading ears (lv2)
-GRAIN_GOLD = (0.910, 0.720, 0.190)    # #E8B830 ripe ears (lv3)
+GRAIN_GOLD = (0.941, 0.753, 0.188)    # #F0C030 ripe ears (lv3)
 for j, y in enumerate(rows):
     for i, x in enumerate(cols):
         if hut_zone(x, y):
@@ -249,11 +259,11 @@ for j, y in enumerate(rows):
                     w(xf_text(K.kit_bong_lua_chin(), f"ear{k}_{e}", x, y, 0.190, 360 * h(k * 7 + e, 31), G + "/ready_overlay"))
         elif LV == 2:
             for e in range(2 + (1 if h(k, 33) > 0.6 else 0)):     # 2-3 young green-yellow ears per clump (part of the green state)
-                w(xf_text(K.kit_bong_lua_chin(GRAIN_GREEN, 1.1, 10), f"ear{k}_{e}", x, y, 0.140 + 0.12, 360 * h(k * 7 + e, 31), G))
+                w(xf_text(K.kit_bong_lua_chin(GRAIN_GREEN, 1.9, 10, 0.72), f"ear{k}_{e}", x, y, 0.140 + 0.12, 360 * h(k * 7 + e, 31), G))
         else:
             if MODE != "green":
-                for e in range(4 + int(h(k, 33) * 2)):  # 4-5 big golden drooping ears
-                    w(xf_text(K.kit_bong_lua_chin(GRAIN_GOLD, 1.6, 12), f"ear{k}_{e}", x, y, 0.140 + 0.20, 360 * h(k * 7 + e, 31), G + "/ready_overlay"))
+                for e in range(4 + int(h(k, 33) * 3)):  # 4-6 long golden drooping ears
+                    w(xf_text(K.kit_bong_lua_chin(GRAIN_GOLD, 2.0, 12, 0.78), f"ear{k}_{e}", x, y, 0.140 + 0.19, 360 * h(k * 7 + e, 31), G + "/ready_overlay"))
         k += 1
 
 if LV == 2:
@@ -281,7 +291,7 @@ if LV == 3:
     w(f'mound = _mound | move(0.15, 0.255, 0.108) | group("{GB}")')
     w(xf_text(K.kit_leu_ra(), "leu", 0.21, 0.26, 0.172, 0, GB))
     w(xf_text(K.kit_u_rom(), "urom", -0.005, 0.285, 0.172, 0, GB))
-    w(xf_text(K.kit_bu_nhin(), "bunhin", -0.20, 0.04, 0.110, 20, GB))
+    w(xf_text(K.kit_bu_nhin(), "bunhin", SC_POS[0], SC_POS[1], 0.108, 20, GB))
     for q, (px, py) in enumerate(((0.30, -0.46), (-0.20, -0.47), (0.47, 0.20), (-0.47, 0.18), (0.10, 0.47))):
         w(xf_text(K.kit_bui_co(), f"buico{q}", px, py, WH + 0.004, 40 * q, GB))
 

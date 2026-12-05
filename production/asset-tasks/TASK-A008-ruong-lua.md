@@ -217,3 +217,12 @@ Linh kiện mới (kit_lib.py): `kit_cau_van`, `kit_gau_tre`, `kit_u_rom`, `kit_
 Sửa lỗi: cọc tre (`kit_coc_tre`) có đốt thứ hai đặt sai cao độ nên nổi thành một vật cam lơ lửng phía trên cọc (thấy ở ảnh lv1 từ #26 trở đi); đã sửa cho cả lv1, lv2, lv3 (lv1 sinh lại, số tam giác không đổi 168.380).
 
 Tự chấm: lv2: mương và bờ phủ rêu, cầu bè, lúa cao có bông non đã gần concept; gàu còn nhỏ, rổ phễu chưa có vân đan thật. lv3: lúa vàng dày, lều rạ có dốc hai phía và chõng; bù nhìn và đống rơm bị lúa che một phần ở góc 45°; mái lều nhìn như một mảng khi nhìn từ xa (7 lớp chỉ rõ khi cận cảnh).
+
+**lv2, lv3 vòng 3 (chấm #34):** lá lúa đổi sang lá mảnh dài (rộng ~0,008 sau scale, dài 0,21 lv2 và 0,225 lv3), 14–16 lá mỗi khóm, nhiều lá rủ; màu lv2 `#6FA83A` → `#B8D84A`, lv3 `#A8B840` → `#E0C850` (nâng sáng cho lá mảnh). Bông: lv2 `#C8D050` hạt to 1,9×, dài ~0,07, 2–3 bông; lv3 `#F0C030`, hạt 2,0×, 4–6 bông. Gàu: rổ húc 4 dải đan hai tông + vành tre + 2 dây (dây là ống mảnh thẳng, không phải dây võng). Lều rạ: 7 hàng chồng bậc mỗi mái, dày 0,012, tua mỗi hàng, cây tre nóc và 3 thanh tre ngang buộc dây. Đống rơm: 7 tầng, 2 lớp tua dày, màu `#E0B860`/`#C89848`, bó đỉnh buộc 2 vòng dây. Bù nhìn làm lại: cao 0,22, thân thùng buộc cổ và eo có váy tua, đầu tròn, nón nón thật (d 0,07, h 0,03, 3 vòng gân), tay có túm rơm; đặt ở vị trí trước-trái (-0,22, -0,16), xoá vùng lúa quanh nó.
+
+| Cấp | Tam giác (index GLB) |
+|---|---|
+| lv2 | 212.376 |
+| lv3 | 214.592 |
+
+lv2 vượt mức 200k khoảng 12k; lv3 trong mức 230k. Nước mương lv2 dùng cùng vật liệu và cùng thông số viewer với lv1 #32.
