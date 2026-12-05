@@ -14,7 +14,7 @@
 
 **Genre:** cozy idle xây nhà và làm vườn trong một xóm thế giới mở, nhiều người chơi realtime.
 
-**Controls:** joystick ảo điều khiển nhân vật đi bộ khắp xóm; chạm để thu hoạch, chọn công trình trong lô của mình. *(guessed: joystick, hướng màn hình)*
+**Controls:** joystick ảo điều khiển nhân vật đi bộ khắp xóm; chạm để thu hoạch, chọn công trình trong lô của mình; màn hình ngang (`owner` 2026-12-05). *(guessed: joystick)*
 
 **Question:** Mở khoá từng công trình phụ bằng exp và tiền có đủ thoả mãn để người chơi quay lại mỗi ngày không? *(guessed)*
 
