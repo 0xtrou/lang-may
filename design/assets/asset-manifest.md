@@ -101,6 +101,7 @@
 | Biến thể màu tường nhà (ngà, xanh lơ), rào lô người chơi chọn | art bible §6 | Chưa có GDD |
 | Cổng ngõ riêng (nếu tách khỏi ASSET-004) | layout-plan | Xem flag ở ASSET-004 |
 | Sửa ảnh `upgraded.png` (Sửu hai chân, mặc áo) | roadmap M1a | Hạng mục riêng của checklist, không phải asset-spec |
+| Sửa ảnh `upgraded.png` (Sửu hai chân, mặc áo) | roadmap M1a | Hạng mục riêng của checklist, không phải asset-spec |
 
 ## Ảnh concept (2026-12-05)
 29 ảnh ở `design/concept/m1a/<naming>.png` cho các asset có CH-ERA = OK (001, 002, 003, 006, 007, 008, 011, 012, 014, 015, 017–019, 033, 035, 037–042, 045–048, 053–055, 057). CH-ERA trên ảnh: `design/reviews/ch-era-accuracy-m1a-images-2026-12-05.md`. Chưa có ảnh cho 29 asset còn lại (2 CONCERNS + 27 NOT ASSESSED). Ảnh chỉ tham khảo nội bộ.

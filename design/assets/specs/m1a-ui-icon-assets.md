@@ -28,7 +28,7 @@
 | Nền | trong suốt (prompt dùng nền kem để tách, rồi xoá nền) |
 
 **Visual Description:**
-Tờ tiền giấy **tự vẽ**, nền xanh xám nhạt `#8FA88A`, hoa văn lưới in, giấy mềm gấp mép, một góc cong. **Không** mệnh giá, không chân dung, không quốc huy, không chữ "đồng" (MB §2 Tiền trên UI `owner`; MB §3). Đọc được ở 24 px. Dùng cho HUD tiền, giá mở ô, giá nâng cấp.
+Xấp tiền giấy **tự vẽ** buộc lạt (quyết định orchestrator 2026-12-05 sau CH-ERA ảnh: bỏ hẳn hoa văn, lá tre; chỉ giữ xấp tiền): giấy trơn xanh xám nhạt `#8FA88A`, mép mềm, dây lạt rơm. **Không** mệnh giá, không chân dung, không quốc huy, không chữ "đồng" (MB §2 Tiền trên UI `owner`; MB §3). Đọc được ở 24 px. Dùng cho HUD tiền, giá mở ô, giá nâng cấp.
 
 **Art Bible Anchors:**
 - §3 Ngữ pháp UI: icon vẽ tay, viền nâu dày, tô phẳng, không emoji
@@ -41,7 +41,7 @@ Tờ tiền giấy **tự vẽ**, nền xanh xám nhạt `#8FA88A`, hoa văn lư
 - Cần mắt người kiểm theo checklist MB §3 (AC cuối của `tien-va-exp.md`): không mệnh giá, không "đồng", không emoji.
 
 **Generation Prompt:**
-`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a single hand-drawn soft cotton paper banknote, pale grey-green (#8FA88A) with a printed lattice pattern, one folded corner, abstract and fictional, border made only of a fine printed lattice grid with tiny rice-ear and bamboo-leaf motifs, no key-fret corners, no cloud scrolls, with no numbers, no portrait, no emblem, no text. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text.`
+`Flat hand-drawn game UI icon, thick warm-brown outline (#5A3A28), flat fills with a little paper texture, no gradients, no gloss, no glass blur, no drop shadow, slightly irregular hand-inked line, centred on a plain warm cream background (#F3E7C9). Mid-1990s northern Vietnam village feel. No text, no numbers, no emoji, no five-pointed star, no watermark. Subject: a small bundle of plain hand-drawn soft cotton paper banknotes in pale grey-green (#8FA88A), tied with a straw string, plain blank paper with no pattern, no border, no leaves, no numbers, no portrait, no emblem, no text. NEGATIVE: no emoji, no five-pointed star, no red-and-yellow-star combination, no real banknote reproduction, no denomination numbers, no word 'dong', no portrait or emblem, no polymer, no coin, no LED, no smartphone, no glossy pill buttons, no text.`
 
 **Status:** Needed
 

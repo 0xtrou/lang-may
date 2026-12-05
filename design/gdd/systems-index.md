@@ -30,7 +30,7 @@ Tên hệ thống ở đây là tên làm việc. Tên khẩu hiệu thời 90 (
 |---|-------------|----------|----------|--------|------------|------------|
 | 1 | Tài khoản (đăng nhập) và lưu trữ server (inferred) | Persistence | MVP (M2; M1 lưu cục bộ) | Not Started | — | — |
 | 2 | Lô nhà và ô đất (12 ô, điểm đặt trang trí) | Core | MVP (M1) | Approved | design/gdd/lo-nha-va-o-dat.md | — |
-| 2b | Nâng cấp nhà ba gian (3 cấp, D-013; mở điểm đặt theo cấp, D-014) | Progression | MVP (M1) | In Review | design/gdd/nang-cap-nha.md | Lô nhà, Tiền và exp, Cấp và mở ô |
+| 2b | Nâng cấp nhà ba gian (3 cấp, D-013; mở điểm đặt theo cấp, D-014) | Progression | MVP (M1) | Approved | design/gdd/nang-cap-nha.md | Lô nhà, Tiền và exp, Cấp và mở ô |
 | 3 | Danh mục công trình và vật phẩm (nhóm, cấp nâng cấp) | Economy | MVP (M1) | Approved | design/gdd/danh-muc-cong-trinh.md | — |
 | 4 | Đồng hồ, thời tiết, âm lịch của xóm (inferred) | Core | MVP (M1 ngày–đêm cục bộ; M2 server) | Not Started | — | — |
 | 5 | Bản địa hoá VI/EN (inferred) | Meta | MVP (M1: bảng chuỗi) | Not Started | — | — |
@@ -153,8 +153,8 @@ Analytics.
 | Total systems identified | 34 |
 | Design docs started | 8 |
 | Design docs reviewed | 8 |
-| Design docs approved | 7 (#2b In Review: 2 câu hỏi chủ dự án) |
-| MVP systems designed | 8/20 (7 Approved, #2b In Review) |
+| Design docs approved | 8 |
+| MVP systems designed | 8/20 (cả 8 Approved) |
 | Vertical Slice systems designed | 0/7 |
 
 ---

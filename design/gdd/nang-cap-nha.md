@@ -1,6 +1,6 @@
 # Nâng cấp nhà ba gian (System #2b)
 
-> **Status**: In Review (viết theo D-013, D-014; review solo APPROVED, nhưng review độc lập `game-designer` 2026-12-05 trả NEEDS REVISION; đã sửa phần sửa được, còn 2 câu hỏi cho chủ dự án; xem design/reviews/nang-cap-nha-review.md)
+> **Status**: Approved (D-013, D-014; review độc lập `game-designer` 2026-12-05 NEEDS REVISION → đã sửa và orchestrator chốt 2 câu hỏi; xem design/reviews/nang-cap-nha-review.md)
 > **Author**: systems-designer (agent) — chờ chủ dự án duyệt
 > **Last Updated**: 2026-12-05
 > **Nguồn**: D-013 (nhà ba gian nâng 3 cấp trong M1); `design/concept/layout-plan.md` ("Nhà chính nâng cấp tại chỗ, giữ nguyên nền"); `lo-nha-va-o-dat.md` quy tắc 2; `design/art/art-bible.md` §3, §6; `design/material/material-bible.md` §2–§3; ADR-0003 (bảng tài sản: nhà lv1/lv2/lv3)
@@ -37,7 +37,7 @@ Brief hứa "nhà mình mỗi ngày một đẹp thêm"; lô có 12 ô cho công
    Cấm ở mọi cấp (MB §3): mái cong vút, mái tôn, nhà ống bê tông, kính cường lực, chảo vệ tinh, đèn LED, biển bạt in. Nhà vẫn là nhà nông thôn, không thành biệt thự. Đàn thờ trên bàn thờ: không đồ đùa, không nhân vật trèo lên (MB §7).
 8. **Khoảnh khắc nâng nhà** (art bible §2 trạng thái c, rút gọn): bấm "Nâng" → vầng sáng ấm ~3500K rọi nhà, phần còn lại của lô tối ~20% trong ≤ 1,5 s, mô hình đổi giữa khoảnh khắc (ngói bay vào, bụi vàng thóc), chạm để bỏ qua sau 0,5 s. Hợi bê mâm sang chúc mừng (hoạt cảnh, không chặn; hệ thống #14 quyết) *(guessed — tuning)*.
 9. **Hiển thị:** khi đủ `cap` cho cấp kế, trên nhà hiện một biển gỗ nhỏ (cùng ngôn ngữ bong bóng của #9): sáng khi đủ cả `tien`; **xám kèm thanh tiết kiệm "x / giá"** khi còn thiếu `tien` (để người chơi biết đang dành dụm cho nhà, không chỉ biết khi tự chạm). Chưa đủ `cap` thì chạm nhà mở hộp thông tin hiện giá, cấp cần, cấp hiện tại (#29) *(guessed — UX)*.
-   Nút nâng nhà **luôn hiện gợi ý số chỗ đặt đồ mở thêm** (ví dụ "Cấp 2: mở thêm 2 chỗ đặt đồ", theo bảng 6b) *(guessed — UX; orchestrator xác nhận theo D-015, chờ chủ dự án nếu muốn đổi; #29 chốt chữ và vị trí)*.
+   **Gợi ý số chỗ đặt đồ mở thêm** (ví dụ "Cấp 2: mở thêm 2 chỗ đặt đồ") **ẨN ở M1** vì chưa có vật để đặt (orchestrator 2026-12-05); chỉ bật khi hệ thống trang trí (cửa hàng #22, M2) có vật. Điểm đặt vẫn mở trong dữ liệu theo cấp nhà (quy tắc 6b). #29 chốt chữ và vị trí khi bật.
 10. **Chỉ chủ lô nâng nhà.** Khách (M2) thấy nhà ở cấp hiện tại, không sửa được.
 
 ### States and Transitions
@@ -139,6 +139,6 @@ Nhà thêm 4.200 `tien` vào hố tiêu (13.069 → 17.269 với mỗi công tr�
 2. `H0` 1.200, `g_nha` 2,5, `house_cap` 7 và 12 là số giả định; chốt bằng playtest (cùng `cap-va-mo-o.md` F3).
 3. Mua nhà có hiển thị bằng thẻ lịch bloc hay biển gỗ ngay trên nhà? (UX #29 quyết; GDD này mô tả biển gỗ.)
 4. Đổi màu tường (vàng, ngà, xanh lơ; art bible §6) là hệ thống riêng, chưa có GDD; M1a chỉ làm màu vàng. Đây cũng là cách rẻ để nhà có thêm tiến bộ nhìn thấy sau lv3 (sau phút ~46 nhà không còn gì để nâng cho đến M2).
-5. **M1 không có vật để đặt** (roadmap xếp cửa hàng và đồ trang trí vào M2, `production/roadmap.md` dòng 114), nên "mở thêm chỗ đặt đồ" là lời hứa chưa có phần thưởng ở M1. **Chủ dự án quyết:** (a) M1 tặng vài vật nhà, mỗi điểm vừa mở một vật; (b) ẩn dòng gợi ý đến khi có #22; (c) giữ gợi ý, AC dùng vật giả. Hiện đang theo (c) tạm.
-6. **Cổng cấp gần như không bao giờ ràng buộc** (giá mới là nhịp). Giữ như sàn an toàn, bỏ cổng, hay chỉnh giá và cổng để cả hai cùng có tác dụng? Chủ dự án quyết cùng lúc với số 11/13/15.
+5. ~~M1 không có vật để đặt~~: đã chốt (orchestrator 2026-12-05): **ẩn gợi ý ở M1** (phương án b); bật khi có hệ thống trang trí. AC 9 và 9b dùng vật giả trong test.
+6. ~~Cổng cấp~~: đã chốt (orchestrator 2026-12-05): **giữ** `house_cap` 7 và 12 *(guessed — tuning)*, chỉnh sau playtest; giá là nhịp thật, cổng chỉ là sàn an toàn.
 7. Mỗi nâng nhà thêm tối đa 2 điểm (36% tổng) và 4.200 `tien` mua 4 chỗ; 8 trong 11 điểm cấp 1 là sân và lối không liên quan nhà. Có muốn một mốc nhỏ không tốn `tien` (quét vôi mới) giữa lv2 và lv3 không? (Phải *thêm vào*, không thay D-013.)

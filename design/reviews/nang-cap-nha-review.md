@@ -46,3 +46,6 @@ Specialists: `game-designer` (không chạy được sim, đọc mã) · **Verdi
 
 ### Verdict sau sửa: IN REVIEW
 Còn hai quyết định của chủ dự án (Open Questions 5 và 6). Systems index: #2b `In Review`. Sau khi chủ dự án quyết thì chuyển Approved.
+
+### Cập nhật cuối 2026-12-05
+Orchestrator chốt: ẩn gợi ý "mở thêm chỗ đặt đồ" ở M1 (R1) và giữ cổng cấp 7, 12 như giả định (R4). Không còn mục Required nào mở. **Verdict: APPROVED (kèm concerns: số 11/13/15, `H0`, `g_nha`, cổng cấp là guessed, chỉnh sau playtest).** Systems index: #2b `Approved`.
