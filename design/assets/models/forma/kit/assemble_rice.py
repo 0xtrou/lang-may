@@ -263,7 +263,7 @@ for j, y in enumerate(rows):
         if LV == 1:
             if MODE != "green" and h(k, 30) < 0.30:
                 for e in range(2):
-                    w(xf_text(K.kit_bong_lua_chin((0.98, 0.86, 0.35), 0.8, 0, 0.8, True, 0.0, 14), f"ear{k}_{e}", x, y, 0.150 + 0.045, 360 * h(k * 7 + e, 31), G + "/ready_overlay"))
+                    w(xf_text(K.kit_bong_lua_chin((0.98, 0.86, 0.35), 0.8, 0, 0.8, True, 0.0, 14), f"ear{k}_{e}", x, y, 0.150 + 0.045, (135 if h(k * 7 + e, 32) < 0.5 else -45) + 70 * (h(k * 7 + e, 31) - 0.5), G + "/ready_overlay"))
         elif LV == 2:
             for e in range(2 + (1 if h(k, 33) > 0.6 else 0)):     # 2-3 young green-yellow ears per clump (part of the green state)
                 w(xf_text(K.kit_bong_lua_chin(GRAIN_GREEN, 1.0, 0, 0.72, False, 0.0, 9), f"ear{k}_{e}", x, y, 0.140 + 0.12, 360 * h(k * 7 + e, 31), G))
@@ -273,6 +273,9 @@ for j, y in enumerate(rows):
                 w(xf_text(K.kit_bong_lua_chin(GRAIN_GOLD, 1.2, 0, 1.0, True, 0.32, 18), f"ear{k}_{e}", x + (h(k * 3 + e, 41) - 0.5) * 0.04, y + (h(k * 3 + e, 42) - 0.5) * 0.04, 0.140 + 0.150 + 0.03 * h(k * 7 + e, 43), 360 * h(k * 7 + e, 31), G))
         k += 1
 
+_cp = [(px_, py_, 0.1490) for pl_ in CL.values() for (px_, py_, pz_, th_) in pl_]
+w(f'_collar = revolve([(0,0),(0.020,0),(0.017,0.004),(0.012,0.009),(0.008,0.0105),(0,0.0105)], segs=16) | smooth(angle=70) | {mat("bun_collar", (0.66, 0.54, 0.38), 1.0)}')
+w(f'collar = inst(_collar, at={lst(_cp)}, group="{G}")')
 for v_, pl_ in CL.items():
     w(K.clump_multi(v_, pl_).replace('group="base"', f'group="{G}"'))
 
@@ -308,5 +311,8 @@ if LV == 3:
         w(xf_text(re.sub(r'mat\("co", color=\([^)]*\)', 'mat("co", color=(0.30, 0.486, 0.07)', K.kit_bui_co()), f"buico{q}", px, py, WH + 0.004, 40 * q, GB))
 
 # ---- bamboo stake on the bund top at the back corner, ~2.5x wall height, with twine
-w(xf_text(K.kit_coc_tre(0.22), "coc", -0.41, 0.41, WH - 0.010, 0, GB))
+_b0 = K.BAM; K.BAM = (0.79, 0.64, 0.37)       # pale straw bamboo ~#C9A25E lit
+w(xf_text(K.kit_doan_tre(0.22, 0.016, (0.32, 0.64)), "coc", -0.41, 0.41, WH - 0.010, 0, GB))
+w(xf_text(K.kit_khop_buoc(0.0185, 4), "cocb", -0.41, 0.41, WH - 0.010 + 0.165, 0, GB))
+K.BAM = _b0
 print("\n".join(out))
