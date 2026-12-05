@@ -98,21 +98,21 @@ def _brush(nin, nmid, nout, seed):
     for i in range(n):
         az = (i * 137.5 + (h(seed + i, 1) - 0.5) * 30) % 360
         if i < nin:
-            spec.append(("a", az, 6 + 8 * h(seed + i, 2), 1.00 + 0.08 * h(seed + i, 3)))
+            spec.append(("a", az, 3 + 4 * h(seed + i, 2), 1.00 + 0.08 * h(seed + i, 3)))
         elif i < nin + nmid:
-            spec.append(("b", az, 15 + 8 * h(seed + i, 2), 0.95 + 0.08 * h(seed + i, 3)))
+            spec.append(("b", az, 10 + 6 * h(seed + i, 2), 0.95 + 0.08 * h(seed + i, 3)))
         else:
-            spec.append(("c", az, 24 + 8 * h(seed + i, 2), 0.90 + 0.08 * h(seed + i, 3)))
+            spec.append(("c", az, 17 + 6 * h(seed + i, 2), 0.92 + 0.08 * h(seed + i, 3)))
     return spec
 
 
 CLUMPS = {"a": _brush(2, 3, 2, 10), "b": _brush(2, 3, 1, 40), "c": _brush(2, 3, 2, 70)}
 
 
-CLUMP_SCALE = 0.85
+CLUMP_SCALE = 1.0
 
 
-CLUMP_SCALE = 0.85
+CLUMP_SCALE = 1.0
 
 
 def clump(v, name=None):
@@ -464,5 +464,6 @@ def kit_coc_tre(height=0.30):
     o.append(f'coc = cyl(0.0175, {height}, segs=10, z0=0) | smooth(angle=85) | {mat("tre", TRE_, 0.7)} | group("{g}")')
     for i, zz in enumerate((0.23 * height / 0.30, 0.57 * height / 0.30)):
         o.append(f'dot{i} = cyl(0.0225, 0.020, segs=10, z0={zz:.3f}) | smooth(angle=85) | {mat("tre_dot", DOT_, 0.7)} | group("{g}")')
-    o.append(f'day = cyl(0.0235, 0.012, segs=10, z0={height * 0.77 - 0.012:.3f}) | smooth(angle=85) | {mat("day", ROM_, 0.9)} | group("{g}")')
+    for q_, fz in enumerate((0.70, 0.77, 0.84)):
+        o.append(f'day{q_} = cyl(0.0235, 0.010, segs=10, z0={height * fz - 0.010:.3f}) | smooth(angle=85) | {mat("day", ROM_, 0.9)} | group("{g}")')
     return "\n".join(o)
