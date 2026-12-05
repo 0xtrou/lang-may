@@ -373,8 +373,11 @@ def run(cfg, out):
             ga, gb = g(a), g(b)
             dg = gb - ga
             v = PASS if max(abs(dg[:3])) <= gtol else FAIL
+            if not spec.get("gate", True):          # not gated: report the value as INFO with the reason, never hide it
+                v_raw, v = v, INFO
             rep.add("proportion", f"{name} centre x,y / height / area",
-                    f"concept {np.round(ga, 3).tolist()} model {np.round(gb, 3).tolist()}", f"± {gtol} of width", v)
+                    f"concept {np.round(ga, 3).tolist()} model {np.round(gb, 3).tolist()}", f"± {gtol} of width", v,
+                    ("" if spec.get("gate", True) else f"info only ({v_raw} if gated): " + spec.get("why", "not gated")))
             if v == FAIL:
                 parts = []
                 if abs(dg[1]) > gtol:
