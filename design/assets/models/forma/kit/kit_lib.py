@@ -34,11 +34,11 @@ LUA = (0.500, 0.790, 0.230); LUA2 = (0.640, 0.860, 0.250)
 
 # ---------------------------------------------------------------- kit_la_lua (one blade, 3 curved variants)
 LEAF_VARIANTS = {
-    "a": ([(0, 0, 0), (0, 0.001, 0.05), (0, 0.005, 0.10), (0, 0.014, 0.148)], 0.011),   # straight (tip ~10 deg)
-    "b": ([(0, 0, 0), (0, 0.003, 0.05), (0, 0.016, 0.10), (0, 0.045, 0.138)], 0.011),   # medium bend (~35 deg)
-    "c": ([(0, 0, 0), (0, 0.007, 0.055), (0, 0.040, 0.105), (0, 0.090, 0.080)], 0.011), # drooping (~60 deg, tip below apex)
+    "a": ([(0, 0, 0), (0, 0.001, 0.05), (0, 0.004, 0.10), (0, 0.010, 0.150)], 0.0135),   # straight (tip ~10 deg)
+    "b": ([(0, 0, 0), (0, 0.002, 0.05), (0, 0.010, 0.10), (0, 0.028, 0.145)], 0.0135),   # medium bend (~35 deg)
+    "c": ([(0, 0, 0), (0, 0.004, 0.05), (0, 0.022, 0.10), (0, 0.060, 0.125)], 0.0135), # drooping (~60 deg, tip below apex)
 }
-LEAF_COL = [(0.330, 0.600, 0.170), (0.470, 0.720, 0.215), (0.650, 0.840, 0.300), (0.830, 0.910, 0.420)]   # #4E8A2A -> #C9DE5E in 5 steps
+LEAF_COL = [(0.306, 0.604, 0.180), (0.400, 0.690, 0.200), (0.560, 0.790, 0.230), (0.722, 0.855, 0.282)]   # #4E9A2E -> #B8DA48   # #4E8A2A -> #C9DE5E in 5 steps
 
 
 def _split(pts, t):
@@ -94,21 +94,21 @@ def _brush(nin, nmid, nout, seed):
     for i in range(n):
         az = (i * 137.5 + (h(seed + i, 1) - 0.5) * 30) % 360
         if i < nin:
-            spec.append(("a", az, 0 + 3 * h(seed + i, 2), 1.00 + 0.08 * h(seed + i, 3)))
+            spec.append(("a", az, 6 + 8 * h(seed + i, 2), 1.00 + 0.08 * h(seed + i, 3)))
         elif i < nin + nmid:
-            spec.append(("b", az, 4 + 4 * h(seed + i, 2), 0.92 + 0.08 * h(seed + i, 3)))
+            spec.append(("b", az, 15 + 8 * h(seed + i, 2), 0.95 + 0.08 * h(seed + i, 3)))
         else:
-            spec.append(("c", az, 12 + 8 * h(seed + i, 2), 0.84 + 0.08 * h(seed + i, 3)))
+            spec.append(("c", az, 24 + 8 * h(seed + i, 2), 0.90 + 0.08 * h(seed + i, 3)))
     return spec
 
 
-CLUMPS = {"a": _brush(2, 4, 3, 10), "b": _brush(3, 4, 4, 40), "c": _brush(2, 4, 3, 70)}
+CLUMPS = {"a": _brush(2, 4, 2, 10), "b": _brush(2, 3, 3, 40), "c": _brush(3, 3, 2, 70)}
 
 
 CLUMP_SCALE = 0.80
 
 
-CLUMP_SCALE = 0.85
+CLUMP_SCALE = 0.78
 
 
 def clump(v, name=None):
