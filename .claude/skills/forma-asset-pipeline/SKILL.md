@@ -125,7 +125,15 @@ The M1a rice and trellis took 7 to 13 rounds each. Most rounds were not spent on
 - For each new part, add a function to `kit_lib.py`.
   - Make it deterministic: noise comes from `h(i, k)`.
   - Give materials the concept's sRGB samples (rule 2).
-- Render each new part on its own with `viewer_kit.html` and check it before you assemble.
+- **Never scale an assembled asset non-uniformly** (a "stretch" to fit length). It widens every
+  tile, column and door, and can flip normals. Nhà lv1 ran stretch 1.5 for many rounds: the tiles
+  came out wider than long, which explained why the roof never read right. Build at true length
+  with more repeats.
+- Render each new part on its own with `viewer_kit.html` and check it before you assemble. This is
+  not optional for repeated parts. On nhà lv1 a 3×3 proto render found two bugs that 12 roof
+  rounds had missed:
+  - concave tiles: an arc sign flip under rotation;
+  - a straight sweep path that Forma collapsed to two sections.
   - Do a close-up at `--hw 0.25`.
   - Check its section and segment counts against §4.
 
