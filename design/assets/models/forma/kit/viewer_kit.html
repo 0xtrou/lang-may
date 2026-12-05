@@ -1,0 +1,18 @@
+<!doctype html><html><body style="margin:0;background:#F3E7C9">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const q=new URLSearchParams(location.search);const D=+q.get('d'),TY=+q.get('ty'),AZ=+q.get('az')*Math.PI/180,EL=+q.get('el')*Math.PI/180,CX=+(q.get('cx')||0),CY=+(q.get('cy')||0);
+const W=+(q.get("w")||900),H=+(q.get("h")||675);const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.outputColorSpace=THREE.SRGBColorSpace;
+r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.1;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(r.domElement);
+const sc=new THREE.Scene();sc.background=new THREE.Color(0xF3E7C9);
+const pm=new THREE.PMREMGenerator(r);const ENV=pm.fromScene(new RoomEnvironment(),0.04).texture;
+sc.add(new THREE.HemisphereLight(0xDDEBFF,0xC9A27A,1.2));
+const d=new THREE.DirectionalLight(0xFFF1D6,2.5);d.position.set(1.6*D,3.0*D,1.2*D);d.castShadow=true;d.shadow.mapSize.set(2048,2048);d.shadow.radius=6;const sh=D*1.2;d.shadow.camera.left=-sh;d.shadow.camera.right=sh;d.shadow.camera.top=sh;d.shadow.camera.bottom=-sh;d.shadow.camera.far=20*D;d.shadow.bias=-0.0004;sc.add(d);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(20*D,20*D),new THREE.ShadowMaterial({opacity:0.22}));floor.rotation.x=-Math.PI/2;floor.position.y=-0.0005;floor.receiveShadow=true;sc.add(floor);
+const cam=new THREE.PerspectiveCamera(26,W/H,0.005,100);
+new GLTFLoader().load('model.glb',g=>{g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;const m=o.material;if(m&&m.name==='nuoc'){o.material=new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:0.92,roughness:0.05,ior:1.33,thickness:0.05,attenuationColor:new THREE.Color(0x5FB8B0),attenuationDistance:0.15,metalness:0,envMap:ENV,envMapIntensity:0.6});o.castShadow=false;}}});sc.add(g.scene);
+ cam.position.set(CX+D*Math.cos(EL)*Math.sin(AZ),TY+D*Math.sin(EL),CY+D*Math.cos(EL)*Math.cos(AZ));cam.lookAt(CX,TY,CY);r.render(sc,cam);window.shot=r.domElement.toDataURL('image/png');window.done=true;});
+</script></body></html>

@@ -46,13 +46,13 @@ def place(text, sfx, tx=0.0, ty=0.0, tz=0.0, th=0.0, group_prefix="struct_ruongl
     return "\n".join(out)
 
 
-HALF = 0.32         # inner half-extent of the paddy
+HALF = 0.34         # inner half-extent of the paddy
 BASE_Z = 0.065      # bund sits on the cake slab (0.07 thick, rim peeks out 1-2 cm)
-CAKE = 0.97
+CAKE = 1.00
 out = ["# struct_ruonglua_lv1 assembled from kit (assemble_ruonglua.py), 7x7 clumps."]
 out.append(place(K.kit_nen_banh_dat(CAKE), "nen"))
 # water bed + water sheet
-step = 0.088
+step = 0.096
 cols = [(-3 + i) * step for i in range(7)]
 grid = [(x, y) for x in cols for y in cols]
 out.append(place(K.kit_mat_nuoc(2 * HALF), "nuoc", tz=0.045))
@@ -65,7 +65,7 @@ for k, (cx, cy, th) in enumerate(((HALF, -HALF, 270), (HALF, HALF, 0), (-HALF, H
 # clumps: 7x7 brush clumps, 3 variants rotated at random
 for i, (x, y) in enumerate(grid):
     v = "abc"[int(K.h(i, 3) * 3) % 3]
-    out.append(place(K.clump(v, f"khom_{v}"), f"k{i}", x + (K.h(i, 1) - 0.5) * 0.012, y + (K.h(i, 2) - 0.5) * 0.012, 0.100, 360 * K.h(i, 4)))
+    out.append(place(K.clump(v, f"khom_{v}"), f"k{i}", x + (K.h(i, 1) - 0.5) * 0.012, y + (K.h(i, 2) - 0.5) * 0.012, 0.097, 360 * K.h(i, 4)))
 # ripe ears on ~55% of clumps (ready_overlay), stake, big-leaf plants
 if MODE != "green":
     for i, (x, y) in enumerate(grid):

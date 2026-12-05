@@ -34,13 +34,11 @@ LUA = (0.500, 0.790, 0.230); LUA2 = (0.640, 0.860, 0.250)
 
 # ---------------------------------------------------------------- kit_la_lua (one blade, 3 curved variants)
 LEAF_VARIANTS = {
-    "a": ([(0, 0, 0), (0, 0.002, 0.07), (0, 0.008, 0.14), (0, 0.022, 0.205)], 0.0155),   # upright, near straight (brush centre)
-    "b": ([(0, 0, 0), (0, 0.004, 0.07), (0, 0.022, 0.14), (0, 0.060, 0.19)], 0.0165),    # slight arch
-    "c": ([(0, 0, 0), (0, 0.006, 0.065), (0, 0.038, 0.13), (0, 0.095, 0.165)], 0.0160),  # outer, stronger arch, tip drooping
+    "a": ([(0, 0, 0), (0, 0.001, 0.05), (0, 0.005, 0.10), (0, 0.014, 0.148)], 0.011),   # straight (tip ~10 deg)
+    "b": ([(0, 0, 0), (0, 0.003, 0.05), (0, 0.016, 0.10), (0, 0.045, 0.138)], 0.011),   # medium bend (~35 deg)
+    "c": ([(0, 0, 0), (0, 0.006, 0.055), (0, 0.032, 0.108), (0, 0.075, 0.100)], 0.011), # drooping (~60 deg, tip below apex)
 }
-
-
-LIME = (0.690, 0.850, 0.200)
+LEAF_COL = [(0.306, 0.541, 0.165), (0.490, 0.729, 0.227), (0.788, 0.871, 0.369)]   # base #4E8A2A, mid #7DBA3A, tip #C9DE5E
 
 
 def _split(pts, t):
@@ -56,59 +54,60 @@ def _bz(pts, segs):
     return "bezier([" + ",".join("(%s,%s,%s)" % tuple(f(c) for c in p) for p in pts) + f"], segs={segs})"
 
 
-def leaf_parts(v, name, base_col=LUA, tip_col=LIME, sb=5, st=4, split=0.60):
-    """Leaf = green base sweep + lime tip sweep along one curved path. Returns 2 proto lines named {name}b / {name}t."""
+def leaf_parts(v, name, segs=3):
+    """Slender leaf with a V (chevron) fold along the midrib, widest at ~1/3, round soft tip, 3 colour parts base/mid/tip along the length.
+    Returns 3 proto lines named {name}1/{name}2/{name}3 (~84 tris per leaf)."""
     pts, hw = LEAF_VARIANTS[v]
-    lo, hi = _split(pts, split)
-    w1 = 0.78
-    prof = lambda hw_: f"[({hw_:.4f},0),({hw_ * 0.5:.4f},0.0085),(0,0.0105),(-{hw_ * 0.5:.4f},0.0085),(-{hw_:.4f},0),(0,-0.004)]"
-    b1 = f'{name}b = sweep({prof(hw)}, {_bz(lo, sb)}, scale_end={w1}) | smooth(angle=85) | {mat("lua_b" + v, base_col, 0.8)}'
-    t1 = f'{name}t = sweep({prof(hw * w1)}, {_bz(hi, st)}, scale_end=0.10) | smooth(angle=85) | {mat("lua_t" + v, tip_col, 0.8)}'
-    return b1, t1
-
-
-def leaf_proto(v, name=None, color=LUA, segs=4):
-    """Back-compat single-sweep leaf (kept for cheap runtime variants)."""
-    pts, hw = LEAF_VARIANTS[v]
-    path = _bz(pts, segs)
-    name = name or f"_la_{v}"
-    return (f'{name} = sweep([({hw},0),(0,0.009),(-{hw},0),(0,-0.004)], {path}, scale_end=0.14) | smooth(angle=85)'
-            f' | {mat("lua" + v, color, 0.8)}')
+    lo, rest = _split(pts, 0.34)
+    mid, tip = _split(rest, 0.52)
+    prof = lambda w_: f"[({w_:.4f},0),(0,0.0065),(-{w_:.4f},0),(0,0.0022)]"
+    w0 = hw * 0.62
+    wm = hw          # widest at the end of part 1 (~1/3)
+    w2 = hw * 0.78
+    lines = [
+        f'{name}1 = sweep({prof(w0)}, {_bz(lo, segs)}, scale_end={wm / w0:.3f}, twist=6) | smooth(angle=85) | {mat("lua1" + v, LEAF_COL[0], 0.8)}',
+        f'{name}2 = sweep({prof(wm)}, {_bz(mid, segs)}, scale_end={w2 / wm:.3f}, twist=6) | smooth(angle=85) | {mat("lua2" + v, LEAF_COL[1], 0.8)}',
+        f'{name}3 = sweep({prof(w2)}, {_bz(tip, segs)}, scale_end=0.16, twist=6) | smooth(angle=85) | {mat("lua3" + v, LEAF_COL[2], 0.8)}',
+    ]
+    return lines
 
 
 def kit_la_lua(variants="abc"):
-    """Standalone detailed blades at the origin: per variant a green base and a lime tip part (la_a_b/la_a_t ...)."""
-    out = ["# kit_la_lua: mot cong lua 2 tong (goc xanh, ngon vang chanh), 3 bien the cong (a dung, b xoe nhe, c xoe manh)."]
+    """Standalone slender blades at the origin: per variant 3 colour parts (la_a_1..3)."""
+    out = ["# kit_la_lua: mot cong lua thon co nep gap V, 3 tong mau doc la, 3 muc cong (a thang, b vua, c ru)."]
     for v in variants:
-        b1, t1 = leaf_parts(v, f"la_{v}_")
-        out.append(b1 + ' | group("kit_la_lua")')
-        out.append(t1 + ' | group("kit_la_lua")')
+        for ln in leaf_parts(v, f"la_{v}_"):
+            out.append(ln + ' | group("kit_la_lua")')
     return "\n".join(out)
 
 
 def _brush(nin, nmid, nout, seed):
-    """Brush-shaped clump spec: upright centre, gentle flare, even height. Returns [(variant, azimuth, lean, scale)]."""
+    """Vase-shaped clump spec (golden-angle azimuth +-15): centre straight and tallest, middle ring medium bend, outer droop.
+    Returns [(variant, azimuth, lean, scale)]."""
     spec = []
     n = nin + nmid + nout
     for i in range(n):
-        az = 360.0 * (i + 0.5 * h(seed + i, 1)) / n
+        az = (i * 137.5 + (h(seed + i, 1) - 0.5) * 30) % 360
         if i < nin:
-            spec.append(("a", az, 5 + 6 * h(seed + i, 2), 0.82 + 0.06 * h(seed + i, 3)))
+            spec.append(("a", az, 0 + 3 * h(seed + i, 2), 1.00 + 0.08 * h(seed + i, 3)))
         elif i < nin + nmid:
-            spec.append(("b", az, 18 + 8 * h(seed + i, 2), 0.76 + 0.06 * h(seed + i, 3)))
+            spec.append(("b", az, 4 + 4 * h(seed + i, 2), 0.92 + 0.08 * h(seed + i, 3)))
         else:
-            spec.append(("c", az, 32 + 10 * h(seed + i, 2), 0.70 + 0.06 * h(seed + i, 3)))
+            spec.append(("c", az, 8 + 6 * h(seed + i, 2), 0.84 + 0.08 * h(seed + i, 3)))
     return spec
 
 
-CLUMPS = {"a": _brush(3, 3, 2, 10), "b": _brush(3, 3, 3, 40), "c": _brush(2, 3, 3, 70)}
+CLUMPS = {"a": _brush(3, 4, 3, 10), "b": _brush(3, 5, 4, 40), "c": _brush(2, 4, 3, 70)}
 
 
 CLUMP_SCALE = 0.80
 
 
+CLUMP_SCALE = 0.85
+
+
 def clump(v, name=None):
-    """Brush clump from the two-part blades via inst(): green base + lime tips share transforms; collar ring at the base."""
+    """Vase clump from slender blades: 3 colour parts share transforms (inst), narrow base (no collar disc)."""
     name = name or f"khom_{v}"
     spec = CLUMPS[v]
     out = []
@@ -116,14 +115,13 @@ def clump(v, name=None):
         rows = [(i, s_) for i, s_ in enumerate(spec) if s_[0] == pv]
         if not rows:
             continue
-        pos = [(0.003 * math.cos(math.radians(s_[1])), 0.003 * math.sin(math.radians(s_[1])), 0.0) for i, s_ in rows]
-        rot = [(s_[2], 0, s_[1] + 90) for i, s_ in rows]
+        pos = [(0.004 * math.cos(math.radians(s_[1])), 0.004 * math.sin(math.radians(s_[1])), 0.0) for i, s_ in rows]
+        rot = [(-s_[2], 0, s_[1] + 90) for i, s_ in rows]
         sc = [(CLUMP_SCALE * s_[3] * (0.95 + 0.1 * h(i + len(name), 3)),) * 3 for i, s_ in rows]
-        b1, t1 = leaf_parts(pv, f"_{name}_p{pv}")
-        out += [b1, t1]
-        for part in ("b", "t"):
-            out.append(f'{name}_{pv}{part} = inst(_{name}_p{pv}{part}, at={lst(pos)}, rot={lst(rot)}, scale={lst(sc)}, group="kit_khom_lua_xanh/{name}")')
-    out.append(f'{name}_co = revolve([(0,0),(0.018,0),(0.020,0.010),(0.012,0.018),(0,0.019)], segs=6) | smooth(angle=85) | {mat("co_khom", (0.46, 0.62, 0.24), 0.9)} | group("kit_khom_lua_xanh/{name}")')
+        lines = leaf_parts(pv, f"_{name}_p{pv}")
+        out += lines
+        for k in (1, 2, 3):
+            out.append(f'{name}_{pv}{k} = inst(_{name}_p{pv}{k}, at={lst(pos)}, rot={lst(rot)}, scale={lst(sc)}, group="kit_khom_lua_xanh/{name}")')
     return "\n".join(out)
 
 
@@ -167,7 +165,7 @@ FUR_COL = [(0.612, 0.769, 0.353), (0.710, 0.847, 0.416), (0.498, 0.659, 0.271)]
 
 def _fur(name, g, centres, z, n, seed, scale=1.0, outward=None):
     """Moss tufts: each centre gets n narrow pointed leaves fanned and lying outward, in 3 yellow-green tones (mane-like)."""
-    path = "bezier([(0,0,0),(0,0.016,0.030),(0,0.050,0.044),(0,0.090,0.012)], segs=4)"
+    path = "bezier([(0,0,0),(0,0.014,0.026),(0,0.042,0.038),(0,0.075,0.010)], segs=4)"
     out = []
     for t in range(3):
         pos, rot, sc = [], [], []
@@ -179,7 +177,7 @@ def _fur(name, g, centres, z, n, seed, scale=1.0, outward=None):
                 pos.append((cx, cy, z)); rot.append((-8 + 22 * h(seed + ci * 11 + b, 6), 0, a))
                 s0 = scale * (0.75 + 0.55 * h(seed + ci * 11 + b, 7)); sc.append((s0, s0, s0))
         if pos:
-            out.append(f'_{name}{t} = sweep([(0.016,0),(0,0.006),(-0.016,0),(0,-0.003)], {path}, scale_end=0.12) | smooth(angle=85) | {mat("fur" + str(t), FUR_COL[t], 0.85)}')
+            out.append(f'_{name}{t} = sweep([(0.021,0),(0,0.007),(-0.021,0),(0,-0.003)], {path}, scale_end=0.30) | smooth(angle=85) | {mat("fur" + str(t), FUR_COL[t], 0.85)}')
             out.append(f'{name}{t} = inst(_{name}{t}, at={lst(pos)}, rot={lst(rot)}, scale={lst(sc)}, group="{g}")')
     return out
 
@@ -320,20 +318,26 @@ def kit_nen_banh_dat(size=1.02):
 
 
 def kit_mat_nuoc(size=0.64, grid=None):
-    """Shallow water over a visible warm mud bed with small tan pebbles (water-reference.md: nearly transparent, light jade tint).
-    No geometric ring/streak decals (ripples belong to the shader)."""
+    """Water per water-reference.md: real muddy bed (#7A5236-#8C6040) with soft mounds and 1-3 cm tan pebbles, darker wet strip at the
+    stone foot, ONE very thin transparent plane 5 cm above the mud (#5FB8B0, alpha 0.2, preview only). No white rings or streaks."""
     g = "kit_mat_nuoc"
-    o = ["# kit_mat_nuoc: day bun nau cam co mounds va soi nho, lop nuoc ngoc rat trong."]
-    o.append(f'bun = box({size}, {size}, 0.02, z0=0) | bevel(vertical, 0.06, segs=3) | smooth(angle=85) | {mat("bun", (0.78, 0.52, 0.30), 1.0)} | group("{g}")')
-    mp = [((h(i, 1) - 0.5) * size * 0.8, (h(i, 2) - 0.5) * size * 0.8, 0.018) for i in range(14)]
-    ms = [(0.07 + 0.04 * h(i, 3), 0.06 + 0.03 * h(i, 4), 0.012) for i in range(14)]
-    o.append(f'_mo = revolve([(0,0),(1.0,0.2),(0.8,0.7),(0,1.0)], segs=7) | smooth(angle=85) | {mat("bun2", (0.70, 0.46, 0.27), 1.0)}')
+    o = ["# kit_mat_nuoc: day bun nau that, soi, dai bun uot sat bo, mot mat nuoc trong rat mong."]
+    o.append(f'bun = box({size}, {size}, 0.02, z0=0) | bevel(vertical, 0.05, segs=3) | smooth(angle=85) | {mat("bun", (0.514, 0.349, 0.231), 1.0)} | group("{g}")')
+    mp = [((h(i, 1) - 0.5) * size * 0.85, (h(i, 2) - 0.5) * size * 0.85, 0.018) for i in range(18)]
+    ms = [(0.06 + 0.05 * h(i, 3), 0.05 + 0.04 * h(i, 4), 0.010 + 0.006 * h(i, 5)) for i in range(18)]
+    o.append(f'_mo = revolve([(0,0),(1.0,0.2),(0.8,0.7),(0,1.0)], segs=8) | smooth(angle=85) | {mat("bun2", (0.549, 0.376, 0.251), 1.0)}')
     o.append(f'mo = inst(_mo, at={lst(mp)}, scale={lst(ms)}, group="{g}")')
-    sp = [((h(i, 31) - 0.5) * size * 0.9, (h(i, 32) - 0.5) * size * 0.9, 0.019) for i in range(40)]
-    ss = [(0.010 + 0.008 * h(i, 33),) * 2 + (0.007 + 0.005 * h(i, 34),) for i in range(40)]
-    o.append(f'_sj = revolve([(0,0),(0.9,0.2),(1.0,0.6),(0.5,0.95),(0,1.0)], segs=6) | smooth(angle=60) | {mat("soi", (0.80, 0.66, 0.46), 0.9)}')
+    sp = [((h(i, 31) - 0.5) * size * 0.9, (h(i, 32) - 0.5) * size * 0.9, 0.019) for i in range(48)]
+    ss = [(0.010 + 0.008 * h(i, 33),) * 2 + (0.007 + 0.006 * h(i, 34),) for i in range(48)]
+    o.append(f'_sj = revolve([(0,0),(0.9,0.2),(1.0,0.6),(0.5,0.95),(0,1.0)], segs=7) | smooth(angle=60) | {mat("soi", (0.780, 0.640, 0.440), 0.9)}')
     o.append(f'soi = inst(_sj, at={lst(sp)}, scale={lst(ss)}, group="{g}")')
-    o.append(f'nuoc = box({size}, {size}, 0.012, z0=0.060) | bevel(vertical, 0.06, segs=3) | {mat("nuoc", (0.58, 0.84, 0.82), 0.05, 0.22)} | group("{g}")')
+    hs = size / 2
+    wet = f"{mat('bunuot', (0.420, 0.270, 0.176), 1.0)}"
+    o.append(f'uot1 = box({size}, 0.045, 0.006, z0=0.019, at=(0, {-hs + 0.0225}, 0)) | {wet} | group("{g}")')
+    o.append(f'uot2 = box({size}, 0.045, 0.006, z0=0.019, at=(0, {hs - 0.0225}, 0)) | {wet} | group("{g}")')
+    o.append(f'uot3 = box(0.045, {size - 0.09}, 0.006, z0=0.019, at=({-hs + 0.0225}, 0, 0)) | {wet} | group("{g}")')
+    o.append(f'uot4 = box(0.045, {size - 0.09}, 0.006, z0=0.019, at=({hs - 0.0225}, 0, 0)) | {wet} | group("{g}")')
+    o.append(f'nuoc = box({size}, {size}, 0.004, z0=0.070) | {mat("nuoc", (0.373, 0.722, 0.690), 0.05, 0.20)} | group("{g}")')
     return "\n".join(o)
 
 
