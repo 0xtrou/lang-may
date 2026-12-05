@@ -46,7 +46,8 @@ if LV == 2:
 elif LV == 3:
     thin_leaves(1.15)       # blade length ~0.17, clump ~0.20 tall
     K.CLUMPS.update({"a": K._brush(3, 5, 4, 10), "b": K._brush(3, 5, 4, 40), "c": K._brush(3, 5, 4, 70)})
-    K.LEAF_COL[:] = [(0.784, 0.816, 0.345), (0.830, 0.835, 0.380), (0.880, 0.855, 0.410), (0.933, 0.878, 0.439)]   # #C8D058 lower -> #EEE070 upper   # #A8B840 -> #E0C850, lifted for thin blades
+    K.LEAF_COL[:] = [(0.808, 0.847, 0.439), (0.855, 0.860, 0.452), (0.902, 0.873, 0.465), (0.949, 0.886, 0.478)]   # #CED870 lower -> #F2E27A upper
+    K.LEAF_EMIS = 0.10   # #A8B840 -> #E0C850, lifted for thin blades
 NOTCH = (0.14, 0.30)     # lv2: irrigation inlet cut through the front wall
 def in_notch(x, y):
     return False
@@ -247,7 +248,7 @@ k = 0
 SC_POS = (-0.22, -0.16)
 hut_zone = lambda x, y: LV == 3 and ((y > 0.14 and x > -0.03) or math.hypot(x - SC_POS[0], y - SC_POS[1]) < 0.13)
 GRAIN_GREEN = (0.784, 0.816, 0.314)   # #C8D050 young heading ears (lv2)
-GRAIN_GOLD = (0.895, 0.847, 0.282)    # #F0C030 intended; lifted so the render reads golden yellow, not orange
+GRAIN_GOLD = (0.980, 0.863, 0.353)   # #FADC5A    # #F0C030 intended; lifted so the render reads golden yellow, not orange
 for j, y in enumerate(rows):
     for i, x in enumerate(cols):
         if hut_zone(x, y):

@@ -44,6 +44,7 @@ LEAF_VARIANTS = {
     "b": ([(0, 0, 0), (0, 0.002, 0.05), (0, 0.010, 0.10), (0, 0.028, 0.145)], 0.0120),   # medium bend (~35 deg)
     "c": ([(0, 0, 0), (0, 0.004, 0.05), (0, 0.022, 0.10), (0, 0.060, 0.125)], 0.0120), # drooping (~60 deg, tip below apex)
 }
+LEAF_EMIS = 0.0
 LEAF_COL = [(0.470, 0.650, 0.240), (0.600, 0.730, 0.275), (0.740, 0.810, 0.310), (0.784, 0.878, 0.376)]   # R as #29, tip #C8E060
 
 
@@ -78,7 +79,7 @@ def leaf_parts(v, name, segs=1):
         u = (t1 - t0) / (1.0 - t0)
         part, cur = _split(cur, u) if k < 3 else (cur, None)
         w0, w1 = wd(t0), max(wd(t1), hw * 0.14)
-        lines.append(f'{name}{k + 1} = sweep({prof(w0)}, {_bz(part, segs)}, scale_end={w1 / w0:.3f}, twist=4) | smooth(angle=85) | {mat("lua%d%s" % (k + 1, v), LEAF_COL[k], 0.8)}')
+        lines.append(f'{name}{k + 1} = sweep({prof(w0)}, {_bz(part, segs)}, scale_end={w1 / w0:.3f}, twist=4) | smooth(angle=85) | {mat("lua%d%s" % (k + 1, v), LEAF_COL[k], 0.8, emis=LEAF_EMIS)}')
         t0 = t1
     return lines
 
