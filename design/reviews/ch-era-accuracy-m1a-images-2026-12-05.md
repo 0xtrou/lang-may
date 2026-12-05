@@ -34,3 +34,19 @@ Verdict: **CONCERNS (phong cách/spec và cắt may áo; không lỗi thời đ�
 
 **NOT ASSESSED**: cắt may áo cánh trẻ 1993–97 và khuy vải (MB `[unsourced]`, `ref_10` là áo làm đồng 2010); dáng dép Tiền Phong; đất đỏ vs phù sa; hình mướp; ao và bờ ruộng đồng bằng.
 Các ảnh sinh lại ở vòng này chưa qua lần agent thứ hai (chỉ tự xem).
+
+---
+
+## Vòng 3 (orchestrator): agent xem lần hai 5 ảnh sinh lại
+Verdict: **CONCERNS (nhẹ; không lỗi thời đại, không lẫn văn hoá láng giềng, không REJECT)**. Agent ghi nhận chỉ đối chiếu nhanh MB và art bible, chưa đọc đủ spec ASSET-007, 008, 032, 053, 058.
+
+| Ảnh | Kết quả | Còn lại |
+|---|---|---|
+| struct_ruonglua_lv1 | OK | vân đất hơi "xếp đá" ở mặt hông (phong cách) |
+| env_odat_trong_01 | CONCERNS nhẹ | hết dấu "+"; 4 cọc nối dây ở 3 cạnh vẫn hơi giống võ đài (nên dây mảnh/chùng hoặc bỏ dây 1–2 cạnh); đất nâu đỏ vs phù sa `[unsourced]` |
+| char_nguoichoi_nam | CONCERNS nhẹ | còn khe xẻ nhỏ ở sườn trái dưới gấu áo (gợi đường phục); nẹp ba nút dọc ngực đọc như henley; cắt may `[unsourced]` |
+| char_nguoichoi_nu | OK (ghi chú) | dáng áo giống henley, cùng mức `[unsourced]` |
+| ui_icon_quatien | OK | viền góc tròn mây nhẹ, gần "như ý" (đã nêu ở icon tiền lần trước); dải lụa vàng thóc đúng art bible (không đỏ); tia sáng không phải sao năm cánh |
+
+NOT ASSESSED: cắt may áo cánh trẻ 1993–97, dáng dép Tiền Phong, đất nâu đỏ vs phù sa.
+Đề nghị (chủ quyết): bỏ khe xẻ sườn áo nam, giảm dây cọc ô trống, quyết cắt may áo cánh khi có ảnh 199x.
