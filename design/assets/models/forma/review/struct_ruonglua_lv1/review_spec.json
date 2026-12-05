@@ -1,0 +1,122 @@
+{
+  "_comment": "Copy to design/assets/models/forma/review/<asset>/review_spec.json. Paths are relative to this file. Values below are the owner-approved rice paddy lv1 (D-022); every new asset sets its own. Classes use HSV (0-1) and regions in fractions of the object's bounding box (x0, y0, x1, y1). 'split': lit|dark halves the class by brightness. 'gate': false = information only, with 'why'. tri_min defaults to 500000 (D-025: floor, never trimmed). Missing size_m is NOT ASSESSED, never PASS.",
+  "asset": "struct_ruonglua_lv1",
+  "concept": "../../../../../concept/m1a/struct_ruonglua_lv1.png",
+  "renders": [
+    "full.png",
+    "green.png"
+  ],
+  "glb": "../../struct_ruonglua_lv1_v3.glb",
+  "tri_min": 500000,
+  "size_m": [
+    1.07,
+    0.38,
+    1.07
+  ],
+  "size_tol_pct": 10,
+  "silhouette_iou_min": 0.8,
+  "aspect_tol_pct": 10,
+  "de_max": 12,
+  "dl_max": 10,
+  "geom_tol": 0.08,
+  "classes": {
+    "wall_lit": {
+      "hsv": {
+        "h": [
+          0.0,
+          0.11
+        ],
+        "s": [
+          0.3,
+          1
+        ]
+      },
+      "exclude_region": [
+        0.25,
+        0.25,
+        0.75,
+        0.75
+      ],
+      "split": "lit"
+    },
+    "wall_dark": {
+      "hsv": {
+        "h": [
+          0.0,
+          0.11
+        ],
+        "s": [
+          0.3,
+          1
+        ]
+      },
+      "exclude_region": [
+        0.25,
+        0.25,
+        0.75,
+        0.75
+      ],
+      "split": "dark"
+    },
+    "moss_rim": {
+      "hsv": {
+        "h": [
+          0.13,
+          0.4
+        ],
+        "s": [
+          0.3,
+          1
+        ]
+      },
+      "exclude_region": [
+        0.25,
+        0.25,
+        0.75,
+        0.75
+      ]
+    },
+    "rice": {
+      "hsv": {
+        "h": [
+          0.13,
+          0.4
+        ],
+        "s": [
+          0.3,
+          1
+        ]
+      },
+      "region": [
+        0.25,
+        0.25,
+        0.75,
+        0.75
+      ]
+    },
+    "water": {
+      "hsv": {
+        "s": [
+          0.0,
+          0.45
+        ]
+      },
+      "region": [
+        0.25,
+        0.25,
+        0.75,
+        0.75
+      ],
+      "gate": false,
+      "why": "water is a URP shader in game (D-022)"
+    }
+  },
+  "measurements": [
+    {
+      "name": "wall height / plot width",
+      "concept": 0.17,
+      "model": 0.17,
+      "tol_pct": 10
+    }
+  ]
+}

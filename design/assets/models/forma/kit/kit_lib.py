@@ -61,7 +61,7 @@ def _bz(pts, segs):
     return "bezier([" + ",".join("(%s,%s,%s)" % tuple(f(c) for c in p) for p in pts) + f"], segs={segs})"
 
 
-def leaf_parts(v, name, segs=4):
+def leaf_parts(v, name, segs=12):
     """Slender leaf with a V (chevron) fold, widest at ~1/3, round soft tip; 5 graded colour parts along the length (#4E8A2A -> #C9DE5E).
     Returns 5 proto lines named {name}1..{name}5 (~100 tris per leaf)."""
     pts, hw = LEAF_VARIANTS[v]
