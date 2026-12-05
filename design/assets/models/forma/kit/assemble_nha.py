@@ -291,6 +291,7 @@ tp = [[[] for _ in range(4)] for _ in range(2)]; tr = [[[] for _ in range(4)] fo
 NR, NCOL = 14, 22
 ROWP = 0.050        # concept: exposed length ~0.75 of the tile width
 mossc = []
+mpad = []     # moss cushions on the tile lips of the low rows
 for sgn in (-1, 1):
     for r in range(NR):
         for c in range(NCOL):
@@ -311,6 +312,9 @@ for sgn in (-1, 1):
             ts[si_][ci].append((1.0 + (h(kk_, 64) - 0.5) * 0.02, 1.0, 1.0))
             if (r <= 1 and h(kk_, 65) > 0.45) or (r <= 4 and h(kk_, 65) > 0.80):
                 mossc.append((cx, y - 0.003 * sgn, z + 0.004, 0.40))
+            if sgn < 0 and r <= 1 and h(kk_, 66) > 0.35:       # front slope only
+                sg_ = 1 if sgn < 0 else -1
+                mpad.append((cx + (h(kk_, 67) - 0.5) * 0.030, y + sg_ * (-math.sin(TH) * 0.010 + math.cos(TH) * 0.014), z + math.cos(TH) * 0.010 + math.sin(TH) * 0.014, 0.6 + 0.9 * h(kk_, 68)))
 # rolled lip (mũi hài): a thick rounded rim that follows the tile's rounded end (ring polygon extruded on the tile's top), one proto per colour and slope side
 ring = []
 for i in range(25):
@@ -321,7 +325,7 @@ for i in range(24, -1, -1):
     ring.append((-0.0285 * math.cos(a), 0.030 - 0.026 * math.sin(a) + 0.002))
 rtxt = "[" + ",".join("(%.4f,%.4f)" % p for p in ring) + "]"
 for v in range(4):
-    lc = tuple(min(1.0, c * 1.16) for c in TILE[v])
+    lc = tuple(min(1.0, c * 1.26) for c in TILE[v])
     for side, rz in (("f", 0), ("b", 180)):
         w(f'_rim{side}{v} = extrude2d({rtxt}, -0.013, 0.0) | rot(90, 0, 0) | smooth(angle=60) | rot({-PITCH_DEG:.3f}, 0, 0) | rot(0, 0, {rz}) | {mat("lip%d" % v, lc, 0.7)}')
 for si_, side in enumerate(("f", "b")):
@@ -351,5 +355,20 @@ for ln in K._tuft_leaves("mossb", G, bm, 11, n=3):
     w(ln)
 for ln in K._tuft_leaves("mosst", G, mossc, 21, n=3):
     w(ln)
+# moss cushions (flat olive lumps): on the low tile rows and on the brick feet
+mbase = []
+for i in range(110):
+    sd = int(h(i, 81) * 4); t = h(i, 82); zz = 0.014 + 0.03 * h(i, 83) ** 2
+    if sd == 0: mbase.append((-0.80 + 1.60 * t, -0.499, zz, 0.7 + 0.9 * h(i, 84)))
+    elif sd == 1: mbase.append((0.825, -0.46 + (PBK + 0.46) * t, zz, 0.7 + 0.9 * h(i, 84)))
+    elif sd == 2: mbase.append((-0.825, -0.46 + (PBK + 0.46) * t, zz, 0.7 + 0.9 * h(i, 84)))
+    else: mbase.append((-0.80 + 1.60 * t, PBK + 0.04, zz, 0.7 + 0.9 * h(i, 84)))
+MPAD = [(0.40, 0.36, 0.10), (0.36, 0.34, 0.12), (0.46, 0.42, 0.14)]   # darker than the probe median: the lit render brightens them (probe: roof #92721D, plinth #856B2D)
+for ci in range(3):
+    for nm_, lst_ in (("mpr", mpad), ("mpb", mbase)):
+        sel = [p for k_, p in enumerate(lst_) if k_ % 3 == ci]
+        if not sel: continue
+        w(f'_{nm_}{ci} = revolve([(0,0),(0.9,0),(1.0,0.35),(0.7,0.8),(0,1.0)], segs=10) | smooth(angle=70) | {mat("mosspad%d" % ci, MPAD[ci], 0.95)}')      # one proto per inst set (instance sets are keyed by proto name)
+        w(f'{nm_}{ci} = inst(_{nm_}{ci}, at={lst([(p[0], p[1], p[2]) for p in sel])}, scale={lst([(0.019 * p[3], 0.016 * p[3], 0.0075 * p[3]) for p in sel])}, group="{G}")')
 
 print("\n".join(out))
