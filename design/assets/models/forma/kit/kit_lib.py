@@ -22,9 +22,13 @@ def rgb(c):
     return f"({c[0]:.3f}, {c[1]:.3f}, {c[2]:.3f})"
 
 
+def _lin(c):
+    return tuple(x ** 2.2 for x in c)
+
+
 def mat(name, c, rough=0.85, alpha=None):
     a = f", alpha={alpha}" if alpha is not None else ""
-    return f'mat("{name}", color={rgb(c)}, roughness={rough}{a})'
+    return f'mat("{name}", color={rgb(_lin(c))}, roughness={rough}{a})'
 
 
 DAT = (0.780, 0.500, 0.290); DAT2 = (0.680, 0.430, 0.250); DAT3 = (0.860, 0.580, 0.330)
@@ -38,7 +42,7 @@ LEAF_VARIANTS = {
     "b": ([(0, 0, 0), (0, 0.002, 0.05), (0, 0.010, 0.10), (0, 0.028, 0.145)], 0.0135),   # medium bend (~35 deg)
     "c": ([(0, 0, 0), (0, 0.004, 0.05), (0, 0.022, 0.10), (0, 0.060, 0.125)], 0.0135), # drooping (~60 deg, tip below apex)
 }
-LEAF_COL = [(0.306, 0.604, 0.180), (0.400, 0.690, 0.200), (0.560, 0.790, 0.230), (0.722, 0.855, 0.282)]   # #4E9A2E -> #B8DA48   # #4E8A2A -> #C9DE5E in 5 steps
+LEAF_COL = [(0.247, 0.561, 0.165), (0.380, 0.650, 0.190), (0.510, 0.740, 0.215), (0.624, 0.820, 0.227)]   # #3F8F2A -> #9FD13A   # #4E8A2A -> #C9DE5E in 5 steps
 
 
 def _split(pts, t):
@@ -108,7 +112,7 @@ CLUMPS = {"a": _brush(2, 4, 2, 10), "b": _brush(2, 3, 3, 40), "c": _brush(3, 3, 
 CLUMP_SCALE = 0.80
 
 
-CLUMP_SCALE = 0.78
+CLUMP_SCALE = 0.80
 
 
 def clump(v, name=None):
@@ -380,7 +384,7 @@ def kit_mat_nuoc(size=0.64, grid=None):
     o.append(f'uot2 = box({size}, 0.045, 0.006, z0=0.019, at=(0, {hs - 0.0225}, 0)) | {wet} | group("{g}")')
     o.append(f'uot3 = box(0.045, {size - 0.09}, 0.006, z0=0.019, at=({-hs + 0.0225}, 0, 0)) | {wet} | group("{g}")')
     o.append(f'uot4 = box(0.045, {size - 0.09}, 0.006, z0=0.019, at=({hs - 0.0225}, 0, 0)) | {wet} | group("{g}")')
-    o.append(f'nuoc = box({size}, {size}, 0.004, z0=0.070) | {mat("nuoc", (0.373, 0.722, 0.690), 0.05, 0.20)} | group("{g}")')
+    o.append(f'nuoc = box({size}, {size}, 0.004, z0=0.070) | {mat("nuoc", (0.55, 0.85, 0.85), 0.05, 0.20)} | group("{g}")')
     return "\n".join(o)
 
 
@@ -457,8 +461,8 @@ def kit_coc_tre(height=0.30):
     g = "kit_coc_tre"
     TRE_ = (0.851, 0.698, 0.416); DOT_ = (0.722, 0.545, 0.271); ROM_ = (0.910, 0.761, 0.416)
     o = ["# kit_coc_tre: coc tre dau bo tron, 2 dot phong va day buoc."]
-    o.append(f'coc = cyl(0.034, {height}, segs=10, z0=0) | bevel(top_rim, 0.014, segs=2) | smooth(angle=85) | {mat("tre", TRE_, 0.7)} | group("{g}")')
-    for i, zz in enumerate((0.07, 0.17)):
-        o.append(f'dot{i} = cyl(0.043, 0.026, segs=10, z0={zz}) | smooth(angle=85) | {mat("tre_dot", DOT_, 0.7)} | group("{g}")')
-    o.append(f'day = cyl(0.045, 0.014, segs=10, z0=0.23) | smooth(angle=85) | {mat("day", ROM_, 0.9)} | group("{g}")')
+    o.append(f'coc = cyl(0.034, {height}, segs=10, z0=0) | smooth(angle=85) | {mat("tre", TRE_, 0.7)} | group("{g}")')
+    for i, zz in enumerate((0.23 * height / 0.30, 0.57 * height / 0.30)):
+        o.append(f'dot{i} = cyl(0.043, 0.026, segs=10, z0={zz:.3f}) | smooth(angle=85) | {mat("tre_dot", DOT_, 0.7)} | group("{g}")')
+    o.append(f'day = cyl(0.045, 0.014, segs=10, z0={height * 0.77 - 0.012:.3f}) | smooth(angle=85) | {mat("day", ROM_, 0.9)} | group("{g}")')
     return "\n".join(o)

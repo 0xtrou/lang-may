@@ -5,17 +5,17 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const q=new URLSearchParams(location.search);const HW=+(q.get('hw')||0.83),CY=+(q.get('cy')||0.04);
 const W=1400,H=1076;const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.outputColorSpace=THREE.SRGBColorSpace;
-r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.15;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(r.domElement);
+r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.0;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(r.domElement);
 const sc=new THREE.Scene();sc.background=new THREE.Color(0xF6E9CC);
 // sky gradient env (#BFE3EE zenith -> cream horizon) for reflections
 const skyScene=new THREE.Scene();
 const skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 p;void main(){float t=clamp(normalize(p).y*0.5+0.5,0.,1.);vec3 a=vec3(0.96,0.91,0.80),b=vec3(0.75,0.89,0.93);gl_FragColor=vec4(mix(a,b,smoothstep(0.35,0.9,t)),1.);}'});
 skyScene.add(new THREE.Mesh(new THREE.SphereGeometry(50,32,16),skyMat));
-const pm=new THREE.PMREMGenerator(r);const ENV=pm.fromScene(skyScene,0.02).texture;sc.environment=ENV;sc.environmentIntensity=0.55;
-sc.add(new THREE.HemisphereLight(0xDDEBFF,0xC9A27A,0.55));
-const d=new THREE.DirectionalLight(0xFFE2B8,3.4);d.position.set(1.4,2.6,1.9);d.castShadow=true;d.shadow.mapSize.set(4096,4096);d.shadow.radius=7;d.shadow.camera.left=-1.2;d.shadow.camera.right=1.2;d.shadow.camera.top=1.2;d.shadow.camera.bottom=-1.2;d.shadow.camera.far=12;d.shadow.bias=-0.0003;sc.add(d);
+const pm=new THREE.PMREMGenerator(r);const ENV=pm.fromScene(skyScene,0.02).texture;sc.environment=ENV;sc.environmentIntensity=0.35;
+sc.add(new THREE.HemisphereLight(0xDDEBFF,0xC9A27A,0.30));
+const d=new THREE.DirectionalLight(0xFFE2B8,4.2);d.position.set(1.4,2.6,1.9);d.castShadow=true;d.shadow.mapSize.set(4096,4096);d.shadow.radius=7;d.shadow.camera.left=-1.2;d.shadow.camera.right=1.2;d.shadow.camera.top=1.2;d.shadow.camera.bottom=-1.2;d.shadow.camera.far=12;d.shadow.bias=-0.0003;sc.add(d);
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.ShadowMaterial({color:0x4a3a8a,opacity:0.30}));floor.rotation.x=-Math.PI/2;floor.position.y=-0.001;floor.receiveShadow=true;sc.add(floor);
 const asp=W/H;const cam=new THREE.OrthographicCamera(-HW,HW,HW/asp,-HW/asp,0.01,50);
-new GLTFLoader().load('model.glb',g=>{g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;const m=o.material;if(m&&m.name==='nuoc'){o.material=new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:0.9,roughness:0.04,ior:1.33,thickness:0.05,attenuationColor:new THREE.Color(0x7FD0D0),attenuationDistance:0.2,metalness:0,envMapIntensity:1.6,specularIntensity:1.0});o.castShadow=false;}}});sc.add(g.scene);
+new GLTFLoader().load('model.glb',g=>{g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;const m=o.material;if(m&&m.name==='nuoc'){o.material=new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:0.9,roughness:0.04,ior:1.33,thickness:0.05,attenuationColor:new THREE.Color(0x5FC8CC),attenuationDistance:0.07,metalness:0,envMapIntensity:1.6,specularIntensity:1.0});o.castShadow=false;}}});sc.add(g.scene);
  const az=Math.PI/4,el=30*Math.PI/180,D=4;cam.position.set(D*Math.cos(el)*Math.sin(az),CY+D*Math.sin(el),D*Math.cos(el)*Math.cos(az));cam.lookAt(0,CY,0);r.render(sc,cam);window.shot=r.domElement.toDataURL('image/png');window.done=true;});
 </script></body></html>
