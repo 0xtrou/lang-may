@@ -60,7 +60,7 @@
 |---|---|---|---|
 | `T_cap` | trần giây vắng được tính | 3600–86400 | 28.800 (8 giờ) *(guessed — tuning)* |
 | `away_min_s` | vắng tối thiểu để có màn | 30–600 | 60 *(guessed — tuning)* |
-| `eff_off` | tỉ lệ tốc độ sau khi kho đầy | 0–0,5 | 0,10 *(guessed — tuning)* |
+| `eff_off` | tỉ lệ tốc độ sau khi kho đầy | 0–0,5 | 0,04 *(chủ dự án D-013: vắng mặt ≈ 50% thu nhập ngày đầu)* |
 | `rate_tien_i` | tien/s của công trình (F7 #9) | ≥ 0 | ruộng lv1: 0,30 |
 | `store_s_i` | giây kho thực tế của công trình i = `stack_max_i × cycle_s_i` (F5 #9; do làm tròn lên và sàn 3 chu kỳ nên khác `store_s` = 600: `ao_ca` 720, `vuon_chuoi` 630, `gian_muop` 630, ruộng lúa 600) | 120–3600 | 600 cho ruộng lúa *(guessed — tuning)* |
 | `away_s` | `clamp(now - last_seen_ts, 0, T_cap)` | 0–`T_cap` | — |
@@ -110,7 +110,7 @@ Tỉ trọng ước tính (ruộng lv1, người chơi 3 lần ghé/ngày + 1 đ
 ## Open Questions
 
 - Mẫu trên tính `away_s - store_s_i` như thể kho rỗng lúc rời. Nếu người chơi rời khi kho đang đầy dở, kho chỉ cần ít thời gian hơn để đầy nên gói bù bị tính thấp hơn lẽ công bằng (đúng hơn: trừ thời gian còn thiếu để đầy kho). Đổi cách tính là đổi cân bằng, chờ economy-designer và chủ dự án.
-- Mục tiêu tỉ trọng vắng mặt 40–60% (Formulas) nhưng mẫu đang cho ~65% với `eff_off` 0,10; chính doc ghi "nếu cao hơn thì hạ `eff_off`" mà chưa hạ. Chủ dự án: giữ 0,10 hay hạ (theo mẫu trên: 0,06 cho ~56%, 0,04 cho ~49%)? Balance-check ghi NOT ASSESSED.
+- Mục tiêu tỉ trọng vắng mặt 40–60% (Formulas) nhưng mẫu đang cho ~65% với `eff_off` 0,10; chính doc ghi "nếu cao hơn thì hạ `eff_off`" mà chưa hạ. ~~Giữ hay hạ?~~ Chủ dự án chọn ~50% → `eff_off` 0,04 (D-013). Balance-check ghi NOT ASSESSED.
 - Chống chỉnh giờ trong M1: chấp nhận (đề xuất), hay thêm giới hạn "một gói mỗi 15 phút thực"? Quyết trước khi ADR-0004 khoá M2 (server giờ là nguồn duy nhất).
 - `T_cap` 8 giờ, `eff_off` 0,10: có hợp với thói quen người chơi cozy (ngủ, đi làm)? Đo bằng `away_claimed`.
 - Gói bù không có `exp`: có làm người chơi mới thấy "về mà không lên cấp" thiếu thưởng không? Phương án: `eff_off_exp` nhỏ (0,03).
