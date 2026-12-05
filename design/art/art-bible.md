@@ -78,7 +78,7 @@ holding its placeholder is incomplete; a later run fills only those.
 - Tiền: icon tờ tiền tự vẽ nền xanh xám nhạt `#8FA88A`, hoa văn lưới in, giấy mềm gấp mép. Không chép tờ đồng thật, không polymer (MB §2 Tiền trên UI `owner`; MB §7).
 - Exp: hạt thóc vàng rơm. Thưởng: vàng rơm và ánh trắng ngà, không bao giờ đỏ.
 - Lúa đang lớn `#8DB84A`; lúa chín `#E2B23A` kèm bông cong rũ, icon liềm nảy, hạt lấp lánh, tiếng "sột".
-- Ô khoá: đất nhạt, dây chùng, biển gỗ ghi số cấp. Ô đã mở, trống: đất xới sẫm, **viền ô vuông vạch nhạt**, cọc tre thấp ở bốn góc nối dây mảnh (đổi từ dấu "+" vì dấu "+" đọc như chữ thập; orchestrator 2026-12-05).
+- Ô khoá: đất nhạt, dây chùng, biển gỗ ghi số cấp. Ô đã mở, trống: đất xới sẫm, **viền ô vuông vạch nhạt**, cọc tre thấp ở bốn góc, không nối dây (đổi từ dấu "+" vì dấu "+" đọc như chữ thập; orchestrator 2026-12-05).
 - Người chơi khác (`owner` 2026-12-05, sau cổng AD): **thẻ tên nền nâu gỗ `#5A3A28`, chữ trắng ngà `#F3E7C9`**, dáng thẻ gỗ treo. Thẻ sẫm nổi trên nền làng sáng; không dùng lam vì tường vôi xanh lơ được giữ (§6).
 - Lô của mình: viền lô trắng ngà `#F3E7C9` và icon mái nhà, chỉ máy mình thấy.
 - Cảnh báo mưa: xanh xám `#5D7486`, icon mây và giọt nước, gió lay tre; không dùng đỏ.

@@ -50,3 +50,8 @@ Verdict: **CONCERNS (nhẹ; không lỗi thời đại, không lẫn văn hoá l
 
 NOT ASSESSED: cắt may áo cánh trẻ 1993–97, dáng dép Tiền Phong, đất nâu đỏ vs phù sa.
 Đề nghị (chủ quyết): bỏ khe xẻ sườn áo nam, giảm dây cọc ô trống, quyết cắt may áo cánh khi có ảnh 199x.
+
+---
+
+## Vòng 4 (orchestrator): lượt sinh lại nhỏ cuối
+`char_nguoichoi_nam`: áo cài suốt từ cổ xuống vạt (6 nút vải bọc), không còn kiểu henley; còn một khấc rất nhỏ ở gấu áo bên trái. **Rủi ro mới (tự xem, chưa qua agent):** cổ tròn không ve cộng hàng nút suốt thân có thể gợi đường phục/áo cổ trụ Trung Hoa hơn lần trước; cắt may áo cánh trẻ 1993–97 vẫn `[unsourced]`. `env_odat_trong_01`: bỏ dây nối, chỉ còn 4 cọc tre thấp và viền vạch nhạt. Hai ảnh này chưa chạy lại cổng; theo orchestrator đây là lượt cuối, các ảnh chỉ là concept nội bộ, không ship.
