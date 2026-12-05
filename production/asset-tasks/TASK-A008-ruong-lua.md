@@ -184,3 +184,13 @@ Chưa làm: lv2, lv3 (chờ duyệt lv1), UV/texture 512, AO, vertex colour gió
 Ảnh: `preview_soft/contact_3levels_vs_concept.png` (hàng trên 3 cấp, hàng dưới ảnh concept lv1), `preview_soft/silhouette_64px_soft.png`. File: `struct_ruonglua_lv{1,2,3}_soft.forma` và `.glb` (có node rỗng `fx_anchor`).
 
 Tự chấm §7 (cả ba cấp): 1 gần đạt (lá cong, đầu thu nhỏ nhưng còn cạnh nhẹ), 2 đạt, 3 **chưa đạt** (lv1 và lv2 gần như cùng bóng dáng ở 64 px, chỉ lv3 có chòi nhô lên), 4 đạt, 5 đạt, 6 đạt, 7 chưa đạt (concept lá dày và bờ rậm cỏ hơn). Bông chín dạng revolve hai chỗ phồng, chưa phải chuỗi hạt trên cuống cong. Chưa kiểm thị giác ảnh `ready` của lv2 và lv3.
+
+**Vòng 4 (D-017, ngân sách 15.000, chỉ hình khối thật, chỉ lv1):** `gen_ruonglua_rich.py` sinh `struct_ruonglua_lv1_rich.forma`, GLB có node rỗng `fx_anchor`. 30 khóm × 6 lá `sweep` cong (hai độ cong), bờ có 20 khối rêu gợn mép + 16 búi cỏ tròn + 20 cụm lá bờ nằm toả (3 lá), thành đất 29 cục tròn hai tông + 8 đá tròn, 8 vòng gợn nước và 1 vệt sáng, cọc tre. `ready_overlay`: cuống cong + chuỗi 4 hạt, 55% khóm có bông.
+
+| | Tam giác |
+|---|---|
+| Xanh (base, lá, cỏ, đất, nước) | 13.224 |
+| ready_overlay | 1.536 hạt + 704 cuống ≈ 1.536 tính cả (xem tổng) |
+| Tổng khi chín | 14.760 (≤ 15.000) |
+
+Ảnh: `preview_rich/compare_concept_green_ready.png` (concept | xanh | chín), các góc 45°/trên/cạnh/trước cho cả xanh và chín. Tự chấm §7: 1 đạt một phần (ngọn lá cắt tròn nhỏ, còn vài cạnh), 2 đạt, 3 đạt, 4 đạt, 5 đạt, 6 đạt, 7 chưa trọn: concept dày rêu và lá nhỏ đều hơn, màu wall nhiều lớp hơn; bản Forma hơi thưa ở bờ trước. Chưa làm: lv2, lv3, UV/texture, FBX, animation.
