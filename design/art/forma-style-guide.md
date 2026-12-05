@@ -313,3 +313,23 @@ Duyệt như bản Forma:
 - ảnh 45° đặt cạnh concept;
 - 7 mục ở §7;
 - số tam giác bản nguồn và runtime theo `design/assets/baseline-3d.md`.
+
+## 12. Khớp ảnh mục tiêu của chủ dự án (2026-12-05, sau báo cáo #22)
+
+Ảnh mục tiêu là `design/concept/m1a/struct_ruonglua_lv1_target_owner.webp`. Chủ dự án nói: "vẫn chưa được. anh muốn hình như thế này". Từ giờ, ảnh này là thước đo duy nhất cho ruộng lúa lv1.
+
+| # | Ảnh mục tiêu | Bản #22 đang làm | Phải sửa |
+|---|---|---|---|
+| 1 | **Không có đế phẳng.** Tường đá chính là mép ngoài và chạm thẳng xuống nền. | Có tấm đế bánh đất cam phẳng, bo tròn, chìa ra ngoài tường. | **Bỏ `kit_nen_banh_dat`** khỏi bản lắp. Mép dưới hàng đá thấp nhất là đáy model. |
+| 2 | **Tường đất đá liền một khối**, màu nâu cam đậm và bão hoà (`#B9733A`, mặt trên viên `#C98A4E`, bóng `#7A4A26`). Viên đá chỉ là các u lồi mềm trên khối, khe rất mờ. | Từng viên rời, màu be nhạt, khe rõ. | Đẩy viên đá lún vào lõi khoảng 40% thể tích. Lõi cùng tông nâu cam, không dùng nâu sẫm. Đổi màu viên sang tông đậm hơn. Chiều cao tường khoảng 11–12% bề rộng ruộng. |
+| 3 | **Rêu là một dải liên tục dày**, như bờm cỏ mịn: vàng xanh `#A8C23A`, chân tối `#6E8E2A`. Phủ gần kín nóc và rủ thành tua dài qua mép, xuống khoảng 1/3 đến 1/2 tường. Có vài **búi dương xỉ nhỏ xòe** ở góc và dọc bờ, cùng vài **cây lá tròn nhỏ** bám mặt ngoài tường. | Đĩa tròn phẳng lốm đốm, để lộ đất đỏ ở nhiều khe. | Mỗi đoạn bờ dùng dải rêu liên tục: 60–100 búi lá nhỏ (§11 rêu) xếp sát nhau, cộng một hàng tua rủ ở mép ngoài và mép trong. Khôi phục **3–4 búi dương xỉ nhỏ** (cao khoảng 0,05, lá xẻ mềm, không phải cây dứa to). Gắn 3–5 cây lá tròn nhỏ lên mặt ngoài tường. |
+| 4 | **Nước sáng, bóng, phản chiếu trời**: lớp trên xanh lơ nhạt, có ánh xanh ngọc; nhìn xuyên thấy bùn nâu cam; có vệt phản chiếu sáng dịu nằm ngang. | Xám, đục, gần như không thấy. | Preview phải có env map trời sáng (gradient xanh lơ `#BFE3EE` → kem). Mặt nước `roughness` 0,05, `transmission` 0,85, attenuation `#7CC7C0`. Đáy bùn sáng hơn: `#A8744A` → `#8C6040`. |
+| 5 | **Khóm lúa gọn, dựng đứng hình chữ V**, 7–9 lá, xanh tươi bão hoà (gốc `#4E9A2E`, ngọn `#B8DA48`). Lá nghiêng ra ±15–30°, chỉ 1–2 lá ngoài hơi cong. Khóm tách bạch, rõ hàng. Có **6×7 khóm**. | Lá mảnh, nhiều, nhạt và rối như cỏ. | Lá rộng hơn (0,010–0,014), mỗi khóm 7–9 lá, độ rủ nhẹ. Màu đậm và tươi hơn. Lưới 6 hàng × 7. Mỗi khóm cao khoảng 1,3 lần chiều cao tường nhìn từ trong lòng ruộng. |
+| 6 | **Cọc tre** đặt ở **góc sau**, trên nóc bờ, cao khoảng 2,5 lần chiều cao tường, buộc dây lạt. | Nằm lơ lửng ngoài ruộng bên phải. | Đặt lại vị trí và chiều cao. |
+| 7 | Ánh sáng ấm, tương phản vừa, bóng tím nhạt dưới chân, màu bão hoà. | Preview nhạt, phẳng. | Đèn preview: nắng ấm `#FFE2B8` cường độ cao hơn, ambient thấp hơn, bóng mềm. Tone mapping ACES, exposure khoảng 1,1. |
+
+**Cách kiểm tra bắt buộc:**
+
+1. Chụp model **cùng góc camera và cùng khung** với ảnh mục tiêu: isometric, xoay 45°, nhìn xuống khoảng 30°, ruộng chiếm khoảng 85% chiều ngang.
+2. Ghép hai ảnh cạnh nhau, rồi ghép thêm một ảnh chồng mờ 50%.
+3. Mỗi mục từ 1 đến 7 ghi đạt hoặc chưa, kèm lý do.
