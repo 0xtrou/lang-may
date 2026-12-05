@@ -41,3 +41,9 @@
 - [ ] Kit reuse: repeated parts come from kit_lib, not re-modelled: NOT ASSESSED
 
 Images: cmp.png, overlay.png, silhouette.png, palette.png
+
+## Visual checklist (giàn mướp r10 = orchestrator r10 list; images ../full.png, ../close.png, r10/cmp.png)
+1. Hoa = Tripo (SKILL rule 6): 1 lần sinh `ganmuop-hoa-v1` (hd v3.1-20260211, triangle, face_limit 150k, texture 2K), ảnh nguồn là hoa cắt sạch từ concept. Bản gốc 149.428 tam giác; cắt phần cuống/lá răng cưa thừa phía dưới (y<-0,06) và bỏ các mảnh rời nhỏ: 119.274 tam giác (`ganmuop_hoa_v1_clean.glb`). 3 bản (khớp 3 hoa concept) trên mái trước, mặt hoa theo pháp tuyến mái, xoay/scale ±12%, đường kính ≈0,12 m. Cánh bo tròn có gân, nhuỵ tròn, gradient vàng→cam, hết chấm đỏ: PASS.
+2. Mô đất/dốc: mảng nắng trên tấm (orchestrator xác nhận), giữ nguyên.
+3. Tam giác 986.168 (sàn 500k đạt); IoU 0,824 PASS; flower proportion INFO (0,551/0,284/0,223 vs 0,558/0,259/0,189, PASS nếu gate); màu hoa dE 5,5 INFO. Automatic verdict: PASS.
+GAP: lượt đo trước (cùng số khi 4 hoa và 3 hoa) chưa rõ nguyên nhân; lượt này dùng file mới.
