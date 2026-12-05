@@ -194,3 +194,24 @@ Tự chấm §7 (cả ba cấp): 1 gần đạt (lá cong, đầu thu nhỏ như
 | Tổng khi chín | 14.760 (≤ 15.000) |
 
 Ảnh: `preview_rich/compare_concept_green_ready.png` (concept | xanh | chín), các góc 45°/trên/cạnh/trước cho cả xanh và chín. Tự chấm §7: 1 đạt một phần (ngọn lá cắt tròn nhỏ, còn vài cạnh), 2 đạt, 3 đạt, 4 đạt, 5 đạt, 6 đạt, 7 chưa trọn: concept dày rêu và lá nhỏ đều hơn, màu wall nhiều lớp hơn; bản Forma hơi thưa ở bờ trước. Chưa làm: lv2, lv3, UV/texture, FBX, animation.
+
+## 12. Đóng gói ruộng lúa lv1 mẫu và lv2, lv3 (phiên M1a-review-assets, 2026-12-05)
+
+Chủ dự án duyệt lv1 bản #32 ("đẹp chuẩn rồi đó", D-022): đây là object mẫu nhóm Ruộng. Mọi file trong `design/assets/models/forma/`.
+
+**lv1 (mẫu, commit `76fb44f`):**
+- `struct_ruonglua_lv1_v2.forma`, `struct_ruonglua_lv1_v2.glb` (node rỗng `fx_anchor`), sinh từ `kit/assemble_v2.py` với `kit/kit_lib.py`. Tam giác 168.380 (đếm index GLB; `ready_overlay` 5.040). Bố cục 6×7 khóm, tường 0,17, lòng nước 0,82, bờ đá 2 hàng, rêu lớp nền + gò + tua rủ, cọc tre ở góc sau.
+- Ảnh: `preview_v2/cmp_3.png`, `cmp_overlay.png`, `lv1_top.png`, `lv1_side.png`, `lv1_iso_back.png`, `lv1_angles_top_side_iso.png`.
+- Viewer (chuẩn chụp): `kit/viewer_target.html` + `kit/viewer_target_shot.js`: camera ortho, iso 45° nhìn xuống 30°, ACES exposure 1,0, nắng #FFE2B8 4,8 ở ~50°, hemisphere trời #DDEBFF / đất #9C8AB0 0,5, env gradient trời, GTAO (radius 0,06), saturation 1,10 + contrast 1,05; nước MeshStandard opacity 0,3 màu #7FA8B0, đáy bùn #B08A5A. Nền ảnh được thay bằng kem #F6E9CC sau khi xuất (tone mapping của OutputPass làm nền xám).
+- Kit và script giữ nguyên làm chuẩn.
+
+**lv2 và lv3 (bản nguồn, cùng chuẩn §12, cùng viewer):** `kit/assemble_rice.py [full|green] [1|2|3]` (lv1 tương đương `assemble_v2.py`), `kit/render_level.sh N`.
+
+| Cấp | Tam giác (index GLB) | Khác lv1 |
+|---|---|---|
+| lv2 | 190.200 | khóm cao hơn, 9–11 lá, 55% khóm có 3 bông; mương dẫn nước xẻ qua tường trước, cầu ván tre phẳng (`kit_cau_van`) và gàu tre (`kit_gau_tre`) ở góc trước-trái |
+| lv3 | 209.124 | lúa chín vàng, khóm cao nhất, mọi khóm 4 bông; gò đất ở góc sau-phải có lều rạ (`kit_leu_ra`) và ụ rơm (`kit_u_rom`), bù nhìn (`kit_bu_nhin`) giữa ruộng |
+
+Ảnh: `preview_v2/cmp_lv2.png`, `cmp_lv3.png` (concept | xanh | chín), `ov_lv2.png`, `ov_lv3.png` (chồng 50%).
+
+Tự chấm (lv2, lv3 chưa đạt tới lv1): cầu ván và gàu có nhưng gàu nhìn như đĩa cam; mương xẻ qua tường chỉ là rãnh ngắn, không phải mương song song như concept; lều rạ của lv3 là khối mái dốc phẳng, chưa có đường tre và rạ chồng lớp như concept; ụ rơm tầng nhìn thấp; lúa lv3 chưa dày và vàng sáng bằng concept; chưa đo màu pixel cho lv2, lv3.
