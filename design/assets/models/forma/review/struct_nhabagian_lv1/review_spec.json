@@ -1,0 +1,108 @@
+{
+  "_comment": "Nh\u00e0 ba gian lv1 (ASSET-001), group sample Nh\u00e0. Classes are HSV/region guesses from the concept; refine after the first run.",
+  "asset": "struct_nhabagian_lv1",
+  "concept": "../../../../../concept/m1a/env_nhabagian_vang_lv1.png",
+  "renders": [
+    "full.png"
+  ],
+  "glb": "../../struct_nhabagian_lv1_v1.glb",
+  "tri_min": 500000,
+  "size_m": [
+    1.607,
+    0.891,
+    1.897
+  ],
+  "size_tol_pct": 10,
+  "silhouette_iou_min": 0.8,
+  "aspect_tol_pct": 10,
+  "de_max": 12,
+  "dl_max": 10,
+  "geom_tol": 0.08,
+  "classes": {
+    "roof": {
+      "hsv": {
+        "h": [
+          0.0,
+          0.07
+        ],
+        "s": [
+          0.45,
+          1
+        ],
+        "v": [
+          0.3,
+          1
+        ]
+      },
+      "region": [
+        0.0,
+        0.0,
+        1.0,
+        0.5
+      ]
+    },
+    "plaster": {
+      "hsv": {
+        "h": [
+          0.09,
+          0.17
+        ],
+        "s": [
+          0.35,
+          1
+        ],
+        "v": [
+          0.6,
+          1
+        ]
+      }
+    },
+    "brick_floor": {
+      "hsv": {
+        "h": [
+          0.0,
+          0.07
+        ],
+        "s": [
+          0.3,
+          1
+        ],
+        "v": [
+          0.5,
+          1
+        ]
+      },
+      "region": [
+        0.0,
+        0.62,
+        1.0,
+        1.0
+      ]
+    },
+    "door_wood": {
+      "hsv": {
+        "h": [
+          0.0,
+          0.12
+        ],
+        "s": [
+          0.3,
+          1
+        ],
+        "v": [
+          0.0,
+          0.45
+        ]
+      },
+      "region": [
+        0.1,
+        0.35,
+        0.95,
+        0.8
+      ],
+      "gate": false,
+      "why": "doors sit in eave shadow in the model; info until the shadow level is matched"
+    }
+  },
+  "measurements": []
+}
