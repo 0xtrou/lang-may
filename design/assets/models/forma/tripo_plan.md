@@ -26,3 +26,6 @@ Chưa chạy Tripo, chưa tiêu credit. Chờ orchestrator báo chuyển phươn
 
 Thông số: bản HD (`family: hd`, v3.1-20260211), texture bật, `face_limit` bù nhìn 3k, gàu sòng 2k, một `idempotency_key` cố định cho mỗi linh kiện (`ruong-bunhin-v1`, `ruong-gau-v1`). Chuẩn hoá sau khi sinh: 1 đơn vị = 1 m, pivot ở gốc, Y-up, gỡ meshopt bằng skill `blender-cli`; bù nhìn cao ~0,30, gàu sòng dài ~0,26; một material, atlas 512.
 Ước credit: chưa biết giá theo gói; hai mô hình HD có texture, mỗi mô hình một lần sinh, không sinh lại. Cần orchestrator xác nhận con số hoặc mức trần trước khi chạy. Không in URL đã ký hay upload grant.
+
+## Đã chạy: hoa mướp (2026-12-05, orchestrator duyệt, D-021)
+`ganmuop-hoa-v1`: ảnh `design/concept/m1a/tripo_src/hoa_muop_clean.png`, hd v3.1-20260211, triangle, face_limit 150000, texture standard (2K), 1 lần sinh, 0 retry. Task `01a24701-f5b1-79fa-bd17-f9250fb7eba5`, kết quả 149.428 tam giác (`tripo/ganmuop_hoa_v1.glb`, bản cắt `ganmuop_hoa_v1_clean.glb`). Credit: MCP không trả số credit (tham khảo: 1 lượt HD có texture); tổng số lượt Tripo đã dùng cho dự án: bù nhìn 1, gàu sòng 1, hoa mướp 1 = 3.

@@ -1,6 +1,6 @@
 """Merge an add-on GLB once into a base GLB and place it N times (shared meshes, one root node per placement).
 usage: python3 -I merge_glb_multi.py base.glb add.glb out.glb placements.json
-placements.json: [{"name","t":[x,y,z] (glTF Y-up),"euler":[rx,ry,rz] degrees applied X then Y then Z intrinsic-as-given order Rz*Ry*Rx,"scale":s,"lift":[x,y,z] (pre-scale local offset)}]"""
+placements.json: [{"quat":[x,y,z,w] optional, overrides euler; "name","t":[x,y,z] (glTF Y-up),"euler":[rx,ry,rz] degrees applied X then Y then Z intrinsic-as-given order Rz*Ry*Rx,"scale":s,"lift":[x,y,z] (pre-scale local offset)}]"""
 import sys, json, struct, math
 import merge_glb as M
 
@@ -23,13 +23,18 @@ def main(base, add, out, spec):
     M.main(base, add, tmp, p0['name'], *p0['t'], 0.0, p0['scale'], 0.0)
     js, bn = M.load(tmp)
     root0 = js['nodes'][-1]; inner_i = root0['children'][0]
-    root0['rotation'] = quat(*p0['euler']); root0['scale'] = [p0['scale']] * 3
+    root0['rotation'] = p0.get('quat') or quat(*p0['euler']); root0['scale'] = [p0['scale']] * 3
     js['nodes'][inner_i]['translation'] = p0.get('lift', [0, 0, 0])
     shared = js['nodes'][inner_i]['children']
     for p in P[1:]:
-        inner = {'name': p['name'] + '_lift', 'translation': p.get('lift', [0, 0, 0]), 'children': shared}
+        def clone(i):  # glTF: a node has one parent, so clone the subtree (meshes stay shared)
+            nd = json.loads(json.dumps(js['nodes'][i]))
+            nd['children'] = [clone(c) for c in nd.get('children', [])] if 'children' in nd else None
+            if nd['children'] is None: del nd['children']
+            js['nodes'].append(nd); return len(js['nodes']) - 1
+        inner = {'name': p['name'] + '_lift', 'translation': p.get('lift', [0, 0, 0]), 'children': [clone(c) for c in shared]}
         js['nodes'].append(inner)
-        js['nodes'].append({'name': p['name'], 'translation': p['t'], 'rotation': quat(*p['euler']), 'scale': [p['scale']] * 3, 'children': [len(js['nodes']) - 1]})
+        js['nodes'].append({'name': p['name'], 'translation': p['t'], 'rotation': p.get('quat') or quat(*p['euler']), 'scale': [p['scale']] * 3, 'children': [len(js['nodes']) - 1]})
         js['scenes'][js.get('scene', 0)]['nodes'].append(len(js['nodes']) - 1)
     jb = json.dumps(js, separators=(',', ':')).encode()
     while len(jb) % 4: jb += b' '

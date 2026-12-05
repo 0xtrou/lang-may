@@ -156,9 +156,7 @@ for sg in (FRONT, 1):                                           # continuous rid
         li += 1
 
 # ---- flowers (3) on the front face, gourds: two in front under the upper rail, two extra in group ready_overlay
-for fi, (fx, fz) in enumerate(((-0.30, 0.68), (0.30, 0.70), (-0.40, 0.36), (0.10, 0.50))):
-    yy = face_y(FRONT, fz) + FRONT * 0.050
-    put(K.kit_hoa_muop(1.70), f"hoa{fi}", f"rot(0, 0, 180) | rot(-25, 0, 0) | move({fx}, {yy:.3f}, {fz})")
+# flowers: Tripo model placed 4x by build_ganmuop_tripo.py (ganmuop_hoa_v1), not Forma
 RZ = ZC
 for qi, qx in enumerate((-0.16, 0.20)):
     put(K.kit_qua_muop(0.26 + 0.015 * qi, 0.040), f"qua{qi}", f"move({qx}, {FRONT * 0.060}, {RZ + 0.004})")

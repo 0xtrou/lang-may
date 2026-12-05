@@ -5,7 +5,7 @@
   "renders": [
     "full.png"
   ],
-  "glb": "../../struct_ganmuop_lv1_v9.glb",
+  "glb": "../../struct_ganmuop_lv1_v10.glb",
   "tri_max": 100000,
   "size_m": [
     1.195,
