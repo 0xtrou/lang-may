@@ -371,6 +371,11 @@ Examples:
 Iterate. Each round adds `r<N>/` and a log line: round, changes, verdict, triangles, images.
 After **4 rounds** still failing on a part's shape, propose the Tripo fallback for that part (rule 6).
 
+- **Never game a gate.** Every geometry change must cite a concept measurement. On nhà lv1 r7, the
+  front terrace was made three times deeper than the concept to pass the aspect gate, and the house
+  looked wrong. When concept-true proportions cannot meet a gate at the fixed camera, record a
+  rule 9 exception with the numbers. A gate number never outranks the concept.
+
 ## 7. Approval and hand-off
 
 - **Group samples need the owner** (baseline §3). These are:
