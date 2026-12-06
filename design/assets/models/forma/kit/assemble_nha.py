@@ -162,7 +162,7 @@ GOFF = -0.003      # gable plaster reaches 6 mm under the roof surface (deck bot
 poly = [(YF2, ZW - PZ), (BY, ZW - PZ), (BY, gtop(BY, GOFF)), (YR, ZR - 0.012 - PZ), (YF2, gtop(YF2, GOFF))]
 ptxt = "[" + ",".join("(%.4f,%.4f)" % p for p in poly) + "]"
 for sgn, nm in ((-1, "gl"), (1, "gr")):
-    xa = sgn * (XW - 0.05) if sgn < 0 else XW - 0.05
+    xa = -XW if sgn < 0 else XW - 0.05
     w(f'{nm} = extrude2d({ptxt}, 0, 0.05) | rot(90, 0, 0) | rot(0, 0, 90) | move({xa:.4f}, 0, {PZ}) | {mat("plaster", PLASTER, 0.95)} | group("{G}")')
 
 # brick base course (3 courses) on the wall feet: front wall (between doors), back, sides
