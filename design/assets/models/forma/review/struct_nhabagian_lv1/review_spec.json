@@ -5,12 +5,12 @@
   "renders": [
     "full.png"
   ],
-  "glb": "../../struct_nhabagian_lv1_v24.glb",
+  "glb": "../../struct_nhabagian_lv1_v25.glb",
   "tri_min": 500000,
   "size_m": [
-    2.1564,
+    2.1544,
     1.1866,
-    2.8622
+    2.853
   ],
   "size_tol_pct": 10,
   "silhouette_iou_min": 0.8,
@@ -91,6 +91,89 @@
           1
         ],
         "v": [
+          0.08,
+          0.65
+        ]
+      },
+      "regions_px": {
+        "concept": [
+          [
+            380,
+            544,
+            504,
+            780
+          ],
+          [
+            540,
+            462,
+            685,
+            719
+          ],
+          [
+            784,
+            462,
+            921,
+            692
+          ],
+          [
+            1026,
+            462,
+            1155,
+            692
+          ],
+          [
+            1280,
+            472,
+            1372,
+            692
+          ]
+        ],
+        "model": [
+          [
+            250,
+            545,
+            345,
+            790
+          ],
+          [
+            418,
+            505,
+            562,
+            722
+          ],
+          [
+            672,
+            455,
+            820,
+            670
+          ],
+          [
+            930,
+            410,
+            1075,
+            640
+          ],
+          [
+            1170,
+            375,
+            1270,
+            615
+          ]
+        ]
+      },
+      "_why": "the old region+HSV mask (v <= 0.45, y 0.35-0.8) caught the eave shadow, the roof underside and the dark door recess on the CONCEPT, and only a thin outline lattice on the model. New rule for both images: pixel boxes of the five door leaves measured on EACH image, intersected with the same HSV (h <= 0.12, s >= 0.3, 0.08 <= v <= 0.65)."
+    },
+    "door_wood_oldmask": {
+      "hsv": {
+        "h": [
+          0.0,
+          0.12
+        ],
+        "s": [
+          0.3,
+          1
+        ],
+        "v": [
           0.0,
           0.45
         ]
@@ -100,7 +183,10 @@
         0.35,
         0.95,
         0.8
-      ]
+      ],
+      "gate": false,
+      "texture": false,
+      "_why": "r24 mask kept for the before/after record only"
     }
   },
   "texture_gate": true,

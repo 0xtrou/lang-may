@@ -134,7 +134,7 @@ def hsv_arr(arr):
     return h, s, mx
 
 
-def class_mask(arr, fg, spec):
+def class_mask(arr, fg, spec, which=None):
     """Mask for one colour class inside the foreground (coords normalised to the box)."""
     h, s, v = hsv_arr(arr)
     m = fg.copy()
@@ -151,6 +151,12 @@ def class_mask(arr, fg, spec):
         x0, y0, x1, y1 = spec["region"]
         rm = np.zeros_like(fg)
         rm[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)] = True
+        m &= rm
+    rp = (spec.get("regions_px") or {}).get(which) if which else None
+    if rp:                                   # per-image pixel boxes (measured on each image), union; same rule for concept and model
+        rm = np.zeros_like(fg)
+        for x0, y0, x1, y1 in rp:
+            rm[int(y0):int(y1), int(x0):int(x1)] = True
         m &= rm
     if "exclude_region" in spec:
         x0, y0, x1, y1 = spec["exclude_region"]
@@ -420,8 +426,8 @@ def run(cfg, out):
     gtol = cfg.get("geom_tol", 0.08)
     carr, marr = np.array(cc), np.array(mc)
     for name, spec in classes.items():
-        a = class_mask(carr, cm, spec)
-        b = class_mask(marr, mm, spec)
+        a = class_mask(carr, cm, spec, 'concept')
+        b = class_mask(marr, mm, spec, 'model')
         min_px = spec.get("min_pixels", 400)
         if a.sum() < min_px or b.sum() < min_px:
             rep.add("colour", name, f"pixels concept {int(a.sum())} model {int(b.sum())}", f">= {min_px} px", NA,

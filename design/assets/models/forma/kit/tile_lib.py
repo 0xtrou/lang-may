@@ -8,10 +8,10 @@ y = normal, pointing away from the deck.  All sizes in metres, taken from the co
 import math, os
 S = float(os.environ.get('NHA_TS', '1.85'))        # uniform size factor of the tile part (concept: ~19 tiles per row, ~7-8 rows on the front slope; r22 had ~36 x 14)
 
-WT = 0.072 * S                 # tile width
-ARCH = 0.0086 * S              # arch height across the width (0.12 W)
+WT = 0.072 * S * float(os.environ.get('NHA_WSHR', '0.925'))   # tile width (the column pitch is set by the assembler, so a smaller width leaves a joint between neighbours)                 # tile width
+ARCH = float(os.environ.get('NHA_ARCH', '0.003')) * S              # arch height across the width (0.12 W)
 THICK = 0.0085 * S             # shell thickness (0.09 W)
-RC = 0.0122 * S                # lower corner radius (0.17 W)
+RC = float(os.environ.get('NHA_RC', '0.020')) * S                # lower corner radius (0.17 W)
 LIP_R = 0.0066 * S             # radius of the rolled lip (diameter 0.12 W)
 LEN = 0.105 * S                # tile length along the slope
 N_ARC = 32
@@ -47,8 +47,9 @@ TILE_PATH = "bezier([(0,0,0),(%.4f,0,%.4f),(%.4f,0,%.4f),(%.4f,0,%.4f)], segs=20
 
 
 def prism_stmt(name="_tprism"):
+    # the outline is 0.4 mm wider than the body: no coplanar side faces (the intersect was numerically fragile for some widths)
     """extruded rounded outline that trims the swept body to its rounded lower end"""
-    return f"{name} = extrude2d({_txt(rpath(WT / 2, RC, -0.002 * S, LEN))}, -0.09, 0.09) | rot(90, 0, 0)"
+    return f"{name} = extrude2d({_txt(rpath(WT / 2 + 0.0004, RC, -0.002 * S, LEN))}, -0.09, 0.09) | rot(90, 0, 0)"
 
 
 CHIPS = [[(-0.021 * S, 0.011 * S, 0.006 * S), (0.016 * S, 0.007 * S, 0.005 * S)], [(0.024 * S, 0.012 * S, 0.005 * S), (-0.012 * S, 0.008 * S, 0.004 * S), None]]   # (x across, width, depth along the slope) of the notches in the free end

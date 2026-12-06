@@ -16,6 +16,8 @@ import io, json, math, os, struct, sys
 import numpy as np
 from PIL import Image
 
+BSF = float(os.environ.get('NHA_BS', '1.85'))                      # brick part size factor (same env as the assembler)
+FSF = float(os.environ.get('NHA_FS', '1.85'))                      # floor tile size factor
 TS = float(os.environ.get('NHA_TS', '1.85'))                       # roof tile size factor (same env as tile_lib)
 GLOBAL_AMP = float(sys.argv[sys.argv.index('--amp') + 1]) if '--amp' in sys.argv else 1.0
 PITCH = float(sys.argv[sys.argv.index('--pitch') + 1]) if '--pitch' in sys.argv else 24.0     # roof pitch in degrees (tile UV runs along the slope)
@@ -156,7 +158,7 @@ FAMILY = [  # (name prefix, generator, tile size in metres along u and v, projec
     ('lip', None, (0.075, 0.09), 'tile'),
     ('brickm', None, (0.058, 0.0205), 'brick'),
     ('brick', None, (0.058, 0.0205), 'brick'),
-    ('floor', lambda: tex_floor(256), (0.0575, 0.0575), 'box'),
+    ('floor', lambda: tex_floor(512), (0.0575, 0.0575), 'box'),
     ('doorpanel', lambda: tex_wood(256, 52), (0.12, 0.30), 'box'),
     ('doorrail', lambda: tex_wood(256, 53), (0.12, 0.30), 'box'),
     ('doorframe', lambda: tex_wood(256, 54), (0.12, 0.30), 'box'),
@@ -209,16 +211,18 @@ def main(src, dst):
         k = fam_of_mat[mi]
         if k is None or 'pbrMetallicRoughness' not in m: continue
         pre, gen, size, proj = FAMILY[k]
+        if pre in ('brick', 'brickm'): size = (size[0] * BSF, size[1] * BSF)              # texture covers one scaled brick
+        if pre == 'floor': size = (size[0] * FSF, size[1] * FSF)
         if pre in ('ngoim', 'ngoi', 'lip', 'ridge'): size = (size[0] * TS, size[1] * TS)      # texture covers one (scaled) tile
         name = m['name']
         global AMP
         AMP = GLOBAL_AMP * AMPS.get(pre, 1.0)
         if pre in ('ngoi', 'lip', 'ngoim', 'ridge'):
             seed = 21 + (int(name[len(pre):]) if name[len(pre):].isdigit() else 0) * 7
-            rgb = tex_tile_moss(256, seed) if pre == 'ngoim' else tex_tile(256, seed)
+            rgb = tex_tile_moss(512, seed) if pre == 'ngoim' else tex_tile(512, seed)      # 512: keeps texels per metre after the x1.85 part size (256 px over 0.075 m = 3400/m; 512 over 0.139 m = 3700/m)
         elif pre in ('brick', 'brickm'):
             seed = 31 + (int(name[len(pre):]) if name[len(pre):].isdigit() else 1) * 5
-            rgb = tex_brick_moss(256, seed) if pre == 'brickm' else tex_brick(256, seed)
+            rgb = tex_brick_moss(512, seed) if pre == 'brickm' else tex_brick(512, seed)
         else:
             if (pre, AMP) not in cache: cache[(pre, AMP)] = gen()
             rgb = cache[(pre, AMP)]
