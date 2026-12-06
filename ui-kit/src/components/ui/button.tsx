@@ -7,7 +7,6 @@ const buttonVariants = cva("lm-button", {
   variants: {
     variant: {
       default: "lm-button--primary",
-      primary: "lm-button--primary",
       secondary: "lm-button--secondary",
       success: "lm-button--success",
       reward: "lm-button--reward",
@@ -23,25 +22,34 @@ const buttonVariants = cva("lm-button", {
       "icon-sm": "lm-button--icon lm-button--sm",
     },
   },
-  defaultVariants: { variant: "primary", size: "default" },
+  defaultVariants: { variant: "default", size: "default" },
 });
 
 type ButtonProps = React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean;
-    /** showcase only: force a visual state */
-    demo?: "hover" | "active" | "focus";
+    /** Shows a spinner and blocks clicks while true. */
+    loading?: boolean;
   };
 
-function Button({ className, variant, size, asChild = false, demo, ...props }: ButtonProps) {
+function Button({ className, variant, size, asChild = false, loading = false, disabled, children, ...props }: ButtonProps) {
   const Comp = asChild ? Slot.Root : "button";
   return (
     <Comp
       data-slot="button"
-      data-demo={demo}
+      data-loading={loading || undefined}
+      aria-busy={loading || undefined}
+      disabled={disabled || loading}
       className={cn(buttonVariants({ variant, size }), className)}
       {...props}
-    />
+    >
+      {asChild ? children : (
+        <>
+          {loading && <span className="lm-spinner" aria-hidden />}
+          {children}
+        </>
+      )}
+    </Comp>
   );
 }
 

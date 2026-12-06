@@ -12,7 +12,7 @@ from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "design" / "concept"
-OUT = Path(__file__).resolve().parents[1] / "public" / "img"
+OUT = Path(__file__).resolve().parents[1] / "src" / "assets"
 
 ICONS = {
     "ui_icon_tien": 192,

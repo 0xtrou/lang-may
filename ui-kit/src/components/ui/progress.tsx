@@ -2,25 +2,23 @@ import * as React from "react";
 import { Progress as ProgressPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
 
-function Progress({
-  className,
-  value,
-  tone = "thoc",
-  size = "default",
-  ...props
-}: React.ComponentProps<typeof ProgressPrimitive.Root> & { tone?: "thoc" | "lua" | "ngoi"; size?: "default" | "sm" }) {
+type ProgressProps = React.ComponentProps<typeof ProgressPrimitive.Root> & {
+  tone?: "reward" | "success" | "primary";
+  size?: "default" | "sm";
+};
+
+function Progress({ className, value, max = 100, tone = "reward", size = "default", ...props }: ProgressProps) {
+  const pct = Math.min(100, Math.max(0, ((value ?? 0) / max) * 100));
   return (
     <ProgressPrimitive.Root
       data-slot="progress"
+      data-complete={pct >= 100 || undefined}
       value={value}
-      className={cn("lm-progress", tone !== "thoc" && `lm-progress--${tone}`, size === "sm" && "lm-progress--sm", className)}
+      max={max}
+      className={cn("lm-progress", tone !== "reward" && `lm-progress--${tone}`, size === "sm" && "lm-progress--sm", className)}
       {...props}
     >
-      <ProgressPrimitive.Indicator
-        data-slot="progress-indicator"
-        className="lm-progress__fill"
-        style={{ transform: `translateX(-${100 - (value || 0)}%)` }}
-      />
+      <ProgressPrimitive.Indicator data-slot="progress-indicator" className="lm-progress__fill" style={{ transform: `translateX(-${100 - pct}%)` }} />
     </ProgressPrimitive.Root>
   );
 }

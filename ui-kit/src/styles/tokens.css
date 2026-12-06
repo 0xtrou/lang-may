@@ -1,0 +1,429 @@
+/* Làng Mây UI tokens. GENERATED from src/tokens/tokens.json by scripts/build-tokens.mjs. Do not edit. */
+
+:root {
+  --lm-radius-sm: 8px;
+  --lm-radius-md: 12px; /* buttons, inputs */
+  --lm-radius-lg: 16px; /* cards, toasts */
+  --lm-radius-xl: 22px; /* dialogs */
+  --lm-radius-full: 999px; /* switches, avatars, progress */
+  --lm-border-thin: 2px; /* badges, small chips, in-game HUD */
+  --lm-border-thick: 3px; /* buttons, inputs, cards */
+  --lm-border-frame: 5px; /* dialog frame */
+  --lm-depth-lift: 7px; /* height of a raised block: its solid side wall */
+  --lm-depth-lift-hover: 9px;
+  --lm-depth-lift-sm: 5px;
+  --lm-depth-press: 1px; /* what is left of the wall while pressed */
+  --lm-shadow-rim: inset 0 3px 0 rgb(255 255 255 / 0.55); /* rim light on the top edge */
+  --lm-shadow-bevel: inset 0 -5px 0 rgb(0 0 0 / 0.16); /* darker lower lip */
+  --lm-shadow-well: inset 0 4px 0 rgb(0 0 0 / 0.14), inset 0 8px 10px -4px rgb(0 0 0 / 0.12); /* sunken wells: inputs, tracks */
+  --lm-shadow-plastic: linear-gradient(180deg, rgb(255 255 255 / 0.32) 0%, rgb(255 255 255 / 0.06) 48%, rgb(0 0 0 / 0.08) 100%); /* soft plastic face overlay, layered over the face colour */
+  --lm-shadow-specular: rgb(255 255 255 / 0.55); /* small glint, top left */
+  --lm-space-1: 4px;
+  --lm-space-2: 8px;
+  --lm-space-3: 12px;
+  --lm-space-4: 16px;
+  --lm-space-5: 20px;
+  --lm-space-6: 24px;
+  --lm-space-8: 32px;
+  --lm-space-10: 40px;
+  --lm-space-12: 48px;
+  --lm-size-touch: 44px; /* minimum touch target */
+  --lm-size-control-sm: 36px;
+  --lm-size-control-md: 48px;
+  --lm-size-control-lg: 56px;
+  --lm-font-family: "Be Vietnam Pro", ui-rounded, system-ui, sans-serif; /* full Vietnamese and Latin coverage */
+  --lm-font-weight-regular: 400;
+  --lm-font-weight-thin: 100; /* display only, 24px and up */
+  --lm-font-size-xs: 12px; /* absolute minimum */
+  --lm-font-size-sm: 14px; /* minimum for body copy */
+  --lm-font-size-md: 16px;
+  --lm-font-size-lg: 20px;
+  --lm-font-size-xl: 24px;
+  --lm-font-size-2xl: 32px;
+  --lm-font-size-3xl: 44px;
+  --lm-font-line-height: 1.45; /* roomy: Vietnamese stacks two diacritics (Ổ, Ấ) */
+  --lm-motion-instant: 80ms;
+  --lm-motion-fast: 140ms; /* hover, press */
+  --lm-motion-base: 220ms; /* toggles, tabs, tooltips */
+  --lm-motion-slow: 360ms; /* dialogs, toasts, progress */
+  --lm-motion-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --lm-motion-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1); /* toy-like overshoot; USS: ease-out-back */
+  --lm-motion-ease-spring: cubic-bezier(0.5, 1.8, 0.4, 0.8); /* stronger overshoot for pops */
+  --radius: var(--lm-radius-md);
+}
+
+/* default palette: village */
+:root {
+  color-scheme: light;
+  --lm-page: #F3E7C9;
+  --lm-page-sky: #BFE3EE;
+  --lm-surface: #FBF4E2;
+  --lm-surface-top: #FFFAF0;
+  --lm-surface-bottom: #F5EAD0;
+  --lm-surface-wall: #C9A979;
+  --lm-surface-sunken: #E8D7AE;
+  --lm-text: #3B2618;
+  --lm-text-muted: #6B4E36;
+  --lm-text-inverse: #FFF8E7;
+  --lm-outline: #5A3A28;
+  --lm-outline-soft: #8A5B3C;
+  --lm-primary: #B04A2C;
+  --lm-primary-wall: #8C3920;
+  --lm-primary-text: #FFF8E7;
+  --lm-secondary: #E9C77E;
+  --lm-secondary-wall: #C9A35A;
+  --lm-secondary-text: #3B2618;
+  --lm-success: #4F7330;
+  --lm-success-wall: #3A5622;
+  --lm-success-text: #FFF8E7;
+  --lm-success-bright: #8DB84A;
+  --lm-reward: #E2A93A;
+  --lm-reward-wall: #B9832A;
+  --lm-reward-text: #3B2618;
+  --lm-danger: #9E3A2C;
+  --lm-danger-wall: #76281E;
+  --lm-danger-text: #FFF8E7;
+  --lm-info: #5D7486;
+  --lm-info-text: #FFF8E7;
+  --lm-accent: #BFE3EE;
+  --lm-accent-text: #3B2618;
+  --lm-tint-success: #EEF5DD;
+  --lm-tint-info: #E3EBF0;
+  --lm-tint-danger: #F7E1D8;
+  --lm-ring: #3F7FA0;
+  --lm-overlay: rgb(59 38 24 / 0.55);
+  --lm-contact: rgb(59 38 24 / 0.38);
+  --lm-tooltip: #5A3A28;
+  --lm-tooltip-text: #F3E7C9;
+}
+
+/* follow the system dark setting unless a palette or data-theme="light" is set */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-palette]) {
+    color-scheme: dark;
+    --lm-page: #1B1828;
+    --lm-page-sky: #272247;
+    --lm-surface: #2C2740;
+    --lm-surface-top: #363050;
+    --lm-surface-bottom: #262236;
+    --lm-surface-wall: #151222;
+    --lm-surface-sunken: #1F1B2E;
+    --lm-text: #F3E7C9;
+    --lm-text-muted: #C5B79A;
+    --lm-text-inverse: #1B1828;
+    --lm-outline: #0C0A14;
+    --lm-outline-soft: #4A4266;
+    --lm-primary: #E9A23B;
+    --lm-primary-wall: #A86C1E;
+    --lm-primary-text: #24160A;
+    --lm-secondary: #4A4266;
+    --lm-secondary-wall: #2F2946;
+    --lm-secondary-text: #F3E7C9;
+    --lm-success: #79B85A;
+    --lm-success-wall: #4D7E36;
+    --lm-success-text: #14200C;
+    --lm-success-bright: #9BD27A;
+    --lm-reward: #F2C25A;
+    --lm-reward-wall: #B48A2E;
+    --lm-reward-text: #24160A;
+    --lm-danger: #E07A62;
+    --lm-danger-wall: #A14A36;
+    --lm-danger-text: #24100A;
+    --lm-info: #8FA6C9;
+    --lm-info-text: #141A26;
+    --lm-accent: #3D5470;
+    --lm-accent-text: #F3E7C9;
+    --lm-tint-success: #2F3B2E;
+    --lm-tint-info: #2B3142;
+    --lm-tint-danger: #3E2A2E;
+    --lm-ring: #9FC6FF;
+    --lm-overlay: rgb(8 6 14 / 0.7);
+    --lm-contact: rgb(0 0 0 / 0.5);
+    --lm-tooltip: #F3E7C9;
+    --lm-tooltip-text: #1B1828;
+  }
+}
+:root[data-theme="dark"]:not([data-palette]) {
+  color-scheme: dark;
+  --lm-page: #1B1828;
+  --lm-page-sky: #272247;
+  --lm-surface: #2C2740;
+  --lm-surface-top: #363050;
+  --lm-surface-bottom: #262236;
+  --lm-surface-wall: #151222;
+  --lm-surface-sunken: #1F1B2E;
+  --lm-text: #F3E7C9;
+  --lm-text-muted: #C5B79A;
+  --lm-text-inverse: #1B1828;
+  --lm-outline: #0C0A14;
+  --lm-outline-soft: #4A4266;
+  --lm-primary: #E9A23B;
+  --lm-primary-wall: #A86C1E;
+  --lm-primary-text: #24160A;
+  --lm-secondary: #4A4266;
+  --lm-secondary-wall: #2F2946;
+  --lm-secondary-text: #F3E7C9;
+  --lm-success: #79B85A;
+  --lm-success-wall: #4D7E36;
+  --lm-success-text: #14200C;
+  --lm-success-bright: #9BD27A;
+  --lm-reward: #F2C25A;
+  --lm-reward-wall: #B48A2E;
+  --lm-reward-text: #24160A;
+  --lm-danger: #E07A62;
+  --lm-danger-wall: #A14A36;
+  --lm-danger-text: #24100A;
+  --lm-info: #8FA6C9;
+  --lm-info-text: #141A26;
+  --lm-accent: #3D5470;
+  --lm-accent-text: #F3E7C9;
+  --lm-tint-success: #2F3B2E;
+  --lm-tint-info: #2B3142;
+  --lm-tint-danger: #3E2A2E;
+  --lm-ring: #9FC6FF;
+  --lm-overlay: rgb(8 6 14 / 0.7);
+  --lm-contact: rgb(0 0 0 / 0.5);
+  --lm-tooltip: #F3E7C9;
+  --lm-tooltip-text: #1B1828;
+}
+
+[data-palette="village"] {
+  color-scheme: light;
+  --lm-page: #F3E7C9;
+  --lm-page-sky: #BFE3EE;
+  --lm-surface: #FBF4E2;
+  --lm-surface-top: #FFFAF0;
+  --lm-surface-bottom: #F5EAD0;
+  --lm-surface-wall: #C9A979;
+  --lm-surface-sunken: #E8D7AE;
+  --lm-text: #3B2618;
+  --lm-text-muted: #6B4E36;
+  --lm-text-inverse: #FFF8E7;
+  --lm-outline: #5A3A28;
+  --lm-outline-soft: #8A5B3C;
+  --lm-primary: #B04A2C;
+  --lm-primary-wall: #8C3920;
+  --lm-primary-text: #FFF8E7;
+  --lm-secondary: #E9C77E;
+  --lm-secondary-wall: #C9A35A;
+  --lm-secondary-text: #3B2618;
+  --lm-success: #4F7330;
+  --lm-success-wall: #3A5622;
+  --lm-success-text: #FFF8E7;
+  --lm-success-bright: #8DB84A;
+  --lm-reward: #E2A93A;
+  --lm-reward-wall: #B9832A;
+  --lm-reward-text: #3B2618;
+  --lm-danger: #9E3A2C;
+  --lm-danger-wall: #76281E;
+  --lm-danger-text: #FFF8E7;
+  --lm-info: #5D7486;
+  --lm-info-text: #FFF8E7;
+  --lm-accent: #BFE3EE;
+  --lm-accent-text: #3B2618;
+  --lm-tint-success: #EEF5DD;
+  --lm-tint-info: #E3EBF0;
+  --lm-tint-danger: #F7E1D8;
+  --lm-ring: #3F7FA0;
+  --lm-overlay: rgb(59 38 24 / 0.55);
+  --lm-contact: rgb(59 38 24 / 0.38);
+  --lm-tooltip: #5A3A28;
+  --lm-tooltip-text: #F3E7C9;
+}
+
+[data-palette="meadow"] {
+  color-scheme: light;
+  --lm-page: #E9F0D2;
+  --lm-page-sky: #CFE8D8;
+  --lm-surface: #F8FBEC;
+  --lm-surface-top: #FDFFF5;
+  --lm-surface-bottom: #EDF3D8;
+  --lm-surface-wall: #A9B97A;
+  --lm-surface-sunken: #D9E4B8;
+  --lm-text: #26301A;
+  --lm-text-muted: #4D5A36;
+  --lm-text-inverse: #FBFFF0;
+  --lm-outline: #3B4724;
+  --lm-outline-soft: #6B7A45;
+  --lm-primary: #3F6E2A;
+  --lm-primary-wall: #2D521D;
+  --lm-primary-text: #FBFFF0;
+  --lm-secondary: #D6E59A;
+  --lm-secondary-wall: #AFC26A;
+  --lm-secondary-text: #26301A;
+  --lm-success: #2F6B4F;
+  --lm-success-wall: #1F4D38;
+  --lm-success-text: #F2FFF7;
+  --lm-success-bright: #6FBF8E;
+  --lm-reward: #E8C547;
+  --lm-reward-wall: #BC9B2C;
+  --lm-reward-text: #26301A;
+  --lm-danger: #A0412E;
+  --lm-danger-wall: #782D20;
+  --lm-danger-text: #FFF6EE;
+  --lm-info: #4F6E7E;
+  --lm-info-text: #F4FBFF;
+  --lm-accent: #CFE8D8;
+  --lm-accent-text: #26301A;
+  --lm-tint-success: #E2F2E6;
+  --lm-tint-info: #E1EBEF;
+  --lm-tint-danger: #F6E1D9;
+  --lm-ring: #2F7FA0;
+  --lm-overlay: rgb(38 48 26 / 0.55);
+  --lm-contact: rgb(38 48 26 / 0.36);
+  --lm-tooltip: #3B4724;
+  --lm-tooltip-text: #E9F0D2;
+}
+
+[data-palette="lotus"] {
+  color-scheme: light;
+  --lm-page: #F8E4E4;
+  --lm-page-sky: #F3D3DA;
+  --lm-surface: #FFF6F3;
+  --lm-surface-top: #FFFBF9;
+  --lm-surface-bottom: #F9E8E3;
+  --lm-surface-wall: #D9A6A9;
+  --lm-surface-sunken: #F0D2CF;
+  --lm-text: #3D1F28;
+  --lm-text-muted: #6E4352;
+  --lm-text-inverse: #FFF5F7;
+  --lm-outline: #5B2E3C;
+  --lm-outline-soft: #8E5A68;
+  --lm-primary: #B2456A;
+  --lm-primary-wall: #8A3150;
+  --lm-primary-text: #FFF5F7;
+  --lm-secondary: #F4C3CF;
+  --lm-secondary-wall: #D69AAA;
+  --lm-secondary-text: #3D1F28;
+  --lm-success: #4E7A43;
+  --lm-success-wall: #385A30;
+  --lm-success-text: #F7FFF2;
+  --lm-success-bright: #8CC27A;
+  --lm-reward: #EFB94B;
+  --lm-reward-wall: #C28E2E;
+  --lm-reward-text: #3D1F28;
+  --lm-danger: #9A2F2F;
+  --lm-danger-wall: #722020;
+  --lm-danger-text: #FFF5F2;
+  --lm-info: #5E6C8A;
+  --lm-info-text: #F6F8FF;
+  --lm-accent: #CFE6D2;
+  --lm-accent-text: #3D1F28;
+  --lm-tint-success: #EAF4E4;
+  --lm-tint-info: #E7EAF3;
+  --lm-tint-danger: #F8DEDB;
+  --lm-ring: #4D6FB0;
+  --lm-overlay: rgb(61 31 40 / 0.55);
+  --lm-contact: rgb(61 31 40 / 0.36);
+  --lm-tooltip: #5B2E3C;
+  --lm-tooltip-text: #F8E4E4;
+}
+
+[data-palette="river"] {
+  color-scheme: light;
+  --lm-page: #E2EEF2;
+  --lm-page-sky: #BFE0EE;
+  --lm-surface: #F7FBFC;
+  --lm-surface-top: #FFFFFF;
+  --lm-surface-bottom: #E9F2F5;
+  --lm-surface-wall: #9CB8C4;
+  --lm-surface-sunken: #D3E3EA;
+  --lm-text: #1C2C36;
+  --lm-text-muted: #435866;
+  --lm-text-inverse: #F5FBFF;
+  --lm-outline: #2B4150;
+  --lm-outline-soft: #5A7586;
+  --lm-primary: #2D6A92;
+  --lm-primary-wall: #1F4E6D;
+  --lm-primary-text: #F5FBFF;
+  --lm-secondary: #EAD9AE;
+  --lm-secondary-wall: #C6B07C;
+  --lm-secondary-text: #1C2C36;
+  --lm-success: #2F6B55;
+  --lm-success-wall: #204D3D;
+  --lm-success-text: #F2FFFA;
+  --lm-success-bright: #6CC2A0;
+  --lm-reward: #E9B54A;
+  --lm-reward-wall: #BD8B2E;
+  --lm-reward-text: #1C2C36;
+  --lm-danger: #A33D33;
+  --lm-danger-wall: #7A2A23;
+  --lm-danger-text: #FFF6F4;
+  --lm-info: #5A6F86;
+  --lm-info-text: #F5F9FF;
+  --lm-accent: #C6E6D9;
+  --lm-accent-text: #1C2C36;
+  --lm-tint-success: #E1F2EA;
+  --lm-tint-info: #E2EAF2;
+  --lm-tint-danger: #F6E0DC;
+  --lm-ring: #C0642D;
+  --lm-overlay: rgb(28 44 54 / 0.55);
+  --lm-contact: rgb(28 44 54 / 0.34);
+  --lm-tooltip: #2B4150;
+  --lm-tooltip-text: #E2EEF2;
+}
+
+[data-palette="lantern"] {
+  color-scheme: dark;
+  --lm-page: #1B1828;
+  --lm-page-sky: #272247;
+  --lm-surface: #2C2740;
+  --lm-surface-top: #363050;
+  --lm-surface-bottom: #262236;
+  --lm-surface-wall: #151222;
+  --lm-surface-sunken: #1F1B2E;
+  --lm-text: #F3E7C9;
+  --lm-text-muted: #C5B79A;
+  --lm-text-inverse: #1B1828;
+  --lm-outline: #0C0A14;
+  --lm-outline-soft: #4A4266;
+  --lm-primary: #E9A23B;
+  --lm-primary-wall: #A86C1E;
+  --lm-primary-text: #24160A;
+  --lm-secondary: #4A4266;
+  --lm-secondary-wall: #2F2946;
+  --lm-secondary-text: #F3E7C9;
+  --lm-success: #79B85A;
+  --lm-success-wall: #4D7E36;
+  --lm-success-text: #14200C;
+  --lm-success-bright: #9BD27A;
+  --lm-reward: #F2C25A;
+  --lm-reward-wall: #B48A2E;
+  --lm-reward-text: #24160A;
+  --lm-danger: #E07A62;
+  --lm-danger-wall: #A14A36;
+  --lm-danger-text: #24100A;
+  --lm-info: #8FA6C9;
+  --lm-info-text: #141A26;
+  --lm-accent: #3D5470;
+  --lm-accent-text: #F3E7C9;
+  --lm-tint-success: #2F3B2E;
+  --lm-tint-info: #2B3142;
+  --lm-tint-danger: #3E2A2E;
+  --lm-ring: #9FC6FF;
+  --lm-overlay: rgb(8 6 14 / 0.7);
+  --lm-contact: rgb(0 0 0 / 0.5);
+  --lm-tooltip: #F3E7C9;
+  --lm-tooltip-text: #1B1828;
+}
+
+:root, [data-palette] {
+  --background: var(--lm-page);
+  --foreground: var(--lm-text);
+  --card: var(--lm-surface);
+  --card-foreground: var(--lm-text);
+  --popover: var(--lm-surface);
+  --popover-foreground: var(--lm-text);
+  --primary: var(--lm-primary);
+  --primary-foreground: var(--lm-primary-text);
+  --secondary: var(--lm-secondary);
+  --secondary-foreground: var(--lm-secondary-text);
+  --muted: var(--lm-surface-sunken);
+  --muted-foreground: var(--lm-text-muted);
+  --accent: var(--lm-accent);
+  --accent-foreground: var(--lm-accent-text);
+  --destructive: var(--lm-danger);
+  --border: var(--lm-outline);
+  --input: var(--lm-outline);
+  --ring: var(--lm-ring);
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sonner",
+  "title": "Sonner",
+  "description": "Toasts in the cozy skin.",
+  "dependencies": [
+    "sonner"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@langmay/cozy-theme",
+    "@langmay/glyphs"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/sonner.tsx",
+      "content": "import { Toaster as Sonner, type ToasterProps } from \"sonner\";\nimport { InfoGlyph, RainGlyph, RiceGlyph, CloseGlyph, SpinnerGlyph } from \"./glyphs\";\n\n/** shadcn Toaster: unstyled sonner wearing the lm-toast skin. Warnings use the rain glyph, never red. */\nfunction Toaster(props: ToasterProps) {\n  return (\n    <Sonner\n      position=\"top-center\"\n      gap={10}\n      toastOptions={{\n        unstyled: true,\n        classNames: {\n          toast: \"lm-toast\",\n          success: \"lm-toast--success\",\n          info: \"lm-toast--info\",\n          warning: \"lm-toast--warning\",\n          error: \"lm-toast--error\",\n        },\n      }}\n      icons={{\n        success: <RiceGlyph style={{ color: \"var(--lm-success)\" }} />,\n        info: <InfoGlyph style={{ color: \"var(--lm-outline)\" }} />,\n        warning: <RainGlyph style={{ color: \"var(--lm-info)\" }} />,\n        error: <CloseGlyph style={{ color: \"var(--lm-danger)\" }} />,\n        loading: <SpinnerGlyph style={{ color: \"var(--lm-outline)\" }} />,\n      }}\n      {...props}\n    />\n  );\n}\n\nexport { Toaster };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

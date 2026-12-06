@@ -1,4 +1,4 @@
-// Chunky hand-drawn-feel glyphs (thick round strokes). Not emoji, not an icon font (art bible §3, §7).
+// Chunky glyphs with thick round strokes, drawn for this kit (no icon font, no emoji).
 import type { SVGProps } from "react";
 
 type P = SVGProps<SVGSVGElement>;
@@ -27,14 +27,14 @@ export const ChevronGlyph = (p: P) => (
 export const SearchGlyph = (p: P) => (
   <svg {...base} {...p}><circle cx="10.5" cy="10.5" r="5.5" /><path d="m15 15 4.5 4.5" /></svg>
 );
-/** Cloud with drops: rain warning (art bible §4: warning = mưa, never red). */
+/** Cloud with rain: the kit's warning glyph (warnings are calm blue-grey, never red). */
 export const RainGlyph = (p: P) => (
   <svg {...base} strokeWidth={2.6} {...p}>
     <path d="M7 14.5h9.5a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.6 1.2A2.9 2.9 0 0 0 7 14.5Z" />
     <path d="M9 18v1.5M13 18v1.5M17 18v1.5" />
   </svg>
 );
-/** Ripe rice ear, used for "success / reward" toasts and ranking (no five-pointed stars, AB §4). */
+/** Ripe rice ear: success and rewards. */
 export const RiceGlyph = (p: P) => (
   <svg {...base} strokeWidth={2.4} {...p}>
     <path d="M6 20c3-3 4.5-7 4.5-12" />
@@ -45,7 +45,7 @@ export const InfoGlyph = (p: P) => (
   <svg {...base} {...p}><circle cx="12" cy="12" r="8.5" strokeWidth={2.6} /><path d="M12 11v5.5M12 7.6v.1" /></svg>
 );
 export const SpinnerGlyph = (p: P) => (
-  <svg {...base} {...p} style={{ animation: "spin 0.9s linear infinite", ...(p.style ?? {}) }}>
+  <svg {...base} {...p} style={{ animation: "lm-spin 0.9s linear infinite", ...(p.style ?? {}) }}>
     <path d="M12 4a8 8 0 1 1-8 8" />
   </svg>
 );

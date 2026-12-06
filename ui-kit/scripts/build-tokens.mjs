@@ -1,18 +1,60 @@
-// Generates src/tokens/tokens.css (CSS custom properties) from src/tokens/tokens.json.
-// The same JSON is what a future USS exporter reads (see README "Map sang Unity USS").
-import { readFileSync, writeFileSync } from "node:fs";
+// Turns src/tokens/tokens.json into CSS:
+//   src/styles/tokens.css  — base tokens, every palette, shadcn variable bridge (imported by the docs)
+//   public/r/cozy.css      — tokens.css + components.css in one file (what users copy or install)
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "tokens");
-const tokens = JSON.parse(readFileSync(join(dir, "tokens.json"), "utf8"));
-const lines = ["/* GENERATED from tokens.json by scripts/build-tokens.mjs. Do not edit. */", ":root {"];
-for (const [group, entries] of Object.entries(tokens)) {
-  if (group.startsWith("$")) continue;
-  for (const [name, { value, note }] of Object.entries(entries)) {
-    lines.push(`  --lm-${group}-${name}: ${value};${note ? ` /* ${note} */` : ""}`);
-  }
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const tokens = JSON.parse(readFileSync(join(root, "src/tokens/tokens.json"), "utf8"));
+const out = [];
+const decl = (name, value, note) => `  --lm-${name}: ${value};${note ? ` /* ${note} */` : ""}`;
+
+const palette = (p, indent = "") =>
+  [`${indent}  color-scheme: ${p.scheme};`, ...Object.entries(p.colors).map(([k, v]) => indent + decl(k, v))].join("\n");
+
+// shadcn/ui variables point at the active palette, so stock shadcn components follow it too.
+const bridge = {
+  background: "page", foreground: "text", card: "surface", "card-foreground": "text",
+  popover: "surface", "popover-foreground": "text", primary: "primary", "primary-foreground": "primary-text",
+  secondary: "secondary", "secondary-foreground": "secondary-text", muted: "surface-sunken",
+  "muted-foreground": "text-muted", accent: "accent", "accent-foreground": "accent-text",
+  destructive: "danger", border: "outline", input: "outline", ring: "ring",
+};
+
+out.push("/* Làng Mây UI tokens. GENERATED from src/tokens/tokens.json by scripts/build-tokens.mjs. Do not edit. */", "");
+out.push(":root {");
+for (const [group, entries] of Object.entries(tokens.base)) {
+  for (const [name, { value, note }] of Object.entries(entries)) out.push(decl(`${group}-${name}`, value, note));
 }
-lines.push("}", "");
-writeFileSync(join(dir, "tokens.css"), lines.join("\n"));
-console.log("wrote src/tokens/tokens.css");
+out.push("  --radius: var(--lm-radius-md);", "}", "");
+
+const names = Object.keys(tokens.palettes);
+const dark = names.find((n) => tokens.palettes[n].scheme === "dark");
+out.push(`/* default palette: ${names[0]} */`, `:root {`, palette(tokens.palettes[names[0]]), "}", "");
+if (dark) {
+  out.push(
+    `/* follow the system dark setting unless a palette or data-theme="light" is set */`,
+    `@media (prefers-color-scheme: dark) {`,
+    `  :root:not([data-theme="light"]):not([data-palette]) {`,
+    palette(tokens.palettes[dark], "  "),
+    "  }",
+    "}",
+    `:root[data-theme="dark"]:not([data-palette]) {`,
+    palette(tokens.palettes[dark]),
+    "}",
+    "",
+  );
+}
+for (const n of names) out.push(`[data-palette="${n}"] {`, palette(tokens.palettes[n]), "}", "");
+
+out.push(":root, [data-palette] {");
+for (const [k, v] of Object.entries(bridge)) out.push(`  --${k}: var(--lm-${v});`);
+out.push("}", "");
+
+const css = out.join("\n");
+writeFileSync(join(root, "src/styles/tokens.css"), css);
+const components = readFileSync(join(root, "src/styles/components.css"), "utf8");
+mkdirSync(join(root, "public/r"), { recursive: true });
+writeFileSync(join(root, "public/r/cozy.css"), `${css}\n${components}`);
+console.log(`tokens: ${names.length} palettes -> src/styles/tokens.css, public/r/cozy.css`);

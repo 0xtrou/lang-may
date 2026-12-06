@@ -1,56 +1,84 @@
-# Làng Mây UI kit (web, cozy-3d)
+# Làng Mây UI
 
-shadcn/ui (Radix + Tailwind v4 + React + Vite) restyled to the Làng Mây look: soft toy plastic and wood,
-thick rounded blocks with a wood outline, a plastic face gradient, rim light, a solid side wall (extrusion)
-and a soft contact shadow. Pressing sinks the block. Web-only showcase; the Unity game UI will be rebuilt
-in UI Toolkit from the same tokens.
+Cozy 3D components for [shadcn/ui](https://ui.shadcn.com): chunky toy-like blocks with a plastic face, a solid wall
+and a soft contact shadow. They lift on hover, squash and sink when pressed, bounce into place, and come in five
+palettes. React + Radix + Tailwind CSS v4, distributed as a shadcn registry so people copy the code into their own
+project.
 
-## Chạy
+Made for *Làng Mây*, a cozy village game set in 1990s northern Vietnam. The scene and hand-drawn icons used in the
+docs examples are the game's art and are **not** part of the installable kit.
+
+## What's here
+
+| Path | What |
+|---|---|
+| `src/tokens/tokens.json` | Source of truth: base tokens (radius, border, depth, shadow, space, size, font, motion) and five palettes of colour roles. |
+| `src/styles/components.css` | Component skins and motion as plain classes (`lm-button`, `lm-card`, …). Works without Tailwind. |
+| `src/styles/tokens.css`, `public/r/cozy.css` | Generated. `cozy.css` = tokens + skins in one file, the thing users install. |
+| `src/components/ui/` | shadcn/ui components (same APIs) pointed at the skins: Button, Input, Textarea, Label, Checkbox, Switch, Slider, Card, Tabs, Badge, Progress, Avatar, Tooltip, Dialog, Toast (sonner), plus `glyphs.tsx`. |
+| `src/docs/` | The documentation site (shadcn-style: preview / code, install, usage, examples, API). |
+| `registry.json` → `public/r/*.json` | shadcn registry, built by `shadcn build`. |
+| `scripts/` | token build, WCAG contrast check, single-file build, screenshots, asset prep. |
+
+## Develop
+
 ```bash
-pnpm install                       # ở gốc repo (ui-kit nằm trong pnpm workspace)
-pnpm --filter ui-kit dev           # showcase, http://localhost:5173
-pnpm --filter ui-kit build         # bản tĩnh vào ui-kit/dist (base "./")
-pnpm --filter ui-kit shots [dir]   # ảnh 390 px và 1280 px (Playwright có sẵn, cần build trước)
-pnpm --filter ui-kit tokens        # sinh lại src/tokens/tokens.css từ tokens.json
-pnpm --filter ui-kit assets        # làm lại icon và ảnh nền từ design/concept (cần git lfs pull)
+pnpm install                     # from the repo root (ui-kit is a pnpm workspace package)
+pnpm --filter ui-kit dev         # docs site with hot reload
+pnpm --filter ui-kit build       # tokens + registry + type check + static site in ui-kit/dist
+pnpm --filter ui-kit build:single  # one self-contained HTML page: dist-single/lang-may-ui.html
+pnpm --filter ui-kit contrast    # every palette's text pairs against WCAG AA (4.5:1)
+pnpm --filter ui-kit shots [dir] # full-page screenshots at 390 and 1280 px (uses the installed Playwright)
 ```
 
-## Cấu trúc
-- `src/tokens/tokens.json`: nguồn duy nhất của màu, bo góc, viền, bóng, khoảng cách, cỡ chữ, chuyển động.
-  `tokens.css` là file sinh ra (`--lm-<nhóm>-<tên>`). Hex lấy từ art bible §4; màu có ghi `(ui-kit)` là bổ sung
-  cho bóng và độ tương phản.
-- `src/styles/components.css`: skin của từng component bằng class thường (`lm-button`, `lm-button--primary`, ...).
-  Cố ý không nhét hết vào chuỗi Tailwind để map 1:1 sang USS.
-- `src/styles/index.css`: biến ngữ nghĩa của shadcn (`--primary`, `--card`, ...) trỏ vào token làng, nên component
-  thêm sau bằng `shadcn add` tự mang bảng màu này.
-- `src/components/ui/`: Button, Input, Textarea, Label, Checkbox, Card, Badge, Progress, Switch, Slider, Tabs,
-  Avatar, Tooltip, Dialog, Toaster (sonner), `glyphs.tsx` (icon nét dày tự vẽ, không lucide, không emoji).
-- `src/showcase/App.tsx`: trang trình diễn. `demo="hover|active|focus"` ép trạng thái để so trên ảnh chụp.
-- `public/img/`: icon concept M1a đã tách nền, ảnh cảnh thu nhỏ (sinh bởi `scripts/prepare_assets.py`).
-- `src/fonts/`: Be Vietnam Pro Regular và Thin (OFL), cùng file với `.claude/skills/lang-may-scene-video/fonts/`.
+## Using it in another project
 
-## Thêm một component
-1. `pnpm dlx shadcn@latest add <tên>` trong `ui-kit/` (hoặc viết tay theo mẫu shadcn, dùng `radix-ui`).
-2. Đổi icon lucide sang `glyphs.tsx`.
-3. Thay class Tailwind trang trí bằng một block `lm-<tên>` trong `components.css`, chỉ dùng biến `--lm-*`.
-   Công thức khối 3D: mặt `var(--lm-shadow-plastic), <màu mặt>`; bóng
-   `highlight, bevel, 0 lift 0 <màu cạnh>, 0 lift 0 viền gỗ, ambient`. Ô lõm dùng `--lm-shadow-sunken`.
-4. Thêm mọi trạng thái vào showcase, chạy `shots`, xem ở 390 px.
+Host `dist/` anywhere static (it contains the registry under `/r`). Then, in a shadcn/ui + Tailwind v4 project:
 
-## Map sang Unity UI Toolkit (USS)
-Chưa viết code Unity. Khi làm:
-- **Tokens:** sinh một file `tokens.uss` từ `tokens.json` (`:root { --lm-color-ngoi: #C65A3A; ... }`). USS hỗ trợ
-  biến `var()` cho màu, độ dài, số. Px giữ nguyên (đơn vị USS là px).
-- **Class:** `.lm-button`, `.lm-button--primary`, `.lm-card`... giữ nguyên tên làm USS class; trạng thái map sang
-  pseudo-class USS `:hover`, `:active`, `:focus`, `:disabled`, `:checked` (Toggle). `data-state` của Radix map sang
-  class thêm bằng C#.
-- **Không có trong USS** (phải đổi cách làm):
-  - `box-shadow` (cả inset và bóng đổ) và `linear/radial-gradient`: dùng ảnh 9-slice (`-unity-slice-*`) vẽ sẵn khối
-    3D (mặt, viền sáng, thành khối, bóng) cho mỗi biến thể, hoặc vẽ bằng `generateVisualContent`/Painter2D.
-    Gợi ý: xuất các khối 9-slice bằng chính trang này (Playwright chụp từng `.lm-*`).
-  - `::before` (đốm bóng): một VisualElement con.
-  - `color-mix()`, `filter: brightness()`: tính sẵn màu thành token riêng.
-  - `transition` có trong USS (`transition-property/duration/timing-function`); `cubic-bezier` tuỳ chỉnh thì không,
-    dùng `ease-out-back` gần với `--lm-motion-bounce`.
-  - `@font-face`: tạo Font Asset từ cùng file TTF; Thin chỉ dùng cỡ ≥ 24 px.
-- Màn ngang của game (art bible §7) dùng cùng token; bố cục khác, không chép layout web.
+```jsonc
+// components.json
+{ "registries": { "@langmay": "https://<docs-host>/r/{name}.json" } }
+```
+
+```bash
+npx shadcn@latest add @langmay/cozy-theme @langmay/button @langmay/card
+npm install @fontsource/be-vietnam-pro
+```
+
+```css
+/* globals.css, after the shadcn variables */
+@import "@fontsource/be-vietnam-pro/400.css";
+@import "@fontsource/be-vietnam-pro/100.css";
+@import "./styles/cozy.css";
+body { background: var(--lm-page); color: var(--lm-text); font-family: var(--lm-font-family); }
+```
+
+Palettes: `<html data-palette="village|meadow|lotus|river|lantern">`, or on any element to theme a section. With no
+attribute the page follows the system: Village in light mode, Lantern in dark mode (also `data-theme="dark"`).
+
+## Adding a component
+
+1. `pnpm dlx shadcn@latest add <name>` inside `ui-kit/`, or write it by hand on Radix (`radix-ui`).
+2. Swap lucide icons for `glyphs.tsx`.
+3. Replace decorative Tailwind classes with an `lm-<name>` block in `components.css`, using only `--lm-*` variables.
+   Raised block recipe: background `var(--lm-shadow-plastic), <face>`; box-shadow
+   `rim, bevel, 0 lift 0 <wall>, 0 lift 0 border <outline>, contact`. Sunken wells use `--lm-shadow-well`.
+   Animate `translate` / `scale` / `rotate`, not `transform`.
+4. Add it to `registry.json` and to `src/docs/content.ts` with examples in `src/docs/examples/`.
+5. `pnpm --filter ui-kit build && pnpm --filter ui-kit contrast`, then check 390 px.
+
+## Porting to Unity UI Toolkit (USS)
+
+No Unity code here yet. The plan the structure is built for:
+
+- **Tokens** → generate `tokens.uss` from `tokens.json` (`:root { --lm-primary: #B04A2C; … }`). USS supports `var()`.
+- **Classes** → keep the names (`.lm-button`, `.lm-button--primary`). `:hover :active :focus :disabled` exist in USS;
+  `:checked` for Toggle; Radix `data-state` becomes a class set from C#.
+- **Not in USS:** `box-shadow` and gradients (use 9-slice sprites captured from this site, or Painter2D), `::before`
+  (child element), `color-mix()` and `filter` (pre-computed tokens), `@keyframes` (C# tweens). `transition` works;
+  use `ease-out-back` for `--lm-motion-ease-bounce`. Fonts: Font Asset from the same TTFs.
+
+## Credits
+
+Be Vietnam Pro by the Be Vietnam Pro Project Authors, SIL Open Font License 1.1 (`src/fonts/OFL.txt`).
+Built on shadcn/ui, Radix UI, Tailwind CSS and sonner (all MIT).

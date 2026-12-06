@@ -1,16 +1,4 @@
-/* Be Vietnam Pro (OFL, src/fonts/OFL.txt) — the only typeface (art bible §7, owner).
-   Same files as .claude/skills/lang-may-scene-video/fonts/. Self-hosted: no font CDN. */
-@font-face {
-  font-family: "Be Vietnam Pro";
-  src: url("../fonts/BeVietnamPro-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Be Vietnam Pro";
-  src: url("../fonts/BeVietnamPro-Thin.ttf") format("truetype");
-  font-weight: 100;
-  font-style: normal;
-  font-display: swap;
-}
+/* Be Vietnam Pro (SIL OFL 1.1, src/fonts/OFL.txt), self-hosted for the docs site.
+   In your app: `npm i @fontsource/be-vietnam-pro`, then import "@fontsource/be-vietnam-pro/400.css". */
+@font-face { font-family: "Be Vietnam Pro"; src: url("../fonts/BeVietnamPro-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Be Vietnam Pro"; src: url("../fonts/BeVietnamPro-Thin.ttf") format("truetype"); font-weight: 100; font-display: swap; }

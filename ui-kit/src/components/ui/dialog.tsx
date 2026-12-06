@@ -32,7 +32,7 @@ function DialogContent({
         {children}
         {showCloseButton && (
           <DialogPrimitive.Close asChild>
-            <Button variant="outline" size="icon-sm" className="lm-dialog__close" aria-label="Đóng">
+            <Button variant="outline" size="icon-sm" className="lm-dialog__close" aria-label="Close">
               <CloseGlyph />
             </Button>
           </DialogPrimitive.Close>

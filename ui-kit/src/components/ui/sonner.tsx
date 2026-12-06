@@ -1,7 +1,7 @@
 import { Toaster as Sonner, type ToasterProps } from "sonner";
 import { InfoGlyph, RainGlyph, RiceGlyph, CloseGlyph, SpinnerGlyph } from "./glyphs";
 
-/** shadcn's Toaster, unstyled sonner + lm-toast skin. Warning uses the rain cue, never red (AB §4). */
+/** shadcn Toaster: unstyled sonner wearing the lm-toast skin. Warnings use the rain glyph, never red. */
 function Toaster(props: ToasterProps) {
   return (
     <Sonner
@@ -12,16 +12,17 @@ function Toaster(props: ToasterProps) {
         classNames: {
           toast: "lm-toast",
           success: "lm-toast--success",
+          info: "lm-toast--info",
           warning: "lm-toast--warning",
           error: "lm-toast--error",
         },
       }}
       icons={{
-        success: <RiceGlyph style={{ color: "var(--lm-color-lua-face)" }} />,
-        info: <InfoGlyph style={{ color: "var(--lm-color-wood)" }} />,
-        warning: <RainGlyph style={{ color: "var(--lm-color-mua)" }} />,
-        error: <CloseGlyph style={{ color: "var(--lm-color-son)" }} />,
-        loading: <SpinnerGlyph style={{ color: "var(--lm-color-wood)" }} />,
+        success: <RiceGlyph style={{ color: "var(--lm-success)" }} />,
+        info: <InfoGlyph style={{ color: "var(--lm-outline)" }} />,
+        warning: <RainGlyph style={{ color: "var(--lm-info)" }} />,
+        error: <CloseGlyph style={{ color: "var(--lm-danger)" }} />,
+        loading: <SpinnerGlyph style={{ color: "var(--lm-outline)" }} />,
       }}
       {...props}
     />

@@ -7,26 +7,28 @@ const badgeVariants = cva("lm-badge", {
   variants: {
     variant: {
       default: "",
-      thoc: "",
-      ngoi: "lm-badge--ngoi",
-      lua: "lm-badge--lua",
-      troi: "lm-badge--troi",
-      mua: "lm-badge--mua",
-      wood: "lm-badge--wood",
+      primary: "lm-badge--primary",
+      secondary: "lm-badge--secondary",
+      success: "lm-badge--success",
+      info: "lm-badge--info",
+      accent: "lm-badge--accent",
+      destructive: "lm-badge--destructive",
       outline: "lm-badge--outline",
     },
+    bounce: { true: "lm-badge--bounce", false: "" },
   },
-  defaultVariants: { variant: "default" },
+  defaultVariants: { variant: "default", bounce: false },
 });
 
 function Badge({
   className,
   variant,
+  bounce,
   asChild = false,
   ...props
 }: React.ComponentProps<"span"> & VariantProps<typeof badgeVariants> & { asChild?: boolean }) {
   const Comp = asChild ? Slot.Root : "span";
-  return <Comp data-slot="badge" className={cn(badgeVariants({ variant }), className)} {...props} />;
+  return <Comp data-slot="badge" className={cn(badgeVariants({ variant, bounce }), className)} {...props} />;
 }
 
 export { Badge, badgeVariants };

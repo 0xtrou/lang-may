@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glyphs",
+  "title": "Glyphs",
+  "description": "Thick-stroke glyphs used by the kit.",
+  "files": [
+    {
+      "path": "src/components/ui/glyphs.tsx",
+      "content": "// Chunky glyphs with thick round strokes, drawn for this kit (no icon font, no emoji).\nimport type { SVGProps } from \"react\";\n\ntype P = SVGProps<SVGSVGElement>;\nconst base = {\n  viewBox: \"0 0 24 24\",\n  fill: \"none\",\n  stroke: \"currentColor\",\n  strokeWidth: 3.2,\n  strokeLinecap: \"round\" as const,\n  strokeLinejoin: \"round\" as const,\n  \"aria-hidden\": true,\n};\n\nexport const CloseGlyph = (p: P) => (\n  <svg {...base} {...p}><path d=\"M6.5 6.8 17.3 17.4M17.4 6.6 6.6 17.2\" /></svg>\n);\nexport const CheckGlyph = (p: P) => (\n  <svg {...base} {...p}><path d=\"M5 12.6 10 17.2 19.2 7\" /></svg>\n);\nexport const PlusGlyph = (p: P) => (\n  <svg {...base} {...p}><path d=\"M12 5.5v13M5.5 12h13\" /></svg>\n);\nexport const ChevronGlyph = (p: P) => (\n  <svg {...base} {...p}><path d=\"M9 5.5 15.5 12 9 18.5\" /></svg>\n);\nexport const SearchGlyph = (p: P) => (\n  <svg {...base} {...p}><circle cx=\"10.5\" cy=\"10.5\" r=\"5.5\" /><path d=\"m15 15 4.5 4.5\" /></svg>\n);\n/** Cloud with rain: the kit's warning glyph (warnings are calm blue-grey, never red). */\nexport const RainGlyph = (p: P) => (\n  <svg {...base} strokeWidth={2.6} {...p}>\n    <path d=\"M7 14.5h9.5a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.6 1.2A2.9 2.9 0 0 0 7 14.5Z\" />\n    <path d=\"M9 18v1.5M13 18v1.5M17 18v1.5\" />\n  </svg>\n);\n/** Ripe rice ear: success and rewards. */\nexport const RiceGlyph = (p: P) => (\n  <svg {...base} strokeWidth={2.4} {...p}>\n    <path d=\"M6 20c3-3 4.5-7 4.5-12\" />\n    <path d=\"M10.5 8c1.8-.3 3-1.6 3.2-3.5-1.8.2-3 1.4-3.2 3.5ZM10 11.5c1.9 0 3.4-1 4-2.8-1.9 0-3.4 1-4 2.8ZM9 15c1.9.2 3.5-.6 4.3-2.3-1.9-.2-3.5.6-4.3 2.3Z\" />\n  </svg>\n);\nexport const InfoGlyph = (p: P) => (\n  <svg {...base} {...p}><circle cx=\"12\" cy=\"12\" r=\"8.5\" strokeWidth={2.6} /><path d=\"M12 11v5.5M12 7.6v.1\" /></svg>\n);\nexport const SpinnerGlyph = (p: P) => (\n  <svg {...base} {...p} style={{ animation: \"lm-spin 0.9s linear infinite\", ...(p.style ?? {}) }}>\n    <path d=\"M12 4a8 8 0 1 1-8 8\" />\n  </svg>\n);\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
