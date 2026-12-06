@@ -1,0 +1,404 @@
+{
+ "asset": "struct_nhabagian_lv1",
+ "concept": "design/concept/m1a/env_nhabagian_vang_lv1.png",
+ "frame_root": "yaw_root",
+ "note": "Hypotheses written from concept measurements (TASK-A001, rounds r9-r26) and owner decisions. House frame: x = length, y = up, z = depth, +z = front. Change a test only with a new concept measurement or an owner decision, and add a line to its history.",
+ "tests": [
+  {
+   "id": "N01-tri-floor",
+   "kind": "glb_stat",
+   "key": "triangles",
+   "expect": {
+    "min": 500000
+   },
+   "hypothesis": "Source model has at least 500k triangles",
+   "source": "D-025"
+  },
+  {
+   "id": "N02-pivot",
+   "kind": "glb_stat",
+   "key": "bounds_min.1",
+   "expect": {
+    "min": -0.01,
+    "max": 0.01
+   },
+   "hypothesis": "Pivot sits on the ground (min y = 0)",
+   "source": "SKILL §5 pivot check"
+  },
+  {
+   "id": "N03-front-rows",
+   "kind": "clusters",
+   "nodes": "^tile(m|c\\d)?f\\d",
+   "axis": "y",
+   "gap": 0.01,
+   "stat": "count",
+   "expect": {
+    "min": 7,
+    "max": 8
+   },
+   "hypothesis": "Front roof slope has 7-8 tile rows",
+   "source": "r23 count: column x=850, roof y 143..447 = 304 px / row pitch 43 px"
+  },
+  {
+   "id": "N04-tiles-per-row",
+   "kind": "clusters",
+   "nodes": "^tile(m|c\\d)?f\\d",
+   "axis": "y",
+   "gap": 0.01,
+   "stat": "median_size",
+   "expect": {
+    "min": 17,
+    "max": 21
+   },
+   "hypothesis": "About 19 tiles per front row",
+   "source": "r23 count: eave about 1085 px / pitch 57 px"
+  },
+  {
+   "id": "N05-floor-columns",
+   "kind": "clusters",
+   "nodes": "^flt",
+   "axis": "x",
+   "gap": 0.02,
+   "stat": "count",
+   "expect": {
+    "min": 11,
+    "max": 13
+   },
+   "hypothesis": "12 floor tiles along the porch",
+   "source": "r23 FFT of row y 700..720: 12 periods over 710 px"
+  },
+  {
+   "id": "N06-plinth-courses",
+   "kind": "clusters",
+   "nodes": "^brk\\d",
+   "axis": "y",
+   "gap": 0.01,
+   "stat": "count",
+   "expect": {
+    "min": 3,
+    "max": 3
+   },
+   "hypothesis": "Plinth shows 3 brick courses",
+   "source": "r23 eye count on 3x crop, brick about 40 px"
+  },
+  {
+   "id": "N07-steps",
+   "kind": "clusters",
+   "nodes": "^steptile",
+   "axis": "y",
+   "gap": 0.01,
+   "stat": "count",
+   "expect": {
+    "min": 2,
+    "max": 2
+   },
+   "hypothesis": "Two steps",
+   "source": "concept: two treads below the porch"
+  },
+  {
+   "id": "N08-porch-depth",
+   "kind": "ratio",
+   "num": {
+    "a": {
+     "nodes": "^pil1$",
+     "axis": "z",
+     "stat": "center"
+    },
+    "b": {
+     "nodes": "^wfront$",
+     "axis": "z",
+     "stat": "max"
+    }
+   },
+   "den": {
+    "nodes": "^dd1L[01]$",
+    "axis": "x",
+    "stat": "size"
+   },
+   "expect": {
+    "target": 1.08,
+    "tol_pct": 10
+   },
+   "hypothesis": "Porch depth (wall face to column centre) is 1.08 x the middle double-door width",
+   "source": "r26 measurement on the concept bay crop (owner asked: check depth)"
+  },
+  {
+   "id": "N09-columns-at-edge",
+   "kind": "diff",
+   "a": {
+    "nodes": "^nose",
+    "axis": "z",
+    "stat": "max"
+   },
+   "b": {
+    "nodes": "^pil[0-3]$",
+    "axis": "z",
+    "stat": "max"
+   },
+   "expect": {
+    "min": 0.0,
+    "max": 0.05
+   },
+   "hypothesis": "Columns stand at the floor edge",
+   "source": "owner 2026-12-05: vị trí cột sát sân"
+  },
+  {
+   "id": "N10-eave-past-columns",
+   "kind": "diff",
+   "a": {
+    "nodes": "^tile(m|c\\d)?f\\d",
+    "axis": "z",
+    "stat": "max"
+   },
+   "b": {
+    "nodes": "^pil[0-3]$",
+    "axis": "z",
+    "stat": "max"
+   },
+   "expect": {
+    "min": 0.03
+   },
+   "hypothesis": "Roof eave reaches past the columns",
+   "source": "owner 2026-12-05: phần mái nhô ra hơn để tạo độ sâu"
+  },
+  {
+   "id": "N11-beam-visible",
+   "kind": "diff",
+   "a": {
+    "nodes": "^tile(m|c\\d)?f\\d",
+    "axis": "y",
+    "stat": "min"
+   },
+   "b": {
+    "nodes": "^xa$",
+    "axis": "y",
+    "stat": "min"
+   },
+   "expect": {
+    "min": 0.01
+   },
+   "hypothesis": "The beam on the column heads hangs below the eave",
+   "source": "concept bay crop: beam and corbels under the eave"
+  },
+  {
+   "id": "N12-one-beam",
+   "kind": "clusters",
+   "nodes": "^xa",
+   "axis": "z",
+   "gap": 0.02,
+   "stat": "count",
+   "expect": {
+    "min": 1,
+    "max": 1
+   },
+   "hypothesis": "One front beam only",
+   "source": "owner: phần đòn bị thừa (accepted r5)"
+  },
+  {
+   "id": "N13-six-corbels",
+   "kind": "clusters",
+   "nodes": "^corb",
+   "axis": "x",
+   "gap": 0.05,
+   "stat": "count",
+   "expect": {
+    "min": 6,
+    "max": 6
+   },
+   "hypothesis": "Six symmetric corbels",
+   "source": "accepted r5"
+  },
+  {
+   "id": "N14-base-height",
+   "kind": "ratio",
+   "num": {
+    "a": {
+     "nodes": "^pbcap1$",
+     "axis": "y",
+     "stat": "max"
+    },
+    "b": {
+     "nodes": "^pbase1$",
+     "axis": "y",
+     "stat": "min"
+    }
+   },
+   "den": {
+    "nodes": "^pil1$",
+    "axis": "x",
+    "stat": "size"
+   },
+   "expect": {
+    "target": 1.5,
+    "tol_pct": 20
+   },
+   "hypothesis": "Stone base is about 1.5 x the column diameter tall",
+   "source": "orchestrator estimate on the bay crop 2026-12-06; re-measure with concept_probe"
+  },
+  {
+   "id": "N15-base-width",
+   "kind": "ratio",
+   "num": {
+    "nodes": "^pbase1$",
+    "axis": "x",
+    "stat": "size"
+   },
+   "den": {
+    "nodes": "^pil1$",
+    "axis": "x",
+    "stat": "size"
+   },
+   "expect": {
+    "target": 1.76,
+    "tol_pct": 20
+   },
+   "hypothesis": "Stone base is about 2.2 x the column diameter wide",
+   "source": "r26 measurement on the concept bay crop (690..1010 x 430..780, x2.5 zoom): base/shaft width 68/38=1.79 (left), 167/90=1.86 (right); wide front view 68/42=1.62; mean 1.76",
+   "history": [
+    "2026-12-06 r26: target 2.2 (orchestrator estimate) -> 1.76 after three direct pixel measurements on the concept (1.62-1.86); no geometry change made to pass it"
+   ]
+  },
+  {
+   "id": "N16-door-recess",
+   "kind": "diff",
+   "a": {
+    "nodes": "^wfront$",
+    "axis": "z",
+    "stat": "max"
+   },
+   "b": {
+    "nodes": "^dd1L[01]$",
+    "axis": "z",
+    "stat": "max"
+   },
+   "expect": {
+    "min": 0.02
+   },
+   "hypothesis": "Doors sit back in the wall, with jambs showing",
+   "source": "concept bay crop: jambs and lintel around each door"
+  },
+  {
+   "id": "N17-gable-ratio",
+   "kind": "measurement",
+   "name": "gable_front_ratio",
+   "expect": {
+    "target": 0.149,
+    "tol_pct": 10
+   },
+   "hypothesis": "Gable width / front length on the standard render is 0.149",
+   "source": "r9 column scan on the concept (meas2.py)"
+  },
+  {
+   "id": "N20-iou",
+   "kind": "report",
+   "group": "silhouette",
+   "check": "IoU",
+   "hypothesis": "Silhouette IoU >= 0.80",
+   "source": "SKILL §5"
+  },
+  {
+   "id": "N21-aspect",
+   "kind": "report",
+   "group": "silhouette",
+   "check": "box height / width",
+   "hypothesis": "Box height / width within 10%",
+   "source": "SKILL §5"
+  },
+  {
+   "id": "N22-roof-colour",
+   "kind": "report",
+   "group": "colour",
+   "check": "roof",
+   "hypothesis": "Roof colour dE <= 12",
+   "source": "concept_probe roof sample"
+  },
+  {
+   "id": "N23-plaster-colour",
+   "kind": "report",
+   "group": "colour",
+   "check": "plaster",
+   "hypothesis": "Plaster colour dE <= 12",
+   "source": "concept_probe plaster sample"
+  },
+  {
+   "id": "N24-floor-colour",
+   "kind": "report",
+   "group": "colour",
+   "check": "brick_floor",
+   "hypothesis": "Brick and floor colour dE <= 12",
+   "source": "concept_probe brick sample"
+  },
+  {
+   "id": "N25-door-colour",
+   "kind": "report",
+   "group": "colour",
+   "check": "door_wood",
+   "hypothesis": "Door wood colour dE <= 12 (door-box mask)",
+   "source": "r25 regions_px door mask"
+  },
+  {
+   "id": "N30-roof-fine",
+   "kind": "report",
+   "group": "texture",
+   "check": "roof fine",
+   "hypothesis": "Roof surface variation at 8 px within 25%",
+   "source": "texture_scales on the concept"
+  },
+  {
+   "id": "N31-roof-coarse",
+   "kind": "report",
+   "group": "texture",
+   "check": "roof coarse",
+   "hypothesis": "Roof surface variation at 32 px within 25%",
+   "source": "texture_scales on the concept"
+  },
+  {
+   "id": "N32-plaster-fine",
+   "kind": "report",
+   "group": "texture",
+   "check": "plaster fine",
+   "hypothesis": "Plaster variation at 8 px within 25%",
+   "source": "texture_scales on the concept"
+  },
+  {
+   "id": "N33-plaster-coarse",
+   "kind": "report",
+   "group": "texture",
+   "check": "plaster coarse",
+   "hypothesis": "Plaster variation at 32 px within 25%",
+   "source": "texture_scales on the concept"
+  },
+  {
+   "id": "N34-floor-fine",
+   "kind": "report",
+   "group": "texture",
+   "check": "brick_floor fine",
+   "hypothesis": "Brick and floor variation at 8 px within 25%",
+   "source": "texture_scales on the concept"
+  },
+  {
+   "id": "N35-floor-coarse",
+   "kind": "report",
+   "group": "texture",
+   "check": "brick_floor coarse",
+   "hypothesis": "Brick and floor variation at 32 px within 25%",
+   "source": "texture_scales on the concept"
+  },
+  {
+   "id": "N36-door-fine",
+   "kind": "report",
+   "group": "texture",
+   "check": "door_wood fine",
+   "hypothesis": "Door variation at 8 px within 25%",
+   "source": "texture_scales on the concept, door-box mask"
+  },
+  {
+   "id": "N37-door-coarse",
+   "kind": "report",
+   "group": "texture",
+   "check": "door_wood coarse",
+   "hypothesis": "Door variation at 16 px within 25%",
+   "source": "coarse_px 16 for the door (139 px wide in the concept)"
+  }
+ ]
+}

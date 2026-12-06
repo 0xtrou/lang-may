@@ -107,6 +107,18 @@ The M1a rice and trellis took 7 to 13 rounds each. Most rounds were not spent on
 - **Find the object's frame in the concept first.** Measure where the object's box is in the
   image, and its width in pixels, before any other number. The trellis frame was misjudged at
   ×1.5 wider and ×1.25 taller than it is, and every proportion built on that guess was wrong.
+- **The viewer is orthographic at el 30° / az 45°, and both are locked.** Under that projection
+  the camera elevation only scales vertical extents: a ratio of two horizontal widths (gable
+  width to front length) does not change with el, so a footprint mismatch is never a camera
+  problem. Fix it in the true geometry (depth, length), not with el, yaw or a stretch. To read
+  the concept's camera, use two ground edges at right angles: the product of their screen
+  slopes is sin²(el), and you can check the method on your own render (it gives 0.25 at 30°).
+  Nhà lv1 r17 tested this one factor at a time and disproved the "el compensation" guess.
+- **Count repeated parts before the first build**: tiles per row, rows per slope, floor tiles,
+  brick courses, steps. Nhà lv1 ran 22 rounds with every repeated part about 1.85× too small
+  (36 tiles a row against the concept's 19), and the roof read busy the whole time. The count
+  is a shape measurement: fix it before any texture work. It does not explain texture numbers
+  on its own (r23: bigger tiles lowered roof fine), so test that separately.
 - Measure the concept with `concept_probe.py` (§6) and convert pixels to fractions of the
   object's width. Measure:
   - the height of each band;
@@ -117,6 +129,40 @@ The M1a rice and trellis took 7 to 13 rounds each. Most rounds were not spent on
   Write the numbers **and the commands** into the task. They become `measurements` and
   `classes` in the review spec.
 
+### 1b. Write the QA tests first (TDD)
+
+Before the first build, turn every concept measurement and every owner decision into a test in
+`design/assets/qa/<asset>.qa.json`. The example is `struct_nhabagian_lv1.qa.json`. Each test
+holds:
+- `hypothesis`: the claim, in one line;
+- `source`: the measurement command, or the owner's words with the date;
+- `expect`: the target and its tolerance.
+
+Test kinds:
+- `glb_stat` reads the triangle count, pivot and size.
+- `clusters` counts repeated parts: tiles per row, rows, courses, steps.
+- `extent`, `diff` and `ratio` measure node boxes in the house frame: porch depth over door
+  width, eave past the columns, base over column diameter, door recess.
+- `report` takes a row of review_asset's report: colour, texture, IoU, aspect.
+- `measurement` takes a value from a measuring script.
+
+Name the nodes in the `.forma` file so that a regex can find each part (`pil1`, `wfront`,
+`tilef…`). Then run it:
+
+```bash
+python3 -I .claude/skills/forma-asset-pipeline/scripts/qa_asset.py design/assets/qa/<asset>.qa.json   # red: all NOT ASSESSED
+python3 -I .claude/skills/forma-asset-pipeline/scripts/qa_asset.py design/assets/qa/<asset>.qa.json \
+    --glb <model.glb> --report <review>/r<N>/report.json [--measurements meas.json] --out <review>/r<N>/qa.md
+```
+
+- Run it after every export. It is part of the round report: put the `qa.md` table under
+  VERDICT.
+- A round is green only when `qa_asset.py` exits 0 **and** review_asset passes.
+- **Never edit a test to turn it green.** A test changes only with a new concept measurement or
+  an owner decision; add that to a `history` field on the test.
+- Nhà lv1 shows why: written after r26, the tests caught a regression nobody had seen. The
+  front roof had 5 tile rows, while the concept has 7–8.
+
 ## 2. Kit parts and the accepted-parts registry
 
 - List every part the concept shows.
@@ -125,7 +171,15 @@ The M1a rice and trellis took 7 to 13 rounds each. Most rounds were not spent on
 - For each new part, add a function to `kit_lib.py`.
   - Make it deterministic: noise comes from `h(i, k)`.
   - Give materials the concept's sRGB samples (rule 2).
-- Render each new part on its own with `viewer_kit.html` and check it before you assemble.
+- **Never scale an assembled asset non-uniformly** (a "stretch" to fit length). It widens every
+  tile, column and door, and can flip normals. Nhà lv1 ran stretch 1.5 for many rounds: the tiles
+  came out wider than long, which explained why the roof never read right. Build at true length
+  with more repeats.
+- Render each new part on its own with `viewer_kit.html` and check it before you assemble. This is
+  not optional for repeated parts. On nhà lv1 a 3×3 proto render found two bugs that 12 roof
+  rounds had missed:
+  - concave tiles: an arc sign flip under rotation;
+  - a straight sweep path that Forma collapsed to two sections.
   - Do a close-up at `--hw 0.25`.
   - Check its section and segment counts against §4.
 
@@ -371,6 +425,11 @@ Examples:
 Iterate. Each round adds `r<N>/` and a log line: round, changes, verdict, triangles, images.
 After **4 rounds** still failing on a part's shape, propose the Tripo fallback for that part (rule 6).
 
+- **Never game a gate.** Every geometry change must cite a concept measurement. On nhà lv1 r7, the
+  front terrace was made three times deeper than the concept to pass the aspect gate, and the house
+  looked wrong. When concept-true proportions cannot meet a gate at the fixed camera, record a
+  rule 9 exception with the numbers. A gate number never outranks the concept.
+
 ## 7. Approval and hand-off
 
 - **Group samples need the owner** (baseline §3). These are:
@@ -412,4 +471,7 @@ Changing this order needs a D-xxx entry and the owner's approval.
 - `scripts/concept_probe.py`: colour and extent of a region, and crop pairs (§6).
 - `scripts/review_asset.py`: automatic review (§5).
 - `scripts/glb_stats.py`: triangles, size and pivot. Needs no packages.
+- `scripts/qa_asset.py`: the test-first QA (§1b). `scripts/test_qa_asset.py` holds its
+  self-tests, which watch every gate fail on a synthetic GLB:
+  `python3 -m pytest -q -p no:cacheprovider .claude/skills/forma-asset-pipeline/scripts/test_qa_asset.py`.
 - `templates/review_spec.json`: the spec with the lv1 v7 values.

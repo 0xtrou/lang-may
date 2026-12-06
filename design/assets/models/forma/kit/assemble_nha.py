@@ -328,7 +328,7 @@ tp = [[[] for _ in range(4)] for _ in range(2)]; tr = [[[] for _ in range(4)] fo
 tpm = [[[] for _ in range(4)] for _ in range(2)]; trm = [[[] for _ in range(4)] for _ in range(2)]; tsm = [[[] for _ in range(4)] for _ in range(2)]      # moss tiles (texture 'ngoim')
 tpc = [[[[] for _ in range(4)] for _ in range(2)] for _ in range(2)]; trc = [[[[] for _ in range(4)] for _ in range(2)] for _ in range(2)]; tsc = [[[[] for _ in range(4)] for _ in range(2)] for _ in range(2)]
 tpn = [[[] for _ in range(4)] for _ in range(2)]; trn = [[[] for _ in range(4)] for _ in range(2)]; tsn = [[[] for _ in range(4)] for _ in range(2)]
-ROWP = 0.062 * TL.S        # concept: exposed length ~0.75 of the tile width
+ROWP = float(os.environ.get("NHA_ROWF", "0.0525")) * TL.S        # concept: exposure along the slope = 0.75 of the column pitch (screen row 43 px vs tile 74 px = 0.58 at el 24.5 deg and pitch 26: 0.58/0.772)
 NR, NCOL = int(SL / ROWP) + 2, int(2 * (XW + 0.11) / CP) + 2
 mossc = []
 for sgn in (-1, 1):
