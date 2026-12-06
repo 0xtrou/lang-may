@@ -47,11 +47,14 @@
    "gap": 0.01,
    "stat": "median_size",
    "expect": {
-    "min": 17,
-    "max": 21
+    "min": 23,
+    "max": 28
    },
    "hypothesis": "About 19 tiles per front row",
-   "source": "r23 count: eave about 1085 px / pitch 57 px"
+   "source": "r23 count: eave about 1085 px / pitch 57 px",
+   "history": [
+    "2026-12-06 orchestrator + agent recount: eave row pitch 42-45 px (r27 tile_crop and orchestrator 3x crop, 13 tiles in x 321-867), eave about 1160 px, so about 25 tiles per row; r23 pitch 57 px (19 tiles) was wrong"
+   ]
   },
   {
    "id": "N05-floor-columns",

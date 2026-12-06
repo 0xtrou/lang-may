@@ -38,7 +38,7 @@ PLASTER_L = (0.96, 0.82, 0.50)      # soft pale-lime patches, only slightly ligh
 PLASTER_D = (0.86, 0.62, 0.26)
 BRICK = [(0.68, 0.395, 0.258), (0.63, 0.355, 0.232), (0.74, 0.43, 0.285)]   # concept plinth #CB794E median (probe)
 MORTAR = (0.50, 0.26, 0.16)       # joints: darker red-brown than the bricks (orchestrator r19: bright grout was the source of fine contrast)
-TT = float(os.environ.get('NHA_TTONE', '0.5'))   # spread of the 4 per-tile tones (1.0 = -10..+12 %)
+TT = float(os.environ.get('NHA_TTONE', '0.05'))   # spread of the 4 per-tile tones (1.0 = -10..+12 %)
 TILE = [tuple(min(1.0, c * f) for c in (0.60, 0.29, 0.155)) for f in (1.0 - 0.10 * TT, 1.0 - 0.03 * TT, 1.0 + 0.04 * TT, 1.0 + 0.12 * TT)]   # concept roof #CF6234 median (probe); small tone spread
 WOOD = (0.62, 0.42, 0.24)            # pillars: concept #B1612D (probe)
 WOOD_D = (0.50, 0.32, 0.19)
@@ -255,9 +255,22 @@ for i, px in enumerate(PX):
     w(f'pbcap{i} = box({sb * 0.80:.4f}, {sb * 0.80:.4f}, {hb2:.4f}, z0={PZ + hb1:.4f}, at=({px}, {PYF}, 0)) | bevel(all, 0.007, segs=2) | smooth(angle=65) | {mat("stone0", STONE, 0.95)} | group("{G}")')
     # moss at the foot of the stone base (concept: olive-green band along the lower edge and up the corners)
     MOSS = (0.40, 0.42, 0.14)
-    w(f'pbmoss{i} = box({sb + 0.004:.4f}, {sb + 0.004:.4f}, {0.30 * hb1:.4f}, z0={PZ}, at=({px}, {PYF}, 0)) | bevel(all, 0.004, segs=2) | smooth(angle=65) | {mat("moss", MOSS, 0.95)} | group("{G}")')
-    for ci_, (cx_, cy_) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1))):
-        w(f'pbtuft{i}{ci_} = box({0.22 * sb:.4f}, {0.22 * sb:.4f}, {0.62 * hb1:.4f}, z0={PZ}, at=({px + cx_ * 0.40 * sb:.4f}, {PYF + cy_ * 0.40 * sb:.4f}, 0)) | bevel(all, 0.004, segs=2) | smooth(angle=65) | {mat("moss", MOSS, 0.95)} | group("{G}")')
+    # patchy moss at the foot (concept: irregular olive patches along the lower edge and corners, not a solid band)
+    MOSS = (0.40, 0.42, 0.14)
+    pn = 0
+    for face in range(4):
+        for k_ in range(3):
+            if h(i * 101 + face * 13 + k_, 71) < 0.35: continue
+            wdt = (0.14 + 0.22 * h(i * 101 + face * 13 + k_, 72)) * sb
+            hgt = (0.10 + 0.45 * h(i * 101 + face * 13 + k_, 73)) * hb1
+            off = (h(i * 101 + face * 13 + k_, 74) - 0.5) * 0.7 * sb
+            ax = 0.0 if face < 2 else 1.0
+            sgn_ = -1.0 if face % 2 == 0 else 1.0
+            bxs, bys = (wdt, 0.006) if ax == 0.0 else (0.006, wdt)
+            cx_ = px + (off if ax == 0.0 else sgn_ * (sb / 2 + 0.0005))
+            cy_ = PYF + (sgn_ * (sb / 2 + 0.0005) if ax == 0.0 else off)
+            w(f'pbm{i}_{pn} = box({bxs:.4f}, {bys:.4f}, {hgt:.4f}, z0={PZ}, at=({cx_:.4f}, {cy_:.4f}, 0)) | bevel(all, 0.002, segs=2) | smooth(angle=65) | {mat("moss", MOSS, 0.95)} | group("{G}")')
+            pn += 1
     z0 = PZ + hb
     prof = [(0, 0), (r0 * 1.05, 0), (r0 * 1.04, 0.004), (r0, 0.012), (r1 * 1.02, beam_z - z0 - 0.020), (r1 * 1.12, beam_z - z0 - 0.012), (r1 * 1.12, beam_z - z0 - 0.006), (0, beam_z - z0 - 0.006)]
     w(f'pil{i} = revolve([{",".join("(%.4f,%.4f)" % p for p in prof)}], segs=20) | smooth(angle=60) | move({px}, {PYF}, {z0}) | {mat("wood", WOOD, 0.8)} | group("{G}")')
@@ -320,7 +333,7 @@ for sgn, nm in ((-1, "rf"), (1, "rb")):
 # tiles: ONE proto from tile_lib (convex bulged body, rounded lower end, rolled lip as a tube), instanced for every tile
 import tile_lib as TL
 WT = TL.WT
-CP = 0.0700 * TL.S      # column pitch: neighbours touch (concept: gap ~0.04 W, rows staggered by half a tile)
+CP = 0.0700 * TL.SW      # column pitch: neighbours touch (concept: gap ~0.04 W, rows staggered by half a tile)
 PITCH_DEG = 90 - math.degrees(TH)
 w(TL.prism_stmt())
 for v in range(4):
@@ -377,7 +390,8 @@ for si_, side in enumerate(("f", "b")):
         if os.environ.get('NHA_RIM', '0') == '1': w(f'rim{side}{v} = inst(_rim{side}{v}, at={lst(tp[si_][v])}, rot={lst(tr[si_][v])}, scale={lst(ts[si_][v])}, group="{G}")')
 
 # ridge cap: half-round tiles with a raised lip, along the ridge
-w(f'_ridge = {K.hcyl(0.032 * TL.S, 0.084 * TL.S, "x", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.05, z0=0, at=(0, 0, 0))) | smooth(angle=65) | {mat("ridge4", TILE[1], 0.75)}')
+RS = float(os.environ.get("NHA_RS", "2.30"))      # ridge cap piece length / pitch factor: the concept ridge shows about 13 collars (pieces of about 90 px) along the eave
+w(f'_ridge = {K.hcyl(0.032 * TL.S, 0.084 * RS, "x", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.05, z0=0, at=(0, 0, 0))) | smooth(angle=65) | {mat("ridge4", TILE[1], 0.75)}')
 for sgn_, side_ in ((-1, 'f'), (1, 'b')):
     ang = math.degrees(TH) if sgn_ < 0 else -math.degrees(TH)
     w(f'_rake{side_} = {K.hcyl(0.029 * TL.S, 0.084 * TL.S, "y", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.05, z0=0, at=(0, 0, 0))) | smooth(angle=65) | rot({ang:.3f}, 0, 0) | {mat("ridge4", TILE[1], 0.75)}')
@@ -390,8 +404,8 @@ for sgn_, side_ in ((-1, 'f'), (1, 'b')):
             yy_ = (YE + v_ * math.cos(TH)) if sgn_ < 0 else ((YR + (YR - YE)) - v_ * math.cos(TH))
             pos_r.append((sx_ * (XW + 0.04 * TL.S), yy_, ZE + v_ * math.sin(TH) + 0.004 * TL.S))
     w(f'rake{side_} = inst(_rake{side_}, at={lst(pos_r)}, rot={lst([(0, 0, 0)] * len(pos_r))}, scale={lst([(1.0, 1.0, 1.0)] * len(pos_r))}, group="{G}")')
-NRP = int(2 * (XW + 0.02 * TL.S) / (0.0745 * TL.S)) + 1      # ridge ends flush with the rake rolls (no protruding domes at the corners)
-rp = [((i - (NRP - 1) / 2) * 0.0745 * TL.S, YR, ZR + 0.004 * TL.S) for i in range(NRP)]
+NRP = int(2 * (XW + 0.02 * TL.S) / (0.0745 * RS)) + 1      # ridge ends flush with the rake rolls (no protruding domes at the corners)
+rp = [((i - (NRP - 1) / 2) * 0.0745 * RS, YR, ZR + 0.004 * TL.S) for i in range(NRP)]
 w(f'ridge = inst(_ridge, at={lst(rp)}, rot={lst([(0, 0, 0)] * len(rp))}, scale={lst([(1.0, 1.0, 1.0)] * len(rp))}, group="{G}")')
 if False: w(f'_rlip = {K.hcyl(0.0385, 0.012, "x", 0, 0, 0.0)} | intersect(box(0.2, 0.2, 0.06, z0=0, at=(0, 0, 0))) | smooth(angle=65) | {mat("ridge5", TILE[2], 0.75)}')
 lp = []

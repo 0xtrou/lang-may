@@ -6,13 +6,15 @@ y = normal, pointing away from the deck.  All sizes in metres, taken from the co
   a rolled lip along the lower edge made as a tube (round section, 0.12 W tall in view).
 """
 import math, os
-S = float(os.environ.get('NHA_TS', '1.85'))        # uniform size factor of the tile part (concept: ~19 tiles per row, ~7-8 rows on the front slope; r22 had ~36 x 14)
+S = float(os.environ.get('NHA_TS', '1.85'))        # length / thickness size factor of the tile part
+SW = float(os.environ.get('NHA_TW', '1.40'))       # width size factor: concept eave row pitch 42-45 px = about 25 tiles per row (r23 count of 19 was wrong; r28 recount)
+        # uniform size factor of the tile part (concept: ~19 tiles per row, ~7-8 rows on the front slope; r22 had ~36 x 14)
 
-WT = 0.072 * S * float(os.environ.get('NHA_WSHR', '0.925'))   # tile width (the column pitch is set by the assembler, so a smaller width leaves a joint between neighbours)                 # tile width
-ARCH = float(os.environ.get('NHA_ARCH', '0.003')) * S              # arch height across the width (0.12 W)
+WT = 0.072 * SW * float(os.environ.get('NHA_WSHR', '0.925'))   # tile width (the column pitch is set by the assembler, so a smaller width leaves a joint between neighbours)                 # tile width
+ARCH = float(os.environ.get('NHA_ARCH', '0.003')) * SW              # arch height across the width (0.12 W)
 THICK = 0.0085 * S             # shell thickness (0.09 W)
-RC = float(os.environ.get('NHA_RC', '0.020')) * S                # lower corner radius (0.17 W)
-LIP_R = 0.0066 * S             # radius of the rolled lip (diameter 0.12 W)
+RC = float(os.environ.get('NHA_RC', '0.020')) * SW                # lower corner radius (0.17 W)
+LIP_R = 0.0066 * SW             # radius of the rolled lip (diameter 0.12 W)
 LEN = 0.105 * S                # tile length along the slope
 N_ARC = 32
 SIGN = -1.0                # profile y flips under rot(0,0,-90): -1 gives a convex (bulged) visible top, +1 gave a trough
@@ -52,7 +54,7 @@ def prism_stmt(name="_tprism"):
     return f"{name} = extrude2d({_txt(rpath(WT / 2 + 0.0004, RC, -0.002 * S, LEN))}, -0.09, 0.09) | rot(90, 0, 0)"
 
 
-CHIPS = [[(-0.021 * S, 0.011 * S, 0.006 * S), (0.016 * S, 0.007 * S, 0.005 * S)], [(0.024 * S, 0.012 * S, 0.005 * S), (-0.012 * S, 0.008 * S, 0.004 * S), None]]   # (x across, width, depth along the slope) of the notches in the free end
+CHIPS = [[(-0.021 * SW, 0.011 * SW, 0.006 * S), (0.016 * SW, 0.007 * SW, 0.005 * S)], [(0.024 * SW, 0.012 * SW, 0.005 * S), (-0.012 * SW, 0.008 * SW, 0.004 * S), None]]   # (x across, width, depth along the slope) of the notches in the free end
 
 
 def body_stmt(name, mat_str, pitch_deg, rz, prism="_tprism", chips=None):

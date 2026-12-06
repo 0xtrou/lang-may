@@ -18,6 +18,7 @@ from PIL import Image
 
 BSF = float(os.environ.get('NHA_BS', '1.85'))                      # brick part size factor (same env as the assembler)
 FSF = float(os.environ.get('NHA_FS', '1.85'))                      # floor tile size factor
+TW = float(os.environ.get('NHA_TW', '1.40'))                       # tile width factor (same env as tile_lib)
 TS = float(os.environ.get('NHA_TS', '1.85'))                       # roof tile size factor (same env as tile_lib)
 GLOBAL_AMP = float(sys.argv[sys.argv.index('--amp') + 1]) if '--amp' in sys.argv else 1.0
 PITCH = float(sys.argv[sys.argv.index('--pitch') + 1]) if '--pitch' in sys.argv else 24.0     # roof pitch in degrees (tile UV runs along the slope)
@@ -227,7 +228,7 @@ def main(src, dst):
         pre, gen, size, proj = FAMILY[k]
         if pre in ('brick', 'brickm'): size = (size[0] * BSF, size[1] * BSF)              # texture covers one scaled brick
         if pre == 'floor': size = (size[0] * FSF, size[1] * FSF)
-        if pre in ('ngoim', 'ngoi', 'lip', 'ridge'): size = (size[0] * TS, size[1] * TS)      # texture covers one (scaled) tile
+        if pre in ('ngoim', 'ngoi', 'lip', 'ridge'): size = (size[0] * TW, size[1] * TS)      # texture covers one (scaled) tile
         name = m['name']
         global AMP
         AMP = GLOBAL_AMP * AMPS.get(pre, 1.0)
@@ -254,7 +255,7 @@ def main(src, dst):
             damp = np.clip((top_d - rows) * 55.0, 0, 1) * (rows >= FR - 0.006)    # hard ragged edge
             soft = np.clip((top_d + 0.05 - rows) / 0.17, 0, 1) * (rows >= FR - 0.006) * 0.35   # faint damp stain above the band
             streak = np.clip(fbm(n_, 5, 43, aniso=(0.25, 1.0)) * 0.6 + 0.2, 0, 1)
-            moss = np.clip((FR + 0.035 * np.clip((streak - 0.45) * 2.0, 0, 1) + 0.2 * ragged - rows) * 70.0, 0, 1) * (rows >= FR - 0.006)      # moss only in hanging streaks above the brick base
+            moss = np.clip((FR + 0.012 * np.clip((streak - 0.45) * 2.0, 0, 1) + 0.1 * ragged - rows) * 70.0, 0, 1) * (rows >= FR - 0.006)      # moss only in hanging streaks above the brick base
             lin = lin * (1 - np.maximum(damp * 0.28, soft)[..., None] * np.array([0.25, 0.40, 0.65]))
             lin = lin * (1 - moss[..., None]) + srgb_to_lin((0.46, 0.43, 0.20)) * moss[..., None] * (1.0 + 0.3 * (rgb - rgb.mean()))
             m_max = 1.0

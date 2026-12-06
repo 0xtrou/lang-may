@@ -1,0 +1,67 @@
+{
+ "_note": "Pixel boxes of the five visible door leaves, measured per image (rule of review_spec classes.door_wood.regions_px). model boxes re-measured on the r27 render (hw 1.5, cy 0.33); reuse while wall, doors and framing do not change.",
+ "concept": [
+  [
+   380,
+   544,
+   504,
+   780
+  ],
+  [
+   540,
+   462,
+   685,
+   719
+  ],
+  [
+   784,
+   462,
+   921,
+   692
+  ],
+  [
+   1026,
+   462,
+   1155,
+   692
+  ],
+  [
+   1280,
+   472,
+   1372,
+   692
+  ]
+ ],
+ "model": [
+  [
+   275,
+   578,
+   370,
+   757
+  ],
+  [
+   400,
+   495,
+   533,
+   665
+  ],
+  [
+   650,
+   450,
+   765,
+   615
+  ],
+  [
+   890,
+   400,
+   1005,
+   590
+  ],
+  [
+   1140,
+   412,
+   1230,
+   600
+  ]
+ ]
+}
