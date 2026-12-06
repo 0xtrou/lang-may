@@ -24,7 +24,7 @@ FY, BY = float(os.environ.get('NHA_FY', '-0.02')), float(os.environ.get('NHA_BY'
 PBK = BY + 0.05             # plinth back edge
 EXT = float(os.environ.get('NHA_EXT', '-0.10'))   # deeper terrace in front: the concept's floor + steps band below the doors is 0.40 of the object height (model r6: 0.28)
 PF = 0.46 + EXT             # plinth front distance from y = 0
-YE = float(os.environ.get('NHA_YE', '-0.46'))   # front eave y (a short overhang keeps the facade out of the eave shadow)
+YE = float(os.environ.get('NHA_YE', '-0.40'))   # front eave y (a short overhang keeps the facade out of the eave shadow)
 YR = (YE + BY + 0.10) / 2   # ridge y (back eave 0.10 beyond the back wall)
 ZR = ZE + (YR - YE) * math.tan(TH)
 TW, RC_ = 0.09, 0.045      # front wall thickness, door recess (leaf plane set back from the wall face)
@@ -40,10 +40,10 @@ BRICK = [(0.68, 0.395, 0.258), (0.63, 0.355, 0.232), (0.74, 0.43, 0.285)]   # co
 MORTAR = (0.50, 0.26, 0.16)       # joints: darker red-brown than the bricks (orchestrator r19: bright grout was the source of fine contrast)
 TT = float(os.environ.get('NHA_TTONE', '0.5'))   # spread of the 4 per-tile tones (1.0 = -10..+12 %)
 TILE = [tuple(min(1.0, c * f) for c in (0.60, 0.29, 0.155)) for f in (1.0 - 0.10 * TT, 1.0 - 0.03 * TT, 1.0 + 0.04 * TT, 1.0 + 0.12 * TT)]   # concept roof #CF6234 median (probe); small tone spread
-WOOD = (0.62, 0.355, 0.19)            # pillars: concept #B1612D (probe)
+WOOD = (0.62, 0.42, 0.24)            # pillars: concept #B1612D (probe)
 WOOD_D = (0.50, 0.32, 0.19)
-DOOR = (0.54, 0.42, 0.235)           # door leaves: concept #6B3B22 median is lit wood; raised so the eave shadow does not turn them black
-DOOR_D = (0.47, 0.35, 0.20)          # doors: concept #6B3B22 (probe)
+DOOR = (0.60, 0.47, 0.265)           # door leaves: concept #6B3B22 median is lit wood; raised so the eave shadow does not turn them black
+DOOR_D = (0.52, 0.39, 0.225)          # doors: concept #6B3B22 (probe)
 STONE = (0.58, 0.55, 0.48)
 _FB = (0.73, 0.415, 0.26)
 FLOOR = [tuple(min(1.0, c * f) for c in _FB) for f in (0.86, 0.96, 1.05, 1.14)]        # concept floor tiles #CF744A (probe)
@@ -119,14 +119,14 @@ for nm_, mat_, sel_ in (('n', mat("brick0", BRICK[0], 0.9), [k_ for k_, (si_, c_
 tp, tr, ts, tv = [[] for _ in range(4)], [[] for _ in range(4)], [[] for _ in range(4)], 0
 NROW = int(os.environ.get('NHA_NROW', '3'))
 PITCH_T = (PF + FY + 0.0025) / NROW
-TLY = PITCH_T - 0.0015
+TLY = PITCH_T - 0.0030
 TLX = 0.0725 * FS
 FLX = PLX - 0.03
-nx = int(2 * FLX / (TLX + 0.0015))
+nx = int(2 * FLX / (TLX + 0.0030))
 rows_y = [FY - 0.5 * PITCH_T - j * PITCH_T for j in range(NROW)]
 for j, y in enumerate(rows_y):
     for i in range(nx):
-        x = -FLX + 0.5 * TLX + i * (TLX + 0.0015)
+        x = -FLX + 0.5 * TLX + i * (TLX + 0.0030)
         if abs(x) > FLX: continue
         if abs(x) > EBX - 0.02 and y > YF2 - 0.03: continue      # under the end-bay rooms
         smooth_ = 0.5 + 0.5 * math.sin(0.85 * i + 1.7 * math.sin(0.35 * j + 0.8) + 0.9 * j)      # tone clusters over 3-6 tiles (coarse variation)
@@ -137,7 +137,7 @@ for i in range(int(2 * PLX / (NSL_W + 0.003))):
     if x > PLX - 0.5 * NSL_W + 0.002: continue
     bx(f"nose{i}", NSL_W, NOSE, 0.003, x, -(PF + 0.0375) + 0.5 * NOSE, PZ, FLOOR[(i + 1) % 4], 0.85, 0.0003, cname=f"floor{(i + 1) % 4}")
 for v in range(4):
-    w(f'_flt{v} = box({TLX}, {TLY:.4f}, 0.0015) | smooth(angle=65) | {mat("floor%d" % v, FLOOR[v], 0.8)}')
+    w(f'_flt{v} = box({TLX}, {TLY:.4f}, 0.0030) | smooth(angle=65) | {mat("floor%d" % v, FLOOR[v], 0.8)}')
     w(f'flt{v} = inst(_flt{v}, at={lst(tp[v])}, rot={lst(tr[v])}, scale={lst(ts[v])}, group="{G}")')
 
 # ------------------------------------------------------------------ walls (lime plaster) with door recesses
@@ -146,9 +146,9 @@ BAYX = (-0.3667 * SX, 0.0, 0.3667 * SX)
 SDX = (-0.66 * SX, 0.66 * SX)
 SDW = 0.190
 for i, xc in enumerate(BAYX):
-    w(f'_cutd{i} = box({DW}, {RC_ + 0.03}, {DH}, z0={PZ + 0.012}, at=({xc}, {FY - 0.01 + (RC_ + 0.03) / 2}, 0))')
+    w(f'_cutd{i} = box({DW}, {RC_ + 0.03}, {DH + 0.018}, z0={PZ - 0.002}, at=({xc}, {FY - 0.01 + (RC_ + 0.03) / 2}, 0))')
 for i, xc in enumerate(SDX):
-    w(f'_cuts{i} = box({SDW}, {RC_ + 0.03}, {DH}, z0={PZ + 0.012}, at=({xc}, {YF2 - 0.01 + (RC_ + 0.03) / 2}, 0))')
+    w(f'_cuts{i} = box({SDW}, {RC_ + 0.03}, {DH + 0.018}, z0={PZ - 0.002}, at=({xc}, {YF2 - 0.01 + (RC_ + 0.03) / 2}, 0))')
 w(f'wfront = box({2 * EBX}, {TW}, {rfz(FY) - 0.016 - PZ:.4f}, z0={PZ}, at=(0, {FY + TW / 2}, 0)) | cut(_cutd0) | cut(_cutd1) | cut(_cutd2) | bevel(vertical, 0.004, segs=2) | smooth(angle=70) | {mat("plaster", PLASTER, 0.95)} | group("{G}")')
 for i, sgn in enumerate((-1, 1)):
     w(f'ebay{i} = box({XW - EBX}, {FY + TW - YF2}, {rfz(YF2) - 0.016 - PZ:.4f}, z0={PZ}, at=({sgn * (XW + EBX) / 2}, {(YF2 + FY + TW) / 2}, 0)) | cut(_cuts{i}) | bevel(vertical, 0.004, segs=2) | smooth(angle=70) | {mat("plaster", PLASTER, 0.95)} | group("{G}")')
@@ -210,11 +210,11 @@ for v in range(3):
 def door(tag, xc, width, double, yf=FY):
     ym = yf + RC_ + 0.0115
     hh = DH - 0.004
-    z0 = PZ + 0.012
+    z0 = PZ + 0.004
     bx(f"{tag}jl", 0.018, RC_ + 0.024, DH + 0.020, xc - width / 2 - 0.006, yf + (RC_ + 0.024) / 2 - 0.004, z0 - 0.002, DOOR_D, 0.85, 0.002, cname="doorframe")
     bx(f"{tag}jr", 0.018, RC_ + 0.024, DH + 0.020, xc + width / 2 + 0.006, yf + (RC_ + 0.024) / 2 - 0.004, z0 - 0.002, DOOR_D, 0.85, 0.002, cname="doorframe")
     bx(f"{tag}lt", width + 0.040, RC_ + 0.024, 0.026, xc, yf + (RC_ + 0.024) / 2 - 0.004, z0 + DH - 0.006, DOOR_D, 0.85, 0.002, cname="doorframe")
-    bx(f"{tag}th", width + 0.030, RC_ + 0.050, 0.012, xc, yf + (RC_ + 0.050) / 2 - 0.011, PZ, DOOR_D, 0.85, 0.002, cname="doorframe")
+    # no sill strip: the concept door leaves meet the floor directly
     nl = 2 if double else 1
     lw = (width - 0.004) / nl
     for l in range(nl):
@@ -230,7 +230,7 @@ def door(tag, xc, width, double, yf=FY):
             for pi_, (pz0, ph) in enumerate(((0.045, 0.34), (0.48, 0.18), (0.69, 0.17))):
                 if not double and False: pass
                 bx(f"{tag}L{l}p{ci}{pi_}", (lw - 0.040) / 2 - 0.004 if double or True else 0.05, 0.0065, ph * hh, lx + (ci - 0.5) * ((lw - 0.04) / 2 + 0.004), ym - 0.0121, z0 + pz0 * hh, DOOR_D, 0.8, 0.0028, cname="doorpanel")
-                bx(f"{tag}L{l}g{ci}{pi_}", 0.0022, 0.0012, ph * hh * 0.90, lx + (ci - 0.5) * ((lw - 0.04) / 2 + 0.004), ym - 0.0121 - 0.00325 - 0.0003, z0 + (pz0 + ph * 0.05) * hh, (0.20, 0.11, 0.06), 0.9, 0.0003, cname="doorgroove")
+                bx(f"{tag}L{l}g{ci}{pi_}", 0.0022, 0.0012, ph * hh * 0.90, lx + (ci - 0.5) * ((lw - 0.04) / 2 + 0.004), ym - 0.0121 - 0.00325 - 0.0003, z0 + (pz0 + ph * 0.05) * hh, (0.30, 0.18, 0.10), 0.9, 0.0003, cname="doorgroove")
     # handle rings / bolts
     if double:
         for sx in (-1, 1):
@@ -251,8 +251,8 @@ for i, px in enumerate(PX):
     r0, r1 = (0.0415, 0.0370) if thick else (0.0195, 0.0175)
     sb, hb = (0.150, 0.120) if thick else (0.074, 0.060)
     hb1, hb2 = hb * 0.58, hb * 0.42
-    w(f'pbase{i} = box({sb}, {sb}, {hb1:.4f}, z0={PZ}, at=({px}, {PYF}, 0)) | bevel(all, 0.003, segs=2) | smooth(angle=65) | {mat("stone", STONE, 0.95)} | group("{G}")')
-    w(f'pbcap{i} = box({sb * 0.80:.4f}, {sb * 0.80:.4f}, {hb2:.4f}, z0={PZ + hb1:.4f}, at=({px}, {PYF}, 0)) | bevel(all, 0.007, segs=2) | smooth(angle=65) | {mat("stone", STONE, 0.95)} | group("{G}")')
+    w(f'pbase{i} = box({sb}, {sb}, {hb1:.4f}, z0={PZ}, at=({px}, {PYF}, 0)) | bevel(all, 0.003, segs=2) | smooth(angle=65) | {mat("stone0", STONE, 0.95)} | group("{G}")')
+    w(f'pbcap{i} = box({sb * 0.80:.4f}, {sb * 0.80:.4f}, {hb2:.4f}, z0={PZ + hb1:.4f}, at=({px}, {PYF}, 0)) | bevel(all, 0.007, segs=2) | smooth(angle=65) | {mat("stone0", STONE, 0.95)} | group("{G}")')
     # moss at the foot of the stone base (concept: olive-green band along the lower edge and up the corners)
     MOSS = (0.40, 0.42, 0.14)
     w(f'pbmoss{i} = box({sb + 0.004:.4f}, {sb + 0.004:.4f}, {0.30 * hb1:.4f}, z0={PZ}, at=({px}, {PYF}, 0)) | bevel(all, 0.004, segs=2) | smooth(angle=65) | {mat("moss", MOSS, 0.95)} | group("{G}")')
@@ -263,7 +263,7 @@ for i, px in enumerate(PX):
     w(f'pil{i} = revolve([{",".join("(%.4f,%.4f)" % p for p in prof)}], segs=20) | smooth(angle=60) | move({px}, {PYF}, {z0}) | {mat("wood", WOOD, 0.8)} | group("{G}")')
 # one thin porch beam directly under the eave (concept: a single dark line), and 6 small stepped corbels, symmetric about the centre line:
 # two at the end-bay outer corners, two on the thin posts, two on the big pillars (concept probe: ~30 x 38 px of the 1536 px image = 0.021 x 0.027 of the object width)
-bx("xa", 2 * XW + 0.02, 0.030, 0.040, 0.0, PYF, beam_z - 0.004, (0.60, 0.35, 0.19), 0.85, 0.003, cname="woodbeam")
+bx("xa", 2 * XW + 0.02, 0.030, 0.040, 0.0, PYF, beam_z - 0.004, (0.40, 0.23, 0.12), 0.85, 0.003, cname="woodbeam")
 CORB_W, CORB_D, CORB_H = 0.050, 0.028, 0.062
 cpoly = f"[(0,0),(-{CORB_D},0),(-{CORB_D},0.012),(-{CORB_D * 0.65:.4f},0.012),(-{CORB_D * 0.65:.4f},0.034),(-{CORB_D * 0.3:.4f},0.034),(-{CORB_D * 0.3:.4f},0.052),(0,{CORB_H})]"
 CORBELS = [(-(XW - 0.045), YF2), ((XW - 0.045), YF2)] + [(sx * 0.53 * SX, PYF - 0.020) for sx in (-1, 1)] + [(sx * 0.1833 * SX, PYF - 0.025) for sx in (-1, 1)]
@@ -343,7 +343,7 @@ for sgn in (-1, 1):
             cx = (c - (NCOL - 2) / 2) * CP if r % 2 == 0 else (c - (NCOL - 1) / 2) * CP
             if abs(cx) > XW + 0.10: continue
             v_ = float(os.environ.get("NHA_V0", str(-0.012 * TL.S))) + r * ROWP + (h(r * 40 + c, 5) - 0.5) * 0.002
-            if v_ > SL - float(os.environ.get("NHA_VMAX", str(0.060 * TL.S))): continue
+            if v_ > SL - float(os.environ.get("NHA_VMAX", str(0.030 * TL.S))): continue
             if sgn < 0:
                 y = YE + v_ * math.cos(TH); z = ZE + v_ * math.sin(TH)
             else:

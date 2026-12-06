@@ -23,7 +23,7 @@ GLOBAL_AMP = float(sys.argv[sys.argv.index('--amp') + 1]) if '--amp' in sys.argv
 PITCH = float(sys.argv[sys.argv.index('--pitch') + 1]) if '--pitch' in sys.argv else 24.0     # roof pitch in degrees (tile UV runs along the slope)
 AMP = GLOBAL_AMP
 # per-family amplitude, tuned so the window std of L (8x8 px) per review class lands within +-25% of the concept (see the r6 report)
-AMPS = {'plaster': 4.0, 'ngoi': 2.8, 'ngoim': 2.8, 'ridge': 0.4, 'brickm': 1.0, 'lip': 1.3, 'brick': 0.20, 'floor': 0.15, 'door': 2.7, 'doorrail': 2.7, 'doorpanel': 2.7, 'doorframe': 2.7, 'woodbeam': 0.9, 'wood': 1.5}
+AMPS = {'plaster': 4.0, 'ngoi': 2.8, 'ngoim': 2.8, 'ridge': 0.4, 'brickm': 1.0, 'lip': 1.3, 'brick': 0.20, 'floor': 0.15, 'door': 2.7, 'doorrail': 2.7, 'doorpanel': 2.7, 'doorframe': 2.7, 'woodbeam': 0.9, 'wood': 1.5, 'stone': 1.2}
 
 
 def fbm(n, octaves, seed, aniso=(1, 1)):
@@ -89,6 +89,7 @@ TS_STREAK = float(os.environ.get('NHA_TSTREAK', '0.30'))
 TS_GRAIN = float(os.environ.get('NHA_TGRAIN', '0.034'))
 TS_MOT = float(os.environ.get('NHA_TMOT', '0.30'))
 TS_FRONT = float(os.environ.get('NHA_TFRONT', '0.20'))
+TS_LIP = float(os.environ.get('NHA_TLIP', '1.0'))
 TS_SAT = float(os.environ.get('NHA_TSAT', '0.35'))
 
 
@@ -102,6 +103,7 @@ def tex_tile(n=256, seed=21):
     m = 1.0 + AMP * (TS_STREAK * streak + 0.05 * fbm(n, 6, seed + 5, aniso=(1.0, 0.12)) + 0.10 * fine) + top + TS_FRONT * np.exp(-v / 0.035)      # light thick front face (concept: bright band on the free end)
     g = np.random.default_rng(seed + 77).normal(0, 1, (n, n)); g = (g + np.roll(g, 1, 0) + np.roll(g, 1, 1) + np.roll(np.roll(g, 1, 0), 1, 1)) / 2.0     # clay grain at the 8 px scale
     m = m + TS_MOT * AMP * fbm(n, 14, seed + 9) + TS_GRAIN * AMP * g + 0.0 * AMP * fbm(n, 5, seed + 11) * np.clip(1.0 - 0.0 * g, 0, 1)
+    m = m + TS_LIP * (0.22 * np.exp(-((v - 0.075) / 0.020) ** 2) - 0.40 * np.exp(-v / 0.014))      # light lip ridge and a dark gap line under each tile lip (concept)
     m = 1.0 + TS_SAT * np.tanh((m - 1.0) / TS_SAT)       # soft saturation: tones blend smoothly (no hard two-tone patches), +-5..10 L                               # clean fired clay: gentle mottling only, no near-black patches (orchestrator r19)
     return np.stack([m, m, m * (1 - 0.04 * np.clip(streak, -1, 1))], -1)
 
@@ -144,6 +146,14 @@ def tex_floor(n=256, seed=41):
     return np.stack([m, m, m], -1)
 
 
+def tex_stone(n=256, seed=61):
+    yy, xx = np.mgrid[0:n, 0:n] / n
+    d = np.minimum(np.minimum(xx, 1 - xx), np.minimum(yy, 1 - yy))
+    chips = speckle(n, seed, 0.006, 4)
+    m = 1.0 + AMP * (0.10 * fbm(n, 6, seed) + 0.05 * fbm(n, 9, seed + 1) - 0.20 * np.exp(-d / 0.04) - 0.25 * chips)
+    return np.stack([m, m, m * (1 - AMP * 0.02 * fbm(n, 3, seed + 2))], -1)
+
+
 def tex_wood(n=256, seed=51):
     grain = fbm(n, 5, seed, aniso=(1.0, 0.07))              # long along v (the vertical axis)
     ring = np.sin((np.mgrid[0:n, 0:n][1] / n) * 2 * math.pi * 7 + 2.0 * fbm(n, 3, seed + 1)) * 0.5
@@ -168,6 +178,7 @@ FAMILY = [  # (name prefix, generator, tile size in metres along u and v, projec
     ('door', lambda: tex_wood(256, 55), (0.12, 0.30), 'box'),
     ('woodbeam', lambda: tex_wood(256, 56), (0.12, 0.30), 'box'),
     ('wood', lambda: tex_wood(256, 57), (0.12, 0.30), 'box'),
+    ('stone', lambda: tex_stone(256, 61), (0.15, 0.15), 'box'),
 ]
 
 
@@ -243,9 +254,9 @@ def main(src, dst):
             damp = np.clip((top_d - rows) * 55.0, 0, 1) * (rows >= FR - 0.006)    # hard ragged edge
             soft = np.clip((top_d + 0.05 - rows) / 0.17, 0, 1) * (rows >= FR - 0.006) * 0.35   # faint damp stain above the band
             streak = np.clip(fbm(n_, 5, 43, aniso=(0.25, 1.0)) * 0.6 + 0.2, 0, 1)
-            moss = np.clip((FR + 0.10 * np.clip((streak - 0.45) * 2.0, 0, 1) + 0.5 * ragged - rows) * 70.0, 0, 1) * (rows >= FR - 0.006)      # moss only in hanging streaks above the brick base
+            moss = np.clip((FR + 0.035 * np.clip((streak - 0.45) * 2.0, 0, 1) + 0.2 * ragged - rows) * 70.0, 0, 1) * (rows >= FR - 0.006)      # moss only in hanging streaks above the brick base
             lin = lin * (1 - np.maximum(damp * 0.28, soft)[..., None] * np.array([0.25, 0.40, 0.65]))
-            lin = lin * (1 - moss[..., None]) + srgb_to_lin((0.42, 0.43, 0.14)) * moss[..., None] * (1.0 + 0.3 * (rgb - rgb.mean()))
+            lin = lin * (1 - moss[..., None]) + srgb_to_lin((0.46, 0.43, 0.20)) * moss[..., None] * (1.0 + 0.3 * (rgb - rgb.mean()))
             m_max = 1.0
         else:
             lin = np.clip(rgb / m_max, 0, 1)                                # linear multiplier / m_max

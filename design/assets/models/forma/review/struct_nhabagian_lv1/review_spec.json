@@ -1,5 +1,5 @@
 {
-  "_comment": "Nh\u00e0 ba gian lv1 (ASSET-001), group sample Nh\u00e0. Classes are HSV/region guesses from the concept; refine after the first run.",
+  "_comment": "Nhà ba gian lv1 (ASSET-001), group sample Nhà. Classes are HSV/region guesses from the concept; refine after the first run.",
   "asset": "struct_nhabagian_lv1",
   "concept": "../../../../../concept/m1a/env_nhabagian_vang_lv1.png",
   "renders": [
@@ -130,38 +130,39 @@
         ],
         "model": [
           [
-            250,
-            545,
-            345,
-            790
+            275,
+            578,
+            370,
+            757
           ],
           [
-            418,
-            505,
-            562,
-            722
+            400,
+            495,
+            533,
+            665
           ],
           [
-            672,
-            455,
-            820,
-            670
-          ],
-          [
-            930,
-            410,
-            1075,
-            640
-          ],
-          [
-            1170,
-            375,
-            1270,
+            650,
+            450,
+            765,
             615
+          ],
+          [
+            890,
+            400,
+            1005,
+            590
+          ],
+          [
+            1140,
+            412,
+            1230,
+            600
           ]
         ]
       },
-      "_why": "the old region+HSV mask (v <= 0.45, y 0.35-0.8) caught the eave shadow, the roof underside and the dark door recess on the CONCEPT, and only a thin outline lattice on the model. New rule for both images: pixel boxes of the five door leaves measured on EACH image, intersected with the same HSV (h <= 0.12, s >= 0.3, 0.08 <= v <= 0.65)."
+      "_why": "the old region+HSV mask (v <= 0.45, y 0.35-0.8) caught the eave shadow, the roof underside and the dark door recess on the CONCEPT, and only a thin outline lattice on the model. New rule for both images: pixel boxes of the five door leaves measured on EACH image, intersected with the same HSV (h <= 0.12, s >= 0.3, 0.08 <= v <= 0.65).",
+      "_why_r27": "model boxes re-measured on the r27 render (hw 1.5, cy 0.33): the r25 boxes no longer lay on the doors after the wall moved back and the framing changed; same rule (five visible door leaves, measured per image), not a gate change"
     },
     "door_wood_oldmask": {
       "hsv": {
