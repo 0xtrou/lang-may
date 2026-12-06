@@ -129,6 +129,40 @@ The M1a rice and trellis took 7 to 13 rounds each. Most rounds were not spent on
   Write the numbers **and the commands** into the task. They become `measurements` and
   `classes` in the review spec.
 
+### 1b. Write the QA tests first (TDD)
+
+Before the first build, turn every concept measurement and every owner decision into a test in
+`design/assets/qa/<asset>.qa.json`. The example is `struct_nhabagian_lv1.qa.json`. Each test
+holds:
+- `hypothesis`: the claim, in one line;
+- `source`: the measurement command, or the owner's words with the date;
+- `expect`: the target and its tolerance.
+
+Test kinds:
+- `glb_stat` reads the triangle count, pivot and size.
+- `clusters` counts repeated parts: tiles per row, rows, courses, steps.
+- `extent`, `diff` and `ratio` measure node boxes in the house frame: porch depth over door
+  width, eave past the columns, base over column diameter, door recess.
+- `report` takes a row of review_asset's report: colour, texture, IoU, aspect.
+- `measurement` takes a value from a measuring script.
+
+Name the nodes in the `.forma` file so that a regex can find each part (`pil1`, `wfront`,
+`tilef…`). Then run it:
+
+```bash
+python3 -I .claude/skills/forma-asset-pipeline/scripts/qa_asset.py design/assets/qa/<asset>.qa.json   # red: all NOT ASSESSED
+python3 -I .claude/skills/forma-asset-pipeline/scripts/qa_asset.py design/assets/qa/<asset>.qa.json \
+    --glb <model.glb> --report <review>/r<N>/report.json [--measurements meas.json] --out <review>/r<N>/qa.md
+```
+
+- Run it after every export. It is part of the round report: put the `qa.md` table under
+  VERDICT.
+- A round is green only when `qa_asset.py` exits 0 **and** review_asset passes.
+- **Never edit a test to turn it green.** A test changes only with a new concept measurement or
+  an owner decision; add that to a `history` field on the test.
+- Nhà lv1 shows why: written after r26, the tests caught a regression nobody had seen. The
+  front roof had 5 tile rows, while the concept has 7–8.
+
 ## 2. Kit parts and the accepted-parts registry
 
 - List every part the concept shows.
@@ -437,4 +471,7 @@ Changing this order needs a D-xxx entry and the owner's approval.
 - `scripts/concept_probe.py`: colour and extent of a region, and crop pairs (§6).
 - `scripts/review_asset.py`: automatic review (§5).
 - `scripts/glb_stats.py`: triangles, size and pivot. Needs no packages.
+- `scripts/qa_asset.py`: the test-first QA (§1b). `scripts/test_qa_asset.py` holds its
+  self-tests, which watch every gate fail on a synthetic GLB:
+  `python3 -m pytest -q -p no:cacheprovider .claude/skills/forma-asset-pipeline/scripts/test_qa_asset.py`.
 - `templates/review_spec.json`: the spec with the lv1 v7 values.
