@@ -68,3 +68,19 @@ Same house from front, left, back and right, same style and colours: single-stor
 Cozy stylized 3D diorama model of a single-storey three-bay Northern Vietnamese countryside house from the 1990s. Low-pitched gable roof (about 26 degrees) covered with seven rows of red-orange terracotta fish-scale clay tiles with mossy edges and a tile ridge cap. Ochre-yellow lime-washed plaster walls with soft stains. Deep front porch under the eave, four round brown wooden columns on two-tier square stone bases, one wooden beam with six small corbels under the eave. Three pairs of recessed wooden panel doors in the middle bays and a single wooden door in each end bay. Raised red brick plinth with three brick courses, red clay tile porch floor, two wide brick steps at the centre. Hand-painted textures, soft warm light, isolated object, no ground, no people.
 ```
 Tránh (negative, nếu ô nhập có): `modern house, concrete, metal roof sheets, glass windows, air conditioner, satellite dish, Chinese or Japanese curved roof, text, logo`.
+
+## 7. Bản đặc tả hình học cho Tripo (theo test QA)
+
+Prompt có số đo: `prompt_spec.txt` (1663 ký tự, dưới giới hạn 2000). Ảnh tham chiếu trong `refs/`:
+
+| File | Nội dung |
+|---|---|
+| ref_01_concept.png | concept đệm vuông (ảnh chính cho image_to_model) |
+| ref_02_bay_columns_doors.png | gian giữa: cột, đế đá, cửa kép, xà, con sơn |
+| ref_03_roof_tiles.png | ngói mũi hài, rêu mép ngói |
+| ref_04_gable_side_wall.png | đầu hồi trái, tường vôi, chân gạch |
+| ref_05_plinth_steps_floor.png | nền gạch 3 hàng, 2 bậc, gạch hiên |
+| ref_06_end_bay_door.png | gian chái phải, cửa đơn |
+| ref_07_blueprint_dims.png | mặt đứng, mặt cắt, kích thước, bảng màu |
+
+Số đo lấy từ GLB Forma r26 (đơn vị model × 4 = mét) và các test N01–N37; mái 7 hàng là đích của N03, r26 mới có 6.
