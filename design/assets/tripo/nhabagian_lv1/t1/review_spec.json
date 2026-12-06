@@ -1,0 +1,230 @@
+{
+ "_comment": "Nh\u00e0 ba gian lv1 (ASSET-001), group sample Nh\u00e0. Classes are HSV/region guesses from the concept; refine after the first run.",
+ "asset": "struct_nhabagian_lv1",
+ "concept": "/home/user/lang-may/design/concept/m1a/env_nhabagian_vang_lv1.png",
+ "renders": [
+  "full.png"
+ ],
+ "glb": "/tmp/claude-0/s/247567129335/scratchpad/pipe_t1/graded.glb",
+ "tri_min": 500000,
+ "size_tol_pct": 10,
+ "silhouette_iou_min": 0.8,
+ "aspect_tol_pct": 10,
+ "de_max": 12,
+ "dl_max": 10,
+ "geom_tol": 0.08,
+ "classes": {
+  "roof": {
+   "hsv": {
+    "h": [
+     0.0,
+     0.07
+    ],
+    "s": [
+     0.45,
+     1
+    ],
+    "v": [
+     0.3,
+     1
+    ]
+   },
+   "region": [
+    0.0,
+    0.0,
+    1.0,
+    0.38
+   ],
+   "why": "roof class limited to bbox y < 0.38 in BOTH images (above the front eave line, roof share 0.42 vs 0.41-0.44): door heads, eave beam and column tops were counted as roof and drove the coarse metric; measurement fix approved by the orchestrator, not a gate change"
+  },
+  "plaster": {
+   "hsv": {
+    "h": [
+     0.09,
+     0.17
+    ],
+    "s": [
+     0.35,
+     1
+    ],
+    "v": [
+     0.6,
+     1
+    ]
+   }
+  },
+  "brick_floor": {
+   "hsv": {
+    "h": [
+     0.0,
+     0.07
+    ],
+    "s": [
+     0.3,
+     1
+    ],
+    "v": [
+     0.5,
+     1
+    ]
+   },
+   "region": [
+    0.0,
+    0.62,
+    1.0,
+    1.0
+   ]
+  },
+  "door_wood": {
+   "hsv": {
+    "h": [
+     0.0,
+     0.12
+    ],
+    "s": [
+     0.3,
+     1
+    ],
+    "v": [
+     0.08,
+     0.65
+    ]
+   },
+   "regions_px": {
+    "concept": [
+     [
+      380,
+      544,
+      504,
+      780
+     ],
+     [
+      540,
+      462,
+      685,
+      719
+     ],
+     [
+      784,
+      462,
+      921,
+      692
+     ],
+     [
+      1026,
+      462,
+      1155,
+      692
+     ],
+     [
+      1280,
+      472,
+      1372,
+      692
+     ]
+    ],
+    "model": [
+     [
+      382,
+      584,
+      486,
+      823
+     ],
+     [
+      516,
+      501,
+      638,
+      761
+     ],
+     [
+      722,
+      501,
+      837,
+      734
+     ],
+     [
+      925,
+      501,
+      1034,
+      734
+     ],
+     [
+      1139,
+      511,
+      1217,
+      734
+     ]
+    ],
+    "_model_note": "mapped from the concept boxes through the foreground boxes (tripo_pipeline)"
+   },
+   "_why": "the old region+HSV mask (v <= 0.45, y 0.35-0.8) caught the eave shadow, the roof underside and the dark door recess on the CONCEPT, and only a thin outline lattice on the model. New rule for both images: pixel boxes of the five door leaves measured on EACH image, intersected with the same HSV (h <= 0.12, s >= 0.3, 0.08 <= v <= 0.65)."
+  },
+  "door_wood_oldmask": {
+   "hsv": {
+    "h": [
+     0.0,
+     0.12
+    ],
+    "s": [
+     0.3,
+     1
+    ],
+    "v": [
+     0.0,
+     0.45
+    ]
+   },
+   "region": [
+    0.1,
+    0.35,
+    0.95,
+    0.8
+   ],
+   "gate": false,
+   "texture": false,
+   "_why": "r24 mask kept for the before/after record only"
+  }
+ },
+ "texture_gate": true,
+ "_plaster_patch_method": "plaster patch coverage = share of plaster pixels lighter than the LOCAL median (96 px blocks) by > 8 L; lighting-independent; tolerance +-25% (orchestrator r13)",
+ "exceptions": [
+  {
+   "id": "roof-share",
+   "what": "roof share at the middle door column 0.477 (concept 0.41-0.44, +8..16 %)",
+   "why": "viewer el is locked at 30 deg, the concept was shot at about 16-23 deg; sloping and horizontal planes scale with el differently from vertical planes, so the height shares cannot all match without changing the camera. Accepted by the orchestrator (r18 review).",
+   "measured": "meas2.py column scan, r18: 0.477"
+  },
+  {
+   "id": "floor-share",
+   "what": "floor+steps+plinth share at the middle door column 0.195 (concept 0.23-0.25, -15 %)",
+   "why": "same camera reason (el 30 vs 16-23 deg)",
+   "measured": "meas2.py column scan, r18: 0.195"
+  }
+ ],
+ "door_note": "door texture is measured on a close-up (kit/measure_door.py: door_close render scaled to the concept door width, door mask inside the double door); the full view has too few door pixels",
+ "coarse_px": {
+  "door_wood": 16,
+  "_why": "the double door is only ~139 px wide in the concept, so 32 px blocks give too few windows; 16 px (cover 0.8) matches the size of the object. A scale change, the +-25% tolerance is unchanged. Supported by review_asset.py (coarse_px per class) since r21."
+ },
+ "repeat_counts": {
+  "roof_tiles_per_row": {
+   "concept": "~19 (front eave edge ~1085 px / tile pitch ~57 px; pitch read on a 400 px crop with 7 tiles, concept_probe crop 560 330 960 460)",
+   "model_r22": "~36 (2*(XW+0.11)/0.070)",
+   "model_r23": "~19 (TS 1.85)"
+  },
+  "roof_rows_front_slope": {
+   "concept": "~7-8 (column x=850, roof y 143..447 = 304 px / row pitch 43 px)",
+   "model_r22": "~14-16 (SL/0.062)",
+   "model_r23": "~8 (TS 1.85)"
+  },
+  "floor_tiles_along_front": {
+   "concept": "12 cycles over 710 px (FFT of a row at y=700..720, slope -0.11, x 420..1130) = 59 px pitch",
+   "model_r22": "~30 over the terrace (2*FLX/0.074), ~32 px pitch"
+  },
+  "plinth_brick_rows": {
+   "concept": "3 rows incl. the nosing course (visual count on a 3x crop of x 40..560 y 640..920), brick ~40 px long",
+   "model_r22": "5 courses of 25 px bricks"
+  },
+  "_method": "kit/ scripts: FFT/period counts in scratchpad (period.py, row FFT), column scan meas2.py; counts are estimates (+-2), not gates"
+ }
+}

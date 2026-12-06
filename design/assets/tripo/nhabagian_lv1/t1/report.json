@@ -21,7 +21,7 @@
     {
       "group": "mesh",
       "check": "size m",
-      "value": "[3.0503, 1.3111, 3.2621]",
+      "value": "[3.1168, 1.3111, 3.2943]",
       "threshold": "size_m not set",
       "verdict": "NOT ASSESSED",
       "note": "set size_m in the spec"
@@ -37,7 +37,7 @@
     {
       "group": "silhouette",
       "check": "IoU after box alignment",
-      "value": 0.876,
+      "value": 0.892,
       "threshold": ">= 0.8",
       "verdict": "PASS",
       "note": ""
@@ -45,7 +45,7 @@
     {
       "group": "silhouette",
       "check": "mismatch by side (share of box)",
-      "value": "concept-only: top 5%, left 5%, bottom 4% | model-only: none",
+      "value": "concept-only: top 4%, left 4%, bottom 3% | model-only: none",
       "threshold": "info",
       "verdict": "INFO",
       "note": "concept-only = model is missing shape there; model-only = model has extra shape there"
@@ -53,15 +53,15 @@
     {
       "group": "silhouette",
       "check": "box height / width",
-      "value": "concept 0.542 model 0.655",
+      "value": "concept 0.542 model 0.653",
       "threshold": "\u00b1 10%",
       "verdict": "FAIL",
-      "note": "+11.2%"
+      "note": "+11.1%"
     },
     {
       "group": "palette",
       "check": "concept colour #E67640 (24%)",
-      "value": "nearest model dE 5.8",
+      "value": "nearest model dE 5.5",
       "threshold": "info (dE <= 10 good, > 20 wrong hue)",
       "verdict": "PASS",
       "note": ""
@@ -69,7 +69,7 @@
     {
       "group": "palette",
       "check": "concept colour #B65D35 (19%)",
-      "value": "nearest model dE 8.5",
+      "value": "nearest model dE 9.7",
       "threshold": "info (dE <= 10 good, > 20 wrong hue)",
       "verdict": "PASS",
       "note": ""
@@ -77,7 +77,7 @@
     {
       "group": "palette",
       "check": "concept colour #8D552B (17%)",
-      "value": "nearest model dE 12.0",
+      "value": "nearest model dE 9.5",
       "threshold": "info (dE <= 10 good, > 20 wrong hue)",
       "verdict": "PASS",
       "note": ""
@@ -85,7 +85,7 @@
     {
       "group": "palette",
       "check": "concept colour #613822 (16%)",
-      "value": "nearest model dE 11.2",
+      "value": "nearest model dE 13.6",
       "threshold": "info (dE <= 10 good, > 20 wrong hue)",
       "verdict": "PASS",
       "note": ""
@@ -93,7 +93,7 @@
     {
       "group": "palette",
       "check": "concept colour #DB9F49 (16%)",
-      "value": "nearest model dE 6.7",
+      "value": "nearest model dE 5.0",
       "threshold": "info (dE <= 10 good, > 20 wrong hue)",
       "verdict": "PASS",
       "note": ""
@@ -101,7 +101,7 @@
     {
       "group": "palette",
       "check": "concept colour #C39972 (8%)",
-      "value": "nearest model dE 26.1",
+      "value": "nearest model dE 25.6",
       "threshold": "info (dE <= 10 good, > 20 wrong hue)",
       "verdict": "PASS",
       "note": ""
@@ -109,31 +109,31 @@
     {
       "group": "colour",
       "check": "roof",
-      "value": "concept #C66234 model #DD6D37",
+      "value": "concept #C66234 model #DE773F",
       "threshold": "dE <= 12, |dL| <= 10",
       "verdict": "PASS",
-      "note": "dE 8.8, dL +5.7, dC +6.5, dh +1 deg (lighter, more saturated), R,G,B % [11.5, 11.8, 4.5]"
+      "note": "dE 9.0, dL +8.0, dC +2.2, dh +4 deg (lighter), R,G,B % [11.8, 22.2, 21.2]"
     },
     {
       "group": "texture",
       "check": "roof fine 8px",
-      "value": "concept 4.15 model 2.86 (L std)",
+      "value": "concept 4.15 model 3.00 (L std)",
       "threshold": "\u00b1 25%",
       "verdict": "FAIL",
-      "note": "-31.2%"
+      "note": "-27.9%"
     },
     {
       "group": "texture",
       "check": "roof coarse 32px",
-      "value": "concept 2.37 model 3.35 (L std)",
+      "value": "concept 2.37 model 3.33 (L std)",
       "threshold": "\u00b1 25%",
       "verdict": "FAIL",
-      "note": "+41.2%"
+      "note": "+40.3%"
     },
     {
       "group": "proportion",
       "check": "roof centre x,y / height / area",
-      "value": "concept [0.546, 0.213, 0.161, 0.239] model [0.564, 0.23, 0.156, 0.172]",
+      "value": "concept [0.546, 0.213, 0.161, 0.239] model [0.556, 0.221, 0.159, 0.153]",
       "threshold": "\u00b1 0.08 of width",
       "verdict": "PASS",
       "note": ""
@@ -141,31 +141,31 @@
     {
       "group": "colour",
       "check": "plaster",
-      "value": "concept #D79E48 model #DBA146",
+      "value": "concept #D79E48 model #E0A64A",
       "threshold": "dE <= 12, |dL| <= 10",
       "verdict": "PASS",
-      "note": "dE 3.0, dL +1.4, dC +2.6, dh +1 deg (close), R,G,B % [2.2, 2.2, -3.3]"
+      "note": "dE 4.0, dL +2.9, dC +2.5, dh +1 deg (close), R,G,B % [4.2, 5.0, 2.4]"
     },
     {
       "group": "texture",
       "check": "plaster fine 8px",
-      "value": "concept 1.17 model 0.55 (L std)",
+      "value": "concept 1.17 model 0.61 (L std)",
       "threshold": "\u00b1 25%",
       "verdict": "FAIL",
-      "note": "-53.3%"
+      "note": "-47.7%"
     },
     {
       "group": "texture",
       "check": "plaster coarse 32px",
-      "value": "concept 8.61 model 4.53 (L std)",
+      "value": "concept 8.61 model 6.61 (L std)",
       "threshold": "\u00b1 25%",
-      "verdict": "FAIL",
-      "note": "-47.3%"
+      "verdict": "PASS",
+      "note": "-23.2%"
     },
     {
       "group": "proportion",
       "check": "plaster centre x,y / height / area",
-      "value": "concept [0.441, 0.563, 0.255, 0.119] model [0.366, 0.566, 0.266, 0.1]",
+      "value": "concept [0.441, 0.563, 0.255, 0.119] model [0.395, 0.552, 0.283, 0.111]",
       "threshold": "\u00b1 0.08 of width",
       "verdict": "PASS",
       "note": ""
@@ -173,31 +173,31 @@
     {
       "group": "colour",
       "check": "brick_floor",
-      "value": "concept #C16C43 model #C76636",
+      "value": "concept #C16C43 model #C86C3C",
       "threshold": "dE <= 12, |dL| <= 10",
       "verdict": "PASS",
-      "note": "dE 8.2, dL -0.5, dC +8.2, dh +0 deg (more saturated), R,G,B % [3.2, -5.4, -19.6]"
+      "note": "dE 6.3, dL +1.1, dC +5.9, dh +2 deg (more saturated), R,G,B % [4.1, 0.5, -11.4]"
     },
     {
       "group": "texture",
       "check": "brick_floor fine 8px",
-      "value": "concept 2.59 model 2.40 (L std)",
+      "value": "concept 2.59 model 2.48 (L std)",
       "threshold": "\u00b1 25%",
       "verdict": "PASS",
-      "note": "-7.2%"
+      "note": "-4.1%"
     },
     {
       "group": "texture",
       "check": "brick_floor coarse 32px",
-      "value": "concept 5.91 model 5.46 (L std)",
+      "value": "concept 5.91 model 4.06 (L std)",
       "threshold": "\u00b1 25%",
-      "verdict": "PASS",
-      "note": "-7.7%"
+      "verdict": "FAIL",
+      "note": "-31.3%"
     },
     {
       "group": "proportion",
       "check": "brick_floor centre x,y / height / area",
-      "value": "concept [0.549, 0.807, 0.156, 0.148] model [0.565, 0.811, 0.155, 0.127]",
+      "value": "concept [0.549, 0.807, 0.156, 0.148] model [0.554, 0.811, 0.157, 0.11]",
       "threshold": "\u00b1 0.08 of width",
       "verdict": "PASS",
       "note": ""
@@ -205,31 +205,31 @@
     {
       "group": "colour",
       "check": "door_wood",
-      "value": "concept #805033 model #5D2D1C",
+      "value": "concept #805033 model #6B3A20",
       "threshold": "dE <= 12, |dL| <= 10",
-      "verdict": "FAIL",
-      "note": "dE 15.5, dL -14.4, dC -1.6, dh -11 deg (darker, hue toward red/orange), R,G,B % [-27.5, -43.8, -44.7]"
+      "verdict": "PASS",
+      "note": "dE 9.1, dL -8.9, dC +1.1, dh -3 deg (darker), R,G,B % [-16.5, -27.5, -36.7]"
     },
     {
       "group": "texture",
       "check": "door_wood fine 8px",
-      "value": "concept 3.42 model 1.23 (L std)",
+      "value": "concept 3.42 model 0.74 (L std)",
       "threshold": "\u00b1 25%",
       "verdict": "FAIL",
-      "note": "-64.2%"
+      "note": "-78.4%"
     },
     {
       "group": "texture",
       "check": "door_wood coarse 16px",
-      "value": "concept 3.96 model 3.48 (L std)",
-      "threshold": "\u00b1 25%",
-      "verdict": "PASS",
-      "note": "-12.2%"
+      "value": "windows concept 57 model 8",
+      "threshold": ">= 10",
+      "verdict": "NOT ASSESSED",
+      "note": "too few windows inside the class mask: render a close-up of this surface"
     },
     {
       "group": "proportion",
       "check": "door_wood centre x,y / height / area",
-      "value": "concept [0.559, 0.786, 0.162, 0.036] model [0.588, 0.715, 0.191, 0.044]",
+      "value": "concept [0.559, 0.786, 0.162, 0.036] model [0.519, 0.794, 0.136, 0.012]",
       "threshold": "\u00b1 0.08 of width",
       "verdict": "PASS",
       "note": ""
@@ -237,31 +237,30 @@
     {
       "group": "colour",
       "check": "door_wood_oldmask",
-      "value": "concept #5B331D model #4F2117",
+      "value": "concept #5B331D model #51251A",
       "threshold": "dE <= 12, |dL| <= 10",
       "verdict": "INFO",
-      "note": "dE 9.2, dL -6.6, dC -0.2, dh -14 deg (darker, hue toward red/orange), R,G,B % [-13.9, -34.4, -20.5] (info only: not gated)"
+      "note": "dE 7.9, dL -5.3, dC -1.0, dh -13 deg (darker, hue toward red/orange), R,G,B % [-11.4, -27.4, -11.0] (info only: not gated)"
     },
     {
       "group": "proportion",
       "check": "door_wood_oldmask centre x,y / height / area",
-      "value": "concept [0.571, 0.55, 0.179, 0.083] model [0.559, 0.626, 0.156, 0.097]",
+      "value": "concept [0.571, 0.55, 0.179, 0.083] model [0.546, 0.634, 0.166, 0.071]",
       "threshold": "\u00b1 0.08 of width",
       "verdict": "INFO",
-      "note": "info only (PASS if gated): not gated"
+      "note": "info only (FAIL if gated): not gated"
     }
   ],
   "fixes": [
-    "Overall height/width +11.2% vs concept: object is too tall (check wall height, vertical parts) \u2014 or the camera is not the standard one.",
-    "roof: fine 8px surface variation -31.2% vs concept (too smooth).",
-    "roof: coarse 32px surface variation +41.2% vs concept (too busy).",
-    "plaster: fine 8px surface variation -53.3% vs concept (too smooth).",
-    "plaster: coarse 32px surface variation -47.3% vs concept (too smooth).",
-    "door_wood: model #5D2D1C vs concept #805033: make it brighter (dL -14.4); model reads darker, hue toward red/orange. Edit the sRGB value in kit_lib (Forma converts sRGB to linear once), never the viewer.",
-    "door_wood: fine 8px surface variation -64.2% vs concept (too smooth)."
+    "Overall height/width +11.1% vs concept: object is too tall (check wall height, vertical parts) \u2014 or the camera is not the standard one.",
+    "roof: fine 8px surface variation -27.9% vs concept (too smooth).",
+    "roof: coarse 32px surface variation +40.3% vs concept (too busy).",
+    "plaster: fine 8px surface variation -47.7% vs concept (too smooth).",
+    "brick_floor: coarse 32px surface variation -31.3% vs concept (too smooth).",
+    "door_wood: fine 8px surface variation -78.4% vs concept (too smooth)."
   ],
   "glb": {
-    "file": "../t1_fix2.glb",
+    "file": "/tmp/claude-0/s/247567129335/scratchpad/pipe_t1/graded.glb",
     "triangles": 4997972,
     "mesh_nodes": 1,
     "instanced_nodes": 0,
@@ -273,19 +272,19 @@
       "KHR_mesh_quantization"
     ],
     "bounds_min": [
-      -1.5251,
+      -1.5584,
       0.0,
-      -1.6311
+      -1.6472
     ],
     "bounds_max": [
-      1.5251,
+      1.5584,
       1.3111,
-      1.6311
+      1.6471
     ],
     "size_m": [
-      3.0503,
+      3.1168,
       1.3111,
-      3.2621
+      3.2943
     ]
   }
 }
