@@ -182,7 +182,7 @@ def yaw_search(P, cols, concept):
     return best[0], table
 
 
-def fix(j, binc, P, I, prim, yaw_deg, long_m):
+def fix(j, binc, P, I, prim, yaw_deg, long_m, height_m=0):
     fn = np.cross(P[I[:, 1]] - P[I[:, 0]], P[I[:, 2]] - P[I[:, 0]])
     vn = np.zeros_like(P)
     for k in range(3):
@@ -193,7 +193,7 @@ def fix(j, binc, P, I, prim, yaw_deg, long_m):
     j["accessors"].append({"bufferView": v, "componentType": 5126, "type": "VEC3", "count": len(vn)})
     prim["attributes"]["NORMAL"] = len(j["accessors"]) - 1
     lo, hi = P.min(0), P.max(0)
-    s = long_m / max(hi[0] - lo[0], hi[2] - lo[2])
+    s = height_m / (hi[1] - lo[1]) if height_m else long_m / max(hi[0] - lo[0], hi[2] - lo[2])
     root_scene = j["scenes"][j.get("scene", 0)]
     mesh_node = root_scene["nodes"][0]
     j["nodes"][mesh_node].update(translation=[-(lo[0] + hi[0]) / 2 * s, -lo[1] * s, -(lo[2] + hi[2]) / 2 * s],
@@ -307,7 +307,8 @@ def main(argv=None):
     ap.add_argument("raw")
     ap.add_argument("--concept", required=True)
     ap.add_argument("--spec", required=True)
-    ap.add_argument("--long", type=float, required=True, help="longest horizontal side in metres")
+    ap.add_argument("--long", type=float, default=0, help="longest horizontal side in metres (buildings, props)")
+    ap.add_argument("--height", type=float, default=0, help="total height in metres (characters); use instead of --long")
     ap.add_argument("--out", required=True)
     ap.add_argument("--yaw", default="auto")
     ap.add_argument("--hw", default="auto")
@@ -336,10 +337,13 @@ def main(argv=None):
             yaw = float(a.yaw)
         log["yaw"] = yaw
         log["t"]["yaw"] = round(time.time() - t0, 1)
-        scale, size = fix(j, binc, P, I, prim, yaw, a.long)
+        if not (a.long or a.height):
+            raise ValueError("give --long (buildings, props) or --height (characters)")
+        scale, size = fix(j, binc, P, I, prim, yaw, a.long, a.height)
         log.update(scale=round(scale, 4), size_m=size.round(3).tolist(), triangles=int(len(I)))
-        hw = float(a.hw) if a.hw != "auto" else round(0.62 * max(size[0], size[2]) + 0.1, 2)
-        cy = float(a.cy) if a.cy != "auto" else round(0.35 * size[1], 2)
+        fit = max(0.62 * max(size[0], size[2]), 0.62 * size[1])   # tall characters fit by height
+        hw = float(a.hw) if a.hw != "auto" else round(fit + 0.05 * max(size), 2)
+        cy = float(a.cy) if a.cy != "auto" else round(0.4 * size[1], 2)
         log.update(hw=hw, cy=cy)
         fixed = os.path.join(a.out, "fixed.glb")
         write_glb(fixed, j, bytearray(binc))

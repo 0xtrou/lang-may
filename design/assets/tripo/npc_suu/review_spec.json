@@ -1,0 +1,17 @@
+{
+ "_comment": "NPC Sửu (ASSET-033), Tripo flow (D-031). HSV classes from the concept. Texture rows are INFO in this flow (D-031); colour, silhouette, aspect, triangles and pivot gate.",
+ "asset": "npc_suu",
+ "tri_min": 500000,
+ "silhouette_iou_min": 0.8,
+ "aspect_tol_pct": 10,
+ "de_max": 12,
+ "dl_max": 10,
+ "geom_tol": 0.08,
+ "texture_gate": false,
+ "classes": {
+  "shirt_brown": {"hsv": {"h": [0.02, 0.09], "s": [0.5, 1], "v": [0.38, 0.7]}, "region": [0, 0.3, 1, 0.75]},
+  "pants_dark": {"hsv": {"h": [0.0, 0.12], "s": [0.2, 0.7], "v": [0.08, 0.3]}, "region": [0, 0.65, 1, 0.95]},
+  "skin_grey": {"hsv": {"s": [0.0, 0.3], "v": [0.25, 0.6]}, "region": [0, 0.1, 1, 0.45]},
+  "hat_straw": {"hsv": {"s": [0.0, 0.45], "v": [0.65, 1]}, "region": [0, 0, 1, 0.25]}
+ }
+}

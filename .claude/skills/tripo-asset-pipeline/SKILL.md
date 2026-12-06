@@ -19,7 +19,8 @@ Rules from CLAUDE.md still apply: era per the material bible, never print upload
 - Review spec: reuse the asset's `review_spec.json` if one exists, otherwise `forma-asset-pipeline/templates/review_spec.json`.
   - Keep `regions_px.concept`. The pipeline maps the model boxes itself.
   - Remove `size_m`.
-- `--long`: the asset's longest horizontal side in metres. Take it from `design/assets/baseline-3d.md`, or from the Forma model if one exists (nhà ba gian lv1: 2.589).
+- Set `"texture_gate": false` in the spec (D-031, owner-confirmed).
+- `--long` (buildings, props) or `--height` (characters, total height with hat/horns): the asset's longest horizontal side in metres. Take it from `design/assets/baseline-3d.md`, or from the Forma model if one exists (nhà ba gian lv1: 2.589).
 
 ## 2. Generate (≈6 min, Tripo MCP)
 1. Upload the image:
@@ -68,7 +69,7 @@ Check `cmp.png` first. A wrong auto yaw is obvious (back wall facing the camera)
 - colour dE ≤ 12 and |dL| ≤ 10 per class;
 - aspect ±10%. The camera-elevation exception still applies: the concept is shot at about 16–24°, the viewer at 30°.
 
-**Texture rows (fine 8 px, coarse 32 px) are INFO in this flow.** They were calibrated on Forma's procedural textures. A Tripo texture is painted from the concept itself, so they would fail most Tripo models on numbers alone. Pending the owner's confirmation in D-031, the visual checklist replaces them:
+**Texture rows (fine 8 px, coarse 32 px) are INFO in this flow** (owner-confirmed, D-031). They were calibrated on Forma's procedural textures. A Tripo texture is painted from the concept itself, so they would fail most Tripo models on numbers alone. The visual checklist replaces them:
 - the part counts the concept shows (columns, doors, steps, tile rows), counted on `cmp.png`;
 - no flipped or holed surfaces;
 - no lavender patches;
