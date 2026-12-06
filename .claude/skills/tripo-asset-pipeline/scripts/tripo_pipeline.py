@@ -341,9 +341,10 @@ def main(argv=None):
             raise ValueError("give --long (buildings, props) or --height (characters)")
         scale, size = fix(j, binc, P, I, prim, yaw, a.long, a.height)
         log.update(scale=round(scale, 4), size_m=size.round(3).tolist(), triangles=int(len(I)))
-        fit = max(0.62 * max(size[0], size[2]), 0.62 * size[1])   # tall characters fit by height
-        hw = float(a.hw) if a.hw != "auto" else round(fit + 0.05 * max(size), 2)
-        cy = float(a.cy) if a.cy != "auto" else round(0.4 * size[1], 2)
+        tall = size[1] > max(size[0], size[2])                       # characters: fit by height
+        fit = 0.85 * size[1] if tall else 0.62 * max(size[0], size[2]) + 0.05 * max(size)
+        hw = float(a.hw) if a.hw != "auto" else round(fit, 2)
+        cy = float(a.cy) if a.cy != "auto" else round((0.5 if tall else 0.35) * size[1], 2)
         log.update(hw=hw, cy=cy)
         fixed = os.path.join(a.out, "fixed.glb")
         write_glb(fixed, j, bytearray(binc))

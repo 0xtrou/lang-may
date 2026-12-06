@@ -1,0 +1,56 @@
+{
+ "raw": "raw.glb",
+ "t": {
+  "unmeshopt": 1.0,
+  "yaw": 1.9,
+  "review_fix": 24.3,
+  "review_graded": 56.2
+ },
+ "yaw": -40.0,
+ "scale": 0.4079,
+ "size_m": [
+  0.203,
+  0.4,
+  0.347
+ ],
+ "triangles": 4855574,
+ "hw": 0.34,
+ "cy": 0.2,
+ "verdict_fix": 1,
+ "grade": {
+  "shirt_brown": {
+   "texels": 4985595,
+   "ratio": [
+    0.876,
+    1.089,
+    1.095
+   ]
+  },
+  "pants_dark": {
+   "texels": 3827667,
+   "ratio": [
+    0.797,
+    1.071,
+    0.976
+   ]
+  },
+  "skin_grey": {
+   "texels": 1229308,
+   "ratio": [
+    1.015,
+    1.038,
+    1.0
+   ]
+  },
+  "hat_straw": {
+   "texels": 2393059,
+   "ratio": [
+    0.94,
+    0.921,
+    0.931
+   ]
+  }
+ },
+ "verdict": "FAIL",
+ "final_review": "out2/review_graded"
+}
