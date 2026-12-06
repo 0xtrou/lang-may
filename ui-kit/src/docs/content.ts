@@ -151,6 +151,129 @@ export const components: ComponentDoc[] = [
     examples: [{ id: "toast-demo" }, { id: "toast-static", title: "Static", description: "The same skin as plain markup." }],
     usage: `import { Toaster } from "@/components/ui/sonner"\nimport { toast } from "sonner"\n\n// once, near the root\n<Toaster />\n\ntoast.success("Rice harvested", { description: "+120 coins" })`,
   },
+  {
+    slug: "table", title: "Table", file: "table", extraFiles: ["glyphs"], dependencies: [],
+    description: "A plain, semantic table on a board: grey sentence-case headers, no header band, no zebra rows, numbers right-aligned.",
+    examples: [{ id: "table-demo" }],
+    usage: `import { Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableCaption } from "@/components/ui/table"`,
+    notes: ["For sorting, filtering, selection and paging use Data Table. Add `is-num` to numeric cells and their head."],
+  },
+  {
+    slug: "data-table", title: "Data Table", file: "data-table", dependencies: ["@tanstack/react-table@^8.21.3"],
+    description: "A full list screen on TanStack Table: frozen ID and action columns, sticky header, sort on every column, search and faceted filters, selection with bulk actions, paging, column choice, URL state and honest loading, empty and error states.",
+    examples: [
+      { id: "data-table-demo", description: "Click a row (or press Enter) to open it; the breadcrumb leads back. Sort, search, filters and page are written to the URL (`?plots.sort=yield.desc`), so a view can be shared." },
+      { id: "data-table-states", title: "States", description: "Loading draws bars at the real cell sizes; empty and error keep the frame, say what happened and offer the next step." },
+    ],
+    usage: `import { DataTable, DataTableColumnHeader, IconAction, facetFilter } from "@/components/ui/data-table"
+
+const columns: ColumnDef<Plot>[] = [
+  { accessorKey: "id", size: 96, header: ({ column }) => <DataTableColumnHeader column={column} title="ID" /> },
+  { accessorKey: "status", filterFn: facetFilter, header: ({ column }) => <DataTableColumnHeader column={column} title="Status" /> },
+  { accessorKey: "yield", meta: { align: "end" }, header: ({ column }) => <DataTableColumnHeader column={column} title="Yield" /> },
+  { id: "actions", size: 104, cell: ({ row }) => <IconAction label="Open" onClick={() => open(row.original)}><OpenGlyph /></IconAction> },
+]
+
+<DataTable
+  label="Plots"
+  columns={columns}
+  data={plots}
+  pin={{ left: ["id"], right: ["actions"] }}
+  facets={[{ column: "status", title: "Status" }]}
+  urlKey="plots"
+  onRowClick={open}
+  bulkActions={(rows, clear) => <IconAction label="Harvest selected" onClick={clear}><RiceGlyph /></IconAction>}
+/>`,
+    props: [
+      { name: "label", type: "string", description: "Accessible name of the table; also used in the search label." },
+      { name: "columns / data", type: "ColumnDef<T>[] / T[]", description: "TanStack Table v8 columns and rows. `meta: { title, align: \"end\", skeleton }` per column." },
+      { name: "pin", type: "{ left?: string[]; right?: string[] }", description: "Columns frozen to the edges (ID/name left, actions right). The middle scrolls." },
+      { name: "facets", type: "{ column; title; options? }[]", description: "One faceted filter per fixed-value column, with counts. Give the column `filterFn: facetFilter`." },
+      { name: "bulkActions", type: "(rows, clear) => ReactNode", description: "Turns on selection; shown in a bar inside the board when rows are selected." },
+      { name: "onRowClick", type: "(row: T) => void", description: "Opens the item. Clicks on controls inside the row are ignored; Enter works too." },
+      { name: "urlKey", type: "string", description: "Mirror search, sort, filters, page and size in the query string under this prefix." },
+      { name: "status", type: '"ready" | "loading" | "error"', default: '"ready"', description: "With `errorText`, `lastGood` and `onRetry` for errors; `empty` replaces the empty message." },
+      { name: "pageSizes", type: "number[]", default: "[10, 20, 50]", description: "Choices in Rows per page; the first is the default." },
+      { name: "maxHeight", type: "number | string", default: "560", description: "Height of the scrolling body; the header sticks inside it." },
+    ],
+    notes: [
+      "Table rules this component follows: full width; ID or name frozen left and actions frozen right, only the middle scrolls (on narrow screens only the first left column stays frozen); sticky header; 12 px grey sentence-case headers with no band and no zebra rows; every column sorts, with the arrow on the active column only; search plus one faceted filter per fixed-value column, Reset and the row count; numbers and dates right-aligned; a row opens its detail screen, which has a breadcrumb back; sort and filters live in the URL; every action is an icon button with a tooltip and an accessible name; loading, empty and error states keep the frame.",
+    ],
+  },
+  {
+    slug: "sheet", title: "Sheet", file: "sheet", extraFiles: ["glyphs"], dependencies: ["radix-ui"],
+    description: "A framed board that slides in from an edge with a springy settle. Use it for create and edit forms; the bottom sheet suits phones.",
+    examples: [{ id: "sheet-demo" }, { id: "sheet-sides", title: "Sides" }],
+    usage: `import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetFooter, SheetClose } from "@/components/ui/sheet"\n\n<SheetContent side="bottom">…</SheetContent>`,
+    props: [{ name: "side", type: '"top" | "right" | "bottom" | "left"', default: '"right"', description: "Edge it slides from." }],
+  },
+  {
+    slug: "select", title: "Select", file: "select", extraFiles: ["glyphs"], dependencies: ["radix-ui"],
+    description: "A raised trigger that presses in while open, and a floating board of options. The highlighted option lifts.",
+    examples: [{ id: "select-demo" }],
+    usage: `import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select"`,
+  },
+  {
+    slug: "dropdown-menu", title: "Dropdown Menu", file: "dropdown-menu", extraFiles: ["glyphs"], dependencies: ["radix-ui"],
+    description: "Actions and options on a floating board: items, labels, separators, shortcuts, checkbox and radio items.",
+    examples: [{ id: "dropdown-menu-demo" }],
+    usage: `import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu"`,
+  },
+  {
+    slug: "popover", title: "Popover", file: "popover", dependencies: ["radix-ui"],
+    description: "A small board that pops out of its trigger.",
+    examples: [{ id: "popover-demo" }],
+    usage: `import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover"`,
+  },
+  {
+    slug: "accordion", title: "Accordion", file: "accordion", extraFiles: ["glyphs"], dependencies: ["radix-ui"],
+    description: "Stacked boards; the open one unfolds and its chevron flips with a bounce.",
+    examples: [{ id: "accordion-demo" }],
+    usage: `import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"`,
+  },
+  {
+    slug: "radio-group", title: "Radio Group", file: "radio-group", dependencies: ["radix-ui"],
+    description: "Marbles dropped into sunken cups. Works as plain rows or as choice cards.",
+    examples: [{ id: "radio-group-demo" }, { id: "radio-group-cards", title: "Choice cards", description: "Wrap each item in a `label.lm-radio-card`." }],
+    usage: `import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"`,
+  },
+  {
+    slug: "toggle-group", title: "Toggle Group", file: "toggle-group", dependencies: ["radix-ui"],
+    description: "A tray of keys: pressed keys stay pressed. Single or multiple choice, plus a standalone Toggle.",
+    examples: [{ id: "toggle-group-demo" }],
+    usage: `import { Toggle, ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"`,
+  },
+  {
+    slug: "alert", title: "Alert", file: "alert", dependencies: ["class-variance-authority"],
+    description: "An inline notice board with a glyph, a title and a line of detail.",
+    examples: [{ id: "alert-demo" }],
+    usage: `import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert"`,
+    props: [{ name: "variant", type: '"default" | "success" | "info" | "destructive"', default: '"default"', description: "Tint and glyph colour." }],
+  },
+  {
+    slug: "skeleton", title: "Skeleton", file: "skeleton", dependencies: [],
+    description: "Sunken clay placeholders with a slow sheen. Size them like the real content so nothing jumps.",
+    examples: [{ id: "skeleton-demo" }],
+    usage: `import { Skeleton } from "@/components/ui/skeleton"\n\n<Skeleton className="h-5 w-40" />`,
+  },
+  {
+    slug: "pagination", title: "Pagination", file: "pagination", extraFiles: ["glyphs"], dependencies: [],
+    description: "Page links as small blocks; the current page is the raised primary one.",
+    examples: [{ id: "pagination-demo" }],
+    usage: `import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis } from "@/components/ui/pagination"`,
+  },
+  {
+    slug: "breadcrumb", title: "Breadcrumb", file: "breadcrumb", extraFiles: ["glyphs"], dependencies: ["radix-ui"],
+    description: "Where you are, and the way back. Used on detail screens opened from a table.",
+    examples: [{ id: "data-table-demo", title: "In context", description: "Open any row to see the breadcrumb." }],
+    usage: `import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"`,
+  },
+  {
+    slug: "separator", title: "Separator", file: "separator", dependencies: ["radix-ui"],
+    description: "A carved groove between groups, horizontal or vertical.",
+    examples: [{ id: "separator-demo" }],
+    usage: `import { Separator } from "@/components/ui/separator"`,
+  },
 ];
 
 export const blocks = [{ slug: "village-hud", title: "Village HUD", example: "block-village-hud" }];

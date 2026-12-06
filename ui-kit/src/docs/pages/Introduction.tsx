@@ -13,7 +13,7 @@ export function Introduction() {
       <h1 className="doc-h1">Cozy 3D components for shadcn/ui</h1>
       <p className="doc-lead">
         Chunky, toy-like blocks with a plastic face, a solid wall and a soft shadow. They squash when pressed, bounce
-        into place and come in five palettes. Built on Radix and Tailwind, copied into your project the shadcn way.
+        into place and come in five palettes. Twenty-nine components, from buttons to a full data table, built on Radix and Tailwind and copied into your project the shadcn way.
       </p>
       <div className="doc-hero"><Preview ex={hud} stageClassName="doc-stage--flush" /></div>
 

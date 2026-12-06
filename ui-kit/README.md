@@ -15,7 +15,7 @@ docs examples are the game's art and are **not** part of the installable kit.
 | `src/tokens/tokens.json` | Source of truth: base tokens (radius, border, depth, shadow, space, size, font, motion) and five palettes of colour roles. |
 | `src/styles/components.css` | Component skins and motion as plain classes (`lm-button`, `lm-card`, …). Works without Tailwind. |
 | `src/styles/tokens.css`, `public/r/cozy.css` | Generated. `cozy.css` = tokens + skins in one file, the thing users install. |
-| `src/components/ui/` | shadcn/ui components (same APIs) pointed at the skins: Button, Input, Textarea, Label, Checkbox, Switch, Slider, Card, Tabs, Badge, Progress, Avatar, Tooltip, Dialog, Toast (sonner), plus `glyphs.tsx`. |
+| `src/components/ui/` | shadcn/ui components (same APIs) pointed at the skins. Basics: Button, Input, Textarea, Label, Checkbox, Switch, Slider, Card, Tabs, Badge, Progress, Avatar, Tooltip, Dialog, Toast (sonner). Complex: Table, Data Table (TanStack Table v8: frozen columns, sticky header, sort, faceted filters, selection, paging, column choice, URL state, loading/empty/error), Sheet, Select, Dropdown Menu, Popover, Accordion, Radio Group, Toggle Group, Alert, Skeleton, Pagination, Breadcrumb, Separator. Plus `glyphs.tsx`. |
 | `src/docs/` | The documentation site (shadcn-style: preview / code, install, usage, examples, API). |
 | `registry.json` → `public/r/*.json` | shadcn registry, built by `shadcn build`. |
 | `scripts/` | token build, WCAG contrast check, single-file build, screenshots, asset prep. |
