@@ -48,3 +48,23 @@ Khoảng 5–6 lượt gọi tốn credit. MCP không trả số credit, nên ch
 - Đếm phần lặp và đo độ sâu trên concept trước vòng 1, ghi vào file test.
 - Mỗi vòng sửa nhiều mục cùng lúc theo bảng QA, không một giả thuyết mỗi vòng.
 - Thử nghiệm một yếu tố bằng ảnh cắt nhỏ (crop) thay vì dựng lại cả nhà.
+
+## 6. Prompt (tiếng Anh, Tripo hiểu tốt hơn; giữ nguyên văn khi gửi)
+
+**T1 `image_to_model`**: ảnh `input_concept_square.png`, model `v3.5-20261108`, texture detailed, PBR, triangles, không face_limit thấp. Không cần prompt chữ.
+
+**T2 `texture_model`** (GLB r26 import, ảnh tham chiếu concept, texture_alignment geometry):
+```
+Hand-painted stylized texture for a 1990s Northern Vietnamese countryside three-bay house, cozy toy-like diorama style, soft warm daylight. Roof: weathered red-orange terracotta fish-scale clay tiles (ngói mũi hài), each tile with a light top edge and a crisp dark gap under its rounded lip, thin green moss along tile edges and the eave line. Walls: warm ochre-yellow lime wash plaster, mottled and softly stained, faint pale patches, thin moss only where the wall meets the brick plinth. Columns: brown wooden posts with vertical wood grain, darker than the roof, standing on square grey stone bases with chipped edges and moss at the foot. Doors: evenly lit mid-brown wooden panel doors with raised rectangular panels and small handles. Floor and steps: red-brown square clay tiles with continuous thin light grout lines. Plinth: old red bricks with mortar joints and moss. Painterly, clean, matte, no text, no logos, no modern materials.
+```
+
+**T3 `generate_multiview_images`** từ concept, rồi `multiview_to_model` cùng cài đặt T1. Prompt cho bước multiview:
+```
+Same house from front, left, back and right, same style and colours: single-storey three-bay rural Vietnamese house from the 1990s, low gable roof of red terracotta fish-scale tiles, ochre lime-washed walls, front porch with four round wooden columns on stone bases, three pairs of wooden panel doors, one single door at each end bay, red brick plinth, two wide brick steps in front. Plain back wall with one small wooden window. Isolated on a plain light background, no ground, no people.
+```
+
+**Dự phòng `text_to_model`** (không giữ được số đếm, chỉ để so):
+```
+Cozy stylized 3D diorama model of a single-storey three-bay Northern Vietnamese countryside house from the 1990s. Low-pitched gable roof (about 26 degrees) covered with seven rows of red-orange terracotta fish-scale clay tiles with mossy edges and a tile ridge cap. Ochre-yellow lime-washed plaster walls with soft stains. Deep front porch under the eave, four round brown wooden columns on two-tier square stone bases, one wooden beam with six small corbels under the eave. Three pairs of recessed wooden panel doors in the middle bays and a single wooden door in each end bay. Raised red brick plinth with three brick courses, red clay tile porch floor, two wide brick steps at the centre. Hand-painted textures, soft warm light, isolated object, no ground, no people.
+```
+Tránh (negative, nếu ô nhập có): `modern house, concrete, metal roof sheets, glass windows, air conditioner, satellite dish, Chinese or Japanese curved roof, text, logo`.
