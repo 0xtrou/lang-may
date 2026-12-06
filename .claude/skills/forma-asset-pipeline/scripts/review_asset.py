@@ -72,9 +72,16 @@ def background(arr):
     return np.median(corners, axis=0)
 
 
-def fg_mask(arr, thr):
-    m = np.abs(arr.astype(int) - background(arr)).sum(axis=2) > thr
-    return m
+def fg_mask(arr, thr, mask_file=None):
+    """Foreground of an image. A render keyed by render_asset.py has a sidecar
+    <name>.mask.png with the true background (flood fill from the border); use it, so
+    a model part close to the background colour (cream hat, pale wall) stays object.
+    Without a sidecar (concept images, raw renders) fall back to the colour threshold."""
+    if mask_file and os.path.exists(mask_file):
+        m = np.array(Image.open(mask_file).convert("L")) > 127
+        if m.shape == arr.shape[:2]:
+            return m
+    return np.abs(arr.astype(int) - background(arr)).sum(axis=2) > thr
 
 
 def bbox(mask):
@@ -347,9 +354,12 @@ def run(cfg, out):
     sheet.save(os.path.join(out, "cmp.png"))
 
     # ---- align foreground boxes
-    _, model = model_ims[0]
+    model_path, model = model_ims[0]
     ca, ma = np.array(concept), np.array(model)
-    cfm, mfm = fg_mask(ca, thr), fg_mask(ma, thr)
+    sidecar = os.path.splitext(model_path)[0] + ".mask.png"
+    cfm, mfm = fg_mask(ca, thr), fg_mask(ma, thr, sidecar)
+    rep.add("silhouette", "model foreground source", "render sidecar mask" if os.path.exists(sidecar)
+            else f"colour threshold {thr}", "info", INFO, "sidecar = true background from render_asset keying")
     cb, mb = bbox(cfm), bbox(mfm)
     if cb is None or mb is None:
         rep.add("silhouette", "foreground", "-", "-", NA,
@@ -462,7 +472,10 @@ def run(cfg, out):
             ca, cb = texture_scales(carr, a, coarse=cpx), texture_scales(marr, b, coarse=cpx)
             for label, i, n in (("fine 8px", 0, 1), (f"coarse {cpx}px", 2, 3)):
                 if ca[i] is None or cb[i] is None:
-                    rep.add("texture", f"{name} {label}", f"windows concept {ca[n]} model {cb[n]}", ">= 10", NA,
+                    # an ungated row that could not run says so, but cannot hold the verdict
+                    rep.add("texture", f"{name} {label}", f"windows concept {ca[n]} model {cb[n]}", ">= 10",
+                            NA if tgate else INFO,
+                            ("" if tgate else "not measured (info row): ") +
                             "too few windows inside the class mask: render a close-up of this surface")
                     continue
                 d = pct(ca[i], cb[i])

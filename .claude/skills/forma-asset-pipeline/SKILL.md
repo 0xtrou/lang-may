@@ -272,7 +272,14 @@ python3 -I .claude/skills/forma-asset-pipeline/scripts/render_asset.py <asset>.g
   - Before 2026-12-05 it replaced every pixel near the corner colour. That put cream speckles on
     bright blade creases and pale water in close-ups (rice lv1 v7, lv2).
   - If you see white speckles, first check the render line for the keying note and compare with
-    `--bg raw`, before changing the model. Never change `viewer_standard.html`.
+    `--bg raw`, before changing the model. Never change `viewer_standard.html`'s normal shot.
+- **Silhouette mask sidecar (2026-12-06).** With `--bg cream`, `render_asset.py` also renders
+  `<shot>.mask.png`: the viewer's `mask=1` mode draws the model flat white and unlit on black (no
+  floor, no shadow, same camera). `review_asset.py` reads the model foreground from it instead of a
+  colour threshold, and its report row "model foreground source" says which was used. This fixed
+  pale parts lost against the cream background (npc_suu's hat: IoU 0.745 → 0.803). The mask pass
+  is added after the normal shot's code path and leaves the normal shot unchanged. Delete or
+  regenerate the sidecar with the shot: a stale mask is removed on every render.
 - **Know the render noise floor.** Two renders of the same GLB are not identical: in M1a, 22% of
   pixels differed, with mean dE about 1.1 and p95 about 4.5. A before/after check finer than that
   cannot be measured from renders. To prove a refactor changed nothing, compare the GLBs:

@@ -153,32 +153,36 @@ def concept_small(concept, n=192):
             np.asarray(Image.fromarray(fg).resize(size)) > 0)
 
 
+def _score(P, cols, deg, cim, cfg):
+    """(score, iou, colour diff, dark overlap) of one yaw against the concept."""
+    from PIL import ImageFilter
+    img, fg = splat(P, cols, math.radians(deg))
+    mim = np.asarray(Image.fromarray(img.astype(np.uint8)).resize(cfg.shape[::-1])).astype(float)
+    m8 = Image.fromarray((fg * 255).astype(np.uint8)).resize(cfg.shape[::-1], Image.NEAREST)
+    m8 = m8.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5))  # close splat gaps
+    mfg = np.asarray(m8) > 127
+    iou = (mfg & cfg).sum() / max((mfg | cfg).sum(), 1)
+    both = mfg & cfg
+    cdiff = np.abs(mim[both] - cim[both]).mean() / 255 if both.any() else 1
+    aspect = abs(fg.shape[0] / fg.shape[1] - cfg.shape[0] / cfg.shape[1])
+    # front/back tie-breaker: dark features (doors, openings, eyes) must land where the concept's are
+    lm, lc = mim.mean(2), cim.mean(2)
+    dm = both & (lm < 0.6 * np.median(lm[both])) if both.any() else both
+    dc = both & (lc < 0.6 * np.median(lc[both])) if both.any() else both
+    dark = (dm & dc).sum() / max((dm | dc).sum(), 1)
+    score = iou - 0.5 * cdiff - 0.5 * aspect + 0.5 * dark
+    return round(score, 4), round(iou, 3), round(cdiff, 3), round(dark, 3)
+
+
 def yaw_search(P, cols, concept):
+    """Every 5 degrees, then 1-degree steps around the best, in the review camera (EL)."""
     cim, cfg = concept_small(concept)
     keep = np.random.default_rng(0).choice(len(P), min(len(P), 300000), replace=False)
-    best = None
-    table = []
-    for deg in range(-180, 180, 5):
-        img, fg = splat(P[keep], cols[keep], math.radians(deg))
-        # resize model splat to the concept box, then compare
-        mim = np.asarray(Image.fromarray(img.astype(np.uint8)).resize(cfg.shape[::-1])).astype(float)
-        from PIL import ImageFilter
-        m8 = Image.fromarray((fg * 255).astype(np.uint8)).resize(cfg.shape[::-1], Image.NEAREST)
-        m8 = m8.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5))  # close splat gaps
-        mfg = np.asarray(m8) > 127
-        iou = (mfg & cfg).sum() / max((mfg | cfg).sum(), 1)
-        both = mfg & cfg
-        cdiff = np.abs(mim[both] - cim[both]).mean() / 255 if both.any() else 1
-        aspect = abs(fg.shape[0] / fg.shape[1] - cfg.shape[0] / cfg.shape[1])
-        # front/back tie-breaker: dark features (doors, openings) must land where the concept's are
-        lm, lc = mim.mean(2), cim.mean(2)
-        dm = both & (lm < 0.6 * np.median(lm[both])) if both.any() else both
-        dc = both & (lc < 0.6 * np.median(lc[both])) if both.any() else both
-        dark = (dm & dc).sum() / max((dm | dc).sum(), 1)
-        score = iou - 0.5 * cdiff - 0.5 * aspect + 0.5 * dark
-        table.append((deg, round(iou, 3), round(cdiff, 3), round(dark, 3), round(score, 3)))
-        if best is None or score > best[1]:
-            best = (deg, score)
+    Pk, Ck = P[keep], cols[keep]
+    table = [(d,) + _score(Pk, Ck, d, cim, cfg) for d in range(-180, 180, 5)]
+    b0 = max(table, key=lambda r: r[1])[0]
+    table += [(d,) + _score(Pk, Ck, d, cim, cfg) for d in range(b0 - 4, b0 + 5) if d != b0]
+    best = max(table, key=lambda r: r[1])
     return best[0], table
 
 
@@ -224,16 +228,23 @@ def map_model_boxes(spec, concept, render):
             rp["_model_note"] = "mapped from the concept boxes through the foreground boxes (tripo_pipeline)"
 
 
-def render_review(glb, spec, concept, out, hw, cy):
-    os.makedirs(out, exist_ok=True)
-    r = subprocess.run([sys.executable, "-I", os.path.join(FORMA, "render_asset.py"), glb,
-                        os.path.join(out, "full.png"), "--hw", str(hw), "--cy", str(cy), "--bg", "cream"],
+def render(glb, png, hw, cy, el):
+    r = subprocess.run([sys.executable, "-I", os.path.join(FORMA, "render_asset.py"), glb, png,
+                        "--hw", str(hw), "--cy", str(cy), "--el", str(el), "--bg", "cream"],
                        capture_output=True, text=True)
     if r.returncode:
         raise RuntimeError("render failed: " + r.stderr[-400:])
+
+
+def render_review(glb, spec, concept, out, hw, cy, el=30):
+    os.makedirs(out, exist_ok=True)
+    render(glb, os.path.join(out, "full.png"), hw, cy, el)
     sp = json.loads(json.dumps(spec))
     sp.update(concept=os.path.abspath(concept), renders=["full.png"], glb=os.path.abspath(glb))
-    sp.pop("size_m", None)
+    # size is set by construction (uniform scale to --long/--height); the row checks that the
+    # written GLB really has that size, with the input recorded in pipeline.json
+    if "_size_m" in sp:
+        sp["size_m"] = sp.pop("_size_m")
     map_model_boxes(sp, concept, os.path.join(out, "full.png"))
     json.dump(sp, open(os.path.join(out, "review_spec.json"), "w"), indent=1)
     rr = subprocess.run([sys.executable, "-I", os.path.join(FORMA, "review_asset.py"), "--spec",
@@ -313,6 +324,7 @@ def main(argv=None):
     ap.add_argument("--yaw", default="auto")
     ap.add_argument("--hw", default="auto")
     ap.add_argument("--cy", default="auto")
+    ap.add_argument("--el", default="auto", help="review elevation: auto = 10 for characters (D-033), 30 otherwise")
     ap.add_argument("--no-grade", action="store_true")
     a = ap.parse_args(argv)
     os.makedirs(a.out, exist_ok=True)
@@ -330,6 +342,10 @@ def main(argv=None):
         uvx = np.clip((UV[:, 0] % 1) * (tarr.shape[1] - 1), 0, tarr.shape[1] - 1).astype(int)
         uvy = np.clip((UV[:, 1] % 1) * (tarr.shape[0] - 1), 0, tarr.shape[0] - 1).astype(int)
         cols = tarr[uvy, uvx].astype(float)
+        ext = P.max(0) - P.min(0)
+        tall0 = ext[1] > max(ext[0], ext[2])
+        global EL
+        EL = math.radians(float(a.el) if a.el != "auto" else (10.0 if tall0 else 30.0))
         if a.yaw == "auto":
             yaw, table = yaw_search(P, cols, a.concept)
             log["yaw_table"] = table
@@ -345,11 +361,34 @@ def main(argv=None):
         fit = 0.85 * size[1] if tall else 0.62 * max(size[0], size[2]) + 0.05 * max(size)
         hw = float(a.hw) if a.hw != "auto" else round(fit, 2)
         cy = float(a.cy) if a.cy != "auto" else round((0.5 if tall else 0.35) * size[1], 2)
-        log.update(hw=hw, cy=cy)
+        # D-033: characters are drawn as eye-level sheets, so they are reviewed at el 10;
+        # buildings and props keep the locked el 30. The game view (el 30) is always rendered.
+        el = float(a.el) if a.el != "auto" else (10.0 if tall else 30.0)
+        if el != 30 and a.hw == "auto":
+            hw = round(0.75 * size[1], 2)
+        log.update(hw=hw, cy=cy, el=el)
         fixed = os.path.join(a.out, "fixed.glb")
         write_glb(fixed, j, bytearray(binc))
         spec = json.load(open(a.spec))
-        code, rep = render_review(fixed, spec, a.concept, os.path.join(a.out, "review_fix"), hw, cy)
+        # size row: the expected world size is computed here from the raw mesh box (centre,
+        # scale by --long/--height, rotate by the yaw), independently of the node transforms
+        # written into the GLB. glb_stats measures the written GLB the same way (box corners
+        # through the node transforms), so a wrong scale or yaw in the file fails this row.
+        # --height is also pinned as the y value.
+        lo0, hi0 = P.min(0), P.max(0)
+        Q = np.array([[x, y, z] for x in (lo0[0], hi0[0]) for y in (lo0[1], hi0[1])
+                      for z in (lo0[2], hi0[2])])
+        Q = (Q - (lo0 + hi0) / 2) * scale
+        t = math.radians(yaw)
+        qx = math.cos(t) * Q[:, 0] + math.sin(t) * Q[:, 2]
+        qz = -math.sin(t) * Q[:, 0] + math.cos(t) * Q[:, 2]
+        gs = [float(qx.max() - qx.min()), float(Q[:, 1].max() - Q[:, 1].min()), float(qz.max() - qz.min())]
+        if a.height:
+            gs[1] = a.height
+        gs = [round(g, 4) for g in gs]
+        log["size_world_expected_m"] = gs
+        spec["_size_m"] = gs
+        code, rep = render_review(fixed, spec, a.concept, os.path.join(a.out, "review_fix"), hw, cy, el)
         log["t"]["review_fix"] = round(time.time() - t0, 1)
         log["verdict_fix"] = code
         final_dir = os.path.join(a.out, "review_fix")
@@ -357,9 +396,12 @@ def main(argv=None):
             log["grade"] = grade(j, binc, spec, rep)
             graded = os.path.join(a.out, "graded.glb")
             write_glb(graded, j, bytearray(binc))
-            code, rep = render_review(graded, spec, a.concept, os.path.join(a.out, "review_graded"), hw, cy)
+            code, rep = render_review(graded, spec, a.concept, os.path.join(a.out, "review_graded"), hw, cy, el)
             log["t"]["review_graded"] = round(time.time() - t0, 1)
             final_dir = os.path.join(a.out, "review_graded")
+        if el != 30:
+            gv_glb = os.path.join(a.out, "graded.glb" if not a.no_grade else "fixed.glb")
+            render(gv_glb, os.path.join(a.out, "game_view_el30.png"), round(0.85 * size[1], 2), cy, 30)
         log["verdict"] = {0: "PASS", 1: "FAIL", 3: "NOT ASSESSED"}.get(code, str(code))
         log["final_review"] = final_dir
     except Exception as e:  # noqa: BLE001 — a step that could not run is NOT ASSESSED, never PASS

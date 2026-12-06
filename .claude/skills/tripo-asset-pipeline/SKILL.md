@@ -20,7 +20,9 @@ Rules from CLAUDE.md still apply: era per the material bible, never print upload
   - Keep `regions_px.concept`. The pipeline maps the model boxes itself.
   - Remove `size_m`.
 - Set `"texture_gate": false` in the spec (D-031, owner-confirmed).
-- `--long` (buildings, props) or `--height` (characters, total height with hat/horns): the asset's longest horizontal side in metres. Take it from `design/assets/baseline-3d.md`, or from the Forma model if one exists (nhà ba gian lv1: 2.589).
+- One size flag:
+  - `--long <m>` for buildings and props: the longest horizontal side, before the yaw. Take it from `design/assets/baseline-3d.md`, or from the Forma model if one exists (nhà ba gian lv1: 2.589).
+  - `--height <m>` for characters: total height with hat and horns. NPCs are 0.40 model units until a spec gives a number (D-033).
 
 ## 2. Generate (≈6 min, Tripo MCP)
 1. Upload the image:
@@ -42,10 +44,14 @@ python3 .claude/skills/tripo-asset-pipeline/scripts/tripo_pipeline.py raw.glb \
 ```
 What it does, in order:
 - **unmeshopt:** removes Tripo's meshopt compression.
-- **Auto yaw:** projects the mesh in the locked viewer camera (ortho, az 45, el 30) every 5°. It scores silhouette IoU, colour match and the overlap of dark features. The dark-feature score separates front from back.
+- **Camera elevation (`--el auto`, D-033):** 10 for models taller than wide (characters, drawn as eye-level sheets), 30 (the locked viewer) for everything else. Yaw search, review and framing all use it. With el 10, `game_view_el30.png` is also rendered: look at it, it is not scored.
+- **Auto yaw:** projects the mesh in that camera (ortho, az 45) every 5°. It scores silhouette IoU, colour match and the overlap of dark features. The dark-feature score separates front from back.
 - **Normals:** recomputes vertex normals. Tripo ships about 20% flipped normals, which render as lavender patches.
 - **Placement:** a `yaw_root` node, a uniform scale to `--long`, and the pivot at the bottom centre.
+- **Framing (`--hw`, `--cy` auto):** buildings fit the longest side; characters fit the height, so horns and hats are not cut off.
 - **Render and review:** renders in the standard viewer and runs `review_asset.py` (`review_fix/`).
+  - Each review shot comes with a flat silhouette render, `<shot>.mask.png` (viewer `mask=1`: white unlit model on black). The model foreground is read from it, not from a colour threshold, so a cream hat or a pale wall is not lost against the cream background. The report row "model foreground source" says which was used.
+  - Size row: the expected world size is computed from the raw mesh box, scaled and rotated by the yaw, and compared with the written GLB. A wrong scale or yaw in the file fails it.
 - **Grade:** moves each colour class's texels by concept/render mean RGB, then renders and reviews again (`review_graded/`).
   - Overlapping masks go to the nearest class.
   - Classes limited by `regions_px` (doors) are not graded.
@@ -67,7 +73,7 @@ Check `cmp.png` first. A wrong auto yaw is obvious (back wall facing the camera)
 - pivot at ground;
 - silhouette IoU ≥ 0.80;
 - colour dE ≤ 12 and |dL| ≤ 10 per class;
-- aspect ±10%. The camera-elevation exception still applies: the concept is shot at about 16–24°, the viewer at 30°.
+- aspect ±10%. For buildings the camera-elevation exception still applies: the concept is shot at about 16–24°, the viewer at 30°. Characters are reviewed at el 10, so no exception.
 
 **Texture rows (fine 8 px, coarse 32 px) are INFO in this flow** (owner-confirmed, D-031). They were calibrated on Forma's procedural textures. A Tripo texture is painted from the concept itself, so they would fail most Tripo models on numbers alone. The visual checklist replaces them:
 - the part counts the concept shows (columns, doors, steps, tile rows), counted on `cmp.png`;
@@ -97,8 +103,10 @@ Then send the owner `cmp.png` and one close-up.
 - `scripts/unmeshopt.mjs`: meshopt decoder wrapper. The decoder path is filled in at run time from the viewer's three cache.
 - It reuses `forma-asset-pipeline/scripts/render_asset.py` and `review_asset.py`.
 
-## Measured on nhà ba gian lv1 (T1, 2026-12-06)
-- Tripo generation: 6 min 14 s.
-- Pipeline: 51 s. Auto yaw −30° (hand-tuned −27°).
-- Review: IoU 0.892; colours all PASS (roof dE 9.0, plaster 4.0, floor 6.3, door 9.1).
-- Aspect +11.1%: the camera-elevation exception (Forma r27 was +6.6 to 8.6%).
+## Measured (regression, re-run after every pipeline change)
+| Asset | Command extras | Tripo | Pipeline | Yaw | IoU | Aspect | Colours | Open FAILs |
+|---|---|---|---|---|---|---|---|---|
+| nhà ba gian lv1 T1 | `--long 2.589` | 6 min 14 s | 54 s | −34 (auto) | 0.909 | +11.1% (el exception) | PASS | none besides aspect |
+| npc_suu | `--height 0.40` | 4 min 45 s | 56 s | −40 (auto), el 10 | 0.803 | −7.3% | PASS | shirt centre x 0.52 vs 0.60 (model more frontal) |
+
+Total per model, concept to verdict: about 10–11 min.

@@ -73,12 +73,29 @@ def main():
         r = subprocess.run(["node", os.path.join(HERE, "shot.cjs"), work, q, out], env=env)
         if r.returncode or not os.path.exists(out):
             sys.exit(2)
+        if os.path.exists(mask_path(out)):
+            os.remove(mask_path(out))   # a mask from an earlier render must never describe this one
+        if a.bg == "cream":
+            # silhouette pass (same camera, model white on black, no floor shadow): the
+            # review's foreground, so a cream hat or the floor shadow never confuses it
+            raw_mask = mask_path(out) + ".raw.png"
+            rm_ = subprocess.run(["node", os.path.join(HERE, "shot.cjs"), work, q + "&mask=1", raw_mask], env=env)
+            if rm_.returncode == 0 and os.path.exists(raw_mask):
+                from PIL import Image
+                Image.open(raw_mask).convert("L").point(lambda v: 255 if v > 127 else 0).save(mask_path(out))
+                os.remove(raw_mask)
     finally:
         shutil.rmtree(work, ignore_errors=True)
     note = ""
     if a.bg == "cream":
         note = key_background(out)
     print(f"rendered {out} ({q}){note}")
+
+
+def mask_path(path):
+    """Foreground mask written beside a keyed render: model.png -> model.mask.png."""
+    root, ext = os.path.splitext(path)
+    return root + ".mask.png"
 
 
 def key_background(path, tol=26):
