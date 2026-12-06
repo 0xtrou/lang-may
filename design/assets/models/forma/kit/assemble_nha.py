@@ -18,13 +18,13 @@ FS = float(os.environ.get('NHA_FS', '1.85'))          # size factor of the floor
 NC = int(os.environ.get('NHA_NC', '3'))
 PZ = NC * BH                # plinth top
 ZW = PZ + float(os.environ.get('NHA_WALL', '0.55'))   # wall top
-TH = math.radians(float(os.environ.get('NHA_PITCH', '20')))     # roof pitch
+TH = math.radians(float(os.environ.get('NHA_PITCH', '26')))     # roof pitch
 ZE = ZW + 0.010 + float(os.environ.get('NHA_ZEX', '0.15'))             # eave z
 FY, BY = float(os.environ.get('NHA_FY', '-0.02')), float(os.environ.get('NHA_BY', '0.65'))        # front / back wall outer planes (deeper house: the concept gable is ~17% of the object width)
 PBK = BY + 0.05             # plinth back edge
 EXT = float(os.environ.get('NHA_EXT', '-0.10'))   # deeper terrace in front: the concept's floor + steps band below the doors is 0.40 of the object height (model r6: 0.28)
 PF = 0.46 + EXT             # plinth front distance from y = 0
-YE = float(os.environ.get('NHA_YE', '-0.40'))   # front eave y (a short overhang keeps the facade out of the eave shadow)
+YE = float(os.environ.get('NHA_YE', '-0.46'))   # front eave y (a short overhang keeps the facade out of the eave shadow)
 YR = (YE + BY + 0.10) / 2   # ridge y (back eave 0.10 beyond the back wall)
 ZR = ZE + (YR - YE) * math.tan(TH)
 TW, RC_ = 0.09, 0.045      # front wall thickness, door recess (leaf plane set back from the wall face)
@@ -253,6 +253,11 @@ for i, px in enumerate(PX):
     hb1, hb2 = hb * 0.58, hb * 0.42
     w(f'pbase{i} = box({sb}, {sb}, {hb1:.4f}, z0={PZ}, at=({px}, {PYF}, 0)) | bevel(all, 0.003, segs=2) | smooth(angle=65) | {mat("stone", STONE, 0.95)} | group("{G}")')
     w(f'pbcap{i} = box({sb * 0.80:.4f}, {sb * 0.80:.4f}, {hb2:.4f}, z0={PZ + hb1:.4f}, at=({px}, {PYF}, 0)) | bevel(all, 0.007, segs=2) | smooth(angle=65) | {mat("stone", STONE, 0.95)} | group("{G}")')
+    # moss at the foot of the stone base (concept: olive-green band along the lower edge and up the corners)
+    MOSS = (0.40, 0.42, 0.14)
+    w(f'pbmoss{i} = box({sb + 0.004:.4f}, {sb + 0.004:.4f}, {0.30 * hb1:.4f}, z0={PZ}, at=({px}, {PYF}, 0)) | bevel(all, 0.004, segs=2) | smooth(angle=65) | {mat("moss", MOSS, 0.95)} | group("{G}")')
+    for ci_, (cx_, cy_) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1))):
+        w(f'pbtuft{i}{ci_} = box({0.22 * sb:.4f}, {0.22 * sb:.4f}, {0.62 * hb1:.4f}, z0={PZ}, at=({px + cx_ * 0.40 * sb:.4f}, {PYF + cy_ * 0.40 * sb:.4f}, 0)) | bevel(all, 0.004, segs=2) | smooth(angle=65) | {mat("moss", MOSS, 0.95)} | group("{G}")')
     z0 = PZ + hb
     prof = [(0, 0), (r0 * 1.05, 0), (r0 * 1.04, 0.004), (r0, 0.012), (r1 * 1.02, beam_z - z0 - 0.020), (r1 * 1.12, beam_z - z0 - 0.012), (r1 * 1.12, beam_z - z0 - 0.006), (0, beam_z - z0 - 0.006)]
     w(f'pil{i} = revolve([{",".join("(%.4f,%.4f)" % p for p in prof)}], segs=20) | smooth(angle=60) | move({px}, {PYF}, {z0}) | {mat("wood", WOOD, 0.8)} | group("{G}")')

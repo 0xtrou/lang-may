@@ -23,7 +23,7 @@ GLOBAL_AMP = float(sys.argv[sys.argv.index('--amp') + 1]) if '--amp' in sys.argv
 PITCH = float(sys.argv[sys.argv.index('--pitch') + 1]) if '--pitch' in sys.argv else 24.0     # roof pitch in degrees (tile UV runs along the slope)
 AMP = GLOBAL_AMP
 # per-family amplitude, tuned so the window std of L (8x8 px) per review class lands within +-25% of the concept (see the r6 report)
-AMPS = {'plaster': 4.0, 'ngoi': 2.8, 'ngoim': 2.8, 'ridge': 0.4, 'brickm': 1.0, 'lip': 1.3, 'brick': 0.20, 'floor': 0.15, 'door': 2.7, 'doorrail': 2.7, 'doorpanel': 2.7, 'doorframe': 2.7, 'woodbeam': 0.9, 'wood': 0.9}
+AMPS = {'plaster': 4.0, 'ngoi': 2.8, 'ngoim': 2.8, 'ridge': 0.4, 'brickm': 1.0, 'lip': 1.3, 'brick': 0.20, 'floor': 0.15, 'door': 2.7, 'doorrail': 2.7, 'doorpanel': 2.7, 'doorframe': 2.7, 'woodbeam': 0.9, 'wood': 1.5}
 
 
 def fbm(n, octaves, seed, aniso=(1, 1)):
@@ -85,7 +85,10 @@ def srgb_to_lin(c):
     return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
 
 
-TS_STREAK = float(os.environ.get('NHA_TSTREAK', '0.20'))
+TS_STREAK = float(os.environ.get('NHA_TSTREAK', '0.30'))
+TS_GRAIN = float(os.environ.get('NHA_TGRAIN', '0.034'))
+TS_MOT = float(os.environ.get('NHA_TMOT', '0.30'))
+TS_FRONT = float(os.environ.get('NHA_TFRONT', '0.20'))
 TS_SAT = float(os.environ.get('NHA_TSAT', '0.35'))
 
 
@@ -96,9 +99,9 @@ def tex_tile(n=256, seed=21):
     edge = np.exp(-v / 0.08)                                # darker lower edge / lip shadow
     top = np.clip((v - 0.60) / 0.40, 0, 1) * 0.12           # slightly lighter worn top
     wear = speckle(n, seed + 1, 0.02, 2)
-    m = 1.0 + AMP * (TS_STREAK * streak + 0.05 * fbm(n, 6, seed + 5, aniso=(1.0, 0.12)) + 0.10 * fine) + top + 0.20 * np.exp(-v / 0.035)      # light thick front face (concept: bright band on the free end)
+    m = 1.0 + AMP * (TS_STREAK * streak + 0.05 * fbm(n, 6, seed + 5, aniso=(1.0, 0.12)) + 0.10 * fine) + top + TS_FRONT * np.exp(-v / 0.035)      # light thick front face (concept: bright band on the free end)
     g = np.random.default_rng(seed + 77).normal(0, 1, (n, n)); g = (g + np.roll(g, 1, 0) + np.roll(g, 1, 1) + np.roll(np.roll(g, 1, 0), 1, 1)) / 2.0     # clay grain at the 8 px scale
-    m = m + 0.034 * AMP * g + 0.0 * AMP * fbm(n, 5, seed + 11) * np.clip(1.0 - 0.0 * g, 0, 1)
+    m = m + TS_MOT * AMP * fbm(n, 14, seed + 9) + TS_GRAIN * AMP * g + 0.0 * AMP * fbm(n, 5, seed + 11) * np.clip(1.0 - 0.0 * g, 0, 1)
     m = 1.0 + TS_SAT * np.tanh((m - 1.0) / TS_SAT)       # soft saturation: tones blend smoothly (no hard two-tone patches), +-5..10 L                               # clean fired clay: gentle mottling only, no near-black patches (orchestrator r19)
     return np.stack([m, m, m * (1 - 0.04 * np.clip(streak, -1, 1))], -1)
 
