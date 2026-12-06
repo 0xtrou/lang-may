@@ -66,3 +66,9 @@ Thông số: nền 1,60 x 0,96 (gạch + thềm), cao tổng ≈0,87 m, mái d�
 - Commit: 8df379c, v28 (610.686 tam giác), IoU 0,825, cao/rộng 0,623 (+8,1%), gable 0,144, 7 hàng ngói, 26 viên/hàng. qa_asset 29 PASS / 2 FAIL; review_asset FAIL.
 - Mở: N31 roof coarse +26,6% (3,00 vs 2,37, vượt ngưỡng 1,6 điểm); N37 door coarse +40,5% (không mái +25,8%; chưa ghi ngoại lệ, chờ orchestrator).
 - Mở khác: tỉ lệ ô mép 31% vs 36%; đỉnh cửa còn bị hiên che; xà và con sơn chưa nổi rõ; số khoanh nóc concept mới đếm tay; chưa đo khoảng cách hiên–đỉnh cửa theo bóng concept.
+
+## Trạng thái cuối của đường Forma: SUPERSEDED by D-031 (2026-12-06)
+- Quyết định chủ dự án D-031: mọi asset 3D còn lại đi qua Tripo (mục tiêu ≈10 phút/model); Forma chỉ là phương án dự phòng. Thay thế bằng Tripo T1 tại `design/assets/tripo/nhabagian_lv1/t1/`. Công việc Forma nhà ba gian lv1 dừng ở r28, không làm r29.
+- r28 (8df379c, v28): 610.686 tam giác, IoU 0,825, cao/rộng 0,623 (+8,1%), gable 0,144, 7 hàng ngói, 26 viên/hàng. qa_asset 29/31 PASS; review_asset FAIL.
+- Mở: N31 roof coarse +26,6% (3,00 vs 2,37); N37 door coarse +40,5% (5,56 vs 3,96).
+- Thử một yếu tố cho cửa (kit/debug_noroof.sh, bản debug bỏ mái): có mái +40,4% (5,55), không mái +25,8% (4,98), fine không mái −37,0%. Chưa ghi ngoại lệ.
