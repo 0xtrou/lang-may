@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Làng Mây model viewer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday studio tool: look at the models, turn them, compare with the concept
+   IDEA a model turntable set out in a village yard, the review numbers pinned beside it
+   PICTURE the live 3D stage, sky to warm yard, the model on its own shadow
+   COLOUR rice-field green band, lime-wash yellow yard, terracotta accent for the active choice
+   TYPE Be Vietnam Pro 800 for titles, 400 for text
+   LAYOUT laptop: stage two-thirds left, review card right; phone: title, stage, controls, card */
+:root{color-scheme:light dark;--bg:light-dark(#f7efd9,#121a12);--ink:light-dark(#22180f,#efe6d2);--mut:light-dark(#6a5a45,#b5a98f);--band:light-dark(#24442d,#0b130c);--bandink:#f3ead4;--card:light-dark(#fffdf6,#1b251b);--line:light-dark(#e3d6b6,#2d3a2c);--acc:#c4532e;--ok:light-dark(#2f7a3c,#7fc98a);--bad:light-dark(#b23a22,#f08a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:var(--bandink);padding:18px max(4vw,16px) 0}
+h1{font-weight:800;font-size:clamp(28px,4vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0 0 4px;text-wrap:balance}
+header p{margin:0 0 14px;color:color-mix(in srgb,var(--bandink) 78%,transparent);max-width:70ch}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tabs a{color:var(--bandink);text-decoration:none;padding:10px 16px;border-radius:10px 10px 0 0;font-weight:600;min-height:44px;display:flex;align-items:center}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.tabs a:not([aria-current=page]):hover{background:color-mix(in srgb,var(--bandink) 12%,transparent)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;padding:20px max(4vw,16px) 32px;max-width:1440px;margin:0 auto}
+.stagewrap{display:flex;flex-direction:column;gap:12px}
+.stage{position:relative;height:min(68vh,720px);min-height:360px;border-radius:14px;overflow:hidden;background:linear-gradient(#bfe3ee,#f4e6c6 70%);border:1px solid var(--line);touch-action:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.load{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;color:#3a2c1c;background:color-mix(in srgb,#f4e6c6 70%,transparent)}
+.load[hidden]{display:none}
+.bar{width:min(320px,70%);height:8px;border-radius:4px;background:#fff8;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:var(--acc)}
+.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:#3a2c1c;background:#fffbe9cc;padding:4px 10px;border-radius:8px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl .grp{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+button{font:600 15px/1 inherit;font-family:inherit;color:var(--ink);background:transparent;border:0;border-radius:9px;min-height:40px;padding:0 13px;cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+button[aria-pressed=true]{background:var(--acc);color:#fff}
+button:focus-visible,.tabs a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 8px;align-self:start}
+.card h2{font-size:24px;line-height:1.1;margin:0 0 2px;font-weight:800;letter-spacing:-.01em}
+.card .sub{color:var(--mut);margin:0 0 12px;font-size:15px}
+.concept{width:100%;border-radius:10px;display:block;border:1px solid var(--line);background:#f6e9cc}
+.cap{font-size:13px;color:var(--mut);margin:4px 0 14px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0 0 14px;font-size:15px}
+dt{color:var(--mut)}dd{margin:0;font-variant-numeric:tabular-nums}
+.v{font-weight:600;white-space:nowrap}
+.pass{color:var(--ok)}.fail{color:var(--bad)}
+h3{font-size:16px;margin:14px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;border:1px solid #0002}
+.note{font-size:13px;color:var(--mut);margin:12px 0}
+.scroll{overflow-x:auto}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.stage{height:min(60vh,560px)}}
+@media(max-width:600px){h1{font-size:28px}.tabs a{padding:10px 12px}button{padding:0 10px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Model 3D Làng Mây</h1>
+  <p>Xoay, phóng to và so với ảnh concept. Bản Tripo đã qua pipeline (sửa normal, hướng, tỉ lệ, chỉnh màu), giảm lưới cho trình duyệt.</p>
+  <nav class="tabs" id="tabs">
+    <a href="#nha">Nhà ba gian lv1</a>
+    <a href="#suu">Sửu (NPC)</a>
+    <a href="#san">Sửu trước nhà</a>
+  </nav>
+</header>
+<main>
+  <section class="stagewrap">
+    <div class="stage" id="stage">
+      <div class="load" id="load"><div><span id="lt">Đang tải model…</span><div class="bar"><i id="lb"></i></div></div></div>
+      <div class="hint">Kéo để xoay · cuộn hoặc chụm để phóng · kéo hai ngón hoặc chuột phải để dời</div>
+    </div>
+    <div class="ctl">
+      <div class="grp" role="group" aria-label="Góc nhìn">
+        <button id="v-game" aria-pressed="true">Góc game 45°/30°</button>
+        <button id="v-eye" aria-pressed="false">Ngang tầm mắt</button>
+        <button id="v-front" aria-pressed="false">Chính diện</button>
+        <button id="v-top" aria-pressed="false">Từ trên</button>
+      </div>
+      <div class="grp" role="group" aria-label="Ánh sáng">
+        <button id="l-day" aria-pressed="true">Đèn review</button>
+        <button id="l-eve" aria-pressed="false">Chiều tà</button>
+      </div>
+      <div class="grp">
+        <button id="t-spin" aria-pressed="false">Tự xoay</button>
+        <button id="t-ortho" aria-pressed="false">Ống kính phẳng</button>
+        <button id="t-wire" aria-pressed="false">Lưới</button>
+      </div>
+    </div>
+  </section>
+  <aside class="card" id="card"></aside>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+{
+const MODELS={
+  nha:{file:'/_blob/9122a861805d5acd0c938a3c2a3bd1a2',mb:11.7,name:'Nhà ba gian lv1',sub:'Object mẫu nhóm Nhà (D-032) · gạch vàng, mái ngói mũi hài',img:'img/nha_concept.jpg',
+    facts:[['Kích thước','dài 2,589 đv (≈ 10,4 m)'],['Tam giác','4.997.972 gốc → 378.529 bản xem'],['Tripo','6 phút 14 giây'],['Pipeline','54 giây, tự xoay −34°'],['Góc review','el 30 (góc game)'],['IoU bóng dáng','<span class="v pass">0,909 đạt</span>'],['Tỉ lệ khung','<span class="v fail">+11,1%</span> ngoại lệ góc máy'],['Kiểm kích thước','<span class="v pass">đạt</span>']],
+    cols:[['Mái ngói','#C66234','#DD7740',8.8],['Tường vôi','#D79E48','#E0A74A',4.4],['Nền gạch','#C16C43','#C96C3C',6.4],['Cửa gỗ','#805033','#723D22',8.0]],
+    open:'Không còn lỗi ngoài tỉ lệ khung (concept vẽ ở góc 16–24°, viewer ở 30°).'},
+  suu:{file:'/_blob/ffb7619bdd074ee13f3ffb1e0f7ec305',mb:10.1,name:'Sửu (NPC)',sub:'Con trâu, nông dân · nón lá, áo cánh nâu, cầm liềm',img:'img/suu_concept.jpg',
+    facts:[['Chiều cao','0,40 đv (≈ 1,6 m, giả định D-033)'],['Tam giác','4.855.574 gốc → 332.181 bản xem'],['Tripo','4 phút 45 giây'],['Pipeline','56 giây, tự xoay −40°'],['Góc review','el 10 (ngang tầm mắt, D-033)'],['IoU bóng dáng','<span class="v pass">0,803 đạt</span>'],['Tỉ lệ khung','<span class="v pass">−7,3% đạt</span>'],['Kiểm kích thước','<span class="v pass">đạt</span>']],
+    cols:[['Áo nâu','#7D462F','#8A4B2E',6.0],['Quần tối','#352521','#402521',6.5],['Da xám','#6D5858','#5F4C4C',5.2],['Nón lá','#C7A595','#E3C0A8',10.8]],
+    open:'Còn 1 lỗi: tâm áo lệch (0,52 so với 0,60 của concept) vì model đứng thẳng mặt hơn tư thế 3/4.'}
+};
+const VIEWS={nha:['nha'],suu:['suu'],san:['nha','suu']};
+const $=id=>document.getElementById(id);
+const stage=$('stage');
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setClearColor(0x000000,0);
+r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;
+r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;stage.prepend(r.domElement);
+const sc=new THREE.Scene();
+const sky=new THREE.Scene();
+sky.add(new THREE.Mesh(new THREE.SphereGeometry(50,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 p;void main(){float t=clamp(normalize(p).y*0.5+0.5,0.,1.);gl_FragColor=vec4(mix(vec3(0.96,0.91,0.80),vec3(0.75,0.89,0.93),smoothstep(0.35,0.9,t)),1.);}'})));
+const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(sky,0.02).texture;sc.environmentIntensity=0.35;
+const hemi=new THREE.HemisphereLight(0xDDEBFF,0x9C8AB0,0.5);sc.add(hemi);
+const sun=new THREE.DirectionalLight(0xFFE2B8,4.8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=6;sun.shadow.bias=-0.0003;sc.add(sun,sun.target);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(1,64),new THREE.MeshStandardMaterial({color:0xE9D7AE,roughness:1}));
+floor.rotation.x=-Math.PI/2;floor.position.y=-0.002;floor.receiveShadow=true;sc.add(floor);
+const persp=new THREE.PerspectiveCamera(30,1,0.01,200);
+const ortho=new THREE.OrthographicCamera(-1,1,1,-1,0.01,200);
+let cam=persp,ctl=null,size=1,center=new THREE.Vector3(),spin=false,light='day',wire=false;
+const group=new THREE.Group();sc.add(group);
+const cache={};const loader=new GLTFLoader();
+function mkCtl(){const t=ctl?ctl.target.clone():center.clone();ctl?.dispose();ctl=new OrbitControls(cam,r.domElement);ctl.target.copy(t);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.495;ctl.autoRotate=spin;ctl.autoRotateSpeed=1.2;ctl.addEventListener('start',()=>{if(spin){spin=false;ctl.autoRotate=false;press('t-spin',false);}});}
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h,false);persp.aspect=w/h;persp.updateProjectionMatrix();const hw=size*0.75;ortho.left=-hw*w/h;ortho.right=hw*w/h;ortho.top=hw;ortho.bottom=-hw;ortho.updateProjectionMatrix();}
+const ro=new ResizeObserver(resize);ro.observe(stage);
+function setView(az,el){const a=az*Math.PI/180,e=el*Math.PI/180,D=size*2.6;cam.position.set(center.x+D*Math.cos(e)*Math.sin(a),center.y+D*Math.sin(e),center.z+D*Math.cos(e)*Math.cos(a));ctl.target.copy(center);ortho.zoom=1;ortho.updateProjectionMatrix();ctl.update();}
+const VIEW_BTNS={'v-game':[45,30],'v-eye':[45,10],'v-front':[0,6],'v-top':[45,70]};
+function press(id,on){$(id).setAttribute('aria-pressed',on?'true':'false');}
+for(const [id,[az,el]] of Object.entries(VIEW_BTNS))$(id).onclick=()=>{for(const k in VIEW_BTNS)press(k,k===id);setView(az,el);};
+function setLight(m){light=m;press('l-day',m==='day');press('l-eve',m==='eve');
+  if(m==='day'){sun.color.set(0xFFE2B8);sun.intensity=4.8;hemi.intensity=0.5;sun.position.set(0.5,2.4,1.9).multiplyScalar(size).add(center);}
+  else{sun.color.set(0xFFA15C);sun.intensity=3.6;hemi.intensity=0.32;sun.position.set(-2.2,0.9,1.2).multiplyScalar(size).add(center);}
+  sun.target.position.copy(center);}
+$('l-day').onclick=()=>setLight('day');$('l-eve').onclick=()=>setLight('eve');
+$('t-spin').onclick=()=>{spin=!spin;ctl.autoRotate=spin;press('t-spin',spin);};
+$('t-ortho').onclick=()=>{const p=cam.position.clone();cam=cam===persp?ortho:persp;cam.position.copy(p);press('t-ortho',cam===ortho);mkCtl();resize();ctl.update();};
+$('t-wire').onclick=()=>{wire=!wire;press('t-wire',wire);group.traverse(o=>{if(o.isMesh)o.material.wireframe=wire;});};
+async function fetchGlb(k){
+  if(cache[k])return cache[k];
+  const m=MODELS[k];const res=await fetch(m.file);if(!res.ok)throw new Error(res.status+' '+m.file);
+  const total=+res.headers.get('content-length')||m.mb*1e6;const rd=res.body.getReader();const parts=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('lt').textContent=`Đang tải ${m.name}: ${(got/1e6).toFixed(1)} / ${(total/1e6).toFixed(1)} MB`;$('lb').style.width=Math.min(100,got/total*100)+'%';}
+  const buf=await new Blob(parts).arrayBuffer();
+  const g=await loader.parseAsync(buf,'');g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+  return cache[k]=g.scene;
+}
+function card(k){
+  const m=MODELS[k];const c=$('card');
+  if(k==='san'){c.innerHTML=`<h2>Sửu trước nhà</h2><p class="sub">Hai model đặt cùng tỉ lệ (1 đv ≈ 4 m) để xem chiều cao NPC so với hiên, cửa và bậc.</p>
+  <dl><dt>Nhà</dt><dd>dài 2,589 đv, cao 1,31 đv</dd><dt>Sửu</dt><dd>cao 0,40 đv (≈ 1,6 m)</dd><dt>Tỉ lệ</dt><dd>Sửu cao bằng ${(0.40/1.311*100).toFixed(0)}% chiều cao nhà</dd></dl>
+  <p class="note">Chiều cao 0,40 đv là giả định (D-033) vì spec chưa có số. Nếu Sửu trông quá to hay quá nhỏ cạnh cửa, báo để chỉnh trước khi làm các NPC khác.</p>`;return;}
+  c.innerHTML=`<h2>${m.name}</h2><p class="sub">${m.sub}</p>
+  <img class="concept" src="${m.img}" alt="Ảnh concept ${m.name}"><p class="cap">Ảnh concept dùng để chấm</p>
+  <dl>${m.facts.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>
+  <h3>Màu so với concept</h3><div class="scroll"><table><thead><tr><th>Phần</th><th>Concept</th><th>Model</th><th class="n">dE</th></tr></thead><tbody>
+  ${m.cols.map(([p,a,b,d])=>`<tr><td>${p}</td><td><span class="sw" style="background:${a}"></span> ${a}</td><td><span class="sw" style="background:${b}"></span> ${b}</td><td class="n pass">${d.toFixed(1).replace('.',',')}</td></tr>`).join('')}
+  </tbody></table></div><p class="note">dE ≤ 12 là đạt. ${m.open}</p>
+  <p class="note">Bản xem giảm lưới từ bản gốc để chạy trong trình duyệt; không phải mesh runtime trong game.</p>`;
+}
+async function show(k){
+  if(!VIEWS[k])k='nha';
+  document.querySelectorAll('#tabs a').forEach(a=>a.removeAttribute('aria-current'));
+  document.querySelectorAll('#tabs a').forEach(a=>{if(a.hash==='#'+k)a.setAttribute('aria-current','page');});
+  card(k);$('load').hidden=false;
+  try{
+    const objs=[];for(const m of VIEWS[k])objs.push(await fetchGlb(m));
+    group.clear();
+    objs.forEach((o,i)=>{o.position.set(0,0,0);o.rotation.set(0,0,0);group.add(o);});
+    if(k==='san'){const s=cache.suu;s.position.set(0.95,0,0.95);}
+    group.traverse(o=>{if(o.isMesh)o.material.wireframe=wire;});
+    const box=new THREE.Box3().setFromObject(group);const sz=box.getSize(new THREE.Vector3());
+    size=Math.max(sz.x,sz.y,sz.z);center.set((box.min.x+box.max.x)/2,sz.y*0.42,(box.min.z+box.max.z)/2);
+    floor.scale.setScalar(size*1.6);floor.position.x=center.x;floor.position.z=center.z;
+    const sh=sun.shadow.camera;sh.left=sh.bottom=-size;sh.right=sh.top=size;sh.far=size*8;sh.updateProjectionMatrix();
+    persp.near=size/100;persp.far=size*40;persp.updateProjectionMatrix();
+    if(!ctl)mkCtl();resize();setLight(light);
+    const v=k==='suu'?'v-eye':'v-game';for(const id in VIEW_BTNS)press(id,id===v);setView(...VIEW_BTNS[v]);
+    $('load').hidden=true;
+  }catch(e){$('lt').textContent='Không tải được model: '+e.message;}
+}
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||'nha');
+r.setAnimationLoop(()=>{if(ctl)ctl.update();r.render(sc,cam);});
+}
+</script>
+</body>
+</html>

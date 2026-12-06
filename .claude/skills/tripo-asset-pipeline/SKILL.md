@@ -98,8 +98,13 @@ Then send the owner `cmp.png` and one close-up.
 - The graded GLB is rebuilt from these by the same command. Do not commit the uncompressed 130 MB file.
 - The runtime mesh (LOD, decimation) is a separate step after the scene spike (ADR-0003).
 
+## 7. Show the owner (optional, ≈1 min)
+- `scripts/web_preview.py <dir>/graded.glb <asset>.glb --tris 350000`: bakes the placement, decimates by vertex clustering (positions welded across UV seams), base colour JPEG 2048, about 10–12 MB. Preview only, never reviewed, never runtime.
+- Upload it to the model viewer artifact as an asset and add it to `MODELS` in `design/assets/tripo/viewer/index.html` (see its README).
+
 ## Files
 - `scripts/tripo_pipeline.py`: the local pipeline.
+- `scripts/web_preview.py`: light GLB for the browser viewer (§7).
 - `scripts/unmeshopt.mjs`: meshopt decoder wrapper. The decoder path is filled in at run time from the viewer's three cache.
 - It reuses `forma-asset-pipeline/scripts/render_asset.py` and `review_asset.py`.
 
