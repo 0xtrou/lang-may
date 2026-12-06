@@ -1,0 +1,35 @@
+{
+  "name": "ui-kit",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Làng Mây cozy-3d UI kit: shadcn/ui components restyled with game design tokens (web showcase; tokens map to Unity USS).",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:single": "vite build --mode single",
+    "preview": "vite preview",
+    "tokens": "node scripts/build-tokens.mjs",
+    "assets": "python3 scripts/prepare_assets.py",
+    "shots": "node scripts/screenshots.mjs"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "radix-ui": "^1.8.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

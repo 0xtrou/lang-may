@@ -1,0 +1,75 @@
+/* GENERATED from tokens.json by scripts/build-tokens.mjs. Do not edit. */
+:root {
+  --lm-color-paper: #F3E7C9; /* nền giấy trắng ngà (AB §4) */
+  --lm-color-paper-light: #FBF4E2; /* mặt thẻ, ô nhập (ui-kit) */
+  --lm-color-paper-sunken: #E8D7AE; /* rãnh lõm: track, ô nhập disabled (ui-kit) */
+  --lm-color-ink: #3B2618; /* chữ nâu sẫm, 11.6:1 trên paper (AB §4) */
+  --lm-color-ink-soft: #6B4E36; /* chữ phụ, 6.2:1 trên paper (ui-kit) */
+  --lm-color-ivory: #FFF8E7; /* chữ trên nền đậm (ui-kit) */
+  --lm-color-wood: #5A3A28; /* viền UI, bóng đúc khối (AB §4 nâu gỗ) */
+  --lm-color-wood-light: #8A5B3C; /* nâu đất (AB §4) */
+  --lm-color-ngoi: #C65A3A; /* đỏ ngói (AB §4), dùng cho viền sáng/hover */
+  --lm-color-ngoi-face: #B04A2C; /* mặt nút chính, chữ ivory 5.1:1 (ui-kit, tối hơn ngói 1 bậc vì tương phản) */
+  --lm-color-ngoi-shade: #8C3920; /* cạnh dưới nút chính (ui-kit) */
+  --lm-color-son: #9E3A2C; /* sơn son đỏ trầm (AB §4), nút huỷ/xoá; không trùng đỏ cờ */
+  --lm-color-son-shade: #76281E; /* (ui-kit) */
+  --lm-color-voi: #E9C77E; /* vàng vôi ve (AB §4), nút phụ */
+  --lm-color-voi-shade: #C9A35A; /* (ui-kit) */
+  --lm-color-thoc: #E2A93A; /* vàng rơm/thóc: thưởng, exp (AB §4) */
+  --lm-color-thoc-shade: #B9832A; /* (ui-kit) */
+  --lm-color-tre: #6F9440; /* xanh tre (AB §4) */
+  --lm-color-lua: #8DB84A; /* lúa đang lớn (AB §4): bật, thành công */
+  --lm-color-lua-face: #4F7330; /* mặt nút xanh, chữ ivory 5.2:1 (ui-kit) */
+  --lm-color-lua-shade: #3A5622; /* (ui-kit) */
+  --lm-color-troi: #BFE3EE; /* trời xanh nhạt (viewer) */
+  --lm-color-tien: #8FA88A; /* xanh xám tiền giấy (AB §4) */
+  --lm-color-mua: #5D7486; /* cảnh báo mưa (AB §4), không dùng đỏ */
+  --lm-color-focus: #3F7FA0; /* vòng focus bàn phím (ui-kit) */
+  --lm-radius-sm: 8px;
+  --lm-radius-md: 12px; /* nút, ô nhập */
+  --lm-radius-lg: 16px; /* thẻ */
+  --lm-radius-xl: 22px; /* hộp thoại */
+  --lm-radius-full: 999px; /* chỉ cho switch, avatar, badge tròn */
+  --lm-border-thin: 2px; /* HUD khi đi bộ (AB §7 owner) */
+  --lm-border-thick: 3px; /* nút, thẻ, menu (AB §7 owner) */
+  --lm-border-frame: 5px; /* khung gỗ hộp thoại */
+  --lm-shadow-lift: 7px; /* độ dày khối: thành khối cứng đổ thẳng xuống */
+  --lm-shadow-lift-hover: 9px;
+  --lm-shadow-lift-sm: 5px;
+  --lm-shadow-highlight: inset 0 3px 0 rgb(255 255 255 / 0.55); /* viền sáng mép trên (rim light) */
+  --lm-shadow-bevel: inset 0 -5px 0 rgb(0 0 0 / 0.16); /* mép dưới tối (bevel) */
+  --lm-shadow-sunken: inset 0 4px 0 rgb(90 58 40 / 0.22), inset 0 8px 10px -4px rgb(90 58 40 / 0.18); /* rãnh lõm sâu: ô nhập, track */
+  --lm-shadow-overlay: rgb(59 38 24 / 0.55); /* nền tối sau hộp thoại (nâu, không đen) */
+  --lm-shadow-ambient: 0 14px 16px -6px rgb(59 38 24 / 0.38); /* bóng tiếp đất mềm dưới khối (ánh sáng ấm từ trên) */
+  --lm-shadow-ambient-sm: 0 8px 10px -4px rgb(59 38 24 / 0.32);
+  --lm-shadow-plastic: linear-gradient(180deg, rgb(255 255 255 / 0.32) 0%, rgb(255 255 255 / 0.06) 48%, rgb(0 0 0 / 0.08) 100%); /* lớp phủ mặt nhựa: sáng trên, tối dưới; đặt trên màu mặt */
+  --lm-shadow-specular: rgb(255 255 255 / 0.55); /* đốm bóng nhỏ góc trên trái */
+  --lm-space-1: 4px;
+  --lm-space-2: 8px;
+  --lm-space-3: 12px;
+  --lm-space-4: 16px;
+  --lm-space-5: 20px;
+  --lm-space-6: 24px;
+  --lm-space-8: 32px;
+  --lm-space-10: 40px;
+  --lm-space-12: 48px;
+  --lm-size-touch: 44px; /* vùng chạm tối thiểu (AB §7) */
+  --lm-size-control-sm: 36px;
+  --lm-size-control-md: 48px;
+  --lm-size-control-lg: 56px;
+  --lm-font-family: "Be Vietnam Pro", system-ui, sans-serif; /* chỉ Be Vietnam Pro (AB §7 owner) */
+  --lm-font-weight-regular: 400;
+  --lm-font-weight-thin: 100; /* chỉ ≥ 24px trên nền tương phản cao (AB §7) */
+  --lm-font-size-xs: 12px; /* tối thiểu tuyệt đối */
+  --lm-font-size-sm: 14px; /* chữ nội dung tối thiểu (AB §7) */
+  --lm-font-size-md: 16px;
+  --lm-font-size-lg: 20px;
+  --lm-font-size-xl: 24px;
+  --lm-font-size-2xl: 32px;
+  --lm-font-size-3xl: 44px;
+  --lm-font-line-height: 1.45; /* rộng vì dấu tiếng Việt chồng hai tầng (Ổ, Ấ) */
+  --lm-motion-fast: 150ms;
+  --lm-motion-base: 200ms;
+  --lm-motion-slow: 250ms; /* AB §7: 150–250 ms, nảy nhẹ */
+  --lm-motion-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}

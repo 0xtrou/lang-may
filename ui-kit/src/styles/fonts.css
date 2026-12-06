@@ -1,0 +1,16 @@
+/* Be Vietnam Pro (OFL, src/fonts/OFL.txt) — the only typeface (art bible §7, owner).
+   Same files as .claude/skills/lang-may-scene-video/fonts/. Self-hosted: no font CDN. */
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../fonts/BeVietnamPro-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../fonts/BeVietnamPro-Thin.ttf") format("truetype");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}

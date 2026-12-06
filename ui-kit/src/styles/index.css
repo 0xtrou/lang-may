@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@import "../tokens/tokens.css";
+@import "./fonts.css";
+@import "./components.css";
+
+/* shadcn semantic variables, pointed at Làng Mây tokens.
+   Any component pulled later with `shadcn add` picks up the village palette. */
+:root {
+  --background: var(--lm-color-paper);
+  --foreground: var(--lm-color-ink);
+  --card: var(--lm-color-paper-light);
+  --card-foreground: var(--lm-color-ink);
+  --popover: var(--lm-color-paper-light);
+  --popover-foreground: var(--lm-color-ink);
+  --primary: var(--lm-color-ngoi-face);
+  --primary-foreground: var(--lm-color-ivory);
+  --secondary: var(--lm-color-voi);
+  --secondary-foreground: var(--lm-color-ink);
+  --muted: var(--lm-color-paper-sunken);
+  --muted-foreground: var(--lm-color-ink-soft);
+  --accent: var(--lm-color-thoc);
+  --accent-foreground: var(--lm-color-ink);
+  --destructive: var(--lm-color-son);
+  --border: var(--lm-color-wood);
+  --input: var(--lm-color-wood);
+  --ring: var(--lm-color-focus);
+  --radius: var(--lm-radius-md);
+}
+
+@theme inline {
+  --font-sans: var(--lm-font-family);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: var(--lm-radius-sm);
+  --radius-md: var(--lm-radius-md);
+  --radius-lg: var(--lm-radius-lg);
+  --radius-xl: var(--lm-radius-xl);
+
+  /* village palette as Tailwind colours: bg-ngoi, text-ink, border-wood ... */
+  --color-paper: var(--lm-color-paper);
+  --color-paper-light: var(--lm-color-paper-light);
+  --color-paper-sunken: var(--lm-color-paper-sunken);
+  --color-ink: var(--lm-color-ink);
+  --color-ink-soft: var(--lm-color-ink-soft);
+  --color-ivory: var(--lm-color-ivory);
+  --color-wood: var(--lm-color-wood);
+  --color-wood-light: var(--lm-color-wood-light);
+  --color-ngoi: var(--lm-color-ngoi);
+  --color-ngoi-face: var(--lm-color-ngoi-face);
+  --color-voi: var(--lm-color-voi);
+  --color-thoc: var(--lm-color-thoc);
+  --color-tre: var(--lm-color-tre);
+  --color-lua: var(--lm-color-lua);
+  --color-lua-face: var(--lm-color-lua-face);
+  --color-troi: var(--lm-color-troi);
+  --color-tien: var(--lm-color-tien);
+  --color-mua: var(--lm-color-mua);
+}
+
+@layer base {
+  *, *::before, *::after { border-color: var(--border); }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--lm-color-paper);
+    color: var(--lm-color-ink);
+    font-family: var(--lm-font-family);
+    font-weight: var(--lm-font-weight-regular);
+    font-size: var(--lm-font-size-md);
+    line-height: var(--lm-font-line-height);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible { outline: 3px solid var(--lm-color-focus); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+  }
+}
