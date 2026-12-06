@@ -17,18 +17,20 @@ BL, BH, BD = 0.058 * BS, 0.0205 * BS, 0.025
 FS = float(os.environ.get('NHA_FS', '1.85'))          # size factor of the floor tiles and step slabs
 NC = int(os.environ.get('NHA_NC', '3'))
 PZ = NC * BH                # plinth top
-ZW = PZ + float(os.environ.get('NHA_WALL', '0.60'))   # wall top
-TH = math.radians(float(os.environ.get('NHA_PITCH', '26')))     # roof pitch
-ZE = ZW + 0.010             # eave z
-FY, BY = -0.25, float(os.environ.get('NHA_BY', '0.65'))        # front / back wall outer planes (deeper house: the concept gable is ~17% of the object width)
+ZW = PZ + float(os.environ.get('NHA_WALL', '0.55'))   # wall top
+TH = math.radians(float(os.environ.get('NHA_PITCH', '20')))     # roof pitch
+ZE = ZW + 0.010 + float(os.environ.get('NHA_ZEX', '0.15'))             # eave z
+FY, BY = float(os.environ.get('NHA_FY', '-0.02')), float(os.environ.get('NHA_BY', '0.65'))        # front / back wall outer planes (deeper house: the concept gable is ~17% of the object width)
 PBK = BY + 0.05             # plinth back edge
 EXT = float(os.environ.get('NHA_EXT', '-0.10'))   # deeper terrace in front: the concept's floor + steps band below the doors is 0.40 of the object height (model r6: 0.28)
 PF = 0.46 + EXT             # plinth front distance from y = 0
 YE = float(os.environ.get('NHA_YE', '-0.40'))   # front eave y (a short overhang keeps the facade out of the eave shadow)
 YR = (YE + BY + 0.10) / 2   # ridge y (back eave 0.10 beyond the back wall)
 ZR = ZE + (YR - YE) * math.tan(TH)
+TW, RC_ = 0.09, 0.045      # front wall thickness, door recess (leaf plane set back from the wall face)
 SX = float(os.environ.get('NHA_SX', '1.5'))   # house length factor: the concept house is longer than the 1.0-scale plan; bays, walls, roof run in x at true length, parts keep their size (no global stretch)
 XW = 0.77 * SX              # outer wall x
+rfz = lambda y: ZE + (y - YE) * math.tan(TH) if y <= YR else ZR - (y - YR) * math.tan(TH)
 EBX, YF2 = 0.55 * SX, -0.32      # end bays (single doors) are enclosed rooms whose front wall sits on the porch column line (concept crop)
 
 PLASTER = (0.90, 0.68, 0.28)        # concept lit plaster #F0B54A (probe: front chai #F9B84B median, gable shade #CB9145)
@@ -115,13 +117,13 @@ for nm_, mat_, sel_ in (('n', mat("brick0", BRICK[0], 0.9), [k_ for k_, (si_, c_
 
 # terrace floor: square tiles in 4 rows from the front wall to the nosing (no bare strip under the doors)
 tp, tr, ts, tv = [[] for _ in range(4)], [[] for _ in range(4)], [[] for _ in range(4)], 0
-NROW = 1 if FS > 1.5 else 2
-PITCH_T = (PF - 0.25 + 0.0025) / NROW
+NROW = int(os.environ.get('NHA_NROW', '3'))
+PITCH_T = (PF + FY + 0.0025) / NROW
 TLY = PITCH_T - 0.0015
 TLX = 0.0725 * FS
 FLX = PLX - 0.03
 nx = int(2 * FLX / (TLX + 0.0015))
-rows_y = [-0.25 - 0.5 * PITCH_T - j * PITCH_T for j in range(NROW)]
+rows_y = [FY - 0.5 * PITCH_T - j * PITCH_T for j in range(NROW)]
 for j, y in enumerate(rows_y):
     for i in range(nx):
         x = -FLX + 0.5 * TLX + i * (TLX + 0.0015)
@@ -139,23 +141,22 @@ for v in range(4):
     w(f'flt{v} = inst(_flt{v}, at={lst(tp[v])}, rot={lst(tr[v])}, scale={lst(ts[v])}, group="{G}")')
 
 # ------------------------------------------------------------------ walls (lime plaster) with door recesses
-DW, DH = float(os.environ.get('NHA_DW', '0.290')), float(os.environ.get('NHA_DH', str(round(float(os.environ.get('NHA_WALL', '0.60')) - 0.085, 3))))     # concept: double door ~0.52 of the bay pitch, door height ~94% of the wall height
+DW, DH = float(os.environ.get('NHA_DW', '0.290')), float(os.environ.get('NHA_DH', str(round(float(os.environ.get('NHA_WALL', '0.55')) - 0.085, 3))))     # concept: double door ~0.52 of the bay pitch, door height ~94% of the wall height
 BAYX = (-0.3667 * SX, 0.0, 0.3667 * SX)
 SDX = (-0.66 * SX, 0.66 * SX)
 SDW = 0.190
 for i, xc in enumerate(BAYX):
-    w(f'_cutd{i} = box({DW}, 0.04, {DH}, z0={PZ + 0.012}, at=({xc}, {FY + 0.005}, 0))')
+    w(f'_cutd{i} = box({DW}, {RC_ + 0.03}, {DH}, z0={PZ + 0.012}, at=({xc}, {FY - 0.01 + (RC_ + 0.03) / 2}, 0))')
 for i, xc in enumerate(SDX):
-    w(f'_cuts{i} = box({SDW}, 0.04, {DH}, z0={PZ + 0.012}, at=({xc}, {YF2 + 0.005}, 0))')
-w(f'wfront = box({2 * EBX}, 0.05, {ZW - PZ}, z0={PZ}, at=(0, {FY + 0.025}, 0)) | cut(_cutd0) | cut(_cutd1) | cut(_cutd2) | bevel(vertical, 0.004, segs=2) | smooth(angle=70) | {mat("plaster", PLASTER, 0.95)} | group("{G}")')
+    w(f'_cuts{i} = box({SDW}, {RC_ + 0.03}, {DH}, z0={PZ + 0.012}, at=({xc}, {YF2 - 0.01 + (RC_ + 0.03) / 2}, 0))')
+w(f'wfront = box({2 * EBX}, {TW}, {rfz(FY) - 0.016 - PZ:.4f}, z0={PZ}, at=(0, {FY + TW / 2}, 0)) | cut(_cutd0) | cut(_cutd1) | cut(_cutd2) | bevel(vertical, 0.004, segs=2) | smooth(angle=70) | {mat("plaster", PLASTER, 0.95)} | group("{G}")')
 for i, sgn in enumerate((-1, 1)):
-    w(f'ebay{i} = box({XW - EBX}, {FY + 0.05 - YF2}, {ZW - PZ}, z0={PZ}, at=({sgn * (XW + EBX) / 2}, {(YF2 + FY + 0.05) / 2}, 0)) | cut(_cuts{i}) | bevel(vertical, 0.004, segs=2) | smooth(angle=70) | {mat("plaster", PLASTER, 0.95)} | group("{G}")')
+    w(f'ebay{i} = box({XW - EBX}, {FY + TW - YF2}, {rfz(YF2) - 0.016 - PZ:.4f}, z0={PZ}, at=({sgn * (XW + EBX) / 2}, {(YF2 + FY + TW) / 2}, 0)) | cut(_cuts{i}) | bevel(vertical, 0.004, segs=2) | smooth(angle=70) | {mat("plaster", PLASTER, 0.95)} | group("{G}")')
 w(f'wback = box({2 * XW}, 0.05, {ZW - PZ}, z0={PZ}, at=(0, {BY - 0.025}, 0)) | bevel(vertical, 0.004, segs=2) | smooth(angle=70) | {mat("plaster", PLASTER, 0.95)} | group("{G}")')
 for sgn, nm in ((-1, "wl"), (1, "wr")):
     w(f'{nm} = box(0.05, {BY - YF2}, {ZW - PZ}, z0={PZ}, at=({sgn * (XW - 0.025)}, {(BY + YF2) / 2}, 0)) | bevel(vertical, 0.004, segs=2) | smooth(angle=70) | {mat("plaster", PLASTER, 0.95)} | group("{G}")')
 
 # gables: triangle plaster between wall top and the roof surface
-rfz = lambda y: ZE + (y - YE) * math.tan(TH) if y <= YR else ZR - (y - YR) * math.tan(TH)
 gtop = lambda y, d: max(rfz(y) - d - PZ, ZW - PZ + 0.006)     # never below the wall top (a low pitch made the corner vertices cross)
 GOFF = -0.003      # gable plaster reaches 6 mm under the roof surface (deck bottom is 14 mm under it): no dark slot between gable and roof
 poly = [(YF2, ZW - PZ), (BY, ZW - PZ), (BY, gtop(BY, GOFF)), (YR, ZR - 0.012 - PZ), (YF2, gtop(YF2, GOFF))]
@@ -207,13 +208,13 @@ for v in range(3):
 
 # ------------------------------------------------------------------ doors: frame + two leaves with rails, stiles and 3 x 2 raised panels
 def door(tag, xc, width, double, yf=FY):
-    ym = yf + 0.0115
+    ym = yf + RC_ + 0.0115
     hh = DH - 0.004
     z0 = PZ + 0.012
-    bx(f"{tag}jl", 0.014, 0.034, DH + 0.012, xc - width / 2 - 0.004, yf - 0.002, z0 - 0.002, DOOR_D, 0.85, 0.002, cname="doorframe")
-    bx(f"{tag}jr", 0.014, 0.034, DH + 0.012, xc + width / 2 + 0.004, yf - 0.002, z0 - 0.002, DOOR_D, 0.85, 0.002, cname="doorframe")
-    bx(f"{tag}lt", width + 0.032, 0.034, 0.016, xc, yf - 0.002, z0 + DH - 0.004, DOOR_D, 0.85, 0.002, cname="doorframe")
-    bx(f"{tag}th", width + 0.030, 0.062, 0.012, xc, yf + 0.020, PZ, DOOR_D, 0.85, 0.002, cname="doorframe")
+    bx(f"{tag}jl", 0.018, RC_ + 0.024, DH + 0.020, xc - width / 2 - 0.006, yf + (RC_ + 0.024) / 2 - 0.004, z0 - 0.002, DOOR_D, 0.85, 0.002, cname="doorframe")
+    bx(f"{tag}jr", 0.018, RC_ + 0.024, DH + 0.020, xc + width / 2 + 0.006, yf + (RC_ + 0.024) / 2 - 0.004, z0 - 0.002, DOOR_D, 0.85, 0.002, cname="doorframe")
+    bx(f"{tag}lt", width + 0.040, RC_ + 0.024, 0.026, xc, yf + (RC_ + 0.024) / 2 - 0.004, z0 + DH - 0.006, DOOR_D, 0.85, 0.002, cname="doorframe")
+    bx(f"{tag}th", width + 0.030, RC_ + 0.050, 0.012, xc, yf + (RC_ + 0.050) / 2 - 0.011, PZ, DOOR_D, 0.85, 0.002, cname="doorframe")
     nl = 2 if double else 1
     lw = (width - 0.004) / nl
     for l in range(nl):
@@ -244,11 +245,11 @@ for i, xc in enumerate(SDX):
 # ------------------------------------------------------------------ pillars on stone feet, eave beam, corbels
 PX = (-0.53 * SX, -0.1833 * SX, 0.1833 * SX, 0.53 * SX)
 PYF = -0.32
-beam_z = ZW - 0.030
+beam_z = ZE - 0.089          # beam top = ZE-0.069: visible under the eave edge at el 30 (0.08 behind it)
 for i, px in enumerate(PX):
     thick = i in (1, 2)
-    r0, r1 = (0.0265, 0.0235) if thick else (0.0195, 0.0175)
-    sb, hb = (0.098, 0.078) if thick else (0.074, 0.060)
+    r0, r1 = (0.0415, 0.0370) if thick else (0.0195, 0.0175)
+    sb, hb = (0.150, 0.120) if thick else (0.074, 0.060)
     hb1, hb2 = hb * 0.58, hb * 0.42
     w(f'pbase{i} = box({sb}, {sb}, {hb1:.4f}, z0={PZ}, at=({px}, {PYF}, 0)) | bevel(all, 0.003, segs=2) | smooth(angle=65) | {mat("stone", STONE, 0.95)} | group("{G}")')
     w(f'pbcap{i} = box({sb * 0.80:.4f}, {sb * 0.80:.4f}, {hb2:.4f}, z0={PZ + hb1:.4f}, at=({px}, {PYF}, 0)) | bevel(all, 0.007, segs=2) | smooth(angle=65) | {mat("stone", STONE, 0.95)} | group("{G}")')
@@ -257,7 +258,7 @@ for i, px in enumerate(PX):
     w(f'pil{i} = revolve([{",".join("(%.4f,%.4f)" % p for p in prof)}], segs=20) | smooth(angle=60) | move({px}, {PYF}, {z0}) | {mat("wood", WOOD, 0.8)} | group("{G}")')
 # one thin porch beam directly under the eave (concept: a single dark line), and 6 small stepped corbels, symmetric about the centre line:
 # two at the end-bay outer corners, two on the thin posts, two on the big pillars (concept probe: ~30 x 38 px of the 1536 px image = 0.021 x 0.027 of the object width)
-bx("xa", 2 * XW + 0.02, 0.030, 0.026, 0.0, PYF, beam_z - 0.004, (0.60, 0.35, 0.19), 0.85, 0.003, cname="woodbeam")
+bx("xa", 2 * XW + 0.02, 0.030, 0.040, 0.0, PYF, beam_z - 0.004, (0.60, 0.35, 0.19), 0.85, 0.003, cname="woodbeam")
 CORB_W, CORB_D, CORB_H = 0.050, 0.028, 0.062
 cpoly = f"[(0,0),(-{CORB_D},0),(-{CORB_D},0.012),(-{CORB_D * 0.65:.4f},0.012),(-{CORB_D * 0.65:.4f},0.034),(-{CORB_D * 0.3:.4f},0.034),(-{CORB_D * 0.3:.4f},0.052),(0,{CORB_H})]"
 CORBELS = [(-(XW - 0.045), YF2), ((XW - 0.045), YF2)] + [(sx * 0.53 * SX, PYF - 0.020) for sx in (-1, 1)] + [(sx * 0.1833 * SX, PYF - 0.025) for sx in (-1, 1)]
